@@ -25,7 +25,8 @@ test('navigation excludes News and site includes the required content areas', ()
   const header = readFileSync(join(root, 'src/components/SiteHeader.tsx'), 'utf8');
   const app = readFileSync(join(root, 'src/pages.tsx'), 'utf8');
   assert.ok(!/label:\s*['"]News['"]/.test(header));
-  assert.ok(header.includes('V/SHN')) === false;
+  const brand = readFileSync(join(root, 'src/components/BrandMark.tsx'), 'utf8');
+  assert.ok(brand.includes('V/SHN'));
   for (const word of ['Product','Research','Company','Contact']) assert.ok(app.includes(word));
 });
 test('site entry point and styles exist', () => {

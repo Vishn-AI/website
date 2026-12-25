@@ -24,3 +24,11 @@ All fonts are distributed under the SIL Open Font License 1.1 and are bundled lo
 ## Website imagery
 
 - `Manuscript Folio.jpg`, folio from a Bhagavata Purana manuscript, circa 1540. Public-domain work in India; served from Wikimedia Commons. Source: https://commons.wikimedia.org/wiki/File:Manuscript_Folio.jpg
+
+
+## Curated website art direction
+
+- Founder-supplied cloud study, stored as a compact WebP data asset in `src/assets/cloudReference.ts`. Used as the homepage's primary atmospheric artwork. Source: supplied directly by Vishn.
+- *Folio from a Bhagavata Purana Manuscript*, c. 1540, unknown manuscript painter. Public domain in India. Source and rights statement: https://commons.wikimedia.org/wiki/File:Manuscript_Folio.jpg
+- *Sankhitta Sangheyani Cosmography*, 17th century, Western India. Public Domain Mark 1.0. Source and rights statement: https://commons.wikimedia.org/wiki/File:Sankhitta_Sangheyani_Cosmography.jpg
+- *Clouds timelapse*, John Fowler, 33 seconds. Creative Commons Attribution 2.0 Generic. Used as a muted, looping motion study; source and attribution: https://commons.wikimedia.org/wiki/File:Clouds_timelapse.ogv . License: https://creativecommons.org/licenses/by/2.0/

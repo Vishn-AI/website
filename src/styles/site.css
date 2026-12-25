@@ -89,55 +89,55 @@ body{font-family:'IBM Plex Sans','Inter',Arial,sans-serif;font-size:16px}
 @media(prefers-reduced-motion:reduce){.operation-flow:after{animation:none}}
 
 
-/* Vishn warm manuscript palette: 70% paper, 20% ink, 10% copper/gold. */
+/* Vishn: antique parchment, intellectual density, scientific precision. */
 :root{
-  --paper:#F8F3E8;
-  --ink:#211B16;
-  --muted:#6C5039;
-  --line:rgba(33,27,22,.18);
-  --dark:#171411;
-  --surface:#E9D9B8;
-  --accent:#A56A43;
-  --highlight:#B59452;
-  --dark-text:#F4EBD8;
+  --paper:#E8DDC9;
+  --paper-alt:#E1D3BB;
+  --stone:#D4C3A5;
+  --reading:#F0E7D8;
+  --surface:#EDE0CB;
+  --ink:#241D17;
+  --muted:#594839;
+  --line:#C7B79E;
+  --accent:#98603F;
+  --highlight:#A5864E;
+  --banyan:#354B38;
+  --indigo:#34445F;
+  --dark:#1D1915;
+  --dark-text:#F0E7D8;
 }
 html,body{background:var(--paper);color:var(--ink)}
-.feature-band,.site-footer{background:var(--surface)}
+.feature-band{background:var(--paper-alt)}
+.site-footer{background:var(--stone)}
 .closing-band{background:var(--dark);color:var(--dark-text)}
-.closing-band .eyebrow{color:#C6AD83}
+.closing-band .eyebrow{color:#C2A77D}
 .button-dark{background:var(--ink);border-color:var(--ink);color:var(--dark-text)}
 .button-dark:hover{background:#3A2C21;border-color:#3A2C21}
-.button-outline,.header-cta{border-color:rgba(33,27,22,.42)}
+.button-outline,.header-cta{border-color:rgba(36,29,23,.42)}
 .text-link{border-color:var(--accent)}
 .text-link:hover{color:var(--accent)}
 .eyebrow,.aside-index,.study-id,.study-status,.status{color:var(--muted)}
 .button-light{background:var(--dark-text);border-color:var(--dark-text);color:var(--dark)}
-.button-dark-outline{border-color:rgba(244,235,216,.5);color:var(--dark-text)}
+.button-dark-outline{border-color:rgba(240,231,216,.5);color:var(--dark-text)}
+body{font-family:'Geist','IBM Plex Sans',Arial,sans-serif}
+.hero h1,.page-hero h1,.band-grid h2,.section-heading h2,.closing-inner h2,.pillar h2,.limits h2,.contact-grid h2,.artwork-copy h2,.motion-copy h2,.manuscript-copy h2{font-family:'Newsreader','Cormorant Garamond',Georgia,serif}
+.brand-wordmark{font-family:'Newsreader','Cormorant Garamond',Georgia,serif}
 .artwork-section{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(260px,.8fr);gap:clamp(36px,6vw,88px);align-items:center;padding-top:28px;padding-bottom:100px}
 .artwork-figure,.motion-frame,.archive-grid figure{margin:0}
-.artwork-figure img{display:block;width:100%;aspect-ratio:2.05/1;object-fit:cover;border:1px solid rgba(33,27,22,.12)}
-.artwork-figure figcaption,.motion-frame figcaption{font:11px/1.55 'DM Mono',monospace;color:var(--muted);margin-top:10px}
-.artwork-copy h2,.motion-copy h2{font:500 clamp(36px,4vw,58px)/1.04 'Cormorant Garamond','Source Serif 4',Georgia,serif;letter-spacing:-.03em;margin:0;max-width:570px}
-.artwork-copy p,.motion-copy p{font:16px/1.72 'IBM Plex Sans','Inter',Arial,sans-serif;color:var(--muted);max-width:560px}
+.artwork-figure img{display:block;width:100%;aspect-ratio:2.05/1;object-fit:cover;border:1px solid rgba(36,29,23,.12)}
+.artwork-figure figcaption,.motion-frame figcaption{font:11px/1.55 'Geist','IBM Plex Sans',sans-serif;color:var(--muted);margin-top:10px}
+.artwork-copy h2,.motion-copy h2{font:500 clamp(36px,4vw,58px)/1.04 'Newsreader',Georgia,serif;letter-spacing:-.03em;margin:0;max-width:570px}
+.artwork-copy p,.motion-copy p{font:16px/1.72 'Geist','IBM Plex Sans',sans-serif;color:var(--muted);max-width:560px}
 .motion-study{display:grid;grid-template-columns:minmax(240px,.65fr) minmax(0,1.35fr);gap:clamp(32px,6vw,84px);align-items:center;padding-top:72px;padding-bottom:104px}
-.motion-frame video,.motion-fallback{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#171411;filter:sepia(.22) saturate(.82) contrast(.96)}
+.motion-frame video,.motion-fallback{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--dark);filter:saturate(.78) contrast(.96)}
 .motion-fallback{display:none}
 .archive-section{border-top:1px solid var(--line)}
 .archive-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,56px);align-items:start}
-.archive-grid img{display:block;width:100%;height:clamp(240px,32vw,430px);object-fit:contain;object-position:center;background:#E9D9B8;border:1px solid rgba(33,27,22,.12)}
+.archive-grid img{display:block;width:100%;height:clamp(240px,32vw,430px);object-fit:contain;object-position:center;background:var(--surface);border:1px solid rgba(36,29,23,.12)}
 .archive-grid figure:first-child img{object-fit:cover;object-position:center 24%}
 .archive-grid figcaption{display:flex;flex-direction:column;gap:8px;padding-top:13px}
-.archive-grid figcaption strong{font:500 23px 'Cormorant Garamond','Source Serif 4',Georgia,serif;color:var(--ink)}
-.archive-grid figcaption span{font:13px/1.65 'IBM Plex Sans','Inter',Arial,sans-serif;color:var(--muted)}
-.archive-grid figcaption a{font:11px 'DM Mono',monospace;color:var(--accent);text-decoration:underline;text-underline-offset:3px}
-@media(max-width:760px){
- .artwork-section,.motion-study,.archive-grid{grid-template-columns:1fr}
- .artwork-section{padding-top:12px;padding-bottom:68px}
- .artwork-figure img{aspect-ratio:1.45/1}
- .motion-study{padding-top:45px;padding-bottom:70px}
- .archive-grid img{height:320px}
-}
-@media(prefers-reduced-motion:reduce){
- .motion-frame video{display:none}
- .motion-frame .motion-fallback{display:block}
-}
+.archive-grid figcaption strong{font:500 23px 'Newsreader',Georgia,serif;color:var(--ink)}
+.archive-grid figcaption span{font:13px/1.65 'Geist','IBM Plex Sans',sans-serif;color:var(--muted)}
+.archive-grid figcaption a{font:11px 'Geist',sans-serif;color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+@media(max-width:760px){.artwork-section,.motion-study,.archive-grid{grid-template-columns:1fr}.artwork-section{padding-top:12px;padding-bottom:68px}.artwork-figure img{aspect-ratio:1.45/1}.motion-study{padding-top:45px;padding-bottom:70px}.archive-grid img{height:320px}}
+@media(prefers-reduced-motion:reduce){.motion-frame video{display:none}.motion-frame .motion-fallback{display:block}}

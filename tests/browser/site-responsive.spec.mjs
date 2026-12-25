@@ -21,6 +21,10 @@ for (const route of pages) {
       expect(response?.status()).toBe(200);
       await expect(page.locator('main h1').first()).toBeVisible();
       await expect(page.locator('main')).toContainText(route.marker);
+      if (route.path === '/product') {
+        await expect(page.locator('.product-live-frame iframe')).toBeVisible();
+        expect(await page.locator('.product-live-frame iframe').getAttribute('src')).toBe('https://sesha.pages.dev');
+      }
 
       const dimensions = await page.evaluate(() => ({
         viewport: window.innerWidth,

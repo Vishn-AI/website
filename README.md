@@ -40,4 +40,4 @@ Sesha is a bounded evaluation product, not a production multi-tenant service. Th
 
 ## Identity and product
 
-Vishn is the research and engineering identity. Sesha is the current product for business operations, with an initial focus on financial workflows. Do not describe Sesha's bounded operational capabilities as general-purpose intelligence. The public website uses a provisional manuscript-inspired visual direction; its colour palette remains under review.
+Vishn is the research and engineering identity. Sesha is the current product for business operations, with an initial focus on financial workflows. Do not describe Sesha's bounded operational capabilities as general-purpose intelligence. The public website uses a warm ivory, ink, copper and muted-gold palette. Its visual system combines founder-supplied atmospheric artwork, historically contextual Indian manuscript imagery and restrained motion.

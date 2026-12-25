@@ -14,7 +14,8 @@ test('wordmark is centred, custom-labelled and uses the official transparent mar
   const brand = readFileSync(join(root, 'src/components/BrandMark.tsx'), 'utf8');
   const css = readFileSync(join(root, 'src/styles/site.css'), 'utf8');
   assert.ok(header.includes('brand-link-centre'));
-  assert.ok(brand.includes('V/SHN'));
+  assert.ok(brand.includes('brand-slash'));
+  assert.ok(brand.includes('SHN'));
   assert.ok(brand.includes('/vishn-logo.webp'));
   assert.ok(css.includes('.brand-link-centre'));
   assert.ok(css.includes('background:transparent'));

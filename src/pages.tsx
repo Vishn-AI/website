@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { cloudReference } from './assets/cloudReference';
 
 const Arrow = () => <span aria-hidden="true" className="arrow">↗</span>;
 const SectionLabel = ({ children }: { children: string }) => <p className="eyebrow">{children}</p>;
@@ -16,21 +17,36 @@ export function HomePage() {
       <p className="hero-note">A question is not a result. A prototype is not a capability. Each claim must be supported by a method, an observable outcome and a stated limit.</p>
     </section>
 
-    <section className="manuscript-section wrap">
-      <figure className="manuscript-figure">
-        <img src="https://upload.wikimedia.org/wikipedia/commons/d/da/Manuscript_Folio.jpg" alt="A folio from a Bhagavata Purana manuscript, dated to around 1540." loading="lazy" />
-        <figcaption>Folio from a Bhagavata Purana manuscript, c. 1540. Public-domain image via Wikimedia Commons.</figcaption>
+    <section className="artwork-section wrap">
+      <figure className="artwork-figure">
+        <img src={cloudReference} alt="Warm, painterly cloudscape in ochre, umber and muted gold, supplied as a visual reference for Vishn." />
+        <figcaption>Visual reference 01 · Founder-supplied cloud study.</figcaption>
       </figure>
-      <div className="manuscript-copy">
-        <SectionLabel>METHOD / RECORD / REVISION</SectionLabel>
-        <h2>Knowledge is preserved. Claims are examined.</h2>
-        <p>Manuscripts preserve a record across generations. Research requires another discipline: make the source visible, state the method, expose the uncertainty and allow the conclusion to be challenged.</p>
-        <p>That standard governs the work at Vishn. The visual language takes its cue from the material culture of Indian manuscripts; the engineering remains contemporary and testable.</p>
+      <div className="artwork-copy">
+        <SectionLabel>VISUAL LANGUAGE / ATMOSPHERE</SectionLabel>
+        <h2>Imagery chosen for its character, not its category.</h2>
+        <p>This painting sets a precise visual reference: layered brushwork, atmospheric depth, warm mineral colour and an almost classical sense of scale. It is not a mandate to fill the site with clouds or unrelated paintings.</p>
+        <p>Each image elsewhere on the site is selected for its own subject, historical context and compositional fit.</p>
       </div>
     </section>
 
     <section className="feature-band">
       <div className="wrap band-grid"><div><SectionLabel>THE RESEARCH PROGRAMME</SectionLabel><h2>From a question to an independently checkable result.</h2></div><p>Our work spans general intelligence and operational systems. We publish protocols, code, baselines, findings and limitations. A result advances only as far as its evidence allows.</p></div>
+    </section>
+
+    <section className="motion-study wrap">
+      <div className="motion-copy">
+        <SectionLabel>MOTION STUDY / 01</SectionLabel>
+        <h2>Movement should add atmosphere, not noise.</h2>
+        <p>A single, restrained moving study sits alongside the still artwork. It is treated as editorial material: quiet, slow and subordinate to the page.</p>
+      </div>
+      <figure className="motion-frame">
+        <video autoPlay muted loop playsInline preload="none" poster={cloudReference} aria-label="Time-lapse footage of clouds moving across the sky">
+          <source src="https://upload.wikimedia.org/wikipedia/commons/6/6b/Clouds_timelapse.ogv" type="video/ogg" />
+        </video>
+        <img className="motion-fallback" src={cloudReference} alt="" aria-hidden="true" />
+        <figcaption>Clouds timelapse · John Fowler · <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noreferrer">CC BY 2.0</a>.</figcaption>
+      </figure>
     </section>
 
     <section className="wrap section-pad">
@@ -98,6 +114,19 @@ export function ResearchPage() {
     <section className="page-hero page-hero-centered wrap"><SectionLabel>RESEARCH / QUESTIONS AND EVIDENCE</SectionLabel><h1>Questions.<br /><em>Methods. Results.</em></h1><p className="hero-lead">Vishn investigates general intelligence and the foundations of reliable operational systems. The public record distinguishes research questions, implemented methods, executed studies and results that remain unverified. Parity or superiority has not been established.</p></section>
     <section className="wrap section-pad"><div className="section-heading"><SectionLabel>TWO CONNECTED PROGRAMMES</SectionLabel><h2>General capability and operational intelligence.</h2></div><div className="editorial-grid"><div><h3>General intelligence research</h3><p>Representation, reasoning, memory, learning and transfer, planning, coordination, computational efficiency and research capability. Evaluation requires held-out tasks, competent baselines, delayed retesting and independent review.</p><a className="text-link" href="https://github.com/Vishn-AI/research/blob/main/GENERAL-INTELLIGENCE-PROGRAMME.md" target="_blank" rel="noreferrer">Programme specification <Arrow /></a></div><div><h3>Operational systems</h3><p>State and evidence, decision validity, specialist coordination, fallible execution, independent verification and evidence-governed adaptation. The central question is whether an operational system can maintain justified state and complete bounded work reliably.</p><a className="text-link" href="https://github.com/Vishn-AI/research/blob/main/RESEARCH-PROGRAMME.md" target="_blank" rel="noreferrer">Applied programme <Arrow /></a></div><div><h3>Research standard</h3><p>Falsifiable hypotheses, prior-art review, competent baselines, controlled protocols, negative findings, reproducible artifacts and independent scrutiny. A passing test is not scientific validation.</p><a className="text-link" href="https://github.com/Vishn-AI/research" target="_blank" rel="noreferrer">Research repository <Arrow /></a></div></div></section>
     <section className="feature-band"><div className="wrap band-grid"><div><SectionLabel>EVIDENCE GATES</SectionLabel><h2>A result advances only when its evidence does.</h2></div><div className="gate-list">{[['G0','Specification'],['G1','Implementation'],['G2','Controlled evaluation'],['G3','Independent replication'],['G4','Operational validation'],['G5','Public claim']].map(([g,t])=><div key={g}><b>{g}</b><span>{t}</span></div>)}</div></div></section>
+    <section className="archive-section wrap section-pad">
+      <div className="section-heading"><div><SectionLabel>HISTORICAL VISUAL REFERENCES</SectionLabel><h2>Records of how people have represented the world.</h2></div></div>
+      <div className="archive-grid">
+        <figure>
+          <img src="https://upload.wikimedia.org/wikipedia/commons/d/da/Manuscript_Folio.jpg" alt="Folio from a Bhagavata Purana manuscript, circa 1540." loading="lazy" />
+          <figcaption><strong>Bhagavata Purana manuscript</strong><span>North India, c. 1540 · Public domain in India. A manuscript painting used as a historical reference for the site's material and editorial language.</span><a href="https://commons.wikimedia.org/wiki/File:Manuscript_Folio.jpg" target="_blank" rel="noreferrer">Object and rights record ↗</a></figcaption>
+        </figure>
+        <figure>
+          <img src="https://upload.wikimedia.org/wikipedia/commons/1/1c/Sankhitta_Sangheyani_Cosmography.jpg" alt="A 17th-century Jain cosmography manuscript with diagrams and text." loading="lazy" />
+          <figcaption><strong>Sankhitta Sangheyani cosmography</strong><span>Western India, 17th century · Public Domain Mark. A historical cosmographic diagram; presented as intellectual history, not as a modern scientific model.</span><a href="https://commons.wikimedia.org/wiki/File:Sankhitta_Sangheyani_Cosmography.jpg" target="_blank" rel="noreferrer">Object and rights record ↗</a></figcaption>
+        </figure>
+      </div>
+    </section>
     <section className="wrap section-pad"><div className="section-heading"><div><SectionLabel>PUBLIC RESEARCH RECORD</SectionLabel><h2>Methods, results and limitations.</h2></div><a className="text-link" href="https://github.com/Vishn-AI/research" target="_blank" rel="noreferrer">Open full evidence record <Arrow /></a></div>
       <div className="filters" aria-label="Filter research"><button className={active==='all'?'selected':''} onClick={()=>setActive('all')}>All</button><button className={active==='executed'?'selected':''} onClick={()=>setActive('executed')}>Executed studies</button><button className={active==='G0'?'selected':''} onClick={()=>setActive('G0')}>G0</button><button className={active==='G1'?'selected':''} onClick={()=>setActive('G1')}>G1</button><button className={active==='G2'?'selected':''} onClick={()=>setActive('G2')}>G2</button></div>
       <div className="study-list">{visible.map(s=><article key={s.id} className="study-row"><span className="study-id">{s.id}</span><div><h3>{s.title}</h3><p>{s.question}</p><details className="study-evidence"><summary>Methods, evidence and limitations</summary><p><strong>Method.</strong> {s.method}</p><p><strong>Finding and boundary.</strong> {s.finding}</p><a className="text-link" href={s.href} target="_blank" rel="noreferrer">Open protocol and artifacts <Arrow /></a></details></div><div className="study-status"><span>{s.state}</span><b>{s.gate}</b></div></article>)}</div>

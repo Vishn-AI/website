@@ -1,4 +1,4 @@
-# Vishn AI — Public website
+# Vishn — AI research and engineering
 
 The public website for Vishn AI. It presents the company's business-operations product, research programmes, company principles and verified contact routes.
 
@@ -36,3 +36,8 @@ The site deliberately excludes News, fabricated testimonials, invented email add
 ## Evidence boundaries
 
 Sesha is a bounded evaluation product, not a production multi-tenant service. The site describes implemented workflows and limitations separately. Research status is tied to the public [Vishn research repository](https://github.com/Vishn-AI/research). No claim of parity with or superiority over frontier AI organisations is made.
+
+
+## Identity and product
+
+Vishn is the research and engineering identity. Sesha is the current product for business operations, with an initial focus on financial workflows. Do not describe Sesha's bounded operational capabilities as general-purpose intelligence. The public website uses a provisional manuscript-inspired visual direction; its colour palette remains under review.

@@ -23,11 +23,11 @@ export function App() {
   }, []);
   useEffect(() => {
     const titles: Record<string, string> = {
-      '/': 'Vishn AI — Intelligence for business operations',
-      '/product': 'Product — Vishn AI',
-      '/research': 'Research — Vishn AI',
-      '/company': 'Company — Vishn AI',
-      '/contact': 'Contact — Vishn AI',
+      '/': 'Vishn — AI research and engineering',
+      '/product': 'Sesha — Business operations intelligence | Vishn',
+      '/research': 'Research — Vishn',
+      '/company': 'About Vishn',
+      '/contact': 'Contact Vishn',
     };
     document.title = titles[path.replace(/\/$/, '') || '/'] || 'Vishn AI';
     window.scrollTo({ top: 0, behavior: 'instant' });

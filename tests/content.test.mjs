@@ -15,6 +15,9 @@ test('all five public routes have page implementations', () => {
 test('research and product claims retain explicit evidence boundaries', () => {
   const app = readFileSync(join(root, 'src/pages.tsx'), 'utf8');
   assert.ok(app.includes('Parity or superiority has not been established'));
+  assert.ok(app.includes('Sesha.'));
+  assert.ok(app.includes('We study intelligence.'));
+  assert.ok(!app.includes('Questions at the frontier'));
   assert.ok(app.includes('No production identity, tenant isolation or security review'));
   assert.ok(app.includes('No independently validated commercial performance'));
 });
@@ -22,6 +25,8 @@ test('navigation excludes News and site includes the required content areas', ()
   const header = readFileSync(join(root, 'src/components/SiteHeader.tsx'), 'utf8');
   const app = readFileSync(join(root, 'src/pages.tsx'), 'utf8');
   assert.ok(!/label:\s*['"]News['"]/.test(header));
+  const brand = readFileSync(join(root, 'src/components/BrandMark.tsx'), 'utf8');
+  assert.ok(brand.includes('V/SHN'));
   for (const word of ['Product','Research','Company','Contact']) assert.ok(app.includes(word));
 });
 test('site entry point and styles exist', () => {

@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "Official public website for Vishn AI — business operations intelligence and research.",
+  "description": "Official website for Vishn's AI research and engineering work, and Sesha's business-operations product.",
   "scripts": {
     "dev": "vite --host 0.0.0.0",
     "build": "tsc --noEmit && vite build",
@@ -26,5 +26,7 @@
     "typescript": "5.9.3",
     "vite": "6.4.6"
   },
-  "engines": { "node": ">=20" }
+  "engines": {
+    "node": ">=20"
+  }
 }

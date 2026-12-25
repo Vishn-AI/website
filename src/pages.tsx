@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { OperationalMap } from './components/OperationalMap';
 import { ResearchEvidenceFigure } from './components/ResearchEvidenceFigure';
 
-const Arrow = () => <span aria-hidden="true" className="arrow">↗</span>;
+const Arrow = () => <span aria-hidden="true" className="arrow"></span>;
 const SectionLabel = ({ children }: { children: string }) => <p className="eyebrow">{children}</p>;
 const LinkArrow = ({ href, children }: { href: string; children: string }) => <a className="text-link" href={href}>{children} <Arrow /></a>;
 
@@ -39,7 +39,7 @@ export function ProductPage() {
     <section className="page-hero wrap"><SectionLabel>PRODUCT / BUSINESS OPERATIONS</SectionLabel><h1>Business operations, <em>handled as a system.</em></h1><p className="hero-lead">Sesha is Vishn's business-operations system. It examines public business information and supplied records, coordinates specialist analysis, verifies results and prepares work for human review.</p><div className="hero-links"><a className="button button-dark" href="https://sesha.pages.dev" target="_blank" rel="noreferrer">Open Sesha workbench <Arrow /></a><a className="button button-outline" href="/contact">Discuss a pilot</a></div></section>
     <OperationalMap />
     <section className="wrap product-live section-pad" aria-labelledby="product-live-title">
-      <div className="section-heading"><div><SectionLabel>LIVE PRODUCT</SectionLabel><h2 id="product-live-title">Inspect the working system.</h2></div><a className="text-link" href="https://sesha.pages.dev" target="_blank" rel="noreferrer">Open Sesha separately ↗</a></div>
+      <div className="section-heading"><div><SectionLabel>LIVE PRODUCT</SectionLabel><h2 id="product-live-title">Inspect the working system.</h2></div><a className="text-link" href="https://sesha.pages.dev" target="_blank" rel="noreferrer">Open Sesha separately </a></div>
       <div className="product-live-frame">
         <div className="product-live-bar"><span>SESHA / PUBLIC EVALUATION WORKBENCH</span><span>LIVE INTERFACE</span></div>
         <iframe src="https://sesha.pages.dev" title="Live Sesha business-operations workbench" loading="lazy" referrerPolicy="strict-origin-when-cross-origin" sandbox="allow-scripts allow-same-origin allow-forms allow-downloads allow-popups" />

@@ -13,13 +13,13 @@ export function SiteHeader({ menuOpen, setMenuOpen }: Props) {
       <a className="brand-link brand-link-centre" href="/" aria-label="Vishn home"><BrandMark size={40} /></a>
       <div className="header-actions">
         <nav className="desktop-nav desktop-nav-right" aria-label="Company navigation">{renderLinks(rightLinks)}</nav>
-        <a className="header-cta" href="https://sesha.pages.dev" target="_blank" rel="noreferrer">Open Sesha <span aria-hidden="true">↗</span></a>
+        <a className="header-cta" href="https://sesha.pages.dev" target="_blank" rel="noreferrer">Open Sesha <span aria-hidden="true"></span></a>
         <button className="menu-toggle" type="button" aria-expanded={menuOpen} aria-label={menuOpen ? 'Close navigation' : 'Open navigation'} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? 'Close' : 'Menu'}</button>
       </div>
     </div>
     {menuOpen && <nav className="mobile-nav" aria-label="Mobile navigation">
-      {[...leftLinks, ...rightLinks].map(link => <a key={link.href} href={link.href} onClick={close}>{link.label}<span aria-hidden="true">↗</span></a>)}
-      <a href="https://sesha.pages.dev" target="_blank" rel="noreferrer" onClick={close}>Open Sesha <span aria-hidden="true">↗</span></a>
+      {[...leftLinks, ...rightLinks].map(link => <a key={link.href} href={link.href} onClick={close}>{link.label}<span aria-hidden="true"></span></a>)}
+      <a href="https://sesha.pages.dev" target="_blank" rel="noreferrer" onClick={close}>Open Sesha <span aria-hidden="true"></span></a>
     </nav>}
   </header>;
 }

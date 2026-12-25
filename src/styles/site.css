@@ -226,3 +226,6 @@
 /* Keep the keyboard skip control off-canvas without creating document overflow. */
 .skip-link{position:fixed;left:12px;top:8px;transform:translateY(-160%);z-index:1000}
 .skip-link:focus{left:12px;transform:translateY(0)}
+
+/* Decorative manuscript layers stay inside their section at every viewport. */
+.hero,.page-hero{overflow-x:clip}

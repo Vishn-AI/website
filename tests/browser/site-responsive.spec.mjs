@@ -4,10 +4,10 @@ const baseURL = process.env.BASE_URL || 'https://vishn.pages.dev';
 const release = process.env.RELEASE_ID || 'local';
 const viewports = [1440, 1280, 768, 390, 360];
 const pages = [
-  { path: '/', name: 'home', marker: 'Intelligence for business operations' },
-  { path: '/product', name: 'product', marker: 'Operational work' },
-  { path: '/research', name: 'research', marker: 'Questions at the frontier' },
-  { path: '/company', name: 'company', marker: 'Vishn exists to research' },
+  { path: '/', name: 'home', marker: 'Researching intelligence' },
+  { path: '/product', name: 'product', marker: 'Business operations' },
+  { path: '/research', name: 'research', marker: 'Research into intelligence' },
+  { path: '/company', name: 'company', marker: 'Vishn is a research and engineering company' },
   { path: '/contact', name: 'contact', marker: 'Propose one bounded workflow' },
 ];
 

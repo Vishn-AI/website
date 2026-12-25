@@ -8,6 +8,8 @@ function route(path: string) {
   if (clean === '/') return <HomePage />;
   if (clean === '/product') return <ProductPage />;
   if (clean === '/research') return <ResearchPage />;
+  if (clean === '/intelligence') return <ResearchPage />;
+  if (clean === '/perspectives') return <CompanyPage />;
   if (clean === '/company') return <CompanyPage />;
   if (clean === '/contact') return <ContactPage />;
   return <NotFoundPage />;
@@ -26,6 +28,8 @@ export function App() {
       '/': 'Vishn — AI research and engineering',
       '/product': 'Sesha — Business operations intelligence | Vishn',
       '/research': 'Research — Vishn',
+      '/intelligence': 'Intelligence — Vishn',
+      '/perspectives': 'Perspectives — Vishn',
       '/company': 'About Vishn',
       '/contact': 'Contact Vishn',
     };

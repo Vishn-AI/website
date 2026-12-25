@@ -19,3 +19,8 @@ All fonts are distributed under the SIL Open Font License 1.1 and are bundled lo
 ## Geometric figures
 
 - Icons, orbit geometry, evidence bar charts and schematic diagrams are original parametric SVG code in this repository (`src/components/Icons.tsx`, `src/components/EvidenceChart.tsx`, `src/components/StudyFigure.tsx`) generated from verified data values or labelled formal models.
+
+
+## Website imagery
+
+- `Manuscript Folio.jpg`, folio from a Bhagavata Purana manuscript, circa 1540. Public-domain work in India; served from Wikimedia Commons. Source: https://commons.wikimedia.org/wiki/File:Manuscript_Folio.jpg

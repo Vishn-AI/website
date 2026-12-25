@@ -1,7 +1,7 @@
 import { BrandMark } from './BrandMark';
 
 type Props = { menuOpen: boolean; setMenuOpen: (open: boolean) => void };
-const links = [{ href: '/product', label: 'Sesha' }, { href: '/research', label: 'Research' }, { href: '/company', label: 'Vishn' }, { href: '/contact', label: 'Contact' }];
+const links = [{ href: '/research', label: 'Research' }, { href: '/intelligence', label: 'Intelligence' }, { href: '/product', label: 'Products' }, { href: '/perspectives', label: 'Perspectives' }, { href: '/company', label: 'Company' }];
 
 export function SiteHeader({ menuOpen, setMenuOpen }: Props) {
   const close = () => setMenuOpen(false);

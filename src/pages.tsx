@@ -70,7 +70,7 @@ export function ResearchPage() {
       <div className="study-list">{visible.map(s=><article key={s.id} className="study-row"><span className="study-id">{s.id}</span><div><h3>{s.title}</h3><p>{s.question}</p><details className="study-evidence"><summary>Methods, evidence and limitations</summary><p><strong>Method.</strong> {s.method}</p><p><strong>Finding and boundary.</strong> {s.finding}</p><a className="text-link" href={s.href} target="_blank" rel="noreferrer">Open protocol and artifacts <Arrow /></a></details></div><div className="study-status"><span>{s.state}</span><b>{s.gate}</b></div></article>)}</div>
       <p className="fine-print">Results above are limited to their published synthetic or semantic setups. They are not customer outcomes, production benchmarks or comparisons with Anthropic or another leading AI system. Independent replication and operational validation remain open.</p>
     </section>
-    <section className="wrap section-pad limits"><SectionLabel>RESEARCH AMBITION</SectionLabel><h2>Compete by producing work that survives scrutiny.</h2><p>Our long-term objective is to challenge and ultimately surpass leading AI research groups. This is an objective, not an achieved result. We will not claim comparative superiority without fair, documented and independently inspectable evaluations.</p></section>
+    <section className="wrap section-pad limits"><SectionLabel>RESEARCH AMBITION</SectionLabel><h2>Compete by producing work that survives scrutiny.</h2><p>Our aim is to make original contributions to AI research. The value of each contribution must be established through sound methods, reproducible results and independent scrutiny.</p></section>
   </>;
 }
 

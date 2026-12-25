@@ -10,7 +10,7 @@ export function SiteHeader({ menuOpen, setMenuOpen }: Props) {
   return <header className="site-header">
     <div className="header-inner">
       <nav className="desktop-nav desktop-nav-left" aria-label="Primary navigation">{renderLinks(leftLinks)}</nav>
-      <a className="brand-link brand-link-centre" href="/" aria-label="Vishn home"><BrandMark size={38} /></a>
+      <a className="brand-link brand-link-centre" href="/" aria-label="Vishn home"><BrandMark size={40} /></a>
       <div className="header-actions">
         <nav className="desktop-nav desktop-nav-right" aria-label="Company navigation">{renderLinks(rightLinks)}</nav>
         <a className="header-cta" href="https://sesha.pages.dev" target="_blank" rel="noreferrer">Open Sesha <span aria-hidden="true">↗</span></a>

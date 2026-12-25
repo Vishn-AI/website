@@ -8,3 +8,7 @@ dist/
 test-results/
 playwright-report/
 coverage/
+/public/VishnAILogo.png
+
+# Lockfile intentionally omitted from repo; direct dependencies are pinned to exact versions in package.json.
+/package-lock.json

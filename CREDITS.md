@@ -1,0 +1,21 @@
+# Credits and Licenses
+
+## Typefaces (self-hosted via Fontsource)
+
+All fonts are distributed under the SIL Open Font License 1.1 and are bundled locally from npm Fontsource packages — no external font CDN requests are made, and no proprietary font files are used.
+
+- **Inter Variable** — designed by Rasmus Andersson, SIL OFL 1.1 (`@fontsource-variable/inter`).
+- **Source Serif 4 Variable** — designed by Frank Grießhammer / Adobe Originals, SIL OFL 1.1 (`@fontsource-variable/source-serif-4`).
+- **DM Mono** — designed by Colophon Foundry, SIL OFL 1.1 (`@fontsource/dm-mono`).
+
+## Logo
+
+- `VishnAILogo.png` is the official logo asset supplied by Vishn AI. It is embedded and displayed byte-identically with its original aspect ratio and artwork unmodified.
+
+## Product evidence image
+
+- The Sesha sample-run screenshot embedded on Home and Product (`src/assets/productEvidenceImage.ts`) was captured directly from the live public deployment `https://sesha.pages.dev` showing its built-in labelled synthetic demonstration dataset (`INV-1C0193E1E12D61DC7D4C`). It is Vishn's own product and public data, not third-party imagery.
+
+## Geometric figures
+
+- Icons, orbit geometry, evidence bar charts and schematic diagrams are original parametric SVG code in this repository (`src/components/Icons.tsx`, `src/components/EvidenceChart.tsx`, `src/components/StudyFigure.tsx`) generated from verified data values or labelled formal models.

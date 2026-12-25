@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Open the live Sesha evaluation workbench
+    url: https://sesha.pages.dev
+    about: Run a labelled synthetic sample or inspect public evaluation workflows directly (no account required).
+  - name: Research reproduction or protocol issue
+    url: https://github.com/Vishn-AI/research/issues/new
+    about: Report a reproducibility discrepancy or methodological question against public research code.

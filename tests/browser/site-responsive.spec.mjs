@@ -41,9 +41,11 @@ for (const route of pages) {
       expect(Math.abs((brandBox.x + brandBox.width / 2) - width / 2)).toBeLessThan(2);
       expect(await wordmark.locator('.brand-wordmark').evaluate((node) => getComputedStyle(node).fontFamily)).toContain('Cormorant Garamond');
       if (route.path === '/') {
-        const manuscript = page.locator('.manuscript-figure img');
-        await manuscript.scrollIntoViewIfNeeded();
-        await expect.poll(() => manuscript.evaluate((img) => img.complete && img.naturalWidth > 0)).toBe(true);
+        const artwork = page.locator('.artwork-figure img');
+        await artwork.scrollIntoViewIfNeeded();
+        await expect.poll(() => artwork.evaluate((img) => img.complete && img.naturalWidth > 0)).toBe(true);
+        const archive = page.locator('.archive-grid img').first();
+        await expect(archive).toHaveCount(0);
       }
 
       await page.screenshot({

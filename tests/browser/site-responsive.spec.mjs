@@ -32,6 +32,17 @@ for (const route of pages) {
 
       const logo = page.locator('.brand-image').first();
       await expect(logo).toBeVisible();
+      await expect(page.locator('.brand-wordmark')).toHaveText('V/SHN');
+      const brandBox = await page.locator('.brand-link-centre').boundingBox();
+      expect(Math.abs((brandBox.x + brandBox.width / 2) - width / 2)).toBeLessThan(2);
+      const cornerAlpha = await logo.evaluate((img) => {
+        const canvas = document.createElement('canvas');
+        canvas.width = canvas.height = 1;
+        const context = canvas.getContext('2d');
+        context.drawImage(img, 0, 0, 1, 1);
+        return context.getImageData(0, 0, 1, 1).data[3];
+      });
+      expect(cornerAlpha, 'logo background must be transparent').toBe(0);
       expect(await logo.getAttribute('src')).toBe('/vishn-logo.webp');
       expect(await logo.evaluate((img) => img.complete && img.naturalWidth > 0)).toBe(true);
 

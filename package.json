@@ -3,11 +3,9 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "Official public website for Vishn AI \u2014 business operations intelligence and research.",
+  "description": "Official public website for Vishn AI — business operations intelligence and research.",
   "scripts": {
-    "predev": "node scripts/materialize-assets.mjs",
     "dev": "vite --host 0.0.0.0",
-    "prebuild": "node scripts/materialize-assets.mjs",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview --host 0.0.0.0",
     "typecheck": "tsc --noEmit",
@@ -28,7 +26,5 @@
     "typescript": "5.9.3",
     "vite": "6.4.6"
   },
-  "engines": {
-    "node": ">=20"
-  }
+  "engines": { "node": ">=20" }
 }

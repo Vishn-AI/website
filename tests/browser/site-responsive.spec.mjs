@@ -44,8 +44,14 @@ for (const route of pages) {
         const artwork = page.locator('.artwork-figure img');
         await artwork.scrollIntoViewIfNeeded();
         await expect.poll(() => artwork.evaluate((img) => img.complete && img.naturalWidth > 0)).toBe(true);
-        const archive = page.locator('.archive-grid img').first();
-        await expect(archive).toHaveCount(0);
+      }
+      if (route.path === '/research') {
+        const archive = page.locator('.archive-grid img');
+        await expect(archive).toHaveCount(2);
+        for (const image of await archive.all()) {
+          await image.scrollIntoViewIfNeeded();
+          await expect.poll(() => image.evaluate((img) => img.complete && img.naturalWidth > 0)).toBe(true);
+        }
       }
 
       await page.screenshot({

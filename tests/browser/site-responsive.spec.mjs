@@ -34,6 +34,17 @@ for (const route of pages) {
       await expect(logo).toBeVisible();
       expect(await logo.getAttribute('src')).toBe('/vishn-logo.webp');
       expect(await logo.evaluate((img) => img.complete && img.naturalWidth > 0)).toBe(true);
+      expect(await logo.evaluate((img) => getComputedStyle(img).mixBlendMode)).toBe('multiply');
+      const wordmark = page.locator('.brand-link');
+      const brandBox = await wordmark.boundingBox();
+      expect(brandBox).not.toBeNull();
+      expect(Math.abs((brandBox.x + brandBox.width / 2) - width / 2)).toBeLessThan(2);
+      expect(await wordmark.locator('.brand-wordmark').evaluate((node) => getComputedStyle(node).fontFamily)).toContain('Cormorant Garamond');
+      if (route.path === '/') {
+        const manuscript = page.locator('.manuscript-figure img');
+        await manuscript.scrollIntoViewIfNeeded();
+        await expect.poll(() => manuscript.evaluate((img) => img.complete && img.naturalWidth > 0)).toBe(true);
+      }
 
       await page.screenshot({
         path: `artifacts/${route.name}-${width}.png`,

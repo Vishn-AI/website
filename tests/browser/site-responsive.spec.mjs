@@ -24,6 +24,10 @@ for (const route of pages) {
       if (route.path === '/product') {
         await expect(page.locator('.product-live-frame iframe')).toBeVisible();
         expect(await page.locator('.product-live-frame iframe').getAttribute('src')).toBe('https://sesha.pages.dev');
+        if (width === 1440) {
+          const seshaFrame = page.frameLocator('.product-live-frame iframe');
+          await expect(seshaFrame.locator('#investigate-link')).toBeVisible({ timeout: 20_000 });
+        }
       }
 
       const dimensions = await page.evaluate(() => ({

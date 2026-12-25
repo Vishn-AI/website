@@ -1,0 +1,57 @@
+name: Sesha pilot evaluation enquiry
+description: Propose one bounded, non-confidential Sesha evaluation workflow or pilot discussion.
+title: "[Pilot enquiry]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Public issue — do not include confidential information.** Do not post personal contact details, names of private individuals, customer records, account numbers, bank details, credentials, or proprietary datasets here. The public Sesha deployment is read-only and draft-only evaluation software.
+  - type: dropdown
+    id: workflow_area
+    attributes:
+      label: Workflow area
+      options:
+        - Receivables ageing and prioritisation
+        - Invoice and payment reconciliation
+        - Duplicate-billing candidate review
+        - Expense or discrepancy review
+        - Client-proposal preparation workflow
+        - Public website operational review
+        - Research reproduction or technical question
+    validations:
+      required: true
+  - type: dropdown
+    id: evidence_type
+    attributes:
+      label: Evidence available for a first discussion
+      options:
+        - Synthetic records only for now
+        - Non-confidential public pages only
+        - Anonymised CSV exports (only after security/data gates are agreed)
+        - Published code or experiment artifacts
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Operational problem or research question
+      description: Describe the workflow, decisions, and failure modes at a high level — without private identifiers or records.
+      placeholder: What work is being done today, where does verification fail, and what decision needs support?
+    validations:
+      required: true
+  - type: input
+    id: baseline
+    attributes:
+      label: Current baseline or success check
+      description: How do you currently measure effort, exception quality, or correctness?
+    validations:
+      required: false
+  - type: checkboxes
+    id: boundaries
+    attributes:
+      label: Boundaries acknowledged
+      options:
+        - label: I understand this issue is public and contains no confidential, personal, customer, bank, or credential data.
+          required: true
+        - label: I understand Sesha's public deployment is an evaluation environment (read-only/draft-only, no external writes, not a production multi-tenant financial service).
+          required: true

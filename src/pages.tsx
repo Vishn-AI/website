@@ -106,8 +106,8 @@ function ResearchRuntimePanel() {
       <div><span>Last completed cycle</span><strong className="runtime-time">{runtime?.last_cycle_at ? new Date(runtime.last_cycle_at).toLocaleString() : 'Awaiting first cycle'}</strong></div>
     </div>}
     {runtime && <div className="runtime-detail-grid">
-      <div><h3>Latest experiment record</h3>{latest.length ? latest.map(item => <div className="runtime-experiment" key={item.experiment}><span>{item.experiment.replaceAll('-', ' ')}</span><b>{item.verified ? 'Verified in test' : 'Not verified'}</b></div>) : <p className="fine-print">No latest-cycle experiment record is available.</p>}</div>
-      <div><h3>Open research gaps</h3>{gaps.filter(item => item.status !== 'evidence_recorded').slice(0, 5).map(item => <div className="runtime-experiment" key={item.id}><span>{item.id.replaceAll('-', ' ')}</span><b>{item.status.replaceAll('_', ' ')}</b></div>)}</div>
+      <div><h3>Latest experiment record</h3>{latest.length ? latest.map(item => <div className="runtime-experiment" key={item.experiment}><span>{item.experiment.replace(/-/g, ' ')}</span><b>{item.verified ? 'Verified in test' : 'Not verified'}</b></div>) : <p className="fine-print">No latest-cycle experiment record is available.</p>}</div>
+      <div><h3>Open research gaps</h3>{gaps.filter(item => item.status !== 'evidence_recorded').slice(0, 5).map(item => <div className="runtime-experiment" key={item.id}><span>{item.id.replace(/-/g, ' ')}</span><b>{item.status.replace(/_/g, ' ')}</b></div>)}</div>
     </div>}
     <p className="fine-print">The runtime executes registered, bounded synthetic experiments on an hourly schedule and records results. It does not rewrite source code, change production policy or establish general intelligence. Synthetic verification applies only to each stated test setup.</p>
     <a className="text-link" href="https://vishn-core-runtime.dhairytopia.workers.dev/status" target="_blank" rel="noreferrer">Inspect raw runtime status <Arrow /></a>

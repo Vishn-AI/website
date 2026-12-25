@@ -1,12 +1,10 @@
-import { useState } from 'react';
 import { BrandMark } from './BrandMark';
 
 type Props = { menuOpen: boolean; setMenuOpen: (open: boolean) => void };
 const links = [{ href: '/product', label: 'Product' }, { href: '/research', label: 'Research' }, { href: '/company', label: 'Company' }, { href: '/contact', label: 'Contact' }];
 
 export function SiteHeader({ menuOpen, setMenuOpen }: Props) {
-  const [open, setOpen] = useState(false);
-  const close = () => { setOpen(false); setMenuOpen(false); };
+  const close = () => setMenuOpen(false);
   return <header className="site-header">
     <div className="header-inner">
       <a className="brand-link" href="/" aria-label="Vishn AI home"><BrandMark size={36} /></a>

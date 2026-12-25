@@ -4,3 +4,5 @@
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
 
 .study-evidence{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}.study-evidence summary{font-size:12px;cursor:pointer;color:#4f4b44;list-style-position:outside}.study-evidence[open] summary{margin-bottom:12px}.study-evidence p{font:15px/1.55 var(--serif);color:#55514b;margin:10px 0}.study-evidence p strong{font-family:'InterVariable',Inter,Arial,sans-serif;font-size:12px;font-weight:650;color:var(--ink)}.study-evidence .text-link{margin-top:8px}
+
+:focus-visible{outline:2px solid currentColor;outline-offset:4px}button:focus-visible,a:focus-visible{outline-color:#8b4c31}

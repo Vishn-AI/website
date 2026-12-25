@@ -16,3 +16,20 @@ jobs:
           node-version: 22
       - run: npm install --no-audit --no-fund
       - run: npm run check
+      - name: Install browser test runner
+        run: npm install --no-save --no-audit --no-fund @playwright/test
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Test production website at desktop, tablet and mobile widths
+        run: npx playwright test
+        env:
+          BASE_URL: https://vishn.pages.dev
+          RELEASE_ID: ${{ github.sha }}
+      - name: Upload responsive screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: vishn-responsive-browser-screenshots
+          path: artifacts/
+          if-no-files-found: ignore
+          retention-days: 14

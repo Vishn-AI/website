@@ -27,12 +27,17 @@ for (const route of pages) {
         document: document.documentElement.scrollWidth,
         body: document.body.scrollWidth,
       }));
-      expect(dimensions.document, 'document must not overflow horizontally').toBeLessThanOrEqual(width);
-      expect(dimensions.body, 'body must not overflow horizontally').toBeLessThanOrEqual(width);
+      const overflowElements = await page.evaluate(() => Array.from(document.querySelectorAll('body *')).map((el) => {
+        const rect = el.getBoundingClientRect();
+        const style = getComputedStyle(el);
+        return { tag: el.tagName, className: typeof el.className === 'string' ? el.className : '', left: Math.round(rect.left), right: Math.round(rect.right), width: Math.round(rect.width), scrollWidth: el.scrollWidth, clientWidth: el.clientWidth, overflowX: style.overflowX };
+      }).filter((el) => el.left < -1 || el.right > window.innerWidth + 1).slice(0, 12));
+      expect(dimensions.document, 'document must not overflow horizontally: ' + JSON.stringify(overflowElements)).toBeLessThanOrEqual(width);
+      expect(dimensions.body, 'body must not overflow horizontally: ' + JSON.stringify(overflowElements)).toBeLessThanOrEqual(width);
 
       const logo = page.locator('.brand-image').first();
       await expect(logo).toBeVisible();
-      await expect(page.locator('.brand-wordmark')).toHaveText('V/SHN');
+      await expect(page.locator('.brand-wordmark').first()).toHaveText('V/SHN');
       const brandBox = await page.locator('.brand-link-centre').boundingBox();
       expect(Math.abs((brandBox.x + brandBox.width / 2) - width / 2)).toBeLessThan(2);
       const cornerAlpha = await logo.evaluate((img) => {

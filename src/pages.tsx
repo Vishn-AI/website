@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { OperationalMap } from './components/OperationalMap';
 import { ResearchEvidenceFigure } from './components/ResearchEvidenceFigure';
 
@@ -59,6 +59,61 @@ export function ProductPage() {
   </>;
 }
 
+
+type ResearchRuntime = {
+  cycles_completed?: number;
+  experiments_executed?: number;
+  verified_experiments?: number;
+  last_cycle_at?: string | null;
+  latest_cycle?: { cycle_number?: number; experiments?: Array<{ experiment: string; verified: boolean; evidence?: Record<string, number> }> } | null;
+  research_gaps?: { domains?: Array<{ id: string; status: string; verified_runs: number; blocker?: string | null }> };
+  capability_boundary?: string;
+};
+
+function ResearchRuntimePanel() {
+  const [runtime, setRuntime] = useState<ResearchRuntime | null>(null);
+  const [error, setError] = useState('');
+  const [loading, setLoading] = useState(true);
+  useEffect(() => {
+    let mounted = true;
+    const load = async () => {
+      try {
+        const response = await fetch('https://vishn-core-runtime.dhairytopia.workers.dev/status', { cache: 'no-store' });
+        if (!response.ok) throw new Error('Research runtime returned HTTP ' + response.status);
+        const data = await response.json() as ResearchRuntime;
+        if (mounted) { setRuntime(data); setError(''); }
+      } catch (err) {
+        if (mounted) setError(err instanceof Error ? err.message : 'Research runtime status is unavailable.');
+      } finally {
+        if (mounted) setLoading(false);
+      }
+    };
+    load();
+    const timer = window.setInterval(load, 60_000);
+    return () => { mounted = false; window.clearInterval(timer); };
+  }, []);
+  const latest = runtime?.latest_cycle?.experiments || [];
+  const gaps = runtime?.research_gaps?.domains || [];
+  return <section className="wrap research-runtime section-pad" aria-labelledby="research-runtime-title">
+    <div className="section-heading">
+      <div><SectionLabel>VISHN / LIVE RESEARCH RUNTIME</SectionLabel><h2 id="research-runtime-title">A running research process.</h2></div>
+      <span className="runtime-live-state"><i aria-hidden="true"></i>{loading ? 'Connecting' : error ? 'Status unavailable' : 'Live status'}</span>
+    </div>
+    {error ? <p className="runtime-error">{error}. The research programme and archived protocols remain available below.</p> : <div className="runtime-metrics">
+      <div><span>Recorded cycles</span><strong>{runtime ? runtime.cycles_completed?.toLocaleString() : '—'}</strong></div>
+      <div><span>Experiments executed</span><strong>{runtime ? runtime.experiments_executed?.toLocaleString() : '—'}</strong></div>
+      <div><span>Verified in registered tests</span><strong>{runtime ? runtime.verified_experiments?.toLocaleString() : '—'}</strong></div>
+      <div><span>Last completed cycle</span><strong className="runtime-time">{runtime?.last_cycle_at ? new Date(runtime.last_cycle_at).toLocaleString() : 'Awaiting first cycle'}</strong></div>
+    </div>}
+    {runtime && <div className="runtime-detail-grid">
+      <div><h3>Latest experiment record</h3>{latest.length ? latest.map(item => <div className="runtime-experiment" key={item.experiment}><span>{item.experiment.replaceAll('-', ' ')}</span><b>{item.verified ? 'Verified in test' : 'Not verified'}</b></div>) : <p className="fine-print">No latest-cycle experiment record is available.</p>}</div>
+      <div><h3>Open research gaps</h3>{gaps.filter(item => item.status !== 'evidence_recorded').slice(0, 5).map(item => <div className="runtime-experiment" key={item.id}><span>{item.id.replaceAll('-', ' ')}</span><b>{item.status.replaceAll('_', ' ')}</b></div>)}</div>
+    </div>}
+    <p className="fine-print">The runtime executes registered, bounded synthetic experiments on an hourly schedule and records results. It does not rewrite source code, change production policy or establish general intelligence. Synthetic verification applies only to each stated test setup.</p>
+    <a className="text-link" href="https://vishn-core-runtime.dhairytopia.workers.dev/status" target="_blank" rel="noreferrer">Inspect raw runtime status <Arrow /></a>
+  </section>;
+}
+
 export function ResearchPage() {
   const [active, setActive] = useState('all');
   const studies = [
@@ -68,10 +123,12 @@ export function ResearchPage() {
     { id:'EXP-004', title:'Correlated evidence and false independence', state:'Executed synthetic mechanism study', gate:'G2', question:'When records descend from the same upstream source, does counting each as independent evidence distort an operational decision?', method:'A controlled generator emits unequal numbers of downstream records from three upstream groups. Flat majority, group-balanced aggregation and highest-authority selection are compared across 100 seeds × 1,000 cases at within-group copying probabilities ρ = 0.0, 0.5 and 1.0.', finding:'At ρ=0.0, flat majority 0.97168 vs group-balanced 0.92273. At ρ=1.0, flat majority 0.77912 vs group-balanced 0.87602. Provenance grouping helps under strong copying but discards useful information when reports are independent. Synthetic generator only.', href:'https://github.com/Vishn-AI/research/tree/main/experiments/EXP-004-correlated-evidence' },
     { id:'EXP-005', title:'Evidence-aware operational control', state:'Protocol draft · not executed', gate:'G0', question:'Under partial observability and operational disturbances, which architectures can complete bounded tasks while keeping unsafe actions, false completion and human intervention acceptably low?', method:'The protocol proposes an operational autonomy envelope: a vector of task utility, unsafe-action risk, false-completion risk, evidence coverage, recovery, intervention burden, latency and resource cost. It studies observation, reconciliation, decision, authorisation, execution, verification and recovery.', finding:'G0 protocol only. No empirical result, novelty claim, model ranking or production capability is asserted.', href:'https://github.com/Vishn-AI/research/blob/main/experiments/EXP-005-evidence-aware-operational-control/PROTOCOL.md' },
     { id:'EXP-006', title:'Temporal provenance under operational faults', state:'G1 reference implementation and pilot', gate:'G1', question:'How do temporal validity, provenance and conservative abstention affect operational state projections under a narrow synthetic fault model?', method:'Four projections—latest-write-wins, event-sourced replay, bitemporal selection and provenance-aware projection—were evaluated in a binary payment-state generator. The pilot used 2,000 synthetic cases; the confirmatory held-out protocol is not complete.', finding:'At decision time 4, the provenance-aware projection matched bitemporal replay on invalid action (0.046) and false completion (0.0245), but abstained on 14.95% of cases versus 0% for the bitemporal baseline. It underperformed once abstention is counted. Six planned fault types are not implemented; this remains G1.', href:'https://github.com/Vishn-AI/research/tree/main/experiments/EXP-006-temporal-provenance' },
+    { id:'EXP-007', title:'Provenance- and time-constrained memory retrieval', state:'Registered synthetic benchmark · awaiting scheduled run', gate:'G1', question:'Do validity intervals, access scope, verification state and source provenance reduce stale or unauthorised retrieval compared with recency-only selection?', method:'A deterministic generator creates superseded, currently valid, future-effective and restricted records. A recency-only baseline is compared with a guarded selector that filters by validity, visibility, verification and source reference before ranking. The hourly runtime uses 128 queries per cycle.', finding:'The implementation and unit tests are committed. The live runtime has not yet recorded its first EXP-007 cycle. The benchmark is a constructed contract test, not a semantic retrieval or production memory result.', href:'https://github.com/Vishn-AI/VishnAI/blob/main/docs/EXP-007-provenance-temporal-memory-retrieval.md' },
   ];
   const visible = studies.filter(s => active === 'all' || (active === 'executed' ? s.state.startsWith('Executed') : s.gate === active));
   return <>
     <section className="page-hero wrap"><SectionLabel>RESEARCH / PROGRAMMES AND EVIDENCE</SectionLabel><h1>Research into intelligence. <em>Evidence in the open.</em></h1><p className="hero-lead">Vishn investigates representation, reasoning, memory, learning, planning, coordination and reliable action. We publish the questions, methods, results and limitations so that others can examine the work.</p></section>
+    <ResearchRuntimePanel />
     <section className="wrap section-pad"><div className="section-heading"><SectionLabel>TWO CONNECTED PROGRAMMES</SectionLabel><h2>General capability and operational intelligence.</h2></div><div className="editorial-grid"><div><h3>General intelligence</h3><p>Representation, reasoning, memory, learning and transfer, planning, coordination, computational efficiency and research capability. Evaluation requires held-out tasks, competent baselines, delayed retesting and independent review.</p><a className="text-link" href="https://github.com/Vishn-AI/research" target="_blank" rel="noreferrer">Programme specification <Arrow /></a></div><div><h3>Operational systems</h3><p>State and evidence, decision validity, specialist coordination, fallible execution, independent verification and evidence-governed adaptation. The central question is whether an operational system can maintain justified state and complete bounded work reliably.</p><a className="text-link" href="https://github.com/Vishn-AI/research/blob/main/RESEARCH-PROGRAMME.md" target="_blank" rel="noreferrer">Applied programme <Arrow /></a></div><div><h3>Research standard</h3><p>Falsifiable hypotheses, prior-art review, competent baselines, controlled protocols, negative findings, reproducible artifacts and independent scrutiny. A passing test is not scientific validation.</p><a className="text-link" href="https://github.com/Vishn-AI/research" target="_blank" rel="noreferrer">Research repository <Arrow /></a></div></div></section>
     <section className="feature-band"><div className="wrap band-grid"><div><SectionLabel>EVIDENCE GATES</SectionLabel><h2>A result advances only when its evidence does.</h2></div><div className="gate-list">{[['G0','Specification'],['G1','Implementation'],['G2','Controlled evaluation'],['G3','Independent replication'],['G4','Operational validation'],['G5','Public claim']].map(([g,t])=><div key={g}><b>{g}</b><span>{t}</span></div>)}</div></div></section>
     <ResearchEvidenceFigure />

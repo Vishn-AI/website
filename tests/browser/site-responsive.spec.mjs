@@ -4,7 +4,7 @@ const baseURL = process.env.BASE_URL || 'https://vishn.pages.dev';
 const release = process.env.RELEASE_ID || 'local';
 const viewports = [1440, 1280, 768, 390, 360];
 const pages = [
-  { path: '/', name: 'home', marker: 'We study intelligence.' },
+  { path: '/', name: 'home', marker: 'Intelligence is more than' },
   { path: '/product', name: 'product', marker: 'Sesha.' },
   { path: '/research', name: 'research', marker: 'Questions.' },
   { path: '/company', name: 'company', marker: 'Vishn is an independent AI research and engineering effort.' },

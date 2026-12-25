@@ -222,3 +222,7 @@
  .hero h1,.page-hero h1{font-size:clamp(47px,12vw,70px)}
 }
 @media(prefers-reduced-motion:reduce){.hero::before,.page-hero::before{animation:none}}
+
+/* Keep the keyboard skip control off-canvas without creating document overflow. */
+.skip-link{position:fixed;left:12px;top:8px;transform:translateY(-160%);z-index:1000}
+.skip-link:focus{left:12px;transform:translateY(0)}

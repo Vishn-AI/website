@@ -6,3 +6,57 @@
 .study-evidence{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}.study-evidence summary{font-size:12px;cursor:pointer;color:#4f4b44;list-style-position:outside}.study-evidence[open] summary{margin-bottom:12px}.study-evidence p{font:15px/1.55 var(--serif);color:#55514b;margin:10px 0}.study-evidence p strong{font-family:'InterVariable',Inter,Arial,sans-serif;font-size:12px;font-weight:650;color:var(--ink)}.study-evidence .text-link{margin-top:8px}
 
 :focus-visible{outline:2px solid currentColor;outline-offset:4px}button:focus-visible,a:focus-visible{outline-color:#8b4c31}
+
+/* Brand lockup: the mark and wordmark share one optical height. */
+.header-inner{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;position:relative}
+.desktop-nav{display:flex;align-items:center;gap:26px;margin:0}
+.desktop-nav-left{justify-self:start}
+.header-actions{justify-self:end;display:flex;align-items:center;gap:24px}
+.desktop-nav-right{margin:0}
+.brand-link-centre{grid-column:2;grid-row:1;justify-self:center;position:absolute;left:50%;transform:translateX(-50%)}
+.brand-lockup{gap:7px}
+.brand-image{object-fit:contain;background:transparent;border-radius:0;mix-blend-mode:normal}
+.brand-wordmark{font-family:var(--serif);font-size:23px;line-height:1;font-weight:600;letter-spacing:-.075em;white-space:nowrap}
+.brand-lockup-dark .brand-wordmark{color:inherit}
+.hero-copy{text-align:center;max-width:920px;margin-inline:auto}
+.hero-copy .hero-lead{margin-inline:auto}
+.hero-copy .hero-links{justify-content:center}
+.hero{grid-template-columns:1fr;min-height:520px;align-items:center}
+.hero-aside{max-width:720px;margin:36px auto 0;text-align:center;border-top:1px solid var(--line)}
+.operation-map{padding-top:78px;padding-bottom:82px}
+.operation-map-heading{max-width:760px;margin:0 auto 36px;text-align:center}
+.operation-map-heading h2{font-size:clamp(30px,3.6vw,46px);line-height:1.1;letter-spacing:-.045em;font-weight:500;margin:0}
+.operation-map-heading>p:last-child{font:16px/1.5 var(--serif);color:var(--muted);margin:16px auto 0}
+.operation-map-graphic{border-block:1px solid var(--line);padding:28px 0 20px;overflow:hidden}
+.operation-map-graphic svg{display:block;width:100%;height:auto;min-width:740px;color:var(--ink)}
+.op-nodes rect{fill:transparent;stroke:currentColor;stroke-width:1.2}
+.op-nodes text{fill:currentColor;font:600 12px var(--mono);letter-spacing:.03em}
+.op-nodes .op-sub{font:12px var(--serif);font-weight:400;letter-spacing:0;fill:var(--muted)}
+.op-nodes .op-caption{font:10px var(--mono);letter-spacing:.08em;fill:var(--muted)}
+.op-lines{opacity:.62}
+.operation-map-tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:26px 0 18px}
+.operation-map-tabs button{background:transparent;border:1px solid var(--line);padding:10px 13px;font:11px var(--mono);cursor:pointer;color:var(--muted)}
+.operation-map-tabs button.is-active{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.operation-map-detail{max-width:760px;margin:0 auto;display:grid;grid-template-columns:180px 1fr;gap:24px;align-items:start;border-top:1px solid var(--line);padding-top:18px}
+.operation-map-index{font:10px var(--mono);letter-spacing:.08em;color:var(--muted)}
+.operation-map-detail p{font:16px/1.55 var(--serif);color:#55514b;margin:0}
+@media(max-width:820px){
+ .site-header{height:72px}
+ .header-inner{width:calc(100% - 40px);grid-template-columns:1fr auto}
+ .brand-link-centre{position:absolute;left:50%;transform:translateX(-50%)}
+ .desktop-nav,.header-cta{display:none}
+ .header-actions{grid-column:2}
+ .menu-toggle{display:block;font-size:12px}
+ .brand-wordmark{font-size:21px}
+ .brand-image{width:34px!important;height:34px!important}
+ .operation-map-detail{grid-template-columns:1fr;gap:8px}
+ .operation-map-graphic{overflow-x:auto}
+}
+@media(max-width:680px){
+ .hero{padding-top:68px;padding-bottom:64px}
+ .hero-copy .eyebrow{margin-bottom:22px}
+ .hero-aside{margin-top:38px}
+ .operation-map{padding-top:58px;padding-bottom:60px}
+ .operation-map-heading h2{font-size:30px}
+ .operation-map-tabs{justify-content:flex-start}
+}

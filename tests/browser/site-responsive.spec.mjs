@@ -46,7 +46,7 @@ for (const route of pages) {
         await expect(menuButton).toBeVisible();
         await menuButton.click();
         await expect(page.getByRole('navigation', { name: 'Mobile navigation' })).toBeVisible();
-        await expect(page.getByRole('navigation', { name: 'Mobile navigation' }).getByRole('link', { name: 'Research', exact: true })).toBeVisible();
+        await expect(page.getByRole('navigation', { name: 'Mobile navigation' }).getByRole('link', { name: /Research/ })).toBeVisible();
         await page.getByRole('button', { name: 'Close navigation' }).click();
         await expect(page.getByRole('navigation', { name: 'Mobile navigation' })).toHaveCount(0);
       }

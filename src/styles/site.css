@@ -8,12 +8,12 @@
 :focus-visible{outline:2px solid currentColor;outline-offset:4px}button:focus-visible,a:focus-visible{outline-color:#8b4c31}
 
 /* Brand lockup: the mark and wordmark share one optical height. */
-.header-inner{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;position:relative}
+.header-inner{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;position:relative}
 .desktop-nav{display:flex;align-items:center;gap:26px;margin:0}
-.desktop-nav-left{justify-self:start}
-.header-actions{justify-self:end;display:flex;align-items:center;gap:24px}
+.desktop-nav-left{grid-column:1;grid-row:1;justify-self:start}
+.header-actions{grid-column:3;grid-row:1;justify-self:end;display:flex;align-items:center;gap:24px}
 .desktop-nav-right{margin:0}
-.brand-link-centre{grid-column:2;grid-row:1;justify-self:center;position:absolute;left:50%;transform:translateX(-50%)}
+.brand-link-centre{grid-column:2;grid-row:1;justify-self:center;position:static;left:auto;transform:none}
 .brand-lockup{gap:7px}
 .brand-image{object-fit:contain;background:transparent;border-radius:0;mix-blend-mode:normal}
 .brand-wordmark{font-family:var(--serif);font-size:23px;line-height:1;font-weight:600;letter-spacing:-.075em;white-space:nowrap}
@@ -42,10 +42,10 @@
 .operation-map-detail p{font:16px/1.55 var(--serif);color:#55514b;margin:0}
 @media(max-width:820px){
  .site-header{height:72px}
- .header-inner{width:calc(100% - 40px);grid-template-columns:1fr auto}
- .brand-link-centre{position:absolute;left:50%;transform:translateX(-50%)}
+ .header-inner{width:calc(100% - 40px);grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
+ .brand-link-centre{position:static;left:auto;transform:none;grid-column:2;justify-self:center}
  .desktop-nav,.header-cta{display:none}
- .header-actions{grid-column:2}
+ .header-actions{grid-column:3;justify-self:end}
  .menu-toggle{display:block;font-size:12px}
  .brand-wordmark{font-size:21px}
  .brand-image{width:34px!important;height:34px!important}

@@ -10,11 +10,11 @@ export function HomePage() {
     <section className="hero hero-centered wrap">
       <div className="hero-copy">
         <SectionLabel>VISHN / RESEARCH AND ENGINEERING</SectionLabel>
-        <h1>We study intelligence.<br /><em>We build systems that can be examined.</em></h1>
-        <p className="hero-lead">Vishn is an independent AI research and engineering effort. We investigate how systems represent information, reason, learn, plan and act—and test those ideas in working software.</p>
-        <div className="hero-links hero-links-centered"><a className="button button-dark" href="/research">Read the research record <Arrow /></a><a className="button button-outline" href="/product">Explore Sesha <Arrow /></a></div>
+        <h1>Intelligence is more than<br /><em>what a system knows.</em></h1>
+        <p className="hero-lead">We study how intelligent systems represent information, reason, act, and establish whether their work has achieved its intended result.</p>
+        <div className="hero-links hero-links-centered"><a className="button button-dark" href="/research">Explore our research <Arrow /></a><a className="button button-outline" href="/product">Explore Sesha <Arrow /></a></div>
       </div>
-      <p className="hero-note">A question is not a result. A prototype is not a capability. Each claim must be supported by a method, an observable outcome and a stated limit.</p>
+      <p className="hero-note">Ancient in its depth. Contemporary in its methods. Accountable to evidence.</p>
     </section>
 
     <section className="artwork-section wrap">

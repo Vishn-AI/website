@@ -1,7 +1,7 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import '@fontsource-variable/inter/index.css';
-import '@fontsource-variable/cormorant-garamond/index.css';
+import '@fontsource-variable/source-serif-4/index.css';
 import '@fontsource/dm-mono/400.css';
 import '@fontsource/dm-mono/500.css';
 import './styles/site.css';

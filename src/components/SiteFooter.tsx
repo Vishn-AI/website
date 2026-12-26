@@ -1,4 +1,36 @@
 import { BrandMark } from './BrandMark';
+import { Link } from '../router';
+
 export function SiteFooter() {
- return <footer className="site-footer"><div className="footer-main"><div className="footer-brand"><a href="/"><BrandMark size={48}/></a><p>Researching the foundations and limits of intelligent systems.</p></div><div className="footer-col"><h2>Explore</h2><a href="/research">Research</a><a href="/product">Operations</a><a href="/company">Company</a><a href="/contact">Contact</a></div><div className="footer-col"><h2>Repositories</h2><a href="https://github.com/Vishn-AI/VishnAI">Core intelligence</a><a href="https://github.com/Vishn-AI/website">Website source</a></div><div className="footer-col"><h2>Elsewhere</h2><a href="https://github.com/Vishn-AI">GitHub organisation ↗</a><a href="https://github.com/Vishn-AI/VishnAI">Core implementation ↗</a></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} Vishn</span><span>Research · Engineering · Evidence</span></div></footer>;
+  return <footer className="site-footer on-dark">
+    <div className="wrap footer-main">
+      <div className="footer-brand">
+        <Link to="/" aria-label="Vishn home"><BrandMark size={40} /></Link>
+        <p>Research on intelligent systems, held to the standard of evidence.</p>
+      </div>
+      <div className="footer-col">
+        <h2>Institution</h2>
+        <Link to="/research">Research</Link>
+        <Link to="/research#library">Experiment library</Link>
+        <Link to="/company">Company</Link>
+        <Link to="/company#principles">Principles</Link>
+      </div>
+      <div className="footer-col">
+        <h2>Applied</h2>
+        <Link to="/product">Vishn Operations</Link>
+        <Link to="/product#workbench">Receivables workbench</Link>
+        <Link to="/contact">Evaluation enquiries</Link>
+      </div>
+      <div className="footer-col">
+        <h2>Source</h2>
+        <a href="https://github.com/Vishn-AI" target="_blank" rel="noopener noreferrer">GitHub organisation</a>
+        <a href="https://github.com/Vishn-AI/VishnAI" target="_blank" rel="noopener noreferrer">Core implementation</a>
+        <a href="https://github.com/Vishn-AI/website" target="_blank" rel="noopener noreferrer">Website source</a>
+      </div>
+    </div>
+    <div className="wrap footer-bottom">
+      <span>© {new Date().getFullYear()} Vishn</span>
+      <span>Results are reported with their limitations.</span>
+    </div>
+  </footer>;
 }

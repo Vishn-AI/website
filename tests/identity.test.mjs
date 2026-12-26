@@ -3,10 +3,10 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 const root = new URL('..', import.meta.url).pathname;
-test('Vishn identity and Conrad product are distinct', () => {
+test('Vishn identity and operations product are distinct', () => {
   const pages = readFileSync(join(root, 'src/pages.tsx'), 'utf8');
-  assert.ok(pages.includes("Vishn is a research and engineering company focused on intelligent systems."));
-  assert.ok(pages.includes("Vishn Operations is the applied system for business operations."));
+  assert.ok(pages.includes("Vishn is an independent research and engineering company."));
+  assert.ok(pages.includes("Vishn Operations applies this work to business processes."));
   assert.ok(!/Vishn researches and builds systems that hold operational state/i.test(pages));
 });
 test('wordmark is centred, custom-labelled and uses the official transparent mark', () => {

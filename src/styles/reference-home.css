@@ -206,3 +206,10 @@ body{background:var(--rh-paper);color:var(--rh-ink)}
   .rh-bottom-cta{grid-template-columns:1fr;gap:32px;padding:58px 0 70px}
 }
 @media(prefers-reduced-motion:reduce){.reference-home *{animation:none!important;transition:none!important}}
+
+/* Keep the established centered Vishn identity while balancing navigation on both sides. */
+.rh-header-inner{position:relative;display:grid;grid-template-columns:1fr auto 1fr;justify-content:initial;gap:0}
+.rh-header-inner .brand-link.brand-link-centre{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2}
+.rh-primary-nav{grid-column:1;flex:initial;gap:clamp(16px,2.4vw,34px);padding-right:24px}
+.rh-header-actions{grid-column:3;justify-self:end;margin-left:0;position:relative;z-index:3}
+@media(max-width:700px){.rh-header-inner{display:flex;justify-content:space-between}.rh-header-inner .brand-link.brand-link-centre{position:static;transform:none}.rh-header-actions{margin-left:auto}}

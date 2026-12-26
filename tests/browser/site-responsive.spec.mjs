@@ -4,11 +4,11 @@ const baseURL = process.env.BASE_URL || 'https://vishn.pages.dev';
 const release = process.env.RELEASE_ID || 'local';
 const viewports = [1440, 1280, 768, 390, 360];
 const pages = [
-  { path: '/', name: 'home', marker: 'Intelligence must survive contact with reality.' },
-  { path: '/product', name: 'product', marker: 'Financial operations, grounded in evidence.' },
-  { path: '/research', name: 'research', marker: 'Questions first. Evidence always.' },
-  { path: '/company', name: 'company', marker: 'Vishn is a research and engineering company' },
-  { path: '/contact', name: 'contact', marker: 'Start with a bounded workflow.' },
+  { path: '/', name: 'home', marker: 'Researching intelligence. Building systems that work.' },
+  { path: '/product', name: 'product', marker: 'Financial operations, checked against evidence.' },
+  { path: '/research', name: 'research', marker: 'Research and evaluation.' },
+  { path: '/company', name: 'company', marker: 'Independent research and engineering.' },
+  { path: '/contact', name: 'contact', marker: 'Discuss research or product evaluation.' },
 ];
 
 for (const route of pages) {

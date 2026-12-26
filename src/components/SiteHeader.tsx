@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { BrandMark } from './BrandMark';
 
 type Props = { menuOpen: boolean; setMenuOpen: (open: boolean) => void };
-const links = [{ href: '/research', label: 'Research' }, { href: '/product', label: 'Operations' }, { href: '/company', label: 'Company' }, { href: '/contact', label: 'Contact' }];
+const links = [{ href: '/research', label: 'Research' }, { href: '/product', label: 'Product' }, { href: '/company', label: 'Company' }, { href: '/contact', label: 'Contact' }];
 
 export function SiteHeader({ menuOpen, setMenuOpen }: Props) {
   const [compact, setCompact] = useState(false);
@@ -29,7 +29,7 @@ export function SiteHeader({ menuOpen, setMenuOpen }: Props) {
       </div>
       {menuOpen && <nav className="mobile-nav" id="mobile-primary-navigation" aria-label="Mobile navigation">
         {links.map(link => <a key={link.href} href={link.href} onClick={() => setMenuOpen(false)}>{link.label} <span aria-hidden="true">↗</span></a>)}
-        <a href="/product" onClick={() => setMenuOpen(false)}>Explore operations <span aria-hidden="true">↗</span></a>
+        <a href="/product" onClick={() => setMenuOpen(false)}>View product <span aria-hidden="true">↗</span></a>
       </nav>}
     </header>
   );

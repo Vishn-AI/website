@@ -157,7 +157,7 @@ body{background:var(--paper);color:var(--ink)}
 @media(max-width:680px){
 .site-header,.site-header.is-compact{width:calc(100% - 28px);height:62px;top:8px;margin-top:8px;border-radius:24px}
 .site-header .header-inner{position:relative;width:calc(100% - 28px)}
-.site-header .brand-link-centre{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);justify-content:center;white-space:nowrap;width:max-content;max-width:calc(100% - 96px)}
+.site-header .brand-link-centre{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);justify-content:center;white-space:nowrap;width:max-content;max-width:calc(100% - 96px);z-index:2}.site-header .header-actions{position:relative;z-index:10}
 .site-header .mobile-nav{top:70px;left:0;right:0;padding:12px 20px 20px;border:1px solid rgba(255,255,255,.6);border-radius:22px;background:rgba(248,246,240,.94);-webkit-backdrop-filter:blur(24px) saturate(112%);backdrop-filter:blur(24px) saturate(112%);box-shadow:0 18px 42px rgba(43,35,27,.13)}
 .site-header .mobile-nav a{border-color:rgba(120,105,88,.18)}
 }

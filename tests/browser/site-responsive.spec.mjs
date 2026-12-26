@@ -43,7 +43,11 @@ for (const route of pages) {
       const logo = page.locator('.brand-image').first();
       await expect(logo).toBeVisible();
       await expect(page.locator('.brand-wordmark').first()).toHaveText('V/SHN');
-      await expect.poll(() => page.evaluate(() => document.fonts.check('27px "Cormorant Garamond Variable"'))).toBe(true);
+      await expect.poll(() => page.evaluate(async () => {
+        const loaded = await document.fonts.load('27px "Cormorant Garamond Variable"', 'Vishn');
+        await document.fonts.ready;
+        return loaded.length > 0 && document.fonts.check('27px "Cormorant Garamond Variable"', 'Vishn');
+      })).toBe(true);
       const brandBox = await page.locator('.brand-link-centre').boundingBox();
       expect(Math.abs((brandBox.x + brandBox.width / 2) - width / 2)).toBeLessThan(2);
       const cornerAlpha = await logo.evaluate((img) => {

@@ -4,11 +4,11 @@ const baseURL = process.env.BASE_URL || 'https://vishn.pages.dev';
 const release = process.env.RELEASE_ID || 'local';
 const viewports = [1440, 1280, 768, 390, 360];
 const pages = [
-  { path: '/', name: 'home', marker: 'Researching intelligence' },
-  { path: '/product', name: 'product', marker: 'Business operations' },
-  { path: '/research', name: 'research', marker: 'Research into intelligence' },
+  { path: '/', name: 'home', marker: 'Intelligence must survive contact with reality.' },
+  { path: '/product', name: 'product', marker: 'Financial operations, grounded in evidence.' },
+  { path: '/research', name: 'research', marker: 'Questions first. Evidence always.' },
   { path: '/company', name: 'company', marker: 'Vishn is a research and engineering company' },
-  { path: '/contact', name: 'contact', marker: 'Propose one bounded workflow' },
+  { path: '/contact', name: 'contact', marker: 'Start with a bounded workflow.' },
 ];
 
 for (const route of pages) {
@@ -67,12 +67,12 @@ for (const route of pages) {
       });
 
       if (width <= 390) {
-        const menuButton = page.getByRole('button', { name: 'Open navigation' });
+        const menuButton = page.getByRole('button', { name: 'Menu' });
         await expect(menuButton).toBeVisible();
         await menuButton.click();
         await expect(page.getByRole('navigation', { name: 'Mobile navigation' })).toBeVisible();
         await expect(page.getByRole('navigation', { name: 'Mobile navigation' }).getByRole('link', { name: /Research/ })).toBeVisible();
-        await page.getByRole('button', { name: 'Close navigation' }).click();
+        await page.getByRole('button', { name: 'Close' }).click();
         await expect(page.getByRole('navigation', { name: 'Mobile navigation' })).toHaveCount(0);
       }
     });

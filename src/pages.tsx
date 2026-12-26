@@ -1,131 +1,227 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { OperationalMap } from './components/OperationalMap';
 import { ResearchEvidenceFigure } from './components/ResearchEvidenceFigure';
+import { MarkField } from './components/MarkField';
+import { ScrollStory } from './components/ScrollStory';
+import { Statement, Ticker } from './components/Statement';
+import { AreaList } from './components/AreaList';
+import { Workbench } from './components/Workbench';
+import { Link } from './router';
+import { studies, type StudyStatus } from './data/research';
 
-const Arrow = () => <span className="arrow" aria-hidden="true">↗</span>;
+const Arrow = () => <span className="arrow" aria-hidden="true">→</span>;
 const Label = ({ children }: { children: string }) => <p className="eyebrow">{children}</p>;
 
-function ResearchPlate() {
-  return <div className="research-plate" role="img" aria-label="Abstract systems research illustration: a central intelligence field connected to evidence, memory, inference and action">
-    <div className="plate-top"><span>VISHN / SYSTEMS RESEARCH</span><span>FIELD STUDY 001</span></div>
-    <svg viewBox="0 0 760 620" aria-hidden="true">
-      <defs>
-        <radialGradient id="field-core"><stop offset="0" stopColor="#e5c99b" stopOpacity=".95"/><stop offset=".42" stopColor="#bd8a60" stopOpacity=".48"/><stop offset="1" stopColor="#6e4437" stopOpacity="0"/></radialGradient>
-        <linearGradient id="field-line" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#b98560"/><stop offset="1" stopColor="#5b4037"/></linearGradient>
-        <pattern id="field-grain" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".65" fill="#6c5d4b" opacity=".22"/></pattern>
-      </defs>
-      <rect width="760" height="620" fill="#e9e3d7"/>
-      <rect width="760" height="620" fill="url(#field-grain)"/>
-      <g fill="none" stroke="#9a8b77" strokeWidth=".8" opacity=".42">
-        <path d="M0 90H760M0 180H760M0 270H760M0 360H760M0 450H760M0 540H760"/>
-        <path d="M95 0V620M190 0V620M285 0V620M380 0V620M475 0V620M570 0V620M665 0V620"/>
-      </g>
-      <g fill="none" stroke="url(#field-line)" strokeWidth="1.2" opacity=".8">
-        <ellipse cx="380" cy="300" rx="280" ry="210" transform="rotate(-28 380 300)"/>
-        <ellipse cx="380" cy="300" rx="238" ry="174" transform="rotate(31 380 300)"/>
-        <ellipse cx="380" cy="300" rx="194" ry="142" transform="rotate(-8 380 300)"/>
-        <ellipse cx="380" cy="300" rx="148" ry="108" transform="rotate(53 380 300)"/>
-        <path d="M92 435C174 180 282 95 380 300S590 500 682 170"/>
-        <path d="M80 240C214 510 514 535 685 310"/>
-        <path d="M140 90C270 230 465 390 620 520"/>
-      </g>
-      <circle cx="380" cy="300" r="154" fill="url(#field-core)"/>
-      <g fill="none" stroke="#392d27" strokeWidth="1.5">
-        <circle cx="380" cy="300" r="92"/>
-        <circle cx="380" cy="300" r="66" strokeDasharray="2 7"/>
-        <path d="M380 170V430M250 300H510"/>
-      </g>
-      <g fill="#342a25">
-        <circle cx="380" cy="170" r="4"/><circle cx="510" cy="300" r="4"/>
-        <circle cx="380" cy="430" r="4"/><circle cx="250" cy="300" r="4"/>
-        <circle cx="201" cy="174" r="5"/><circle cx="585" cy="160" r="5"/>
-        <circle cx="610" cy="442" r="5"/><circle cx="152" cy="458" r="5"/>
-      </g>
-      <circle cx="380" cy="300" r="38" fill="#342a25"/>
-      <text x="380" y="309" textAnchor="middle" fill="#f2eadd" fontFamily="Georgia,serif" fontSize="28">V</text>
-      <g fill="#4b3b31" fontFamily="monospace" fontSize="10" letterSpacing="1.4">
-        <text x="54" y="58">01 / OBSERVE</text><text x="558" y="58">02 / REPRESENT</text>
-        <text x="558" y="578">03 / INFER</text><text x="54" y="578">04 / VERIFY</text>
-      </g>
-      <g stroke="#6b5546" strokeWidth="1" fill="none"><path d="M201 174L126 115H54"/><path d="M585 160L655 112H706"/><path d="M610 442L670 500H706"/><path d="M152 458L96 510H54"/></g>
-      <g fill="#6b5546" fontFamily="monospace" fontSize="9"><text x="54" y="105">SIGNALS / RECORDS</text><text x="600" y="100">STATE / MEMORY</text><text x="600" y="518">DECISIONS / ACTION</text><text x="54" y="532">TESTS / OUTCOMES</text></g>
-    </svg>
-    <div className="plate-bottom"><span>AN INTELLIGENCE SYSTEM IS A MECHANISM</span><span>V / 001</span></div>
-  </div>;
+const principles: [string, string][] = [
+  ['Evidence before assertion', 'Every result keeps its assumptions, source and limitations attached. A number without its conditions is not reported.'],
+  ['Methods before claims', 'Research is judged by how the problem is defined, which baselines were chosen and how the experiment was run.'],
+  ['Verification after execution', 'A successful call is not completion. The postcondition is checked before work is recorded as done.'],
+  ['Negative findings stay visible', 'Failed and inconclusive results remain part of the public record, alongside the ones that worked.'],
+];
+
+const questions = [
+  'What does a system know, and since when?',
+  'When is a conclusion strong enough to act on?',
+  'How should specialised workers divide a task?',
+  'What changes when the evidence is correlated?',
+  'How would we know if it worked?',
+  'Can a correction leave the history intact?',
+];
+
+function StudyStatusPill({ status }: { status: StudyStatus }) {
+  const tone = status === 'Executed' ? 'low' : status === 'Semantic study' ? 'medium' : 'error';
+  return <span className={`pill pill-${tone}`}>{status}</span>;
 }
 
 export function HomePage() {
   return <>
-    <section className="hero wrap">
-      <div className="hero-meta"><Label>INDEPENDENT RESEARCH & ENGINEERING</Label><span>INDIA · 2026</span></div>
-      <div className="hero-grid">
-        <div className="hero-copy">
-          <h1>Intelligence must survive contact with reality.</h1>
-          <p className="hero-deck"><strong>Vishn is an independent research and engineering company.</strong> We investigate how intelligent systems represent the world, reason, learn, remember and act — then test those mechanisms in executable systems.</p>
-          <p className="hero-detail">The ambition is to advance the science of intelligence. The standard is stricter: a mechanism must work, survive evaluation and expose its limits.</p>
-          <div className="hero-actions"><a className="button button-dark" href="/research">Explore research <Arrow /></a><a className="text-link" href="/company">About Vishn <Arrow /></a></div>
+    <section className="hero on-dark" aria-labelledby="hero-title">
+      <MarkField />
+      <div className="wrap hero-inner">
+        <p className="eyebrow hero-eyebrow reveal">Vishn — independent research</p>
+        <h1 id="hero-title" className="hero-title">
+          <span className="line"><span>Intelligence,</span></span>
+          <span className="line"><span>held to <em>evidence.</em></span></span>
+        </h1>
+        <p className="hero-deck reveal">Vishn studies how intelligent systems represent, reason, remember and act — and builds them so that each of those steps can be tested, measured and questioned.</p>
+        <div className="hero-actions reveal">
+          <Link className="btn btn-light" to="/research">Read our research <Arrow /></Link>
+          <Link className="btn btn-outline-light" to="/product">See Vishn Operations</Link>
         </div>
-        <ResearchPlate />
       </div>
-      <div className="hero-foot"><span>FOUNDATIONS / METHODS / EVIDENCE</span><span>RESEARCH NOTE 001</span></div>
+      <p className="hero-scroll meta" aria-hidden="true">Scroll</p>
     </section>
-    <section className="thesis-band"><div className="wrap thesis-grid"><Label>THE CENTRAL QUESTION</Label><div><h2>What remains when the prompt is gone?</h2><p>A capable system must preserve state, build and revise models, handle uncertainty, learn from outcomes and verify its work. Fluency is not evidence of any of these.</p></div></div></section>
-    <section className="wrap section"><div className="section-heading"><div><Label>RESEARCH DIRECTIONS</Label><h2>Mechanisms, not labels.</h2></div><p>Each direction is a set of questions to test, not a claim that the problem has been solved.</p></div><div className="direction-grid">
-      <article><span>01 / REPRESENTATION</span><h3>What does a system know?</h3><p>Explicit state, provenance, time, uncertainty and contradiction. Knowledge should remain inspectable as it changes.</p></article>
-      <article><span>02 / REASONING</span><h3>How does it reach a conclusion?</h3><p>Formal constraints, competing hypotheses, counterexamples and evaluation against competent baselines.</p></article>
-      <article><span>03 / ADAPTATION</span><h3>How does it improve?</h3><p>Controlled updates, attribution, regression tests and delayed evaluation. Improvement must be measured, not assumed.</p></article>
-    </div></section>
-    <section className="dark-band"><div className="wrap dark-grid"><div><Label>ENGINEERING PRINCIPLE</Label><h2>A theory earns its place in code.</h2></div><div><p>Ideas become executable mechanisms. Implementations face explicit contracts, adversarial cases and resource limits. Negative results stay in the record.</p><a className="light-link" href="https://github.com/Vishn-AI/VishnAI" target="_blank" rel="noreferrer">Inspect the core repository <Arrow /></a></div></div></section>
-    <section className="wrap application-section"><div className="application-visual"><div className="app-label">LIVE WORKFLOW / FINANCIAL EXCEPTION REVIEW</div><div className="case-screen"><div className="case-screen-head"><span>CASE / FRT-0248</span><span className="case-status">REVIEW REQUIRED</span></div><div className="case-amount"><small>UNRECONCILED BALANCE</small><strong>₹18,420</strong><span>Illustrative interface · synthetic figures</span></div><div className="case-rows"><div><span>Invoice</span><strong>₹84,600</strong><em>Source record</em></div><div><span>Remittance</span><strong>₹66,180</strong><em>Matched amount</em></div><div><span>Deduction</span><strong>₹18,420</strong><em>Evidence unresolved</em></div></div><div className="case-trace"><span>01&nbsp; RECORDS</span><i></i><span>02&nbsp; RECONCILE</span><i></i><span>03&nbsp; VERIFY</span></div></div><div className="app-caption">Synthetic example · no external action taken</div></div><div className="application-copy"><Label>APPLIED SYSTEMS</Label><h2>Research applied to business operations.</h2><p>Vishn Operations is the applied system for business operations. Its current public evaluation is deliberately bounded: public information and supplied records, specialist analysis, financial reconciliation, evidence checks and draft outputs for human review.</p><a className="button button-dark" href="/product">Explore operations <Arrow /></a></div></section>
-    <section className="closing-band"><div className="wrap closing-grid"><div><Label>OPEN WORK</Label><h2>Examine the method. Question the result.</h2><p>Research code and the current implementation are available for external scrutiny. The public record distinguishes implemented work from untested proposals.</p></div><div className="closing-links"><a href="https://github.com/Vishn-AI/VishnAI" target="_blank" rel="noreferrer">Core implementation <Arrow /></a><a href="https://github.com/Vishn-AI/website" target="_blank" rel="noreferrer">Website source <Arrow /></a><a href="/contact">Research and evaluation enquiries <Arrow /></a></div></div></section>
+
+    <Ticker items={questions} />
+
+    <Statement label="Our view" text="Fluency is not understanding. A system that reasons should be able to show what it knew, how it decided, and whether it was right. Our work is to build systems that can." />
+
+    <section className="section wrap" aria-labelledby="areas-title">
+      <div className="section-head reveal">
+        <Label>Research areas</Label>
+        <h2 id="areas-title">Four questions we return to.</h2>
+        <p>Each area is a line of enquiry, not a finished capability. We publish what has been tested and say plainly what has not.</p>
+      </div>
+      <AreaList />
+    </section>
+
+    <ScrollStory />
+
+    <section className="section wrap" aria-labelledby="findings-title">
+      <div className="section-head reveal">
+        <Label>Recent findings</Label>
+        <h2 id="findings-title">Results, reported with their limits.</h2>
+        <Link className="text-link" to="/research#library">Open the experiment library <Arrow /></Link>
+      </div>
+      <div className="findings">
+        {studies.map((s, i) => <article key={s.id} className="finding reveal" style={{ transitionDelay: `${i * 80}ms` }}>
+          <div className="finding-top"><span className="mono">{s.id}</span><StudyStatusPill status={s.status} /></div>
+          <h3>{s.title}</h3>
+          <p>{s.result}</p>
+          <p className="finding-limit"><span className="meta">Limit</span> {s.limit}</p>
+        </article>)}
+      </div>
+    </section>
+
+    <section className="product-band on-dark" aria-labelledby="ops-title">
+      <div className="wrap product-band-grid">
+        <div className="reveal">
+          <Label>Applied system</Label>
+          <h2 id="ops-title">Vishn Operations</h2>
+          <p>Vishn Operations is the applied system for business operations. It turns raw records into prioritised cases, draft actions and a verified report — and never acts without a person approving it.</p>
+          <div className="hero-actions">
+            <Link className="btn btn-light" to="/product#workbench">Run the receivables workbench <Arrow /></Link>
+            <Link className="btn btn-outline-light" to="/product">How it works</Link>
+          </div>
+        </div>
+        <ol className="pipeline reveal" aria-label="Workflow stages">
+          {['Import records', 'Validate', 'Compute receivables', 'Prioritise cases', 'Draft actions', 'Verify', 'Report'].map((s, i) => <li key={s} style={{ animationDelay: `${i * 0.45}s` }}><span className="mono">{String(i + 1).padStart(2, '0')}</span>{s}</li>)}
+        </ol>
+      </div>
+    </section>
+
+    <section className="section wrap" aria-labelledby="principles-title">
+      <div className="section-head reveal"><Label>Principles</Label><h2 id="principles-title">How we hold ourselves to account.</h2></div>
+      <div className="principles">{principles.map(([t, d], i) => <article key={t} className="reveal" style={{ transitionDelay: `${i * 70}ms` }}><h3>{t}</h3><p>{d}</p></article>)}</div>
+    </section>
+
+    <Closing />
   </>;
+}
+
+function Closing() {
+  return <section className="closing">
+    <div className="wrap closing-inner reveal">
+      <h2>Bring a question worth testing.</h2>
+      <p>We welcome technical scrutiny, replication attempts and bounded evaluations of the applied system.</p>
+      <div className="hero-actions"><Link className="btn btn-solid" to="/contact">Get in touch <Arrow /></Link><Link className="btn btn-ghost" to="/research">Our research</Link></div>
+    </div>
+  </section>;
 }
 
 export function ProductPage() {
   return <>
-    <section className="subhero wrap"><Label>VISHN OPERATIONS / APPLIED SYSTEM</Label><h1>Financial operations, grounded in evidence.</h1><p className="subhero-deck">Vishn Operations investigates financial records, reconciles transactions, identifies exceptions and prepares evidence-linked work for human review. It is designed to make operational work inspectable before it is automated.</p></section>
+    <section className="subhero wrap">
+      <Label>Vishn Operations</Label>
+      <h1 className="reveal">Operational decisions, with the evidence attached.</h1>
+      <p className="subhero-deck reveal">Vishn Operations is the applied system for business operations. Specialised workers with narrow permissions validate records, compute what is owed, rank what needs attention and draft the next step — then an independent check recomputes the result before anything is reported.</p>
+      <div className="hero-actions reveal"><a className="btn btn-solid" href="#workbench">Open the workbench <Arrow /></a><a className="btn btn-ghost" href="#limits">Current limits</a></div>
+    </section>
     <OperationalMap />
-    <section className="workcase-band"><div className="wrap"><div className="workcase-heading"><Label>FIRST OPERATIONAL WORKFLOW</Label><h2>Freight invoice short-pay review.</h2><p>One specific financial process. One inspectable result. No claims of recovered cash or autonomous collections.</p></div><div className="workcase-grid"><article><span>INPUT</span><h3>Records that disagree.</h3><p>Invoice, remittance, posted payments, reversals, credit notes, deduction codes and supporting evidence references.</p></article><article><span>ANALYSIS</span><h3>Reconcile the case.</h3><p>Match amounts, calculate the remaining balance, organise deductions and identify missing, contradictory or unverified evidence.</p></article><article><span>OUTPUT</span><h3>A reviewable decision file.</h3><p>Case assessment, exception register, source references and a reproducible export. A person decides what happens next.</p></article></div><p className="workcase-boundary">Read-only by design. No payer contact, claim submission, ledger updates or case closure. The public deployment is for synthetic or explicitly approved non-confidential examples.</p></div></section>
-    <section className="wrap section"><div className="section-heading"><div><Label>OPERATING SEQUENCE</Label><h2>From records to a checked result.</h2></div><p>A narrow operating envelope is deliberate. It makes the system’s current behaviour testable.</p></div><div className="steps-grid">{[['01','Observe','Read public pages and supplied records.'],['02','Establish context','Retain source references, time and uncertainty.'],['03','Coordinate','Assign bounded tasks to registered specialist roles.'],['04','Analyse','Use deterministic calculations where exactness matters.'],['05','Verify','Recheck source references and calculated results.'],['06','Deliver','Prepare findings and drafts for human review.']].map(([n,t,d])=><article key={n}><span>{n}</span><h3>{t}</h3><p>{d}</p></article>)}</div></section>
-    <section className="boundary-band"><div className="wrap boundary-grid"><div><Label>CURRENT LIMITS</Label><h2>What exists. What does not.</h2></div><div><p>The current public evaluation accepts public website pages and user-supplied CSV or JSON records. It coordinates registered specialist roles, performs deterministic financial calculations, checks evidence references and produces read-only findings and draft actions.</p><ul><li>No production identity, tenant isolation or completed independent security review.</li><li>No live bank, accounting, CRM or ERP connector.</li><li>No external business-system writes.</li><li>No independently validated commercial performance, recovered-cash result or ROI benchmark.</li><li>Not a general-purpose assistant or unrestricted autonomous operator.</li></ul><p className="caution">Use synthetic or appropriately authorised test records only. Do not submit confidential production data.</p><div className="hero-actions"><a className="button button-dark" href="https://sesha.pages.dev" target="_blank" rel="noreferrer">Open the workbench <Arrow /></a><a className="button button-outline" href="https://sesha.pages.dev/freight-dispute.html" target="_blank" rel="noreferrer">Evaluate freight disputes <Arrow /></a><a className="text-link" href="https://github.com/Vishn-AI/VishnAI" target="_blank" rel="noreferrer">Inspect core implementation <Arrow /></a></div></div></div></section>
+    <section className="section wrap"><Workbench /></section>
+    <section className="section wrap" id="limits" aria-labelledby="limits-title">
+      <div className="section-head reveal"><Label>Current limits</Label><h2 id="limits-title">What this deployment does not do.</h2></div>
+      <div className="principles">
+        {[['No outbound actions', 'There is no email, bank or accounting connector. Approval records a decision; it does not send.'],
+          ['No persistence', 'Records stay in the browser tab. Closing it clears the session. Download the report to keep it.'],
+          ['Deterministic only', 'Totals, ageing and priority are calculated by explicit rules. No language model estimates a financial figure.'],
+          ['Not for confidential data', 'Use synthetic or explicitly approved non-confidential records until a reviewed deployment exists.']].map(([t, d]) => <article key={t} className="reveal"><h3>{t}</h3><p>{d}</p></article>)}
+      </div>
+    </section>
   </>;
 }
 
-const studies = [
-  { id:'EXP-002', title:'Evidence-bound operational decisions', status:'Executed synthetic evaluation', result:'50,000 synthetic cases. Correct decisions: 81.428%; false authorisation: 0%; false blocking: 18.572%.', limit:'The zero false-authorisation result follows from simulator assumptions. It is not a real-world safety guarantee.' },
-  { id:'EXP-003', title:'Bitemporal authority selection', status:'Six-case semantic evaluation', result:'The bitemporal authority method selected the expected state in 6 of 6 constructed histories.', limit:'Six semantic counterexamples, not a statistical performance estimate. Bitemporal databases are established prior art; this is not a novelty claim.' },
-  { id:'EXP-004', title:'Correlated evidence and false independence', status:'Executed synthetic evaluation', result:'Provenance grouping improved accuracy under strong copying, but reduced it when reports were independent.', limit:'The result is limited to the synthetic evidence generator and its assumptions.' },
-  { id:'EXP-006', title:'Temporal provenance under operational faults', status:'Incomplete pilot', result:'The provenance-aware method matched the baseline on two error rates but abstained more often.', limit:'It underperformed when abstention is counted. Six planned fault types remain unimplemented.' },
-];
-
 export function ResearchPage() {
-  const [filter, setFilter] = useState('all');
-  const visible = studies.filter(s => filter === 'all' || (filter === 'executed' ? s.status.startsWith('Executed') : s.id === filter));
+  const [query, setQuery] = useState('');
+  const [status, setStatus] = useState<'All' | StudyStatus>('All');
+  const [open, setOpen] = useState<string | null>(studies[0].id);
+  const filtered = useMemo(() => studies.filter(s =>
+    (status === 'All' || s.status === status) &&
+    `${s.id} ${s.title} ${s.area} ${s.question}`.toLowerCase().includes(query.trim().toLowerCase())), [query, status]);
+
   return <>
-    <section className="subhero wrap"><Label>RESEARCH / PROGRAMMES & EVALUATIONS</Label><h1>Questions first. Evidence always.</h1><p className="subhero-deck">Vishn investigates representation, reasoning, memory, learning and reliable action. Our aim is to make original contributions to AI research. That is an objective, not a result already achieved.</p></section>
-    <section className="wrap research-intro"><div className="research-principles"><div><span>01</span><h3>Define the question</h3><p>State a falsifiable hypothesis and the closest relevant prior work.</p></div><div><span>02</span><h3>Build a test</h3><p>Specify datasets, baselines, metrics and failure conditions before evaluation.</p></div><div><span>03</span><h3>Publish the boundary</h3><p>Report negative results, assumptions, uncertainty and what remains untested.</p></div></div></section>
-    <ResearchEvidenceFigure />
-    <section className="wrap section study-section"><div className="section-heading"><div><Label>SELECTED EVALUATION RECORD</Label><h2>Results with their limits attached.</h2></div><p>These records are narrow evaluations. They do not establish general intelligence or broad real-world capability.</p></div>
-      <div className="filter-row">{[['all','All records'],['executed','Executed'],['EXP-003','Semantic study'],['EXP-006','Incomplete pilot']].map(([v,t])=><button key={v} className={filter===v?'active':''} onClick={()=>setFilter(v)}>{t}</button>)}</div>
-      <div className="study-records">{visible.map(s=><article key={s.id}><div className="record-id">{s.id}</div><div className="record-body"><h3>{s.title}</h3><span className="record-status">{s.status}</span><p>{s.result}</p><p className="record-limit">Limit: {s.limit}</p></div></article>)}</div>
-      <p className="record-source">Source record: <a href="https://github.com/Vishn-AI/website/blob/main/src/components/ResearchEvidenceFigure.tsx" target="_blank" rel="noreferrer">evaluation data and caveats in the public website source <Arrow /></a>. Full protocols and raw artefacts are not linked here because their availability has not yet been independently verified.</p>
+    <section className="subhero wrap">
+      <Label>Research</Label>
+      <h1 className="reveal">The work is the method.</h1>
+      <p className="subhero-deck reveal">We study representation, reasoning, coordination and evaluation in intelligent systems. Every experiment is published with its protocol, its baseline and the conditions under which the result holds.</p>
     </section>
-    <section className="boundary-band"><div className="wrap boundary-grid"><div><Label>RESEARCH STANDARD</Label><h2>No claim outruns its evidence.</h2></div><div><p>Strong claims require reproducible implementations, competent baselines, held-out evaluation, failure analysis and independent replication. A passing unit test shows only that specified behaviour passed on tested inputs.</p><p>Current work is early-stage. There is no demonstrated parity with leading AI systems, no validated general intelligence result and no claim of scientific priority.</p></div></div></section>
+    <section className="section wrap"><AreaList /></section>
+    <ResearchEvidenceFigure />
+    <section className="section wrap" id="library" aria-labelledby="library-title">
+      <div className="section-head reveal"><Label>Experiment library</Label><h2 id="library-title">Every record, including the incomplete ones.</h2></div>
+      <div className="library-controls">
+        <label className="search"><span className="sr-only">Search experiments</span><input type="search" placeholder="Search by title, area or question" value={query} onChange={e => setQuery(e.target.value)} /></label>
+        <div className="chips" role="group" aria-label="Filter by status">
+          {(['All', 'Executed', 'Semantic study', 'Incomplete pilot'] as const).map(s => <button key={s} type="button" aria-pressed={status === s} onClick={() => setStatus(s)}>{s}</button>)}
+        </div>
+      </div>
+      <ul className="library">
+        {filtered.map(s => <li key={s.id} className={open === s.id ? 'is-open' : ''}>
+          <button type="button" aria-expanded={open === s.id} onClick={() => setOpen(open === s.id ? null : s.id)}>
+            <span className="mono">{s.id}</span><span className="library-title">{s.title}</span><span className="library-area">{s.area}</span><StudyStatusPill status={s.status} />
+          </button>
+          {open === s.id && <dl className="library-body">
+            <div><dt>Question</dt><dd>{s.question}</dd></div>
+            <div><dt>Method</dt><dd>{s.method}</dd></div>
+            <div><dt>Result</dt><dd>{s.result}</dd></div>
+            <div><dt>Limitation</dt><dd>{s.limit}</dd></div>
+          </dl>}
+        </li>)}
+        {!filtered.length && <li className="wb-empty">No experiments match that search.</li>}
+      </ul>
+    </section>
+    <Closing />
   </>;
 }
 
 export function CompanyPage() {
   return <>
-    <section className="subhero wrap"><Label>VISHN / COMPANY</Label><h1>Independent by method. Open to scrutiny.</h1><p className="subhero-deck">Vishn is a research and engineering company focused on intelligent systems. Its work combines formal investigation, implementation and empirical evaluation.</p></section>
-    <section className="wrap section company-grid"><div><Label>POSITION</Label><h2>Build what can be examined.</h2></div><div><p>We do not treat scale, fluency or a product demonstration as proof of intelligence. We ask what mechanisms are present, what they can do, where they fail and whether the result survives independent testing.</p><p>The ambition is substantial. The public claims remain deliberately modest until the evidence changes.</p></div></section>
-    <section className="thesis-band"><div className="wrap thesis-grid"><Label>WORKING PRINCIPLES</Label><div className="principles">{[['Evidence before assertion','Every result retains its assumptions, source and limitations.'],['Methods before claims','Research is judged by problem definition, baselines and experiments.'],['Verification after execution','A successful call is not completion until the postcondition is checked.'],['Negative findings remain visible','Failures and inconclusive results are part of the record.']].map(([t,d])=><article key={t}><h3>{t}</h3><p>{d}</p></article>)}</div></div></section>
+    <section className="subhero wrap">
+      <Label>Company</Label>
+      <h1 className="reveal">Independent by method. Open to scrutiny.</h1>
+      <p className="subhero-deck reveal">Vishn is a research and engineering company focused on intelligent systems. Its work combines formal investigation, implementation and empirical evaluation.</p>
+    </section>
+    <section className="section wrap company-grid">
+      <figure className="company-figure reveal"><img src="/images/area-coordination.png" alt="A precision instrument with interlocking gears on linen, illustrating careful coordination." /></figure>
+      <div className="reveal">
+        <Label>Position</Label>
+        <h2>Build what can be examined.</h2>
+        <p>We do not treat scale, fluency or a product demonstration as proof of intelligence. We ask what mechanisms are present, what they can do, where they fail, and whether the result survives independent testing.</p>
+        <p>The ambition is substantial. The public claims stay deliberately modest until the evidence changes.</p>
+      </div>
+    </section>
+    <section className="section wrap" id="principles">
+      <div className="section-head reveal"><Label>Working principles</Label><h2>What we will and will not say.</h2></div>
+      <div className="principles">{principles.map(([t, d]) => <article key={t} className="reveal"><h3>{t}</h3><p>{d}</p></article>)}</div>
+    </section>
+    <Closing />
   </>;
 }
 
 export function ContactPage() {
   return <>
-    <section className="subhero wrap"><Label>CONTACT / COLLABORATION</Label><h1>Bring a question worth testing.</h1><p className="subhero-deck">Technical scrutiny, research discussion and bounded product evaluations are welcome. Use the public repositories to open a specific issue or propose an evaluation.</p></section>
-    <section className="wrap contact-section"><article><Label>RESEARCH</Label><h2>Challenge a method or result.</h2><p>Open a focused issue with the question, protocol and evidence needed for review.</p><a className="button button-dark" href="https://github.com/Vishn-AI/VishnAI/issues" target="_blank" rel="noreferrer">Research discussions <Arrow /></a></article><article><Label>PRODUCT EVALUATION</Label><h2>Start with a bounded workflow.</h2><p>Run a synthetic or authorised non-confidential example and inspect the evidence-linked output. The current deployment is read-only and is intended for synthetic or explicitly approved non-confidential examples. It is not ready for confidential production records or automated actions.</p><div className="hero-actions"><a className="button button-dark" href="https://sesha.pages.dev" target="_blank" rel="noreferrer">Open operations workbench <Arrow /></a><a className="button button-outline" href="https://sesha.pages.dev/freight-dispute.html" target="_blank" rel="noreferrer">Run freight dispute evaluation <Arrow /></a></div><p>For a pilot discussion, use a public, non-confidential issue. Do not post personal details, customer records, credentials or commercially sensitive information.</p><a className="text-link" href="https://github.com/Vishn-AI/sesha/issues" target="_blank" rel="noreferrer">Non-confidential pilot discussion <Arrow /></a></article></section>
+    <section className="subhero wrap">
+      <Label>Contact</Label>
+      <h1 className="reveal">Bring a question worth testing.</h1>
+      <p className="subhero-deck reveal">Technical scrutiny, research discussion and bounded product evaluations are welcome. Use the public repositories to open a specific issue or propose an evaluation.</p>
+    </section>
+    <section className="section wrap contact-grid">
+      <article className="reveal"><Label>Research</Label><h2>Challenge a method or result.</h2><p>Open a focused issue with the question, protocol and evidence needed for review.</p><a className="btn btn-solid" href="https://github.com/Vishn-AI/VishnAI/issues" target="_blank" rel="noopener noreferrer">Research discussions <Arrow /></a></article>
+      <article className="reveal"><Label>Product evaluation</Label><h2>Start with a bounded workflow.</h2><p>Run the receivables workbench on synthetic or explicitly approved non-confidential records and inspect the evidence-linked output. It is not ready for confidential production records or automated actions.</p><div className="hero-actions"><Link className="btn btn-solid" to="/product#workbench">Open the workbench <Arrow /></Link><a className="btn btn-ghost" href="https://github.com/Vishn-AI/sesha/issues" target="_blank" rel="noopener noreferrer">Pilot discussion</a></div><p className="finding-limit">Do not post personal details, customer records, credentials or commercially sensitive information in public issues.</p></article>
+    </section>
   </>;
 }
-export function NotFoundPage() { return <section className="subhero wrap"><Label>404 / NOT FOUND</Label><h1>This page does not exist.</h1><a className="button button-dark" href="/">Return home <Arrow /></a></section>; }
+
+export function NotFoundPage() {
+  return <section className="subhero wrap"><Label>404</Label><h1>This page does not exist.</h1><Link className="btn btn-solid" to="/">Return home <Arrow /></Link></section>;
+}

@@ -1,41 +1,35 @@
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { SiteHeader } from './components/SiteHeader';
 import { SiteFooter } from './components/SiteFooter';
 import { HomePage, ProductPage, ResearchPage, CompanyPage, ContactPage, NotFoundPage } from './pages';
+import { scrollToHash, useRoute } from './router';
+import { useRevealOnRoute } from './hooks/useScrollProgress';
 
-function route(path: string) {
-  const clean = path.replace(/\/$/, '') || '/';
-  if (clean === '/') return <HomePage />;
-  if (clean === '/product') return <ProductPage />;
-  if (clean === '/research') return <ResearchPage />;
-  if (clean === '/company') return <CompanyPage />;
-  if (clean === '/contact') return <ContactPage />;
-  return <NotFoundPage />;
-}
+const pages: Record<string, { el: () => React.ReactElement; title: string }> = {
+  '/': { el: HomePage, title: 'Vishn — Intelligence, held to evidence' },
+  '/product': { el: ProductPage, title: 'Vishn Operations — Vishn' },
+  '/operations': { el: ProductPage, title: 'Vishn Operations — Vishn' },
+  '/research': { el: ResearchPage, title: 'Research — Vishn' },
+  '/company': { el: CompanyPage, title: 'Company — Vishn' },
+  '/contact': { el: ContactPage, title: 'Contact — Vishn' },
+};
 
 export function App() {
-  const [path, setPath] = useState(window.location.pathname);
-  const [menuOpen, setMenuOpen] = useState(false);
+  const { pathname, hash } = useRoute();
+  const page = pages[pathname];
+  const Page = page?.el ?? NotFoundPage;
+  useRevealOnRoute(pathname);
+
   useEffect(() => {
-    const onPop = () => { setPath(window.location.pathname); setMenuOpen(false); };
-    window.addEventListener('popstate', onPop);
-    return () => window.removeEventListener('popstate', onPop);
-  }, []);
-  useEffect(() => {
-    const titles: Record<string, string> = {
-      '/': 'Vishn — Research and engineering',
-      '/product': 'Vishn Operations — Vishn',
-      '/research': 'Research — Vishn',
-      '/company': 'Company — Vishn',
-      '/contact': 'Contact — Vishn',
-    };
-    document.title = titles[path.replace(/\/$/, '') || '/'] || 'Vishn AI';
-    window.scrollTo({ top: 0, behavior: 'instant' });
-  }, [path]);
+    document.title = page?.title ?? 'Not found — Vishn';
+    if (hash) requestAnimationFrame(() => scrollToHash(hash));
+    else window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+  }, [pathname]); // eslint-disable-line react-hooks/exhaustive-deps
+
   return <div className="site-shell">
     <a className="skip-link" href="#main">Skip to content</a>
-    <SiteHeader menuOpen={menuOpen} setMenuOpen={setMenuOpen} />
-    <main id="main" tabIndex={-1}>{route(path)}</main>
+    <SiteHeader />
+    <main id="main" tabIndex={-1} key={pathname}><Page /></main>
     <SiteFooter />
   </div>;
 }

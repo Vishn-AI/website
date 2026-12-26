@@ -22,12 +22,9 @@ for (const route of pages) {
       await expect(page.locator('main h1').first()).toBeVisible();
       await expect(page.locator('main')).toContainText(route.marker);
       if (route.path === '/product') {
-        await expect(page.locator('.product-live-frame iframe')).toBeVisible();
-        expect(await page.locator('.product-live-frame iframe').getAttribute('src')).toBe('https://sesha.pages.dev');
-        if (width === 1440) {
-          const seshaFrame = page.frameLocator('.product-live-frame iframe');
-          await expect(seshaFrame.locator('#investigate-link')).toBeVisible({ timeout: 20_000 });
-        }
+        await expect(page.locator('a[href="https://sesha.pages.dev/order-exceptions.html"]')).toBeVisible();
+        await expect(page.locator('.workcase-band')).toContainText('Order exceptions, kept in view.');
+        await expect(page.locator('.workcase-band')).toContainText('No live commerce connector');
       }
 
       const dimensions = await page.evaluate(() => ({

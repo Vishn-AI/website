@@ -4,11 +4,11 @@ const baseURL = process.env.BASE_URL || 'https://vishn.pages.dev';
 const release = process.env.RELEASE_ID || 'local';
 const viewports = [1440, 1280, 768, 390, 360];
 const pages = [
-  { path: '/', name: 'home', marker: 'Researching intelligence' },
-  { path: '/product', name: 'product', marker: 'Business operations' },
-  { path: '/research', name: 'research', marker: 'Research into intelligence' },
-  { path: '/company', name: 'company', marker: 'Vishn is a research and engineering company' },
-  { path: '/contact', name: 'contact', marker: 'Propose one bounded workflow' },
+  { path: '/', name: 'home', marker: 'Researching intelligence. Building systems that work.' },
+  { path: '/product', name: 'product', marker: 'Financial operations, checked against evidence.' },
+  { path: '/research', name: 'research', marker: 'Research and evaluation.' },
+  { path: '/company', name: 'company', marker: 'Independent research and engineering.' },
+  { path: '/contact', name: 'contact', marker: 'Discuss research or product evaluation.' },
 ];
 
 for (const route of pages) {
@@ -21,13 +21,14 @@ for (const route of pages) {
       expect(response?.status()).toBe(200);
       await expect(page.locator('main h1').first()).toBeVisible();
       await expect(page.locator('main')).toContainText(route.marker);
+      if (route.path === '/research') {
+        await expect(page.locator('.study-records')).toContainText('VISHN-R001');
+      }
       if (route.path === '/product') {
-        await expect(page.locator('.product-live-frame iframe')).toBeVisible();
-        expect(await page.locator('.product-live-frame iframe').getAttribute('src')).toBe('https://sesha.pages.dev');
-        if (width === 1440) {
-          const seshaFrame = page.frameLocator('.product-live-frame iframe');
-          await expect(seshaFrame.locator('#investigate-link')).toBeVisible({ timeout: 20_000 });
-        }
+        await expect(page.locator('a[href="https://sesha.pages.dev/order-exceptions.html"]')).toBeVisible();
+        const merchantWorkflow = page.locator('.workcase-band').filter({ hasText: 'Order exceptions, kept in view.' });
+        await expect(merchantWorkflow).toHaveCount(1);
+        await expect(merchantWorkflow).toContainText('A session-scoped case register is available for follow-up.');
       }
 
       const dimensions = await page.evaluate(() => ({
@@ -46,7 +47,11 @@ for (const route of pages) {
       const logo = page.locator('.brand-image').first();
       await expect(logo).toBeVisible();
       await expect(page.locator('.brand-wordmark').first()).toHaveText('V/SHN');
-      await expect.poll(() => page.evaluate(() => document.fonts.check('27px "Cormorant Garamond Variable"'))).toBe(true);
+      await expect.poll(() => page.evaluate(async () => {
+        const loaded = await document.fonts.load('27px "Cormorant Garamond Variable"', 'Vishn');
+        await document.fonts.ready;
+        return loaded.length > 0 && document.fonts.check('27px "Cormorant Garamond Variable"', 'Vishn');
+      })).toBe(true);
       const brandBox = await page.locator('.brand-link-centre').boundingBox();
       expect(Math.abs((brandBox.x + brandBox.width / 2) - width / 2)).toBeLessThan(2);
       const cornerAlpha = await logo.evaluate((img) => {
@@ -67,12 +72,12 @@ for (const route of pages) {
       });
 
       if (width <= 390) {
-        const menuButton = page.getByRole('button', { name: 'Open navigation' });
+        const menuButton = page.getByRole('button', { name: 'Menu' });
         await expect(menuButton).toBeVisible();
         await menuButton.click();
         await expect(page.getByRole('navigation', { name: 'Mobile navigation' })).toBeVisible();
         await expect(page.getByRole('navigation', { name: 'Mobile navigation' }).getByRole('link', { name: /Research/ })).toBeVisible();
-        await page.getByRole('button', { name: 'Close navigation' }).click();
+        await page.getByRole('button', { name: 'Close' }).click();
         await expect(page.getByRole('navigation', { name: 'Mobile navigation' })).toHaveCount(0);
       }
     });

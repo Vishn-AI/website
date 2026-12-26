@@ -20,10 +20,19 @@ jobs:
         run: npm install --no-save --no-audit --no-fund @playwright/test
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
-      - name: Test production website at desktop, tablet and mobile widths
+      - name: Serve the exact build under test
+        run: |
+          npm run preview -- --host 127.0.0.1 --port 4173 > /tmp/vite-preview.log 2>&1 &
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:4173/ > /dev/null; then exit 0; fi
+            sleep 1
+          done
+          cat /tmp/vite-preview.log
+          exit 1
+      - name: Test built website at desktop, tablet and mobile widths
         run: npx playwright test
         env:
-          BASE_URL: https://vishn.pages.dev
+          BASE_URL: http://127.0.0.1:4173
           RELEASE_ID: ${{ github.sha }}
       - name: Upload responsive screenshots
         if: always()

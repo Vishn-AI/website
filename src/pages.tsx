@@ -12,7 +12,7 @@ export function HomePage() {
       <div className="hero-copy">
         <SectionLabel>VISHN / RESEARCH & ENGINEERING</SectionLabel>
         <h1>Researching intelligence. <em>Building systems from it.</em></h1>
-        <p className="hero-lead">Vishn is a research and engineering company. We investigate how intelligent systems represent the world, reason from evidence, adapt and act. Sesha is our current system for business operations.</p>
+        <p className="hero-lead">Vishn is a research and engineering company. We investigate how intelligent systems represent the world, reason from evidence, adapt and act. Conrad is our first applied system, focused on disputed and short-paid freight invoices.</p>
         <div className="hero-links"><a className="button button-dark" href="/product">Explore the product <Arrow /></a><a className="button button-outline" href="/research">Explore research <Arrow /></a></div>
       </div>
       <div className="hero-aside"><span className="aside-index">01 / THE WORK</span><p>Intelligence is not established by fluent output alone. It must be examined through capability, method, repeatability and behaviour under changing conditions.</p><p>Our work connects foundational research with systems that can be tested in real operational settings.</p></div>
@@ -22,13 +22,13 @@ export function HomePage() {
       <div className="wrap band-grid"><div><SectionLabel>RESEARCH AND ENGINEERING</SectionLabel><h2>Research must meet implementation.</h2></div><p>Research studies representation, reasoning, memory, learning and coordination. Engineering tests what survives contact with real tasks, evidence, permissions and failure.</p></div>
     </section>
     <section className="wrap pillar-grid section-pad">
-      <article className="pillar"><SectionLabel>01 / PRODUCT</SectionLabel><h2>Sesha — business operations.</h2><p>Sesha applies Vishn's work to business operations. Its current deployment investigates public business information and supplied financial records, coordinates specialist workers and verifies its findings.</p><LinkArrow href="/product">Understand the system</LinkArrow></article>
+      <article className="pillar"><SectionLabel>01 / PRODUCT</SectionLabel><h2>Conrad — freight invoice disputes.</h2><p>Conrad applies Vishn's work to freight finance operations. Its first workflow reconciles disputed invoices, remittances, posted ledger entries, deductions and source evidence.</p><LinkArrow href="/product">Understand the system</LinkArrow></article>
       <article className="pillar"><SectionLabel>02 / RESEARCH</SectionLabel><h2>Research with methods and results.</h2><p>We publish research questions, experimental protocols, results and negative findings. Each claim is bounded by the evidence that supports it.</p><LinkArrow href="/research">Read the research programme</LinkArrow></article>
     </section>
     <section className="wrap work-section section-pad">
-      <div className="section-heading"><SectionLabel>SESHA / CURRENT OPERATIONAL PATH</SectionLabel><h2>From source records to checked findings.</h2></div>
+      <div className="section-heading"><SectionLabel>CONRAD / FREIGHT DISPUTE WORKFLOW</SectionLabel><h2>From source records to checked findings.</h2></div>
       <div className="steps">{[['01','Observe','Read available records and events.'],['02','Establish context','Resolve provenance, time and authority.'],['03','Decide','Select bounded work or request review.'],['04','Coordinate','Assign specialised operations and dependencies.'],['05','Execute','Run only permitted operations.'],['06','Verify','Check the resulting state independently.']].map(([n,t,d])=><div className="step" key={n}><span>{n}</span><h3>{t}</h3><p>{d}</p></div>)}</div>
-      <p className="fine-print">Current deployment: public website research and supplied CSV/JSON financial records. Outputs are read-only findings and human-review drafts. No external business-system writes are enabled.</p>
+      <p className="fine-print">Current deployment: a read-only freight short-pay case evaluator. Source references remain unverified unless a trusted server-side verifier attests to them. No claims are submitted and no accounting records are changed.</p>
     </section>
     <section className="closing-band"><div className="wrap closing-inner"><div><SectionLabel>SEE THE WORK</SectionLabel><h2>Judge the system by what it can demonstrate.</h2></div><div className="closing-links"><a href="https://sesha.pages.dev" className="button button-light" target="_blank" rel="noreferrer">Open Sesha <Arrow /></a><a href="/contact" className="button button-dark-outline">Discuss a bounded evaluation <Arrow /></a></div></div></section>
   </>;
@@ -36,29 +36,55 @@ export function HomePage() {
 
 export function ProductPage() {
   return <>
-    <section className="page-hero wrap"><SectionLabel>PRODUCT / BUSINESS OPERATIONS</SectionLabel><h1>Business operations, <em>handled as a system.</em></h1><p className="hero-lead">Sesha is Vishn's business-operations system. It examines public business information and supplied records, coordinates specialist analysis, verifies results and prepares work for human review.</p><div className="hero-links"><a className="button button-dark" href="https://sesha.pages.dev" target="_blank" rel="noreferrer">Open Sesha workbench <Arrow /></a><a className="button button-outline" href="/contact">Discuss a pilot</a></div></section>
-    <OperationalMap />
-    <section className="wrap product-live section-pad" aria-labelledby="product-live-title">
-      <div className="section-heading"><div><SectionLabel>LIVE PRODUCT</SectionLabel><h2 id="product-live-title">Inspect the working system.</h2></div><a className="text-link" href="https://sesha.pages.dev" target="_blank" rel="noreferrer">Open Sesha separately </a></div>
-      <div className="product-live-frame">
-        <div className="product-live-bar"><span>SESHA / PUBLIC EVALUATION WORKBENCH</span><span>LIVE INTERFACE</span></div>
-        <iframe src="https://sesha.pages.dev" title="Live Sesha business-operations workbench" loading="lazy" referrerPolicy="strict-origin-when-cross-origin" sandbox="allow-scripts allow-same-origin allow-forms allow-downloads allow-popups" />
+    <section className="page-hero wrap">
+      <SectionLabel>PRODUCT / FREIGHT FINANCE OPERATIONS</SectionLabel>
+      <h1>Disputed freight invoices. <em>Evidence before closure.</em></h1>
+      <p className="hero-lead">Conrad, by Vishn, investigates short-paid freight invoices. It reconciles invoice totals, remittances, posted ledger entries, deductions and credit notes; preserves source references; and refuses to call a case complete while evidence or accounting remains unresolved.</p>
+      <div className="hero-links">
+        <a className="button button-dark" href="https://sesha.pages.dev/freight-dispute.html" target="_blank" rel="noreferrer">Open dispute evaluator <Arrow /></a>
+        <a className="button button-outline" href="/contact">Discuss a bounded evaluation</a>
       </div>
-      <p className="fine-print">Use synthetic or appropriately authorised test records only. The current deployment is read-only and draft-only; it is not a production multi-tenant financial service.</p>
     </section>
-    <section className="wrap section-pad"><div className="section-heading"><SectionLabel>THE SYSTEM</SectionLabel><h2>Persistent work. Explicit authority. Checked results.</h2></div><div className="editorial-grid"><div><h3>Persistent responsibility</h3><p>The unit of work is an obligation or operational objective that persists across events, evidence, deadlines and handoffs—not an isolated prompt.</p></div><div><h3>Specialised execution</h3><p>Registered workers receive narrow inputs, outputs, budgets and permissions. A supervisor coordinates their results and preserves unresolved evidence.</p></div><div><h3>Verification as a separate step</h3><p>A successful function return is not proof that the intended business state changed. Completion requires an evidence-backed check of the postcondition.</p></div></div></section>
-    <section className="feature-band"><div className="wrap band-grid"><div><SectionLabel>WHAT EXISTS TODAY</SectionLabel><h2>A deployed system with a defined operating envelope.</h2></div><p>The live deployment uses Durable Object SQLite persistence and event-driven execution. It accepts public website pages and user-supplied CSV or JSON records, then coordinates ten registered specialist roles. Financial calculations are deterministic. The runtime makes no external model calls and is configured for read-only analysis and draft outputs.</p></div></section>
-    <section className="wrap section-pad"><div className="section-heading"><SectionLabel>IMPLEMENTED SCOPE</SectionLabel><h2>Specific workflows. Explicit boundaries.</h2></div><div className="scope-list">
-      <div><b>01</b><div><h3>Public website research</h3><p>Fetches public pages, records observations with source URLs and HTTP status, and preserves fetch errors or unexamined items. The current limit is two additional pages per investigation.</p></div><span className="status">Deployed</span></div>
-      <div><b>02</b><div><h3>Financial analysis</h3><p>Processes supplied invoice, payment and expense records. It calculates receivables ageing, cash-flow visibility, expense totals, payment mismatches and revenue-assurance candidates. Currency is never inferred.</p></div><span className="status">Deployed</span></div>
-      <div><b>03</b><div><h3>Operational investigation</h3><p>Investigate a public website and supplied financial records; produce source-linked findings, risk signals, summaries and draft-only next steps. After a run, ask bounded questions about the report's summary, overdue balances, unmatched payments, expenses or a finding ID. Answers cite the report; they are not open-ended reasoning.</p></div><span className="status">Bounded capability</span></div>
-      <div><b>04</b><div><h3>Coordination and verification</h3><p>Coordinate specialist roles, check source references and recompute financial totals. The current system does not autonomously rewrite or promote its own runtime policy.</p></div><span className="status">Research implementation</span></div>
-    </div></section>
-    <section className="wrap section-pad limits"><SectionLabel>LIMITS THAT MATTER</SectionLabel><h2>What this deployment does not claim.</h2><ul><li>No production identity, tenant isolation or security review.</li><li>No live bank, accounting, CRM or ERP connector is configured.</li><li>No external writes are enabled. Drafts require human review; email delivery is not configured.</li><li>No independently validated commercial performance or ROI benchmark.</li><li>The system is not a general-purpose assistant. It does not yet discover and execute arbitrary business workflows.</li></ul><p className="fine-print">Do not submit confidential production data to the public evaluation deployment.</p></section>
-    <section className="closing-band"><div className="wrap closing-inner"><div><SectionLabel>TRY THE CURRENT SYSTEM</SectionLabel><h2>Evaluate the bounded workflows that exist.</h2></div><div className="closing-links"><a className="button button-light" href="https://sesha.pages.dev" target="_blank" rel="noreferrer">Open Sesha <Arrow /></a><a className="button button-dark-outline" href="https://github.com/Vishn-AI/sesha" target="_blank" rel="noreferrer">Inspect the code <Arrow /></a></div></div></section>
+    <section className="wrap product-live section-pad" aria-labelledby="product-live-title">
+      <div className="section-heading"><div><SectionLabel>LIVE EVALUATION</SectionLabel><h2 id="product-live-title">Run a freight dispute case.</h2></div><a className="text-link" href="https://sesha.pages.dev/freight-dispute.html" target="_blank" rel="noreferrer">Open separately</a></div>
+      <div className="product-live-frame">
+        <div className="product-live-bar"><span>CONRAD / FREIGHT SHORT-PAY EVALUATOR</span><span>READ-ONLY</span></div>
+        <iframe src="https://sesha.pages.dev/freight-dispute.html" title="Conrad freight invoice dispute evaluation workbench" loading="lazy" referrerPolicy="strict-origin-when-cross-origin" sandbox="allow-scripts allow-same-origin allow-forms allow-downloads allow-popups" />
+      </div>
+      <p className="fine-print">Use the synthetic example or records you are authorised to share. The public evaluator is not approved for confidential production data.</p>
+    </section>
+    <section className="wrap section-pad">
+      <div className="section-heading"><SectionLabel>THE CASE RECORD</SectionLabel><h2>One case. Its arithmetic. Its evidence. Its unresolved questions.</h2></div>
+      <div className="editorial-grid">
+        <div><h3>Reconcile the books</h3><p>Compare invoice value, remittance, posted payments, reversals, credits and the remaining balance using integer minor units and explicit currency.</p></div>
+        <div><h3>Preserve the evidence</h3><p>Record rate confirmations, proof of delivery, time records, accessorial approvals and other source references. Contradictory or unverified evidence stays visible.</p></div>
+        <div><h3>Gate completion</h3><p>A model response or a reviewer note cannot close a case. Closure requires reconciled posted ledger entries and a trusted source-verification attestation.</p></div>
+      </div>
+    </section>
+    <section className="feature-band"><div className="wrap band-grid"><div><SectionLabel>WHAT EXISTS TODAY</SectionLabel><h2>A deployed, deterministic case evaluator.</h2></div><p>The live workflow validates case structure, calculates short-pay amounts, checks payment reversals and credit notes, records deduction decisions, flags conflicts and exports an evaluation. The public deployment has no trusted source-verification adapter, so user-supplied evidence remains unverified and cases cannot close.</p></div></section>
+    <section className="wrap section-pad">
+      <div className="section-heading"><SectionLabel>IMPLEMENTED SCOPE</SectionLabel><h2>Specific controls. Explicit boundaries.</h2></div>
+      <div className="scope-list">
+        <div><b>01</b><div><h3>Invoice and remittance reconciliation</h3><p>Checks invoice identity, currency, remittance amount and posted payment entries, including reversals.</p></div><span className="status">Deployed</span></div>
+        <div><b>02</b><div><h3>Deduction and credit-note register</h3><p>Tracks freight dispute categories, reviewer decisions and exact links to posted credit notes. Unallocated credits and unresolved deductions block closure.</p></div><span className="status">Deployed</span></div>
+        <div><b>03</b><div><h3>Evidence and conflict checks</h3><p>Preserves source references and timestamps. The public endpoint ignores caller-supplied claims that evidence is verified. A trusted server-side verifier is not configured.</p></div><span className="status">Verification gate</span></div>
+        <div><b>04</b><div><h3>Read-only case evaluation</h3><p>Produces a case status, balance, exception list and downloadable JSON. It does not contact shippers, submit claims or change accounting records.</p></div><span className="status">Deployed</span></div>
+      </div>
+    </section>
+    <section className="wrap section-pad limits">
+      <SectionLabel>LIMITS THAT MATTER</SectionLabel><h2>What this deployment does not claim.</h2>
+      <ul>
+        <li>No trusted document or accounting source-verification adapter.</li>
+        <li>No production customer authentication, tenant isolation or secure confidential-data intake.</li>
+        <li>No live bank, TMS, ERP or accounting connector.</li>
+        <li>No claim submission, customer contact, ledger write or guaranteed recovery.</li>
+        <li>No independently measured customer recovery, time saving or ROI result.</li>
+      </ul>
+      <p className="fine-print">Use synthetic records only in the public evaluation. Production customer data requires security, privacy, identity and data-handling controls first.</p>
+    </section>
+    <section className="closing-band"><div className="wrap closing-inner"><div><SectionLabel>FIRST PILOT</SectionLabel><h2>Start with one dispute category and a measurable baseline.</h2></div><div className="closing-links"><a className="button button-light" href="https://sesha.pages.dev/freight-dispute.html" target="_blank" rel="noreferrer">Evaluate a synthetic case <Arrow /></a><a className="button button-dark-outline" href="/contact">Discuss a pilot</a></div></div></section>
   </>;
 }
-
 
 type ResearchRuntime = {
   cycles_completed?: number;
@@ -152,8 +178,12 @@ export function CompanyPage() {
 
 export function ContactPage() {
   return <>
-    <section className="page-hero wrap"><SectionLabel>CONTACT / EVALUATION</SectionLabel><h1>Start with a <em>specific operational problem.</em></h1><p className="hero-lead">The current public contact routes are GitHub issue forms and the Sesha evaluation workbench. No verified public email address is listed, so none is invented here.</p></section>
-    <section className="wrap section-pad contact-grid"><article><SectionLabel>01 / PILOT DISCUSSION</SectionLabel><h2>Propose one bounded workflow.</h2><p>Describe the operational task, available evidence, expected output and how a result could be independently checked. Do not include confidential records or credentials.</p><a className="button button-dark" href="https://github.com/Vishn-AI/website/issues/new?template=sesha-pilot-enquiry.yml" target="_blank" rel="noreferrer">Open pilot enquiry <Arrow /></a></article><article><SectionLabel>02 / PRODUCT EVALUATION</SectionLabel><h2>Inspect the current workbench.</h2><p>Sesha is a public evaluation environment. Use synthetic or appropriately authorised test records only. It is not a production multi-tenant financial service.</p><a className="button button-outline" href="https://sesha.pages.dev" target="_blank" rel="noreferrer">Open Sesha <Arrow /></a></article><article><SectionLabel>03 / RESEARCH</SectionLabel><h2>Discuss methods and evidence.</h2><p>Research questions, protocols, code and issue discussions are available in the public research repository.</p><a className="button button-outline" href="https://github.com/Vishn-AI/research/issues" target="_blank" rel="noreferrer">Research discussions <Arrow /></a></article></section>
+    <section className="page-hero wrap"><SectionLabel>CONTACT / FREIGHT DISPUTE EVALUATION</SectionLabel><h1>Start with a <em>specific short-pay problem.</em></h1><p className="hero-lead">Discuss one freight invoice dispute category, the evidence normally available and how a valid resolution is confirmed. Do not send confidential records or personal data through public channels.</p></section>
+    <section className="wrap section-pad contact-grid">
+      <article><SectionLabel>01 / PILOT DISCUSSION</SectionLabel><h2>Define one bounded workflow.</h2><p>Describe the dispute type, current manual process, evidence sources and success measure at a high level. Use synthetic examples only for the first discussion.</p><a className="button button-dark" href="https://github.com/Vishn-AI/website/issues/new?template=freight-dispute-pilot.yml" target="_blank" rel="noreferrer">Open pilot enquiry <Arrow /></a></article>
+      <article><SectionLabel>02 / PRODUCT EVALUATION</SectionLabel><h2>Inspect the evaluator.</h2><p>Run the synthetic freight short-pay case and inspect the reconciliation, evidence state and closure blockers. The public evaluator is not a production financial service.</p><a className="button button-outline" href="https://sesha.pages.dev/freight-dispute.html" target="_blank" rel="noreferrer">Open Conrad evaluator <Arrow /></a></article>
+      <article><SectionLabel>03 / RESEARCH</SectionLabel><h2>Discuss verification methods.</h2><p>Research questions, protocols, code and issue discussions are available in the public research repository.</p><a className="button button-outline" href="https://github.com/Vishn-AI/research/issues" target="_blank" rel="noreferrer">Research discussions <Arrow /></a></article>
+    </section>
   </>;
 }
 

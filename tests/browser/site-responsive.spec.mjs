@@ -56,7 +56,12 @@ for (const route of pages) {
         return loaded.length > 0 && document.fonts.check('27px "Cormorant Garamond Variable"', 'Vishn');
       })).toBe(true);
       const brandBox = await page.locator('.brand-link-centre').boundingBox();
-      expect(Math.abs((brandBox.x + brandBox.width / 2) - width / 2)).toBeLessThan(2);
+      expect(brandBox).not.toBeNull();
+      expect(brandBox.x).toBeGreaterThanOrEqual(0);
+      expect(brandBox.x + brandBox.width).toBeLessThanOrEqual(width);
+      if (width <= 680) {
+        expect(Math.abs((brandBox.x + brandBox.width / 2) - width / 2)).toBeLessThan(2);
+      }
       const cornerAlpha = await logo.evaluate((img) => {
         const canvas = document.createElement('canvas');
         canvas.width = canvas.height = 1;

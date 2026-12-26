@@ -24,7 +24,7 @@ export function App() {
   useEffect(() => {
     const titles: Record<string, string> = {
       '/': 'Vishn — Research and engineering',
-      '/product': 'Sesha — Business operations',
+      '/product': 'Applied systems — Vishn',
       '/research': 'Research — Vishn',
       '/company': 'Company — Vishn',
       '/contact': 'Contact — Vishn',

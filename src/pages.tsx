@@ -6,51 +6,31 @@ const Arrow = () => <span className="arrow" aria-hidden="true">↗</span>;
 const Label = ({ children }: { children: string }) => <p className="eyebrow">{children}</p>;
 
 function ResearchPlate() {
-  return <div className="research-plate" role="img" aria-label="Abstract systems research illustration: a central intelligence field connected to evidence, memory, inference and action">
-    <div className="plate-top"><span>VISHN / SYSTEMS RESEARCH</span><span>FIELD STUDY 001</span></div>
-    <svg viewBox="0 0 760 620" aria-hidden="true">
+  return <div className="research-plate" role="img" aria-label="A clear, curved glass membrane catching a narrow line of light">
+    <svg viewBox="0 0 760 500" aria-hidden="true">
       <defs>
-        <radialGradient id="field-core"><stop offset="0" stopColor="#e5c99b" stopOpacity=".95"/><stop offset=".42" stopColor="#bd8a60" stopOpacity=".48"/><stop offset="1" stopColor="#6e4437" stopOpacity="0"/></radialGradient>
-        <linearGradient id="field-line" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#b98560"/><stop offset="1" stopColor="#5b4037"/></linearGradient>
-        <pattern id="field-grain" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".65" fill="#6c5d4b" opacity=".22"/></pattern>
+        <linearGradient id="membrane-fill" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#ffffff" stopOpacity=".42" />
+          <stop offset=".42" stopColor="#ffffff" stopOpacity=".08" />
+          <stop offset="1" stopColor="#ffffff" stopOpacity=".2" />
+        </linearGradient>
+        <linearGradient id="membrane-edge" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#ffffff" stopOpacity=".9" />
+          <stop offset=".5" stopColor="#9c9285" stopOpacity=".28" />
+          <stop offset="1" stopColor="#ffffff" stopOpacity=".72" />
+        </linearGradient>
+        <filter id="membrane-shadow" x="-30%" y="-30%" width="160%" height="160%">
+          <feGaussianBlur stdDeviation="13" />
+        </filter>
       </defs>
-      <rect width="760" height="620" fill="#e9e3d7"/>
-      <rect width="760" height="620" fill="url(#field-grain)"/>
-      <g fill="none" stroke="#9a8b77" strokeWidth=".8" opacity=".42">
-        <path d="M0 90H760M0 180H760M0 270H760M0 360H760M0 450H760M0 540H760"/>
-        <path d="M95 0V620M190 0V620M285 0V620M380 0V620M475 0V620M570 0V620M665 0V620"/>
-      </g>
-      <g fill="none" stroke="url(#field-line)" strokeWidth="1.2" opacity=".8">
-        <ellipse cx="380" cy="300" rx="280" ry="210" transform="rotate(-28 380 300)"/>
-        <ellipse cx="380" cy="300" rx="238" ry="174" transform="rotate(31 380 300)"/>
-        <ellipse cx="380" cy="300" rx="194" ry="142" transform="rotate(-8 380 300)"/>
-        <ellipse cx="380" cy="300" rx="148" ry="108" transform="rotate(53 380 300)"/>
-        <path d="M92 435C174 180 282 95 380 300S590 500 682 170"/>
-        <path d="M80 240C214 510 514 535 685 310"/>
-        <path d="M140 90C270 230 465 390 620 520"/>
-      </g>
-      <circle cx="380" cy="300" r="154" fill="url(#field-core)"/>
-      <g fill="none" stroke="#392d27" strokeWidth="1.5">
-        <circle cx="380" cy="300" r="92"/>
-        <circle cx="380" cy="300" r="66" strokeDasharray="2 7"/>
-        <path d="M380 170V430M250 300H510"/>
-      </g>
-      <g fill="#342a25">
-        <circle cx="380" cy="170" r="4"/><circle cx="510" cy="300" r="4"/>
-        <circle cx="380" cy="430" r="4"/><circle cx="250" cy="300" r="4"/>
-        <circle cx="201" cy="174" r="5"/><circle cx="585" cy="160" r="5"/>
-        <circle cx="610" cy="442" r="5"/><circle cx="152" cy="458" r="5"/>
-      </g>
-      <circle cx="380" cy="300" r="38" fill="#342a25"/>
-      <text x="380" y="309" textAnchor="middle" fill="#f2eadd" fontFamily="Georgia,serif" fontSize="28">V</text>
-      <g fill="#4b3b31" fontFamily="monospace" fontSize="10" letterSpacing="1.4">
-        <text x="54" y="58">01 / OBSERVE</text><text x="558" y="58">02 / REPRESENT</text>
-        <text x="558" y="578">03 / INFER</text><text x="54" y="578">04 / VERIFY</text>
-      </g>
-      <g stroke="#6b5546" strokeWidth="1" fill="none"><path d="M201 174L126 115H54"/><path d="M585 160L655 112H706"/><path d="M610 442L670 500H706"/><path d="M152 458L96 510H54"/></g>
-      <g fill="#6b5546" fontFamily="monospace" fontSize="9"><text x="54" y="105">SIGNALS / RECORDS</text><text x="600" y="100">STATE / MEMORY</text><text x="600" y="518">DECISIONS / ACTION</text><text x="54" y="532">TESTS / OUTCOMES</text></g>
+      <ellipse cx="390" cy="390" rx="250" ry="34" fill="#655b50" opacity=".12" filter="url(#membrane-shadow)" />
+      <path className="membrane-sheet" d="M82 296 C148 94 293 40 427 112 C548 176 596 82 681 113 C635 199 655 285 573 335 C468 399 315 340 213 388 C139 423 80 379 82 296Z" fill="url(#membrane-fill)" stroke="url(#membrane-edge)" strokeWidth="2"/>
+      <path d="M94 291 C160 118 291 70 419 133 C538 192 596 112 661 130" fill="none" stroke="#fff" strokeOpacity=".82" strokeWidth="2.2"/>
+      <path d="M112 321 C205 250 296 226 393 256 C497 288 576 248 632 194" fill="none" stroke="#fff" strokeOpacity=".48" strokeWidth="1.4"/>
+      <path d="M144 355 C242 302 327 300 421 322 C504 341 564 316 603 281" fill="none" stroke="#766b5e" strokeOpacity=".2" strokeWidth="1"/>
+      <path d="M172 152 C245 87 328 91 392 126" fill="none" stroke="#fff" strokeOpacity=".55" strokeWidth="1.5"/>
+      <path d="M500 350 C553 338 596 309 623 267" fill="none" stroke="#fff" strokeOpacity=".65" strokeWidth="1.5"/>
     </svg>
-    <div className="plate-bottom"><span>AN INTELLIGENCE SYSTEM IS A MECHANISM</span><span>V / 001</span></div>
   </div>;
 }
 
@@ -61,7 +41,7 @@ export function HomePage() {
       <div className="hero-grid">
         <div className="hero-copy">
           <h1>Researching intelligence. Building systems that work.</h1>
-          <p className="hero-deck"><strong>Vishn is an independent research and engineering company. We study how intelligent systems represent information, reason, coordinate and act — then test those capabilities in working systems.</p>
+          <p className="hero-deck"><strong>Vishn is an independent research and engineering company.</strong> We study how intelligent systems represent information, reason, coordinate and act — then test those capabilities in working systems.</p>
           <p className="hero-detail">Our research is grounded in implementation and evaluation. We publish what works, what fails and what remains unknown.</p>
           <div className="hero-actions"><a className="button button-dark" href="/research">Explore research <Arrow /></a><a className="text-link" href="/company">About Vishn <Arrow /></a></div>
         </div>
@@ -76,7 +56,7 @@ export function HomePage() {
       <article><span>03 / ADAPTATION</span><h3>Learning and adaptation</h3><p>Measure changes against baselines. Track regressions and retain the evidence behind each update.</p></article>
     </div></section>
     <section className="dark-band"><div className="wrap dark-grid"><div><Label>ENGINEERING PRINCIPLE</Label><h2>Research must work in practice.</h2></div><div><p>We turn research questions into executable systems, test them against defined conditions and document their limits.</p><a className="light-link" href="https://github.com/Vishn-AI/VishnAI" target="_blank" rel="noreferrer">Inspect the core repository <Arrow /></a></div></div></section>
-    <section className="wrap application-section"><div className="application-visual"><div className="app-label">LIVE WORKFLOW / FINANCIAL EXCEPTION REVIEW</div><div className="case-screen"><div className="case-screen-head"><span>CASE / FRT-0248</span><span className="case-status">REVIEW REQUIRED</span></div><div className="case-amount"><small>UNRECONCILED BALANCE</small><strong>₹18,420</strong><span>Illustrative interface · synthetic figures</span></div><div className="case-rows"><div><span>Invoice</span><strong>₹84,600</strong><em>Source record</em></div><div><span>Remittance</span><strong>₹66,180</strong><em>Matched amount</em></div><div><span>Deduction</span><strong>₹18,420</strong><em>Evidence unresolved</em></div></div><div className="case-trace"><span>01&nbsp; RECORDS</span><i></i><span>02&nbsp; RECONCILE</span><i></i><span>03&nbsp; VERIFY</span></div></div><div className="app-caption">Synthetic example · no external action taken</div></div><div className="application-copy"><Label>APPLIED SYSTEMS</Label><h2>Business operations, built on research.</h2><p>Vishn Operations applies this work to business processes. The current evaluation covers supplied records, financial reconciliation, evidence checks and draft findings for human review.</p><a className="button button-dark" href="/product">Explore operations <Arrow /></a></div></section>
+    <section className="wrap application-section"><div className="application-visual"><div className="app-label">EXAMPLE / FINANCIAL EXCEPTION REVIEW</div><div className="case-screen"><div className="case-screen-head"><span>CASE / FRT-0248</span><span className="case-status">REVIEW REQUIRED</span></div><div className="case-amount"><small>UNRECONCILED BALANCE</small><strong>₹18,420</strong><span>Illustrative interface · synthetic figures</span></div><div className="case-rows"><div><span>Invoice</span><strong>₹84,600</strong><em>Source record</em></div><div><span>Remittance</span><strong>₹66,180</strong><em>Matched amount</em></div><div><span>Deduction</span><strong>₹18,420</strong><em>Evidence unresolved</em></div></div><div className="case-trace"><span>01&nbsp; RECORDS</span><i></i><span>02&nbsp; RECONCILE</span><i></i><span>03&nbsp; VERIFY</span></div></div><div className="app-caption">Synthetic example · no external action taken</div></div><div className="application-copy"><Label>APPLIED SYSTEMS</Label><h2>Business operations, built on research.</h2><p>Vishn Operations applies this work to business processes. The current evaluation covers supplied records, financial reconciliation, evidence checks and draft findings for human review.</p><a className="button button-dark" href="/product">View product <Arrow /></a></div></section>
     <section className="closing-band"><div className="wrap closing-grid"><div><Label>OPEN WORK</Label><h2>See the work. Inspect the evidence.</h2><p>Our research and engineering work is open to inspection. Results are reported with their assumptions and limitations.</p></div><div className="closing-links"><a href="https://github.com/Vishn-AI/VishnAI" target="_blank" rel="noreferrer">Core implementation <Arrow /></a><a href="https://github.com/Vishn-AI/website" target="_blank" rel="noreferrer">Website source <Arrow /></a><a href="/contact">Research and evaluation enquiries <Arrow /></a></div></div></section>
   </>;
 }

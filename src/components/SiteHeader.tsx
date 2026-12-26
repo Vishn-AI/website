@@ -23,7 +23,7 @@ export function SiteHeader({ menuOpen, setMenuOpen }: Props) {
           <nav className="desktop-nav desktop-nav-right" aria-label="Company navigation">
             {links.slice(2).map(link => <a key={link.href} href={link.href}>{link.label}</a>)}
           </nav>
-          <a className="header-cta" href="/product">Explore operations <span aria-hidden="true">↗</span></a>
+          <a className="header-cta" href="/product">View product <span aria-hidden="true">↗</span></a>
           <button className="menu-toggle" type="button" aria-expanded={menuOpen} aria-controls="mobile-primary-navigation" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? 'Close' : 'Menu'}</button>
         </div>
       </div>

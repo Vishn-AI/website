@@ -370,3 +370,13 @@ body{font-size:15px;line-height:1.55}
  .footer-bottom{flex-direction:column;gap:7px}
 }
 @media(prefers-reduced-motion:reduce){.site-header,.site-header *{transition:none!important}}
+
+.research-plate{
+  background:transparent;border:0;padding:0;box-shadow:none;
+  display:flex;align-items:center;justify-content:center;min-height:320px;overflow:visible;
+}
+.research-plate svg{width:100%;max-width:700px;height:auto;overflow:visible;filter:drop-shadow(0 12px 22px rgba(51,43,34,.08))}
+.membrane-sheet{transform-origin:50% 50%;animation:membrane-drift 12s ease-in-out infinite alternate}
+@keyframes membrane-drift{from{transform:translateY(-4px) rotate(-.4deg)}to{transform:translateY(5px) rotate(.4deg)}}
+@media(max-width:680px){.research-plate{min-height:190px}.research-plate svg{max-width:520px}}
+@media(prefers-reduced-motion:reduce){.membrane-sheet{animation:none}}

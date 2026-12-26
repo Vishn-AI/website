@@ -15,7 +15,7 @@ export function SiteHeader({ menuOpen, setMenuOpen }: Props) {
   return (
     <header className={`site-header rh-site-header ${compact ? 'is-compact' : ''}`}>
       <div className="header-inner rh-header-inner">
-        <a className="brand-link" href="/" aria-label="Vishn home"><BrandMark size={34} /></a>
+        <a className="brand-link brand-link-centre" href="/" aria-label="Vishn home"><BrandMark size={34} /></a>
         <nav className="desktop-nav rh-primary-nav" aria-label="Primary navigation">
           {links.map(link => <a key={link.href} href={link.href}>{link.label}</a>)}
         </nav>

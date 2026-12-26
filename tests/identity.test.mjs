@@ -5,8 +5,8 @@ import { join } from 'node:path';
 const root = new URL('..', import.meta.url).pathname;
 test('Vishn identity and Conrad product are distinct', () => {
   const pages = readFileSync(join(root, 'src/pages.tsx'), 'utf8');
-  assert.ok(pages.includes("Vishn is a research and engineering company."));
-  assert.ok(pages.includes("Conrad is Vishn’s applied system for business operations."));
+  assert.ok(pages.includes("Vishn is a research and engineering company focused on intelligent systems."));
+  assert.ok(pages.includes("Vishn Operations is the applied system for business operations."));
   assert.ok(!/Vishn researches and builds systems that hold operational state/i.test(pages));
 });
 test('wordmark is centred, custom-labelled and uses the official transparent mark', () => {

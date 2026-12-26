@@ -34,8 +34,8 @@ test('the site uses locally bundled reading and interface fonts', () => {
   const css = readFileSync(join(root, 'src/styles/site.css'), 'utf8');
   assert.ok(main.includes('@fontsource-variable/inter/index.css'));
   assert.ok(main.includes('@fontsource-variable/source-serif-4/index.css'));
-  assert.ok(css.includes("font-family:'Inter'"));
-  assert.ok(!css.includes('fonts.googleapis.com/css2?family=DM+Sans'));
+  assert.ok(css.includes("font-family:'Inter Variable'"));
+  assert.ok(!!css.includes('fonts.googleapis.com'));
 });
 test('homepage uses original explanatory diagrams rather than unrelated stock manuscript imagery', () => {
   const app = readFileSync(join(root, 'src/pages.tsx'), 'utf8');

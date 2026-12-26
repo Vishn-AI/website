@@ -29,7 +29,7 @@ export function OperationalMap() {
           <rect x="490" y="76" width="160" height="96" rx="2"/><text x="570" y="113" textAnchor="middle">SPECIALISTS</text><text x="570" y="137" textAnchor="middle" className="op-sub">10 registered roles</text>
           <rect x="730" y="76" width="160" height="96" rx="2"/><text x="810" y="113" textAnchor="middle">VERIFICATION</text><text x="810" y="137" textAnchor="middle" className="op-sub">Recompute · check</text>
           <rect x="970" y="76" width="130" height="96" rx="2"/><text x="1035" y="113" textAnchor="middle">OUTPUT</text><text x="1035" y="137" textAnchor="middle" className="op-sub">Reports · drafts</text>
-          <text x="455" y="27" textAnchor="middle" className="op-caption">VISHN CORE / MODEL-FREE RUNTIME</text>
+          <text x="455" y="27" textAnchor="middle" className="op-caption">CONRAD / CONTROLLED ORCHESTRATION</text>
           <text x="685" y="237" textAnchor="middle" className="op-caption">HUMAN REVIEW BEFORE EXTERNAL ACTION</text>
         </g>
       </svg>

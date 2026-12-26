@@ -15,15 +15,15 @@ test('all five public routes have page implementations', () => {
 test('research and product claims retain explicit evidence boundaries', () => {
   const app = readFileSync(join(root, 'src/pages.tsx'), 'utf8');
   assert.ok(app.includes('Our aim is to make original contributions to AI research.'));
-  assert.ok(app.includes('No production identity, tenant isolation or completed security review.'));
-  assert.ok(app.includes('No independently validated commercial performance or ROI benchmark.'));
+  assert.ok(app.includes('No production identity, tenant isolation or completed independent security review.'));
+  assert.ok(app.includes('No independently validated commercial performance, recovered-cash result or ROI benchmark.'));
   assert.ok(app.includes('Full protocols and raw artefacts are not linked here because their availability has not yet been independently verified.'));
 });
 test('navigation excludes News and site includes the required content areas', () => {
   const header = readFileSync(join(root, 'src/components/SiteHeader.tsx'), 'utf8');
   const app = readFileSync(join(root, 'src/pages.tsx'), 'utf8');
   assert.ok(!/label:\s*['"]News['"]/.test(header));
-  for (const word of ['Research','Company','Contact','Conrad']) assert.ok(app.includes(word));
+  for (const word of ['Research','Company','Contact','Vishn Operations']) assert.ok(app.includes(word));
 });
 test('site entry point and styles exist', () => {
   assert.ok(existsSync(join(root, 'src/styles/site.css')));
@@ -33,7 +33,7 @@ test('the site uses locally bundled reading and interface fonts', () => {
   const main = readFileSync(join(root, 'src/main.tsx'), 'utf8');
   const css = readFileSync(join(root, 'src/styles/site.css'), 'utf8');
   assert.ok(main.includes('@fontsource-variable/inter/index.css'));
-  assert.ok(main.includes('@fontsource-variable/source-serif-4/index.css'));
+  assert.ok(main.includes('@fontsource-variable/cormorant-garamond/index.css'));
   assert.ok(css.includes("font-family:'Inter Variable'"));
   assert.ok(!css.includes('fonts.googleapis.com'));
 });

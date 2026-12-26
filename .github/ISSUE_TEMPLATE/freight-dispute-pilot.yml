@@ -1,0 +1,70 @@
+name: Freight invoice dispute pilot enquiry
+description: Discuss one non-confidential freight short-pay workflow.
+title: "[Freight pilot]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Public issue. Do not include private contact details, customer names, shipment IDs, invoice numbers, bank details, personal data, confidential documents or credentials.**
+        The public Conrad evaluator accepts synthetic case records only for demonstration. It is not a production financial service.
+  - type: dropdown
+    id: organisation
+    attributes:
+      label: Organisation type
+      options:
+        - Freight carrier
+        - Freight broker
+        - Third-party logistics provider
+        - Shipper / freight payer
+        - Other
+    validations:
+      required: true
+  - type: dropdown
+    id: dispute_type
+    attributes:
+      label: Main dispute category
+      options:
+        - Rate variance
+        - Detention / layover
+        - Lumper / accessorial
+        - Fuel surcharge
+        - Shortage / damage
+        - Late delivery
+        - Multiple categories
+        - Not yet known
+    validations:
+      required: true
+  - type: textarea
+    id: workflow
+    attributes:
+      label: Current workflow
+      description: Describe the process without naming customers or sharing records.
+      placeholder: How are short-pays identified, investigated, reviewed and resolved today?
+    validations:
+      required: true
+  - type: textarea
+    id: baseline
+    attributes:
+      label: Baseline and success measure
+      description: Share approximate case volume, manual minutes per case, or current review method. No amounts or identifiers required.
+    validations:
+      required: false
+  - type: dropdown
+    id: evaluation_data
+    attributes:
+      label: Data available for an initial evaluation
+      options:
+        - Synthetic records only
+        - Public documentation only
+        - Redacted sample structure (no actual records)
+    validations:
+      required: true
+  - type: checkboxes
+    id: boundaries
+    attributes:
+      label: Data boundaries
+      options:
+        - label: I will not include confidential, personal, shipment, invoice, bank or credential data in this public issue.
+          required: true
+        - label: I understand this is an evaluation workflow; it does not submit claims, contact counterparties or modify accounting records.
+          required: true

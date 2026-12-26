@@ -22,13 +22,16 @@ for (const route of pages) {
       await expect(page.locator('main h1').first()).toBeVisible();
       await expect(page.locator('main')).toContainText(route.marker);
       if (route.path === '/research') {
+        await expect(page.locator('.study-records')).toContainText('100.00%');
         await expect(page.locator('.study-records')).toContainText('VISHN-R001');
       }
       if (route.path === '/product') {
         await expect(page.locator('a[href="https://sesha.pages.dev/order-exceptions.html"]')).toBeVisible();
         const merchantWorkflow = page.locator('.workcase-band').filter({ hasText: 'Order exceptions, kept in view.' });
         await expect(merchantWorkflow).toHaveCount(1);
-        await expect(merchantWorkflow).toContainText('A session-scoped case register is available for follow-up.');
+        await expect(merchantWorkflow).toContainText('CSV or JSON export from any system.');
+        await expect(merchantWorkflow).toContainText('No vendor-specific connector is required.');
+        await expect(merchantWorkflow).toContainText('versioned audit history');
       }
 
       const dimensions = await page.evaluate(() => ({

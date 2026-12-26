@@ -6,20 +6,51 @@ const Arrow = () => <span className="arrow" aria-hidden="true">↗</span>;
 const Label = ({ children }: { children: string }) => <p className="eyebrow">{children}</p>;
 
 function ResearchPlate() {
-  return <div className="research-plate" role="img" aria-label="Original systems diagram showing observation, representation, inference and verification connected in a recurrent loop">
-    <div className="plate-top"><span>VISHN / SYSTEMS NOTE 001</span><span>STATE · EVIDENCE · CHANGE</span></div>
-    <svg viewBox="0 0 720 440" aria-hidden="true">
-      <defs><pattern id="plate-grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#c9c1b3" strokeWidth=".7"/></pattern><marker id="plate-arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6" fill="none" stroke="#282721" strokeWidth="1"/></marker></defs>
-      <rect width="720" height="440" fill="url(#plate-grid)"/>
-      <g fill="none" stroke="#282721" strokeWidth="1.4" markerEnd="url(#plate-arrow)"><path d="M180 120H278"/><path d="M442 120H540"/><path d="M620 164V276H442"/><path d="M278 320H180V164"/><path d="M360 164V276"/></g>
-      <g fill="#f8f6f0" stroke="#282721" strokeWidth="1.3"><rect x="44" y="76" width="136" height="88"/><rect x="278" y="76" width="164" height="88"/><rect x="540" y="76" width="136" height="88"/><rect x="278" y="276" width="164" height="88"/></g>
-      <g fill="#282721" fontFamily="Inter, sans-serif" fontSize="12" fontWeight="600" textAnchor="middle" letterSpacing="1.2"><text x="112" y="113">OBSERVATION</text><text x="360" y="113">REPRESENTATION</text><text x="608" y="113">INFERENCE</text><text x="360" y="313">VERIFICATION</text></g>
-      <g fill="#746e62" fontFamily="monospace" fontSize="10" textAnchor="middle"><text x="112" y="136">signals + records</text><text x="360" y="136">time + provenance</text><text x="608" y="136">rules + hypotheses</text><text x="360" y="336">tests + outcomes</text></g>
-      <circle cx="360" cy="220" r="28" fill="#8d3529"/><text x="360" y="225" fill="#fffaf0" textAnchor="middle" fontFamily="Georgia" fontSize="20">V</text>
-      <path d="M360 164V192M360 248V276" stroke="#8d3529" strokeWidth="2"/>
-      <g fill="#8d3529" fontFamily="monospace" fontSize="9" letterSpacing="1"><text x="30" y="405">FIG. 01</text><text x="690" y="405" textAnchor="end">CONCEPTUAL MODEL · NOT A MEASURED RESULT</text></g>
+  return <div className="research-plate" role="img" aria-label="Abstract systems research illustration: a central intelligence field connected to evidence, memory, inference and action">
+    <div className="plate-top"><span>VISHN / SYSTEMS RESEARCH</span><span>FIELD STUDY 001</span></div>
+    <svg viewBox="0 0 760 620" aria-hidden="true">
+      <defs>
+        <radialGradient id="field-core"><stop offset="0" stopColor="#e5c99b" stopOpacity=".95"/><stop offset=".42" stopColor="#bd8a60" stopOpacity=".48"/><stop offset="1" stopColor="#6e4437" stopOpacity="0"/></radialGradient>
+        <linearGradient id="field-line" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#b98560"/><stop offset="1" stopColor="#5b4037"/></linearGradient>
+        <pattern id="field-grain" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".65" fill="#6c5d4b" opacity=".22"/></pattern>
+      </defs>
+      <rect width="760" height="620" fill="#e9e3d7"/>
+      <rect width="760" height="620" fill="url(#field-grain)"/>
+      <g fill="none" stroke="#9a8b77" strokeWidth=".8" opacity=".42">
+        <path d="M0 90H760M0 180H760M0 270H760M0 360H760M0 450H760M0 540H760"/>
+        <path d="M95 0V620M190 0V620M285 0V620M380 0V620M475 0V620M570 0V620M665 0V620"/>
+      </g>
+      <g fill="none" stroke="url(#field-line)" strokeWidth="1.2" opacity=".8">
+        <ellipse cx="380" cy="300" rx="280" ry="210" transform="rotate(-28 380 300)"/>
+        <ellipse cx="380" cy="300" rx="238" ry="174" transform="rotate(31 380 300)"/>
+        <ellipse cx="380" cy="300" rx="194" ry="142" transform="rotate(-8 380 300)"/>
+        <ellipse cx="380" cy="300" rx="148" ry="108" transform="rotate(53 380 300)"/>
+        <path d="M92 435C174 180 282 95 380 300S590 500 682 170"/>
+        <path d="M80 240C214 510 514 535 685 310"/>
+        <path d="M140 90C270 230 465 390 620 520"/>
+      </g>
+      <circle cx="380" cy="300" r="154" fill="url(#field-core)"/>
+      <g fill="none" stroke="#392d27" strokeWidth="1.5">
+        <circle cx="380" cy="300" r="92"/>
+        <circle cx="380" cy="300" r="66" strokeDasharray="2 7"/>
+        <path d="M380 170V430M250 300H510"/>
+      </g>
+      <g fill="#342a25">
+        <circle cx="380" cy="170" r="4"/><circle cx="510" cy="300" r="4"/>
+        <circle cx="380" cy="430" r="4"/><circle cx="250" cy="300" r="4"/>
+        <circle cx="201" cy="174" r="5"/><circle cx="585" cy="160" r="5"/>
+        <circle cx="610" cy="442" r="5"/><circle cx="152" cy="458" r="5"/>
+      </g>
+      <circle cx="380" cy="300" r="38" fill="#342a25"/>
+      <text x="380" y="309" textAnchor="middle" fill="#f2eadd" fontFamily="Georgia,serif" fontSize="28">V</text>
+      <g fill="#4b3b31" fontFamily="monospace" fontSize="10" letterSpacing="1.4">
+        <text x="54" y="58">01 / OBSERVE</text><text x="558" y="58">02 / REPRESENT</text>
+        <text x="558" y="578">03 / INFER</text><text x="54" y="578">04 / VERIFY</text>
+      </g>
+      <g stroke="#6b5546" strokeWidth="1" fill="none"><path d="M201 174L126 115H54"/><path d="M585 160L655 112H706"/><path d="M610 442L670 500H706"/><path d="M152 458L96 510H54"/></g>
+      <g fill="#6b5546" fontFamily="monospace" fontSize="9"><text x="54" y="105">SIGNALS / RECORDS</text><text x="600" y="100">STATE / MEMORY</text><text x="600" y="518">DECISIONS / ACTION</text><text x="54" y="532">TESTS / OUTCOMES</text></g>
     </svg>
-    <div className="plate-bottom"><span>AN ITERATIVE RESEARCH FRAME</span><span>01 — 01</span></div>
+    <div className="plate-bottom"><span>AN INTELLIGENCE SYSTEM IS A MECHANISM</span><span>V / 001</span></div>
   </div>;
 }
 
@@ -29,33 +60,33 @@ export function HomePage() {
       <div className="hero-meta"><Label>INDEPENDENT RESEARCH & ENGINEERING</Label><span>INDIA · 2026</span></div>
       <div className="hero-grid">
         <div className="hero-copy">
-          <h1>Intelligence is a scientific problem.</h1>
-          <p className="hero-deck"><strong>Vishn is an independent research and engineering effort.</strong> We investigate the mechanisms behind intelligent systems: how they represent the world, reason, learn, remember and act.</p>
-          <p className="hero-detail">The work moves from formal questions to executable systems and controlled experiments. Claims remain bounded by the evidence available.</p>
+          <h1>Intelligence must survive contact with reality.</h1>
+          <p className="hero-deck"><strong>Vishn is an independent research and engineering company.</strong> We investigate how intelligent systems represent the world, reason, learn, remember and act — then test those mechanisms in executable systems.</p>
+          <p className="hero-detail">The ambition is to advance the science of intelligence. The standard is stricter: a mechanism must work, survive evaluation and expose its limits.</p>
           <div className="hero-actions"><a className="button button-dark" href="/research">Explore research <Arrow /></a><a className="text-link" href="/company">About Vishn <Arrow /></a></div>
         </div>
         <ResearchPlate />
       </div>
       <div className="hero-foot"><span>FOUNDATIONS / METHODS / EVIDENCE</span><span>RESEARCH NOTE 001</span></div>
     </section>
-    <section className="thesis-band"><div className="wrap thesis-grid"><Label>THE CENTRAL QUESTION</Label><div><h2>What remains when the prompt is gone?</h2><p>A capable system must preserve useful state, form and revise models, handle uncertainty, learn from outcomes and verify its work. A fluent response alone is not evidence of those abilities.</p></div></div></section>
+    <section className="thesis-band"><div className="wrap thesis-grid"><Label>THE CENTRAL QUESTION</Label><div><h2>What remains when the prompt is gone?</h2><p>A capable system must preserve state, build and revise models, handle uncertainty, learn from outcomes and verify its work. Fluency is not evidence of any of these.</p></div></div></section>
     <section className="wrap section"><div className="section-heading"><div><Label>RESEARCH DIRECTIONS</Label><h2>Mechanisms, not labels.</h2></div><p>Each direction is a set of questions to test, not a claim that the problem has been solved.</p></div><div className="direction-grid">
       <article><span>01 / REPRESENTATION</span><h3>What does a system know?</h3><p>Explicit state, provenance, time, uncertainty and contradiction. Knowledge should remain inspectable as it changes.</p></article>
       <article><span>02 / REASONING</span><h3>How does it reach a conclusion?</h3><p>Formal constraints, competing hypotheses, counterexamples and evaluation against competent baselines.</p></article>
       <article><span>03 / ADAPTATION</span><h3>How does it improve?</h3><p>Controlled updates, attribution, regression tests and delayed evaluation. Improvement must be measured, not assumed.</p></article>
     </div></section>
     <section className="dark-band"><div className="wrap dark-grid"><div><Label>ENGINEERING PRINCIPLE</Label><h2>A theory earns its place in code.</h2></div><div><p>Ideas become executable mechanisms. Implementations face explicit contracts, adversarial cases and resource limits. Negative results stay in the record.</p><a className="light-link" href="https://github.com/Vishn-AI/VishnAI" target="_blank" rel="noreferrer">Inspect the core repository <Arrow /></a></div></div></section>
-    <section className="wrap application-section"><div className="application-visual"><div className="app-label">APPLICATION / CONRAD</div><div className="app-flow"><span>RECORDS</span><i>→</i><span>CONTEXT</span><i>→</i><span>ANALYSIS</span><i>→</i><span>CHECK</span></div><div className="app-caption">A bounded operational workflow · conceptual architecture</div></div><div className="application-copy"><Label>APPLIED SYSTEMS</Label><h2>Research applied to business operations.</h2><p>Conrad is Vishn’s applied system for business operations. Its current scope is bounded: public information and supplied records, registered specialist roles, read-only analysis and draft outputs for human review.</p><a className="button button-dark" href="/product">Explore Conrad <Arrow /></a></div></section>
+    <section className="wrap application-section"><div className="application-visual"><div className="app-label">APPLICATION / VISHN OPERATIONS</div><div className="app-flow"><span>RECORDS</span><i>→</i><span>CONTEXT</span><i>→</i><span>ANALYSIS</span><i>→</i><span>CHECK</span></div><div className="app-caption">A bounded operational workflow · conceptual architecture</div></div><div className="application-copy"><Label>APPLIED SYSTEMS</Label><h2>Research applied to business operations.</h2><p>Vishn Operations is the applied system for business operations. Its current public evaluation is deliberately bounded: public information and supplied records, specialist analysis, financial reconciliation, evidence checks and draft outputs for human review.</p><a className="button button-dark" href="/product">Explore operations <Arrow /></a></div></section>
     <section className="closing-band"><div className="wrap closing-grid"><div><Label>OPEN WORK</Label><h2>Examine the method. Question the result.</h2><p>Research code and the current implementation are available for external scrutiny. The public record distinguishes implemented work from untested proposals.</p></div><div className="closing-links"><a href="https://github.com/Vishn-AI/VishnAI" target="_blank" rel="noreferrer">Core implementation <Arrow /></a><a href="https://github.com/Vishn-AI/website" target="_blank" rel="noreferrer">Website source <Arrow /></a><a href="/contact">Research and evaluation enquiries <Arrow /></a></div></div></section>
   </>;
 }
 
 export function ProductPage() {
   return <>
-    <section className="subhero wrap"><Label>CONRAD / APPLIED SYSTEM</Label><h1>Business operations, grounded in evidence.</h1><p className="subhero-deck">Conrad is being developed to investigate operational questions across business information and supplied records, coordinate bounded specialist analysis, and return findings that can be checked.</p></section>
+    <section className="subhero wrap"><Label>VISHN OPERATIONS / APPLIED SYSTEM</Label><h1>Financial operations, grounded in evidence.</h1><p className="subhero-deck">Vishn Operations investigates financial records, reconciles transactions, identifies exceptions and prepares evidence-linked work for human review. It is designed to make operational work inspectable before it is automated.</p></section>
     <OperationalMap />
     <section className="wrap section"><div className="section-heading"><div><Label>OPERATING SEQUENCE</Label><h2>From records to a checked result.</h2></div><p>A narrow operating envelope is deliberate. It makes the system’s current behaviour testable.</p></div><div className="steps-grid">{[['01','Observe','Read public pages and supplied records.'],['02','Establish context','Retain source references, time and uncertainty.'],['03','Coordinate','Assign bounded tasks to registered specialist roles.'],['04','Analyse','Use deterministic calculations where exactness matters.'],['05','Verify','Recheck source references and calculated results.'],['06','Deliver','Prepare findings and drafts for human review.']].map(([n,t,d])=><article key={n}><span>{n}</span><h3>{t}</h3><p>{d}</p></article>)}</div></section>
-    <section className="boundary-band"><div className="wrap boundary-grid"><div><Label>CURRENT LIMITS</Label><h2>What exists. What does not.</h2></div><div><p>The current public evaluation deployment accepts public website pages and user-supplied CSV or JSON records. It coordinates registered specialist roles, performs deterministic financial calculations and produces read-only findings or draft outputs.</p><ul><li>No production identity, tenant isolation or completed security review.</li><li>No live bank, accounting, CRM or ERP connector.</li><li>No external business-system writes.</li><li>No independently validated commercial performance or ROI benchmark.</li><li>Not a general-purpose assistant or unrestricted autonomous operator.</li></ul><p className="caution">Use synthetic or appropriately authorised test records only. Do not submit confidential production data.</p><div className="hero-actions"><a className="button button-dark" href="https://sesha.pages.dev" target="_blank" rel="noreferrer">Open operations workbench <Arrow /></a><a className="button button-outline" href="https://sesha.pages.dev/freight-dispute.html" target="_blank" rel="noreferrer">Evaluate freight disputes <Arrow /></a><a className="text-link" href="https://github.com/Vishn-AI/VishnAI" target="_blank" rel="noreferrer">Inspect core implementation <Arrow /></a></div></div></div></section>
+    <section className="boundary-band"><div className="wrap boundary-grid"><div><Label>CURRENT LIMITS</Label><h2>What exists. What does not.</h2></div><div><p>The current public evaluation accepts public website pages and user-supplied CSV or JSON records. It coordinates registered specialist roles, performs deterministic financial calculations, checks evidence references and produces read-only findings and draft actions.</p><ul><li>No production identity, tenant isolation or completed independent security review.</li><li>No live bank, accounting, CRM or ERP connector.</li><li>No external business-system writes.</li><li>No independently validated commercial performance, recovered-cash result or ROI benchmark.</li><li>Not a general-purpose assistant or unrestricted autonomous operator.</li></ul><p className="caution">Use synthetic or appropriately authorised test records only. Do not submit confidential production data.</p><div className="hero-actions"><a className="button button-dark" href="https://sesha.pages.dev" target="_blank" rel="noreferrer">Open the workbench <Arrow /></a><a className="button button-outline" href="https://sesha.pages.dev/freight-dispute.html" target="_blank" rel="noreferrer">Evaluate freight disputes <Arrow /></a><a className="text-link" href="https://github.com/Vishn-AI/VishnAI" target="_blank" rel="noreferrer">Inspect core implementation <Arrow /></a></div></div></div></section>
   </>;
 }
 
@@ -93,7 +124,7 @@ export function CompanyPage() {
 export function ContactPage() {
   return <>
     <section className="subhero wrap"><Label>CONTACT / COLLABORATION</Label><h1>Bring a question worth testing.</h1><p className="subhero-deck">Technical scrutiny, research discussion and bounded product evaluations are welcome. Use the public repositories to open a specific issue or propose an evaluation.</p></section>
-    <section className="wrap contact-section"><article><Label>RESEARCH</Label><h2>Challenge a method or result.</h2><p>Open a focused issue with the question, protocol and evidence needed for review.</p><a className="button button-dark" href="https://github.com/Vishn-AI/VishnAI/issues" target="_blank" rel="noreferrer">Research discussions <Arrow /></a></article><article><Label>PRODUCT EVALUATION</Label><h2>Start with a real workflow.</h2><p>Run the public workbench and inspect the evidence-linked output. The current deployment is read-only and is intended for synthetic or explicitly approved non-confidential examples. It is not ready for confidential production records or automated actions.</p><div className="hero-actions"><a className="button button-dark" href="https://sesha.pages.dev" target="_blank" rel="noreferrer">Open operations workbench <Arrow /></a><a className="button button-outline" href="https://sesha.pages.dev/freight-dispute.html" target="_blank" rel="noreferrer">Run freight dispute evaluation <Arrow /></a></div><p>For a pilot discussion, use a public, non-confidential issue. Do not post personal details, customer records, credentials or commercially sensitive information.</p><a className="text-link" href="https://github.com/Vishn-AI/sesha/issues" target="_blank" rel="noreferrer">Non-confidential pilot discussion <Arrow /></a></article></section>
+    <section className="wrap contact-section"><article><Label>RESEARCH</Label><h2>Challenge a method or result.</h2><p>Open a focused issue with the question, protocol and evidence needed for review.</p><a className="button button-dark" href="https://github.com/Vishn-AI/VishnAI/issues" target="_blank" rel="noreferrer">Research discussions <Arrow /></a></article><article><Label>PRODUCT EVALUATION</Label><h2>Start with a bounded workflow.</h2><p>Run a synthetic or authorised non-confidential example and inspect the evidence-linked output. The current deployment is read-only and is intended for synthetic or explicitly approved non-confidential examples. It is not ready for confidential production records or automated actions.</p><div className="hero-actions"><a className="button button-dark" href="https://sesha.pages.dev" target="_blank" rel="noreferrer">Open operations workbench <Arrow /></a><a className="button button-outline" href="https://sesha.pages.dev/freight-dispute.html" target="_blank" rel="noreferrer">Run freight dispute evaluation <Arrow /></a></div><p>For a pilot discussion, use a public, non-confidential issue. Do not post personal details, customer records, credentials or commercially sensitive information.</p><a className="text-link" href="https://github.com/Vishn-AI/sesha/issues" target="_blank" rel="noreferrer">Non-confidential pilot discussion <Arrow /></a></article></section>
   </>;
 }
 export function NotFoundPage() { return <section className="subhero wrap"><Label>404 / NOT FOUND</Label><h1>This page does not exist.</h1><a className="button button-dark" href="/">Return home <Arrow /></a></section>; }

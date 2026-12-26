@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { BrandMark } from './BrandMark';
 
 type Props = { menuOpen: boolean; setMenuOpen: (open: boolean) => void };
-const leftLinks = [{ href: '/product', label: 'Sesha' }, { href: '/research', label: 'Research' }];
+const leftLinks = [{ href: '/product', label: 'Conrad' }, { href: '/research', label: 'Research' }];
 const rightLinks = [{ href: '/company', label: 'Company' }, { href: '/contact', label: 'Contact' }];
 
 export function SiteHeader({ menuOpen, setMenuOpen }: Props) {
@@ -23,13 +23,13 @@ export function SiteHeader({ menuOpen, setMenuOpen }: Props) {
       </a>
       <div className="header-actions">
         <nav className="desktop-nav desktop-nav-right" aria-label="Company navigation">{renderLinks(rightLinks)}</nav>
-        <a className="header-cta" href="https://sesha.pages.dev" target="_blank" rel="noreferrer">Open workbench <span aria-hidden="true">↗</span></a>
+        <a className="header-cta" href="https://sesha.pages.dev/freight-dispute.html" target="_blank" rel="noreferrer">Open evaluator <span aria-hidden="true">↗</span></a>
         <button className="menu-toggle" type="button" aria-expanded={menuOpen} aria-label={menuOpen ? 'Close navigation' : 'Open navigation'} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? 'Close' : 'Menu'}</button>
       </div>
     </div>
     {menuOpen && <nav className="mobile-nav" aria-label="Mobile navigation">
       {[...leftLinks, ...rightLinks].map(link => <a key={link.href} href={link.href} onClick={close}>{link.label}<span aria-hidden="true"></span></a>)}
-      <a href="https://sesha.pages.dev" target="_blank" rel="noreferrer" onClick={close}>Open workbench <span aria-hidden="true"></span></a>
+      <a href="https://sesha.pages.dev/freight-dispute.html" target="_blank" rel="noreferrer" onClick={close}>Open evaluator <span aria-hidden="true"></span></a>
     </nav>}
   </header>;
 }

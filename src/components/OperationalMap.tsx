@@ -12,11 +12,11 @@ export function OperationalMap() {
   const [active, setActive] = useState(0);
   return <section className="operation-map wrap" aria-labelledby="operation-map-title">
     <div className="operation-map-heading">
-      <p className="eyebrow">CONRAD / DEPLOYED SYSTEM</p>
+      <p className="eyebrow">VISHN OPERATIONS / DEPLOYED SYSTEM</p>
       <h2 id="operation-map-title">A traceable path from records to decisions.</h2>
       <p>Current public deployment · ten registered specialist roles · read-only analysis and draft outputs.</p>
     </div>
-    <div className="operation-map-graphic" role="img" aria-label="Architecture diagram: source records flow into Conrad orchestration, then specialist analysis, independent verification and reports or drafts.">
+    <div className="operation-map-graphic" role="img" aria-label="Architecture diagram: source records flow into Vishn Operations orchestration, then specialist analysis, independent verification and reports or drafts.">
       <svg viewBox="0 0 1120 250" aria-hidden="true">
         <defs><marker id="op-arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="none" stroke="currentColor" strokeWidth="1"/></marker></defs>
         <g className="op-lines" fill="none" stroke="currentColor" strokeWidth="1.2" markerEnd="url(#op-arrow)">
@@ -25,11 +25,11 @@ export function OperationalMap() {
         </g>
         <g className="op-nodes">
           <rect x="20" y="76" width="170" height="96" rx="2"/><text x="105" y="113" textAnchor="middle">SOURCE RECORDS</text><text x="105" y="137" textAnchor="middle" className="op-sub">Web · CSV · JSON</text>
-          <rect x="270" y="76" width="140" height="96" rx="2"/><text x="340" y="113" textAnchor="middle">CONRAD</text><text x="340" y="137" textAnchor="middle" className="op-sub">Orchestration</text>
+          <rect x="270" y="76" width="140" height="96" rx="2"/><text x="340" y="113" textAnchor="middle">VISHN OPERATIONS</text><text x="340" y="137" textAnchor="middle" className="op-sub">Orchestration</text>
           <rect x="490" y="76" width="160" height="96" rx="2"/><text x="570" y="113" textAnchor="middle">SPECIALISTS</text><text x="570" y="137" textAnchor="middle" className="op-sub">10 registered roles</text>
           <rect x="730" y="76" width="160" height="96" rx="2"/><text x="810" y="113" textAnchor="middle">VERIFICATION</text><text x="810" y="137" textAnchor="middle" className="op-sub">Recompute · check</text>
           <rect x="970" y="76" width="130" height="96" rx="2"/><text x="1035" y="113" textAnchor="middle">OUTPUT</text><text x="1035" y="137" textAnchor="middle" className="op-sub">Reports · drafts</text>
-          <text x="455" y="27" textAnchor="middle" className="op-caption">CONRAD / CONTROLLED ORCHESTRATION</text>
+          <text x="455" y="27" textAnchor="middle" className="op-caption">VISHN OPERATIONS / CONTROLLED ORCHESTRATION</text>
           <text x="685" y="237" textAnchor="middle" className="op-caption">HUMAN REVIEW BEFORE EXTERNAL ACTION</text>
         </g>
       </svg>

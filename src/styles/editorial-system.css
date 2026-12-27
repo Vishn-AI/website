@@ -132,3 +132,10 @@ body{font-family:'Inter Variable',Arial,sans-serif;font-size:15px;line-height:1.
 .vh-featured-figure .vh-artwork svg{animation:vh-drift 14s ease-in-out infinite alternate}
 @keyframes vh-drift{from{transform:translateY(-3px) rotate(-.4deg)}to{transform:translateY(3px) rotate(.4deg)}}
 @media(prefers-reduced-motion:reduce){.vh-announcement,.vh-resource,.vh-featured-panel,.vh-featured-figure .vh-artwork svg{animation:none}}
+
+/* Distinctive compact wordmark: name at rest, symbol on scroll. */
+.vh-brand{min-width:0;min-height:32px}
+.vh-brand-word{font:750 19px/.95 'Cormorant Garamond Variable',Georgia,serif;letter-spacing:.075em;text-transform:uppercase}
+.vh-brand-symbol{font:700 25px/.9 'Cormorant Garamond Variable',Georgia,serif;letter-spacing:-.09em}
+.vh-header.is-compact .vh-brand-symbol{transform:translateY(-1px)}
+.vh-nav{justify-content:flex-end}

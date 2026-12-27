@@ -22,7 +22,7 @@ test('research and product claims retain explicit evidence boundaries', () => {
 test('navigation excludes fabricated news and keeps institutional routes', () => {
   const header = readFileSync(join(root, 'src/components/SiteHeader.tsx'), 'utf8');
   const app = readFileSync(join(root, 'src/pages.tsx'), 'utf8');
-  assert.ok(!/label:\\s*['"]News['"]/.test(header));
+  assert.ok(!/label:\s*['"]News['"]/.test(header));
   for (const word of ['Research','Company','Contact','Vishn Operations']) assert.ok(app.includes(word));
 });
 test('site entry point and styles exist', () => {
@@ -37,7 +37,7 @@ test('site uses locally bundled fonts', () => {
   assert.ok(css.includes("font-family:'Inter Variable'"));
   assert.ok(!css.includes('fonts.googleapis.com'));
 });
-test('homepage uses the supplied official logo and exact VISHN title', () => {
+test('homepage uses the supplied official logo and exact V/SHN title', () => {
   const home = readFileSync(join(root, 'src/AnthropicStyleHome.tsx'), 'utf8');
   const header = readFileSync(join(root, 'src/components/SiteHeader.tsx'), 'utf8');
   const footer = readFileSync(join(root, 'src/components/SiteFooter.tsx'), 'utf8');

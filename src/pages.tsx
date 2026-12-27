@@ -60,7 +60,7 @@ export function HomePage() {
 export function ProductPage() {
   return <div className="vidh-product-page">
     <section className="vidh-product-intro">
-      <div><p className="vidh-kicker">VISHN / BUSINESS OPERATIONS</p><h1>Meet <em>VIDH.</em></h1><p>Operational intelligence for work that matters. Investigate business records, trace exceptions to their sources and turn findings into reviewable next steps.</p></div>
+      <div><p className="vidh-kicker">VISHN / BUSINESS OPERATIONS</p><h1>Meet <em>VIDH.</em></h1><p>VIDH is a business-operations workspace for investigating records, tracing exceptions to their sources and producing reviewable next steps. Start with a bounded task; inspect the evidence behind the result.</p></div>
       <div className="vidh-intro-meta"><span>LIVE WORKSPACE</span><span>READ-ONLY EVALUATION</span><span>HUMAN-REVIEWED OUTPUTS</span></div>
     </section>
     <section className="vidh-workspace" aria-label="VIDH working application">
@@ -73,7 +73,18 @@ export function ProductPage() {
 
 export function ResearchPage() {
   return <>
-    <section className="subhero wrap"><Label>RESEARCH / PROGRAMMES & EVALUATIONS</Label><h1>Intelligence as a system of evidence, decisions and action.</h1><p className="subhero-deck">The research programme asks whether an intelligent system can maintain a revisable, evidence-grounded model of a changing environment and use it to complete bounded work with measurable reliability, safety, recovery and economic value. This is an open research question, not a claim of demonstrated general capability.</p></section>
+    <section className="research-hero wrap">
+      <div className="research-hero-copy">
+        <Label>RESEARCH / PROGRAMMES &amp; EVALUATIONS</Label>
+        <h1>Understanding intelligent systems, from their foundations to their effects.</h1>
+        <p className="subhero-deck">We study how systems represent information, maintain state, make decisions, coordinate work and verify outcomes. Each programme has a defined question, an executable method and an explicit account of what the evidence does—and does not—show.</p>
+        <div className="research-hero-links"><a href="#directions">Research directions <Arrow /></a><a href="#methods">Methods &amp; evaluation <Arrow /></a></div>
+      </div>
+      <figure className="research-hero-image">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Lab-notebook-python-simulation.jpg/960px-Lab-notebook-python-simulation.jpg" alt="A computational research notebook beside a computer displaying a text editor" loading="lazy"/>
+        <figcaption>Computational research in practice. Photo by <a href="https://commons.wikimedia.org/wiki/File:Lab-notebook-python-simulation.jpg" target="_blank" rel="noreferrer">MikeRun</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">CC BY-SA 4.0</a>; cropped.</figcaption>
+      </figure>
+    </section>
     <section className="wrap section">
       <div className="section-heading"><div><Label>THE CENTRAL QUESTION</Label><h2>Can intelligence remain reliable when the world changes?</h2></div><p>Organisational state is distributed across records, people, software, commitments and external events. A system must reason from incomplete observations without confusing an assertion with a verified fact.</p></div>
       <div className="direction-grid">

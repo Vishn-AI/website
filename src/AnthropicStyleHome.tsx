@@ -11,7 +11,7 @@ export function AnthropicStyleHome() {
     <section className="vh-hero" aria-labelledby="vh-title">
       <div className="vh-identity">
         <img className="vh-hero-logo" src="/vishn-logo.webp" alt="Vishn official mark" />
-        <h1 id="vh-title">VISHN</h1>
+        <h1 id="vh-title">V/SHN</h1>
       </div>
       <p className="vh-hero-kicker">INDEPENDENT RESEARCH &amp; ENGINEERING</p>
       <h2 className="vh-hero-statement">Understanding intelligence.<br/><em>Engineering what comes next.</em></h2>

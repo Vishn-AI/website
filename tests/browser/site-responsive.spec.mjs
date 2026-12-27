@@ -32,6 +32,14 @@ for (const route of pages) {
         await expect(workspace).toHaveAttribute('src', 'https://sesha.pages.dev/');
         await expect(page.locator('.vidh-workspace-bar')).toContainText('VIDH WORKSPACE');
         await expect(page.locator('.vidh-product-note')).toContainText('read-only');
+        const app = page.frameLocator('iframe[title="VIDH business operations workspace"]');
+        await expect(app.locator('#welcome')).toContainText('Know what is owed.');
+        const health = await app.locator('body').evaluate(async () => {
+          const response = await fetch('/api/health');
+          return { status: response.status, body: await response.json() };
+        });
+        expect(health.status).toBe(200);
+        expect(health.body.ok).toBe(true);
       }
 
       const dimensions = await page.evaluate(() => ({

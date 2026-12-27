@@ -7,5 +7,6 @@ import '@fontsource/dm-mono/500.css';
 import './styles/site.css';
 import './styles/vishn-home-v2.css';
 import './styles/anthropic-reference.css';
+import './styles/editorial-system.css';
 import { App } from './App';
 ReactDOM.createRoot(document.getElementById('root')!).render(<React.StrictMode><App /></React.StrictMode>);

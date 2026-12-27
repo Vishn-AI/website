@@ -16,7 +16,7 @@ export function AnthropicStyleHome() {
       <p className="vh-hero-kicker">INDEPENDENT RESEARCH &amp; ENGINEERING</p>
       <h2 className="vh-hero-statement">Understanding intelligence.<br/><em>Engineering what comes next.</em></h2>
       <p className="vh-hero-deck">Vishn is an independent research and engineering company investigating intelligent systems and building practical systems for consequential work.</p>
-      <div className="vh-hero-links"><a href="/research">Research <Arrow/></a><a href="/product">Systems <Arrow/></a></div>
+      <div className="vh-hero-links"><a href="/research">Research <Arrow/></a><a href="/product">Systems <Arrow/></a><a href="/contact">Evaluate VIDH <Arrow/></a></div>
     </section>
 
     <section className="vh-feature" aria-label="Our work">

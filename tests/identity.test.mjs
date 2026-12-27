@@ -9,23 +9,21 @@ test('Vishn identity and operations product are distinct', () => {
   assert.ok(pages.includes("Vishn Operations applies this work to business processes."));
   assert.ok(!/Vishn researches and builds systems that hold operational state/i.test(pages));
 });
-test('brand uses the double-chevron mark and collapses its wordmark on scroll', () => {
+test('official supplied logo is used and wordmark collapses on scroll', () => {
   const header = readFileSync(join(root, 'src/components/SiteHeader.tsx'), 'utf8');
-  const brand = readFileSync(join(root, 'src/components/BrandMark.tsx'), 'utf8');
+  const home = readFileSync(join(root, 'src/AnthropicStyleHome.tsx'), 'utf8');
   const css = readFileSync(join(root, 'src/styles/vishn-home-v2.css'), 'utf8');
-  assert.ok(header.includes('vh-brand'));
+  assert.ok(header.includes('src="/vishn-logo.webp"'));
   assert.ok(header.includes('is-compact'));
-  assert.ok(brand.includes('viewBox="0 0 250 250"'));
-  assert.ok(brand.includes('M38 39H61'));
-  assert.ok(brand.includes('VISHN'));
-  assert.ok(css.includes('.vh-header.is-compact .vh-brand-name'));
+  assert.ok(home.includes('src="/vishn-logo.webp"'));
+  assert.ok(home.includes('<h1 id="vh-title">VISHN</h1>'));
+  assert.ok(css.includes('.vh-header.is-compact .vh-brand span'));
 });
-test('public copy avoids unsupported capability labels and uses editorial photography', () => {
+test('public copy avoids unsupported claims and fabricated product visuals', () => {
   const home = readFileSync(join(root, 'src/AnthropicStyleHome.tsx'), 'utf8');
   const pages = readFileSync(join(root, 'src/pages.tsx'), 'utf8');
   assert.ok(!/frontier|revolutionary|world.?s most advanced/i.test(home));
   assert.ok(!home.includes('images.unsplash.com'));
-  assert.ok(home.includes('vh-feature-art'));
-  assert.ok(home.includes('vh-visual-operations'));
+  assert.ok(!home.includes('vh-visual-operations'));
   assert.ok(pages.includes('No independently validated commercial performance'));
 });

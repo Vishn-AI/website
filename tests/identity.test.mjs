@@ -12,13 +12,13 @@ test('Vishn identity and VIDH operations product are distinct', () => {
 test('V/SHN wordmark contracts to |v⟩ on scroll', () => {
   const header = readFileSync(join(root, 'src/components/SiteHeader.tsx'), 'utf8');
   const css = readFileSync(join(root, 'src/styles/anthropic-reference.css'), 'utf8');
-  assert.ok(header.includes('vh-brand-full'));
+  assert.ok(header.includes('vh-brand-word'));
   assert.ok(header.includes('V/SHN'));
-  assert.ok(header.includes('vh-brand-compact'));
+  assert.ok(header.includes('vh-brand-symbol'));
   assert.ok(header.includes('|v⟩'));
   assert.ok(header.includes('is-compact'));
-  assert.ok(css.includes('.vh-header.is-compact .vh-brand-full'));
-  assert.ok(css.includes('.vh-header.is-compact .vh-brand-compact'));
+  assert.ok(css.includes('.vh-header.is-compact .vh-brand-word'));
+  assert.ok(css.includes('.vh-header.is-compact .vh-brand-symbol'));
 });
 test('public copy avoids unsupported claims and fabricated photography', () => {
   const home = readFileSync(join(root, 'src/AnthropicStyleHome.tsx'), 'utf8');

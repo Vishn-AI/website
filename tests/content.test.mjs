@@ -44,7 +44,7 @@ test('homepage, header and footer use the official V/SHN identity', () => {
   const footer = readFileSync(join(root, 'src/components/SiteFooter.tsx'), 'utf8');
   assert.ok(home.includes('Researching intelligence.'));
   assert.ok(home.includes('Explore Vishn'));
-  assert.ok(home.includes('What does it take for intelligence to act reliably?'));
+  assert.ok(home.includes('What must a system understand before it can act?'));
   assert.ok(header.includes('V/SHN'));
   assert.ok(header.includes('|v⟩'));
   assert.ok(footer.includes('V/SHN'));

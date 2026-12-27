@@ -10,16 +10,16 @@ const links = [
 export function SiteHeader({ menuOpen, setMenuOpen }: Props) {
   const [compact, setCompact] = useState(false);
   useEffect(() => {
-    const update = () => setCompact(window.scrollY > 36);
+    const update = () => setCompact(window.scrollY > 42);
     update();
     window.addEventListener('scroll', update, { passive: true });
     return () => window.removeEventListener('scroll', update);
   }, []);
   return <header className={`site-header vh-header ${compact ? 'is-compact' : ''}`}>
     <div className="vh-header-inner">
-      <a className="vh-brand" href="/" aria-label="Vishn home">
-        <span className="vh-brand-word">V/SHN</span>
-        <span className="vh-brand-symbol" aria-hidden="true">|v⟩</span>
+      <a className="vh-brand" href="/" aria-label="V/SHN home">
+        <img className="vh-brand-mark" src="/vishn-logo.webp" alt="" width="34" height="34" />
+        <span className="vh-brand-word">VISHN</span>
       </a>
       <nav className="vh-nav" aria-label="Primary navigation">{links.map(link => <a key={link.href} href={link.href}>{link.label}</a>)}</nav>
       <div className="vh-header-actions">

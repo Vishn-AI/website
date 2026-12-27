@@ -9,21 +9,22 @@ test('Vishn identity and operations product are distinct', () => {
   assert.ok(pages.includes("Vishn Operations applies this work to business processes."));
   assert.ok(!/Vishn researches and builds systems that hold operational state/i.test(pages));
 });
-test('wordmark is centred, custom-labelled and uses the official transparent mark', () => {
+test('brand uses the double-chevron mark and collapses its wordmark on scroll', () => {
   const header = readFileSync(join(root, 'src/components/SiteHeader.tsx'), 'utf8');
   const brand = readFileSync(join(root, 'src/components/BrandMark.tsx'), 'utf8');
-  const css = readFileSync(join(root, 'src/styles/site.css'), 'utf8');
-  assert.ok(header.includes('brand-link-centre'));
-  assert.ok(brand.includes('aria-label="V/SHN"'));
-  assert.ok(brand.includes('brand-slash'));
-  assert.ok(brand.includes('SHN'));
-  assert.ok(brand.includes('/vishn-logo.webp'));
-  assert.ok(css.includes('.brand-link-centre'));
-  assert.ok(css.includes('background:transparent'));
+  const css = readFileSync(join(root, 'src/styles/vishn-home.css'), 'utf8');
+  assert.ok(header.includes('vh-brand'));
+  assert.ok(header.includes('is-compact'));
+  assert.ok(brand.includes('viewBox="0 0 250 250"'));
+  assert.ok(brand.includes('M38 39H61'));
+  assert.ok(brand.includes('VISHN'));
+  assert.ok(css.includes('.vh-header.is-compact .vh-brand-name'));
 });
-test('public copy avoids self-awarded labels and includes a real system visual', () => {
+test('public copy avoids unsupported capability labels and uses editorial photography', () => {
+  const home = readFileSync(join(root, 'src/AnthropicStyleHome.tsx'), 'utf8');
   const pages = readFileSync(join(root, 'src/pages.tsx'), 'utf8');
-  assert.ok(!/\bfrontier\b|revolutionary|world.?s most advanced/i.test(pages));
-  assert.ok(pages.includes('<OperationalMap />'));
-  assert.ok(readFileSync(join(root, 'src/components/OperationalMap.tsx'), 'utf8').includes('ten registered specialist roles'));
+  assert.ok(!/frontier|revolutionary|world.?s most advanced/i.test(home));
+  assert.ok(home.includes('images.unsplash.com'));
+  assert.ok(home.includes('vh-feature-image'));
+  assert.ok(pages.includes('No independently validated commercial performance'));
 });

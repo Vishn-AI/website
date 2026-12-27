@@ -139,3 +139,19 @@ body{font-family:'Inter Variable',Arial,sans-serif;font-size:15px;line-height:1.
 .vh-brand-symbol{font:700 25px/.9 'Cormorant Garamond Variable',Georgia,serif;letter-spacing:-.09em}
 .vh-header.is-compact .vh-brand-symbol{transform:translateY(-1px)}
 .vh-nav{justify-content:flex-end}
+
+
+/* Final contrast and hierarchy corrections verified against desktop captures. */
+.vh-mission{display:block;background:#e7e1d6;color:#211f1b}
+.vh-mission h2{color:#211f1b}
+.vh-mission-inner{width:min(1040px,calc(100% - 104px));margin:0 auto}
+.vh-footer.site-footer{background:#211f1b!important;color:#f2eee6!important;border-top:0!important;padding:54px max(52px,calc((100% - 1200px)/2)) 20px!important}
+.vh-footer-brand p{color:#d0c9bd}
+.vh-footer-col h2{color:#bcb3a6}
+.vh-footer-col a{color:#eee8de}
+.vh-footer-bottom{color:#bcb3a6}
+.vh-brand-word{font:700 22px/.95 'Cormorant Garamond Variable',Georgia,serif;letter-spacing:.09em;text-transform:uppercase}
+.vh-brand-symbol{font:700 29px/.9 'Cormorant Garamond Variable',Georgia,serif;letter-spacing:-.09em}
+.vh-nav a{font-size:13px}
+.vh-product-link,.vh-contact{font-size:12px}
+@media(max-width:680px){.vh-brand-word{font-size:20px}.vh-brand-symbol{font-size:27px}.vh-footer.site-footer{padding:40px 18px 18px!important}}

@@ -15,8 +15,8 @@ test('all public routes have page implementations', () => {
 test('research and product claims retain explicit evidence boundaries', () => {
   const app = readFileSync(join(root, 'src/pages.tsx'), 'utf8');
   assert.ok(app.includes('The research programme asks whether an intelligent system can maintain a revisable, evidence-grounded model'));
-  assert.ok(app.includes('No production identity, tenant isolation or completed independent security review.'));
-  assert.ok(app.includes('No independently validated commercial performance, recovered-cash result or ROI benchmark.'));
+  assert.ok(app.includes('READ-ONLY EVALUATION'));
+  assert.ok(app.includes('does not connect to live bank, accounting, CRM or ERP systems'));
   assert.ok(app.includes('no simulator, confirmatory result, independent replication or superiority claim is asserted.'));
 });
 test('navigation excludes fabricated news and keeps institutional routes', () => {
@@ -43,8 +43,8 @@ test('homepage, header and footer use the official V/SHN identity', () => {
   const header = readFileSync(join(root, 'src/components/SiteHeader.tsx'), 'utf8');
   const footer = readFileSync(join(root, 'src/components/SiteFooter.tsx'), 'utf8');
   assert.ok(home.includes('Researching intelligence.'));
-  assert.ok(home.includes('Learn more'));
-  assert.ok(home.includes('What makes an intelligent system reliable?'));
+  assert.ok(home.includes('Explore Vishn'));
+  assert.ok(home.includes('What does it take for intelligence to act reliably?'));
   assert.ok(header.includes('V/SHN'));
   assert.ok(header.includes('|v⟩'));
   assert.ok(footer.includes('V/SHN'));

@@ -7,5 +7,6 @@ import '@fontsource/dm-mono/500.css';
 import './styles/site.css';
 import './styles/reference-home.css';
 import './styles/identity.css';
+import './styles/anthropic-rebuild.css';
 import { App } from './App';
 ReactDOM.createRoot(document.getElementById('root')!).render(<React.StrictMode><App /></React.StrictMode>);

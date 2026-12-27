@@ -18,7 +18,8 @@ test('official supplied logo is used and wordmark collapses on scroll', () => {
   assert.ok(home.includes("from './assets/cloudReference'"));
   assert.ok(home.includes('Researching intelligence.'));
   assert.ok(home.includes('Building systems that work.'));
-  assert.ok(css.includes('.vh-header.site-header.is-compact{height:64px}'));
+  assert.ok(css.includes('.vh-header.site-header.is-compact{height:72px}'));
+  assert.ok(css.includes('.vh-header.site-header,.vh-header.site-header.is-compact{height:66px;padding-inline:18px}'));
 });
 test('public copy avoids unsupported claims and fabricated product visuals', () => {
   const home = readFileSync(join(root, 'src/AnthropicStyleHome.tsx'), 'utf8');

@@ -15,7 +15,7 @@ export function SiteHeader({ menuOpen, setMenuOpen }: Props) {
     <div className="vh-header-inner">
       <a className="vh-brand" href="/" aria-label="Vishn home">
         <img src="/vishn-logo.webp" alt="" />
-        <span>VISHN</span>
+        <span>V/SHN</span>
       </a>
       <nav className="vh-nav" aria-label="Primary navigation">{links.map(link => <a key={link.href} href={link.href}>{link.label}</a>)}</nav>
       <div className="vh-header-actions"><a className="vh-contact" href="/product">Explore systems <span aria-hidden="true">↗</span></a><button className="vh-menu-toggle" type="button" aria-expanded={menuOpen} aria-controls="mobile-primary-navigation" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? 'Close' : 'Menu'}</button></div>

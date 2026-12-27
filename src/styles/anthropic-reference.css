@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&display=swap');
 :root{--vh-paper:#faf9f5;--vh-ink:#171715;--vh-muted:#625f58;--vh-line:#dedbd2;--vh-soft:#f0eee7;--vh-clay:#a66c50;--vh-serif:'Source Serif 4 Variable',Georgia,serif;--vh-sans:'Inter Variable',Arial,sans-serif;--vh-mono:'DM Mono',monospace}
 html,body{background:var(--vh-paper);color:var(--vh-ink)}
 body{font-family:var(--vh-sans)}

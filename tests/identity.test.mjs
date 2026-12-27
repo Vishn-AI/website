@@ -16,7 +16,7 @@ test('official supplied logo is used and wordmark collapses on scroll', () => {
   assert.ok(header.includes('src="/vishn-logo.webp"'));
   assert.ok(header.includes('is-compact'));
   assert.ok(home.includes('src="/vishn-logo.webp"'));
-  assert.ok(home.includes('<h1 id="vh-title">VISHN</h1>'));
+  assert.ok(home.includes('<h1 id="vh-title">V/SHN</h1>'));
   assert.ok(css.includes('.vh-header.is-compact .vh-brand span'));
 });
 test('public copy avoids unsupported claims and fabricated product visuals', () => {

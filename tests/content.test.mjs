@@ -15,8 +15,8 @@ test('all public routes have page implementations', () => {
 test('research and product claims retain explicit evidence boundaries', () => {
   const app = readFileSync(join(root, 'src/pages.tsx'), 'utf8');
   assert.ok(app.includes('The research programme asks whether an intelligent system can maintain a revisable, evidence-grounded model'));
-  assert.ok(app.includes('No production identity, tenant isolation or completed independent security review.'));
-  assert.ok(app.includes('No independently validated commercial performance, recovered-cash result or ROI benchmark.'));
+  assert.ok(app.includes('READ-ONLY EVALUATION'));
+  assert.ok(app.includes('does not connect to live bank, accounting, CRM or ERP systems'));
   assert.ok(app.includes('no simulator, confirmatory result, independent replication or superiority claim is asserted.'));
 });
 test('navigation excludes fabricated news and keeps institutional routes', () => {
@@ -27,9 +27,10 @@ test('navigation excludes fabricated news and keeps institutional routes', () =>
 });
 test('site entry point and styles exist', () => {
   assert.ok(existsSync(join(root, 'src/styles/site.css')));
+  assert.ok(existsSync(join(root, 'src/styles/anthropic-reference.css')));
   assert.ok(existsSync(join(root, 'src/App.tsx')));
 });
-test('site uses locally bundled fonts', () => {
+test('site uses locally bundled base fonts', () => {
   const main = readFileSync(join(root, 'src/main.tsx'), 'utf8');
   const css = readFileSync(join(root, 'src/styles/site.css'), 'utf8');
   assert.ok(main.includes('@fontsource-variable/inter/index.css'));
@@ -37,15 +38,31 @@ test('site uses locally bundled fonts', () => {
   assert.ok(css.includes("font-family:'Inter Variable'"));
   assert.ok(!css.includes('fonts.googleapis.com'));
 });
-test('homepage uses the supplied official logo and exact V/SHN title', () => {
+test('homepage, header and footer use the official V/SHN identity', () => {
   const home = readFileSync(join(root, 'src/AnthropicStyleHome.tsx'), 'utf8');
   const header = readFileSync(join(root, 'src/components/SiteHeader.tsx'), 'utf8');
   const footer = readFileSync(join(root, 'src/components/SiteFooter.tsx'), 'utf8');
-  assert.ok(home.includes('src="/vishn-logo.webp"'));
-  assert.ok(home.includes('<h1 id="vh-title">V/SHN</h1>'));
-  assert.ok(header.includes('src="/vishn-logo.webp"'));
-  assert.ok(footer.includes('src="/vishn-logo.webp"'));
-  assert.ok(!home.includes('ResearchVisual'));
-  assert.ok(!home.includes('OperationsVisual'));
+  assert.ok(home.includes('Researching intelligence.'));
+  assert.ok(home.includes('Explore Vishn'));
+  assert.ok(home.includes('What does it take for intelligence to act reliably?'));
+  assert.ok(header.includes('V/SHN'));
+  assert.ok(header.includes('|v⟩'));
+  assert.ok(footer.includes('V/SHN'));
   assert.ok(!home.includes('images.unsplash.com'));
+});
+
+test('header keeps the wordmark left-aligned and contracts to the symbol', () => {
+  const header = readFileSync(join(root, 'src/components/SiteHeader.tsx'), 'utf8');
+  const css = readFileSync(join(root, 'src/styles/editorial-system.css'), 'utf8');
+  assert.ok(header.includes('vh-brand-word'));
+  assert.ok(header.includes('vh-brand-symbol'));
+  assert.ok(css.includes('grid-template-columns:auto 1fr auto'));
+  assert.ok(css.includes('.vh-header.is-compact .vh-brand-symbol'));
+});
+test('VIDH is embedded as the live product workspace with an explicit evaluation boundary', () => {
+  const pages = readFileSync(join(root, 'src/pages.tsx'), 'utf8');
+  assert.ok(pages.includes('https://sesha.pages.dev/'));
+  assert.ok(pages.includes('title="VIDH business operations workspace"'));
+  assert.ok(pages.includes('READ-ONLY EVALUATION'));
+  assert.ok(pages.includes('does not connect to live bank, accounting, CRM or ERP systems'));
 });

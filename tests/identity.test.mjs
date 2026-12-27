@@ -11,7 +11,7 @@ test('Vishn identity and VIDH operations product are distinct', () => {
 });
 test('V/SHN wordmark contracts to |v⟩ on scroll', () => {
   const header = readFileSync(join(root, 'src/components/SiteHeader.tsx'), 'utf8');
-  const css = readFileSync(join(root, 'src/styles/anthropic-reference.css'), 'utf8');
+  const css = readFileSync(join(root, 'src/styles/editorial-system.css'), 'utf8');
   assert.ok(header.includes('vh-brand-word'));
   assert.ok(header.includes('V/SHN'));
   assert.ok(header.includes('vh-brand-symbol'));
@@ -26,5 +26,5 @@ test('public copy avoids unsupported claims and fabricated photography', () => {
   assert.ok(!/frontier|revolutionary|world.?s most advanced/i.test(home));
   assert.ok(!home.includes('images.unsplash.com'));
   assert.ok(home.includes('ResearchArtwork'));
-  assert.ok(pages.includes('No independently validated commercial performance'));
+  assert.ok(pages.includes('does not connect to live bank, accounting, CRM or ERP systems'));
 });

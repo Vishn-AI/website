@@ -53,7 +53,7 @@ export function SiteHeader({ menuOpen, setMenuOpen }: Props) {
           {menuOpen ? 'Close' : 'Menu'}
         </button>
       </div>
-      {menuOpen && <nav className="vh-mobile-nav" id="mobile-primary-navigation" aria-label="Primary navigation">
+      {menuOpen && <nav className="vh-mobile-nav" id="mobile-primary-navigation" aria-label="Mobile navigation">
         {navigation.map(link => <a key={link.label} href={link.href} onClick={() => setMenuOpen(false)}>{link.label}<span aria-hidden="true">↗</span></a>)}
       </nav>}
     </header>

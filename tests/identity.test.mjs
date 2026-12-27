@@ -12,7 +12,7 @@ test('Vishn identity and operations product are distinct', () => {
 test('brand uses the double-chevron mark and collapses its wordmark on scroll', () => {
   const header = readFileSync(join(root, 'src/components/SiteHeader.tsx'), 'utf8');
   const brand = readFileSync(join(root, 'src/components/BrandMark.tsx'), 'utf8');
-  const css = readFileSync(join(root, 'src/styles/vishn-home.css'), 'utf8');
+  const css = readFileSync(join(root, 'src/styles/vishn-home-v2.css'), 'utf8');
   assert.ok(header.includes('vh-brand'));
   assert.ok(header.includes('is-compact'));
   assert.ok(brand.includes('viewBox="0 0 250 250"'));
@@ -24,7 +24,8 @@ test('public copy avoids unsupported capability labels and uses editorial photog
   const home = readFileSync(join(root, 'src/AnthropicStyleHome.tsx'), 'utf8');
   const pages = readFileSync(join(root, 'src/pages.tsx'), 'utf8');
   assert.ok(!/frontier|revolutionary|world.?s most advanced/i.test(home));
-  assert.ok(home.includes('images.unsplash.com'));
-  assert.ok(home.includes('vh-feature-image'));
+  assert.ok(!home.includes('images.unsplash.com'));
+  assert.ok(home.includes('vh-feature-art'));
+  assert.ok(home.includes('vh-visual-operations'));
   assert.ok(pages.includes('No independently validated commercial performance'));
 });

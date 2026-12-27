@@ -1,6 +1,4 @@
-import { useState } from 'react';
 import { OperationalMap } from './components/OperationalMap';
-import { ResearchEvidenceFigure } from './components/ResearchEvidenceFigure';
 
 const Arrow = () => <span className="arrow" aria-hidden="true">↗</span>;
 const Label = ({ children }: { children: string }) => <p className="eyebrow">{children}</p>;
@@ -71,14 +69,6 @@ export function ProductPage() {
     <section className="boundary-band"><div className="wrap boundary-grid"><div><Label>CURRENT LIMITS</Label><h2>What exists. What does not.</h2></div><div><p>The current public evaluation accepts public website pages and user-supplied CSV or JSON records. It coordinates registered specialist roles, performs deterministic financial calculations, checks evidence references and produces read-only findings and draft actions.</p><ul><li>No production identity, tenant isolation or completed independent security review.</li><li>No live bank, accounting, CRM or ERP connector.</li><li>No external business-system writes.</li><li>No independently validated commercial performance, recovered-cash result or ROI benchmark.</li><li>Not a general-purpose assistant or unrestricted autonomous operator.</li></ul><p className="caution">Use synthetic or appropriately authorised test records only. Do not submit confidential production data.</p><div className="hero-actions"><a className="button button-dark" href="https://sesha.pages.dev" target="_blank" rel="noreferrer">Open the workbench <Arrow /></a><a className="button button-outline" href="https://sesha.pages.dev/freight-dispute.html" target="_blank" rel="noreferrer">Evaluate freight disputes <Arrow /></a><a className="text-link" href="https://github.com/Vishn-AI/VishnAI" target="_blank" rel="noreferrer">Inspect core implementation <Arrow /></a></div></div></div></section>
   </>;
 }
-
-const studies = [
-  { id:'EXP-002', title:'Evidence-bound operational decisions', status:'Executed synthetic evaluation', result:'50,000 synthetic cases. Correct decisions: 81.428%; false authorisation: 0%; false blocking: 18.572%.', limit:'The zero false-authorisation result follows from simulator assumptions. It is not a real-world safety guarantee.' },
-  { id:'EXP-003', title:'Bitemporal authority selection', status:'Six-case semantic evaluation', result:'The bitemporal authority method selected the expected state in 6 of 6 constructed histories.', limit:'Six semantic counterexamples, not a statistical performance estimate. Bitemporal databases are established prior art; this is not a novelty claim.' },
-  { id:'EXP-004', title:'Correlated evidence and false independence', status:'Executed synthetic evaluation', result:'Provenance grouping improved accuracy under strong copying, but reduced it when reports were independent.', limit:'The result is limited to the synthetic evidence generator and its assumptions.' },
-  { id:'EXP-006', title:'Temporal provenance under operational faults', status:'Incomplete pilot', result:'The provenance-aware method matched the baseline on two error rates but abstained more often.', limit:'It underperformed when abstention is counted. Six planned fault types remain unimplemented.' },
-  { id:'VISHN-R001', title:'Verified intervention-based self-correction', status:'Registered synthetic evaluation · hourly runtime integration', result:'A bounded three-symptom/three-intervention simulator tests whether postcondition-verified feedback can improve recovery and reduce later intervention cost. The implementation, tests and deterministic multi-seed runner are published.', limit:'Stationary, noiseless synthetic environment. No held-out generalisation, open-world causal discovery or real-world operational performance is established.', link:'https://github.com/Vishn-AI/research/tree/main/VISHN-R001' },
-];
 
 export function ResearchPage() {
   return <>

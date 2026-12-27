@@ -1,90 +1,54 @@
 const Arrow = () => <span aria-hidden="true" className="vh-arrow">↗</span>;
 
-const announcements = [
-  {
-    category: "RESEARCH",
-    date: "RESEARCH PROGRAMME",
-    title: "The foundations of dependable intelligent systems",
-    copy: "A programme of research into persistent state, evidence-grounded decisions, coordination and verification in systems that act in changing environments.",
-    href: "/research",
-    visual: "research"
-  },
-  {
-    category: "APPLIED SYSTEMS",
-    date: "PRODUCT",
-    title: "A system for investigating financial operations",
-    copy: "A focused operational workflow that reconciles supplied records, identifies exceptions and prepares traceable findings for review.",
-    href: "/product",
-    visual: "operations"
-  },
-  {
-    category: "METHODS",
-    date: "ENGINEERING",
-    title: "Reliability must be measured at the point of action",
-    copy: "Our engineering work treats provenance, postconditions, recovery and independent evaluation as core system properties.",
-    href: "/research#methods",
-    visual: "methods"
-  }
+const work = [
+  { number: "01", label: "RESEARCH", title: "How should intelligent systems represent and retain knowledge?", copy: "An open research programme examining persistent state, evidence, reasoning, coordination and verification. Proposals, experiments and results are distinguished explicitly.", href: "/research", action: "Explore research" },
+  { number: "02", label: "ENGINEERING", title: "From a research question to a working system.", copy: "We build and evaluate systems against bounded operational tasks. Current product work is presented with its actual capabilities and limitations.", href: "/product", action: "Explore systems" },
+  { number: "03", label: "METHOD", title: "A result must be inspectable.", copy: "Evidence, reproducibility, failure analysis and measured improvement are part of the engineering process—not claims added after the fact.", href: "/research#methods", action: "Read our methods" }
 ];
-
-function ResearchVisual() {
-  return <div className="vh-editorial-visual vh-visual-research" aria-label="Research visual: layered field notes and a systems diagram">
-    <div className="vh-visual-paper"><span>VISHN / RESEARCH NOTE 001</span><div className="vh-visual-lines"><i/><i/><i/><i/><i/></div><div className="vh-visual-orbit"><b/><b/><b/><b/><b/></div><small>STATE / EVIDENCE / CONTROL</small></div>
-  </div>;
-}
-function OperationsVisual() {
-  return <div className="vh-editorial-visual vh-visual-operations" aria-label="Illustrative financial operations review interface">
-    <div className="vh-case-window"><div className="vh-case-top"><span>|v⟩ / CASE REVIEW</span><span>READ ONLY</span></div><div className="vh-case-label">UNRECONCILED BALANCE</div><strong>₹18,420</strong><div className="vh-case-bars"><i/><i/><i/></div><div className="vh-case-foot"><span>RECORDS MATCHED</span><span>2 / 3</span></div></div>
-  </div>;
-}
-function MethodsVisual() {
-  return <div className="vh-editorial-visual vh-visual-methods" aria-label="Evidence verification and provenance visual">
-    <div className="vh-method-grid"><div className="vh-method-cell vh-method-main"><span>01 / OBSERVATION</span><b>Source record</b><small>Origin · timestamp · authority</small></div><div className="vh-method-cell"><span>02 / ANALYSIS</span><b>Reconciliation</b><small>Rules · uncertainty</small></div><div className="vh-method-cell"><span>03 / CHECK</span><b>Postcondition</b><small>Independent evidence</small></div><div className="vh-method-line"/></div>
-  </div>;
-}
 
 export function AnthropicStyleHome() {
   return <div className="vh-home">
-    <section className="vh-hero">
-      <p className="vh-hero-kicker">INDEPENDENT RESEARCH & ENGINEERING</p>
-      <h1>Researching intelligence.<br/>Building systems that <em>work.</em></h1>
-      <p className="vh-hero-deck">Vishn is an independent research and engineering company studying how intelligent systems represent the world, reason from evidence and act reliably in complex environments.</p>
-      <div className="vh-hero-links"><a href="/research">Explore our research <Arrow/></a><a href="/product">Explore |v⟩ <Arrow/></a></div>
+    <section className="vh-hero" aria-labelledby="vh-title">
+      <div className="vh-identity">
+        <img className="vh-hero-logo" src="/vishn-logo.webp" alt="Vishn official mark" />
+        <h1 id="vh-title">VISHN</h1>
+      </div>
+      <p className="vh-hero-kicker">INDEPENDENT RESEARCH &amp; ENGINEERING</p>
+      <h2 className="vh-hero-statement">Understanding intelligence.<br/><em>Engineering what comes next.</em></h2>
+      <p className="vh-hero-deck">Vishn is an independent research and engineering company investigating intelligent systems and building practical systems for consequential work.</p>
+      <div className="vh-hero-links"><a href="/research">Research <Arrow/></a><a href="/product">Systems <Arrow/></a></div>
     </section>
 
-    <section className="vh-feature" aria-label="Featured work">
-      <div className="vh-feature-art">
-        <div className="vh-feature-art-meta"><span>FEATURED WORK</span><span>VISHN / 001</span></div>
-        <div className="vh-feature-art-copy"><span>THE RESEARCH PROGRAMME</span><h2>Intelligence<br/>as a system.</h2><p>State. Evidence. Decision. Action.</p><a href="/research">Explore the programme <Arrow/></a></div>
-        <div className="vh-feature-art-graphic" aria-hidden="true"><div className="vh-orbit vh-orbit-one"/><div className="vh-orbit vh-orbit-two"/><div className="vh-orbit vh-orbit-three"/><div className="vh-orbit-core"/><span className="vh-orbit-label label-a">MEMORY</span><span className="vh-orbit-label label-b">REASONING</span><span className="vh-orbit-label label-c">VERIFICATION</span></div>
+    <section className="vh-feature" aria-label="Our work">
+      <div className="vh-feature-panel">
+        <div className="vh-feature-meta"><span>VISHN</span><span>RESEARCH · ENGINEERING · EVALUATION</span></div>
+        <div className="vh-feature-copy"><p>THE WORK</p><h2>Ideas are not<br/>the evidence.</h2><span>We build. We test. We publish what the work supports.</span><a href="/research">Explore the research programme <Arrow/></a></div>
+        <div className="vh-feature-index" aria-hidden="true"><span>01</span><i/><span>02</span><i/><span>03</span></div>
       </div>
-      <div className="vh-feature-caption"><span>RESEARCH / SYSTEMS INTELLIGENCE</span><span>AN OPEN PROGRAMME OF INVESTIGATION</span></div>
+      <div className="vh-feature-caption"><span>AN INDEPENDENT RESEARCH AND ENGINEERING EFFORT</span><span>VISHN / INDIA</span></div>
     </section>
 
-    <section className="vh-announcements">
-      <div className="vh-section-heading"><span>ANNOUNCEMENTS & CURRENT WORK</span><a href="/research">View all research <Arrow/></a></div>
-      <div className="vh-announcement-list">
-        {announcements.map((item) => <article className="vh-announcement" key={item.title}>
-          <div className="vh-announcement-meta"><span>{item.category}</span><span>{item.date}</span></div>
-          <div className="vh-announcement-copy"><h2><a href={item.href}>{item.title}</a></h2><p>{item.copy}</p><a className="vh-text-link" href={item.href}>Read more <Arrow/></a></div>
-          <a className="vh-announcement-art" href={item.href} aria-label={item.title}>{item.visual === "research" ? <ResearchVisual/> : item.visual === "operations" ? <OperationsVisual/> : <MethodsVisual/>}</a>
-        </article>)}
-      </div>
+    <section className="vh-work">
+      <div className="vh-section-heading"><span>RESEARCH &amp; ENGINEERING</span><a href="/research">View the research programme <Arrow/></a></div>
+      <div className="vh-work-list">{work.map(item => <article className="vh-work-item" key={item.number}>
+        <div className="vh-work-meta"><span>{item.number}</span><span>{item.label}</span></div>
+        <div className="vh-work-copy"><h2><a href={item.href}>{item.title}</a></h2><p>{item.copy}</p><a className="vh-text-link" href={item.href}>{item.action} <Arrow/></a></div>
+      </article>)}</div>
     </section>
 
     <section className="vh-learn">
-      <div className="vh-section-heading"><span>LEARN MORE</span><span>RESEARCH · SYSTEMS · COMPANY</span></div>
+      <div className="vh-section-heading"><span>EXPLORE VISHN</span><span>OUR WORK AND ORGANISATION</span></div>
       <div className="vh-learn-grid">
-        <a href="/research" className="vh-learn-card"><div className="vh-learn-mark vh-learn-mark-research"><span>R</span><i/><i/><i/></div><span>RESEARCH</span><h3>Questions about intelligence.</h3><p>Research directions, methods, experiments and evaluation records.</p><b>Explore research <Arrow/></b></a>
-        <a href="/product" className="vh-learn-card"><div className="vh-learn-mark vh-learn-mark-product"><span>|v⟩</span><i/><i/><i/></div><span>PRODUCT</span><h3>Intelligence applied to operations.</h3><p>A working direction for evidence-led financial operations.</p><b>Explore |v⟩ <Arrow/></b></a>
-        <a href="/company" className="vh-learn-card"><div className="vh-learn-mark vh-learn-mark-company"><span>V</span><i/><i/><i/></div><span>COMPANY</span><h3>An independent research effort.</h3><p>Our purpose, principles and approach to responsible engineering.</p><b>About Vishn <Arrow/></b></a>
+        <a href="/research" className="vh-learn-card"><span>01 / RESEARCH</span><h3>Questions worth investigating.</h3><p>Research directions, methods, experiments and evaluation records.</p><b>Explore research <Arrow/></b></a>
+        <a href="/product" className="vh-learn-card"><span>02 / SYSTEMS</span><h3>Research put to work.</h3><p>Our current applied systems work, with capabilities and boundaries stated plainly.</p><b>Explore systems <Arrow/></b></a>
+        <a href="/company" className="vh-learn-card"><span>03 / COMPANY</span><h3>An independent effort.</h3><p>Our purpose, principles and approach to responsible engineering.</p><b>About Vishn <Arrow/></b></a>
       </div>
     </section>
 
     <section className="vh-mission">
-      <div className="vh-mission-index">01 <span>/</span> 03</div>
-      <div className="vh-mission-main"><span>OUR MISSION</span><h2>To advance the understanding and practice of intelligent systems.</h2></div>
-      <div className="vh-mission-copy"><p>We investigate difficult questions, build systems that can be examined and publish results with their limitations. Our work is guided by evidence, not assertion.</p><a href="/company">About Vishn <Arrow/></a></div>
+      <div className="vh-mission-label">OUR PRINCIPLE</div>
+      <h2>Build only what can be examined. Claim only what can be demonstrated.</h2>
+      <div className="vh-mission-copy"><p>We investigate difficult questions, implement testable systems and report results with their assumptions and limitations. Evidence comes before assertion.</p><a href="/company">About Vishn <Arrow/></a></div>
     </section>
   </div>;
 }

@@ -85,7 +85,7 @@ export function ResearchPage() {
         <figcaption>Computational research in practice. Photo by <a href="https://commons.wikimedia.org/wiki/File:Lab-notebook-python-simulation.jpg" target="_blank" rel="noreferrer">MikeRun</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">CC BY-SA 4.0</a>; cropped.</figcaption>
       </figure>
     </section>
-    <section className="wrap section">
+    <section className="wrap section" id="directions">
       <div className="section-heading"><div><Label>THE CENTRAL QUESTION</Label><h2>Can intelligence remain reliable when the world changes?</h2></div><p>Organisational state is distributed across records, people, software, commitments and external events. A system must reason from incomplete observations without confusing an assertion with a verified fact.</p></div>
       <div className="direction-grid">
         <article><span>01 / REPRESENTATION</span><h3>State, memory and provenance</h3><p>Represent observations, source lineage, valid time, authority, uncertainty, commitments, decisions and outcomes. Preserve corrections and contradictions rather than flattening them into a single current value.</p></article>

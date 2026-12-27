@@ -42,7 +42,7 @@ test('homepage uses the supplied official logo and exact VISHN title', () => {
   const header = readFileSync(join(root, 'src/components/SiteHeader.tsx'), 'utf8');
   const footer = readFileSync(join(root, 'src/components/SiteFooter.tsx'), 'utf8');
   assert.ok(home.includes('src="/vishn-logo.webp"'));
-  assert.ok(home.includes('<h1 id="vh-title">VISHN</h1>'));
+  assert.ok(home.includes('<h1 id="vh-title">V/SHN</h1>'));
   assert.ok(header.includes('src="/vishn-logo.webp"'));
   assert.ok(footer.includes('src="/vishn-logo.webp"'));
   assert.ok(!home.includes('ResearchVisual'));

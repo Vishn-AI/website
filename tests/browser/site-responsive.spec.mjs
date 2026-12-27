@@ -4,9 +4,9 @@ const baseURL = process.env.BASE_URL || 'https://vishn.pages.dev';
 const release = process.env.RELEASE_ID || 'local';
 const viewports = [1440, 1280, 768, 390, 360];
 const pages = [
-  { path: '/', name: 'home', marker: 'Researching intelligence.' },
+  { path: '/', name: 'home', marker: 'Understanding intelligence.' },
   { path: '/product', name: 'product', marker: 'Meet VIDH.' },
-  { path: '/research', name: 'research', marker: 'Intelligence as a system of evidence, decisions and action.' },
+  { path: '/research', name: 'research', marker: 'Understanding intelligent systems, from their foundations to their effects.' },
   { path: '/company', name: 'company', marker: 'Independent research and engineering.' },
   { path: '/contact', name: 'contact', marker: 'Bring us a recurring operational problem.' },
 ];
@@ -56,8 +56,8 @@ for (const route of pages) {
 
       const brand = page.locator('.vh-brand');
       await expect(brand).toBeVisible();
-      await expect(brand.locator('.vh-brand-word')).toHaveText('V/SHN');
-      await expect(brand.locator('.vh-brand-symbol')).toHaveText('|v⟩');
+      await expect(brand.locator('.vh-brand-word')).toHaveText('VISHN');
+      await expect(brand.locator('.vh-brand-mark')).toHaveAttribute('src', '/vishn-logo.webp');
       const brandBox = await brand.boundingBox();
       expect(brandBox.x).toBeLessThan(width * 0.2);
       const navBox = await page.locator('.vh-nav').boundingBox();
@@ -68,7 +68,7 @@ for (const route of pages) {
 
       await page.evaluate(() => window.scrollTo(0, 120));
       await expect.poll(() => page.locator('.vh-header').getAttribute('class')).toContain('is-compact');
-      await expect(brand.locator('.vh-brand-symbol')).toBeVisible();
+      await expect(brand.locator('.vh-brand-mark')).toBeVisible();
       await expect(brand.locator('.vh-brand-word')).toBeHidden();
 
       await expect.poll(() => page.evaluate(async () => {

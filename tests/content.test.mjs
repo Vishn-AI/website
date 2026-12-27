@@ -27,9 +27,10 @@ test('navigation excludes fabricated news and keeps institutional routes', () =>
 });
 test('site entry point and styles exist', () => {
   assert.ok(existsSync(join(root, 'src/styles/site.css')));
+  assert.ok(existsSync(join(root, 'src/styles/anthropic-reference.css')));
   assert.ok(existsSync(join(root, 'src/App.tsx')));
 });
-test('site uses locally bundled fonts', () => {
+test('site uses locally bundled base fonts', () => {
   const main = readFileSync(join(root, 'src/main.tsx'), 'utf8');
   const css = readFileSync(join(root, 'src/styles/site.css'), 'utf8');
   assert.ok(main.includes('@fontsource-variable/inter/index.css'));
@@ -37,15 +38,15 @@ test('site uses locally bundled fonts', () => {
   assert.ok(css.includes("font-family:'Inter Variable'"));
   assert.ok(!css.includes('fonts.googleapis.com'));
 });
-test('homepage uses the supplied official logo and exact V/SHN title', () => {
+test('homepage, header and footer use the official V/SHN identity', () => {
   const home = readFileSync(join(root, 'src/AnthropicStyleHome.tsx'), 'utf8');
   const header = readFileSync(join(root, 'src/components/SiteHeader.tsx'), 'utf8');
   const footer = readFileSync(join(root, 'src/components/SiteFooter.tsx'), 'utf8');
-  assert.ok(home.includes('src="/vishn-logo.webp"'));
-  assert.ok(home.includes('<h1 id="vh-title">V/SHN</h1>'));
-  assert.ok(header.includes('src="/vishn-logo.webp"'));
-  assert.ok(footer.includes('src="/vishn-logo.webp"'));
-  assert.ok(!home.includes('ResearchVisual'));
-  assert.ok(!home.includes('OperationsVisual'));
+  assert.ok(home.includes('Researching intelligence.'));
+  assert.ok(home.includes('Learn more'));
+  assert.ok(home.includes('What makes an intelligent system reliable?'));
+  assert.ok(header.includes('V/SHN'));
+  assert.ok(header.includes('|v⟩'));
+  assert.ok(footer.includes('V/SHN'));
   assert.ok(!home.includes('images.unsplash.com'));
 });

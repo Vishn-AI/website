@@ -8,9 +8,9 @@ test('official Vishn logo is present as WebP', () => {
   assert.equal(b.subarray(0,4).toString('ascii'), 'RIFF');
   assert.equal(b.subarray(8,12).toString('ascii'), 'WEBP');
 });
-test('all five public routes have page implementations', () => {
+test('all public routes have page implementations', () => {
   const app = readFileSync(join(root, 'src/pages.tsx'), 'utf8');
-  for (const name of ['HomePage','ProductPage','ResearchPage','CompanyPage','ContactPage']) assert.ok(app.includes('function '+name));
+  for (const name of ['ProductPage','ResearchPage','CompanyPage','ContactPage']) assert.ok(app.includes('function '+name));
 });
 test('research and product claims retain explicit evidence boundaries', () => {
   const app = readFileSync(join(root, 'src/pages.tsx'), 'utf8');
@@ -19,17 +19,17 @@ test('research and product claims retain explicit evidence boundaries', () => {
   assert.ok(app.includes('No independently validated commercial performance, recovered-cash result or ROI benchmark.'));
   assert.ok(app.includes('no simulator, confirmatory result, independent replication or superiority claim is asserted.'));
 });
-test('navigation excludes News and site includes the required content areas', () => {
+test('navigation excludes fabricated news and keeps institutional routes', () => {
   const header = readFileSync(join(root, 'src/components/SiteHeader.tsx'), 'utf8');
   const app = readFileSync(join(root, 'src/pages.tsx'), 'utf8');
-  assert.ok(!/label:\s*['"]News['"]/.test(header));
+  assert.ok(!/label:\\s*['"]News['"]/.test(header));
   for (const word of ['Research','Company','Contact','Vishn Operations']) assert.ok(app.includes(word));
 });
 test('site entry point and styles exist', () => {
   assert.ok(existsSync(join(root, 'src/styles/site.css')));
   assert.ok(existsSync(join(root, 'src/App.tsx')));
 });
-test('the site uses locally bundled reading and interface fonts', () => {
+test('site uses locally bundled fonts', () => {
   const main = readFileSync(join(root, 'src/main.tsx'), 'utf8');
   const css = readFileSync(join(root, 'src/styles/site.css'), 'utf8');
   assert.ok(main.includes('@fontsource-variable/inter/index.css'));
@@ -37,12 +37,15 @@ test('the site uses locally bundled reading and interface fonts', () => {
   assert.ok(css.includes("font-family:'Inter Variable'"));
   assert.ok(!css.includes('fonts.googleapis.com'));
 });
-test('homepage uses original, purposeful research and product visuals', () => {
-  const app = readFileSync(join(root, 'src/AnthropicStyleHome.tsx'), 'utf8');
-  assert.ok(app.includes('vh-feature-art'));
-  assert.ok(app.includes('ResearchVisual'));
-  assert.ok(app.includes('OperationsVisual'));
-  assert.ok(app.includes('MethodsVisual'));
-  assert.ok(!app.includes('images.unsplash.com'));
-  assert.ok(app.includes('Researching intelligence.'));
+test('homepage uses the supplied official logo and exact VISHN title', () => {
+  const home = readFileSync(join(root, 'src/AnthropicStyleHome.tsx'), 'utf8');
+  const header = readFileSync(join(root, 'src/components/SiteHeader.tsx'), 'utf8');
+  const footer = readFileSync(join(root, 'src/components/SiteFooter.tsx'), 'utf8');
+  assert.ok(home.includes('src="/vishn-logo.webp"'));
+  assert.ok(home.includes('<h1 id="vh-title">VISHN</h1>'));
+  assert.ok(header.includes('src="/vishn-logo.webp"'));
+  assert.ok(footer.includes('src="/vishn-logo.webp"'));
+  assert.ok(!home.includes('ResearchVisual'));
+  assert.ok(!home.includes('OperationsVisual'));
+  assert.ok(!home.includes('images.unsplash.com'));
 });

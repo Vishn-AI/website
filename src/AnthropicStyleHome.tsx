@@ -1,25 +1,25 @@
 const Arrow = () => <span aria-hidden="true" className="vh-arrow">↗</span>;
 
 const announcements = [
-  { kind: "RESEARCH", date: "RESEARCH PROGRAMME", title: "Can an intelligent system act reliably when the world changes?", copy: "An open programme on persistent state, evidence, decisions, coordination and verification.", href: "/research", action: "Read the programme" },
-  { kind: "ENGINEERING", date: "VIDH / CURRENT SYSTEM", title: "Operational work, with evidence attached.", copy: "VIDH investigates bounded business workflows and produces reviewable findings from public pages and supplied records.", href: "/product", action: "Explore VIDH" },
-  { kind: "METHOD", date: "EVALUATION STANDARD", title: "A demonstration is not a result.", copy: "Protocols, baselines, reproducibility, failure analysis and explicit limitations shape every public claim.", href: "/research#methods", action: "Read our methods" }
+  { kind: "RESEARCH", date: "PROGRAMME / 001", title: "Intelligence must be measured by what it can reliably do.", copy: "A research programme on persistent state, evidence-grounded decisions, coordination and verified action.", href: "/research", action: "Explore the research" },
+  { kind: "SYSTEMS", date: "VIDH / BUSINESS OPERATIONS", title: "From an operational question to an inspectable result.", copy: "VIDH investigates bounded business workflows, reconciles supplied records and produces source-linked findings for review.", href: "/product", action: "Explore VIDH" },
+  { kind: "METHOD", date: "EVALUATION / STANDARD", title: "A result must survive independent scrutiny.", copy: "We publish methods, baselines, limitations and failure analysis alongside the claims they support.", href: "/research#methods", action: "Read our methods" }
 ];
 
 const resources = [
-  { no: "01", tag: "RESEARCH", title: "Questions worth investigating.", copy: "Research directions, experiments, methods and the limits of current evidence.", href: "/research", action: "Explore research", art: "orbit" },
-  { no: "02", tag: "SYSTEMS", title: "Research put to work.", copy: "The applied systems we are building, what they do and what they cannot yet do.", href: "/product", action: "Explore VIDH", art: "ledger" },
-  { no: "03", tag: "METHOD", title: "Make the work inspectable.", copy: "How we define a question, test a mechanism and report what the evidence supports.", href: "/research#methods", action: "Read our methods", art: "method" },
-  { no: "04", tag: "COMPANY", title: "An independent effort.", copy: "Our purpose, working principles and approach to responsible engineering.", href: "/company", action: "About Vishn", art: "structure" }
+  { no: "01", tag: "RESEARCH", title: "The foundations of intelligence.", copy: "Questions, hypotheses and experiments concerning systems that maintain context and act reliably.", href: "/research", action: "Explore research", art: "orbit" },
+  { no: "02", tag: "APPLICATION", title: "Intelligence in operation.", copy: "A working business-operations system, with its current capabilities and limits made explicit.", href: "/product", action: "Explore VIDH", art: "ledger" },
+  { no: "03", tag: "EVALUATION", title: "Evidence before assertion.", copy: "Protocols, baselines and verification standards for claims about intelligent systems.", href: "/research#methods", action: "Read the methods", art: "method" },
+  { no: "04", tag: "INSTITUTE", title: "An independent research effort.", copy: "Our purpose, principles and approach to open, accountable engineering.", href: "/company", action: "About Vishn", art: "structure" }
 ];
 
 function ResearchArtwork({ type }: { type: string }) {
   return <div className={`vh-artwork vh-artwork-${type}`} aria-hidden="true">
     <span className="vh-artwork-index">V / {type.toUpperCase()}</span>
-    {type === "orbit" && <svg viewBox="0 0 360 220"><g fill="none" stroke="currentColor" strokeWidth="1"><ellipse cx="180" cy="110" rx="128" ry="48" transform="rotate(-28 180 110)"/><ellipse cx="180" cy="110" rx="128" ry="48" transform="rotate(28 180 110)"/><ellipse cx="180" cy="110" rx="68" ry="96"/><circle cx="180" cy="110" r="8" fill="currentColor"/><circle cx="75" cy="68" r="4" fill="currentColor"/><circle cx="281" cy="151" r="4" fill="currentColor"/></g></svg>}
-    {type === "ledger" && <div className="vh-ledger"><i/><i/><i/><i/><i/><b/><b/><b/></div>}
-    {type === "method" && <div className="vh-method"><span>OBSERVE</span><b>→</b><span>REASON</span><b>→</b><span>VERIFY</span></div>}
-    {type === "structure" && <svg viewBox="0 0 360 220"><g fill="none" stroke="currentColor" strokeWidth="1"><path d="M180 35 75 92v90l105 23 105-23V92z"/><path d="M180 35v170M75 92l105 56 105-56M75 182l105-34 105 34"/><circle cx="180" cy="35" r="5" fill="currentColor"/><circle cx="75" cy="92" r="5" fill="currentColor"/><circle cx="285" cy="92" r="5" fill="currentColor"/><circle cx="180" cy="148" r="5" fill="currentColor"/></g></svg>}
+    {type === "orbit" && <svg viewBox="0 0 440 270"><g fill="none" stroke="currentColor" strokeWidth="1"><ellipse cx="220" cy="132" rx="164" ry="62" transform="rotate(-28 220 132)"/><ellipse cx="220" cy="132" rx="164" ry="62" transform="rotate(28 220 132)"/><ellipse cx="220" cy="132" rx="88" ry="124"/><path d="M32 132H408M220 12V254M78 40 362 224M362 40 78 224" opacity=".38"/><circle cx="220" cy="132" r="12" fill="currentColor"/><circle cx="86" cy="76" r="5" fill="currentColor"/><circle cx="353" cy="188" r="5" fill="currentColor"/><path d="M220 132 86 76M220 132 353 188" strokeDasharray="3 5"/></g></svg><span className="vh-artwork-stamp">FIG. 01 / STATE SPACE</span>}
+    {type === "ledger" && <><div className="vh-ledger"><i/><i/><i/><i/><i/><b/><b/><b/></div><span className="vh-collage-note">SOURCE / RECORD / TRACE</span></>}
+    {type === "method" && <><div className="vh-method"><span>OBSERVE</span><b>→</b><span>REASON</span><b>→</b><span>VERIFY</span></div><span className="vh-method-orbit"/></>}
+    {type === "structure" && <svg viewBox="0 0 440 270"><g fill="none" stroke="currentColor" strokeWidth="1"><path d="M220 24 74 104v112l146 31 146-31V104z"/><path d="M220 24v223M74 104l146 77 146-77M74 216l146-35 146 35"/><path d="m145 65 150 140M295 65 145 205" opacity=".4"/><circle cx="220" cy="24" r="6" fill="currentColor"/><circle cx="74" cy="104" r="6" fill="currentColor"/><circle cx="366" cy="104" r="6" fill="currentColor"/><circle cx="220" cy="181" r="6" fill="currentColor"/></g></svg>}
     <span className="vh-artwork-caption">INTELLIGENCE / SYSTEMS / EVIDENCE</span>
   </div>;
 }
@@ -30,27 +30,28 @@ export function AnthropicStyleHome() {
       <div className="vh-home-hero-grid">
         <div className="vh-home-hero-copy">
           <p className="vh-eyebrow">INDEPENDENT RESEARCH &amp; ENGINEERING</p>
-          <h1>Researching intelligence.<br/><em>Engineering what comes next.</em></h1>
+          <h1><strong>Researching intelligence.</strong><br/><em>Building systems that can act.</em></h1>
         </div>
         <div className="vh-home-hero-aside">
-          <p>Vishn is an independent research and engineering company investigating intelligent systems and building practical systems for consequential work.</p>
-          <a className="vh-dark-link" href="/research">Explore our work <Arrow/></a>
+          <p>Vishn is an independent research and engineering company studying the foundations of intelligent systems and translating that work into systems for consequential business operations.</p>
+          <a className="vh-dark-link" href="/research">Explore our research <Arrow/></a>
         </div>
       </div>
+      <div className="vh-hero-footnote"><span>RESEARCH / ENGINEERING / EVIDENCE</span><span>VISHN · EST. 2026</span></div>
     </section>
 
     <section className="vh-featured" aria-label="Featured research">
       <div className="vh-featured-panel">
-        <div className="vh-featured-meta"><span>FEATURED / RESEARCH</span><span>VISHN · 001</span></div>
+        <div className="vh-featured-meta"><span>01 / RESEARCH PROGRAMME</span><span>THE QUESTION OF RELIABILITY</span></div>
         <div className="vh-featured-content">
-          <div><p className="vh-eyebrow">THE CENTRAL QUESTION</p><h2>What makes an intelligent system reliable?</h2><p>Not a fluent answer. A system that can maintain state, work from evidence, act within boundaries and verify what changed.</p><a href="/research">Read the research programme <Arrow/></a></div>
+          <div><p className="vh-eyebrow">A FOUNDATIONAL QUESTION</p><h2>What does it take for intelligence to act reliably?</h2><p>A capable system must maintain state, reason from evidence, coordinate work and verify the consequences of its actions. We study each mechanism as an engineering and scientific problem.</p><a href="/research">Read the research programme <Arrow/></a></div>
           <div className="vh-featured-figure"><ResearchArtwork type="orbit"/></div>
         </div>
       </div>
     </section>
 
     <section className="vh-announcements">
-      <div className="vh-section-head"><h2>From Vishn</h2><a href="/research">All research <Arrow/></a></div>
+      <div className="vh-section-head"><h2>Research and work</h2><a href="/research">All research <Arrow/></a></div>
       <div className="vh-announcement-list">{announcements.map((item) => <article className="vh-announcement" key={item.kind}>
         <div className="vh-announcement-meta"><span>{item.kind}</span><span>{item.date}</span></div>
         <div className="vh-announcement-copy"><h3><a href={item.href}>{item.title}</a></h3><p>{item.copy}</p><a className="vh-underlined-link" href={item.href}>{item.action} <Arrow/></a></div>
@@ -58,7 +59,7 @@ export function AnthropicStyleHome() {
     </section>
 
     <section className="vh-learn">
-      <div className="vh-section-head"><h2>Learn more</h2><span>RESEARCH · SYSTEMS · COMPANY</span></div>
+      <div className="vh-section-head"><h2>Explore Vishn</h2><span>RESEARCH · SYSTEMS · METHODS</span></div>
       <div className="vh-resource-grid">{resources.map(item => <a className="vh-resource" href={item.href} key={item.no}>
         <ResearchArtwork type={item.art}/>
         <div className="vh-resource-meta"><span>{item.no} / {item.tag}</span><Arrow/></div>
@@ -67,7 +68,7 @@ export function AnthropicStyleHome() {
     </section>
 
     <section className="vh-mission">
-      <div className="vh-mission-inner"><p className="vh-eyebrow">OUR MISSION</p><h2>Build what can be examined. Claim only what can be demonstrated.</h2><p>We investigate difficult questions, implement testable systems and report results with their assumptions and limitations. Evidence comes before assertion.</p><a href="/company">About Vishn <Arrow/></a></div>
+      <div className="vh-mission-inner"><p className="vh-eyebrow">OUR PURPOSE</p><h2>Understand intelligence at its foundations. Build systems whose work can be examined.</h2><p>We investigate difficult questions, implement testable systems and report results with their assumptions, methods and limitations. The standard is not the strength of a claim. It is the strength of the evidence.</p><a href="/company">About Vishn <Arrow/></a></div>
     </section>
   </div>;
 }

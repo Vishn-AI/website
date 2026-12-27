@@ -1,18 +1,18 @@
 import { BrandMark } from './BrandMark';
 
 const groups = [
-  { title: 'Research', links: [{ label: 'Research programme', href: '/research' }, { label: 'Experiments', href: '/research' }, { label: 'Methods & evaluation', href: '/research' }] },
-  { title: 'Systems', links: [{ label: 'Vishn Operations', href: '/product' }, { label: 'Current capabilities', href: '/product' }, { label: 'Product boundaries', href: '/product' }] },
-  { title: 'Company', links: [{ label: 'About Vishn', href: '/company' }, { label: 'Contact', href: '/contact' }, { label: 'GitHub', href: 'https://github.com/Vishn-AI' }] },
-  { title: 'Open work', links: [{ label: 'Core implementation ↗', href: 'https://github.com/Vishn-AI/VishnAI' }, { label: 'Research repository ↗', href: 'https://github.com/Vishn-AI/research' }, { label: 'Website source ↗', href: 'https://github.com/Vishn-AI/website' }] },
+  { title: 'Research', links: [{ label: 'Research programme', href: '/research' }, { label: 'Methods and evaluation', href: '/research#methods' }] },
+  { title: 'Product', links: [{ label: 'Product overview', href: '/product' }, { label: 'Current capabilities', href: '/product#capabilities' }] },
+  { title: 'Company', links: [{ label: 'About Vishn', href: '/company' }, { label: 'Contact', href: '/contact' }] },
+  { title: 'Open work', links: [{ label: 'Core repository', href: 'https://github.com/Vishn-AI/VishnAI' }, { label: 'Research repository', href: 'https://github.com/Vishn-AI/research' }, { label: 'Website source', href: 'https://github.com/Vishn-AI/website' }] },
 ];
 
 export function SiteFooter() {
-  return <footer className="site-footer ar-footer">
-    <div className="ar-footer-main">
-      <div className="ar-footer-brand"><a href="/" aria-label="Vishn home"><BrandMark size={46}/></a><p>Independent research and engineering into the foundations of intelligent systems.</p><span>RESEARCH · ENGINEERING · EVIDENCE</span></div>
-      {groups.map(group => <div className="ar-footer-col" key={group.title}><h2>{group.title}</h2>{group.links.map(link => <a key={link.label} href={link.href}>{link.label}</a>)}</div>)}
+  return <footer className="site-footer vh-footer">
+    <div className="vh-footer-main">
+      <div className="vh-footer-brand"><a href="/" aria-label="Vishn home"><BrandMark size={42}/></a><p>Independent research and engineering into intelligent systems.</p></div>
+      {groups.map(group => <div className="vh-footer-col" key={group.title}><h2>{group.title}</h2>{group.links.map(link => <a key={link.label} href={link.href}>{link.label} {link.href.startsWith('http') ? '↗' : ''}</a>)}</div>)}
     </div>
-    <div className="ar-footer-bottom"><span>© {new Date().getFullYear()} Vishn</span><span>Research, engineering and evidence.</span><a href="/contact">Contact ↗</a></div>
+    <div className="vh-footer-bottom"><span>© {new Date().getFullYear()} Vishn</span><span>Research · Engineering · Evidence</span><a href="/contact">Contact ↗</a></div>
   </footer>;
 }

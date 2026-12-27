@@ -6,9 +6,9 @@ const viewports = [1440, 1280, 768, 390, 360];
 const pages = [
   { path: '/', name: 'home', marker: 'Researching intelligence. Building systems that work.' },
   { path: '/product', name: 'product', marker: 'Financial operations, checked against evidence.' },
-  { path: '/research', name: 'research', marker: 'Research and evaluation.' },
+  { path: '/research', name: 'research', marker: 'Intelligence as a system of evidence, decisions and action.' },
   { path: '/company', name: 'company', marker: 'Independent research and engineering.' },
-  { path: '/contact', name: 'contact', marker: 'Discuss research or product evaluation.' },
+  { path: '/contact', name: 'contact', marker: 'Bring us a recurring operational problem.' },
 ];
 
 for (const route of pages) {
@@ -44,13 +44,13 @@ for (const route of pages) {
       expect(dimensions.document, 'document must not overflow horizontally: ' + JSON.stringify(overflowElements)).toBeLessThanOrEqual(width);
       expect(dimensions.body, 'body must not overflow horizontally: ' + JSON.stringify(overflowElements)).toBeLessThanOrEqual(width);
 
-      const logo = page.locator('.brand-image').first();
+      const logo = page.locator('.vh-brand img').first();
       await expect(logo).toBeVisible();
-      await expect(page.locator('.brand-wordmark').first()).toHaveText('V/SHN');
+      await expect(page.locator('.vh-brand span').first()).toHaveText('V/SHN');
       await expect.poll(() => page.evaluate(async () => {
-        const loaded = await document.fonts.load('27px "Cormorant Garamond Variable"', 'Vishn');
+        const loaded = await document.fonts.load('27px "Newsreader"', 'Vishn');
         await document.fonts.ready;
-        return loaded.length > 0 && document.fonts.check('27px "Cormorant Garamond Variable"', 'Vishn');
+        return loaded.length > 0 && document.fonts.check('27px "Newsreader"', 'Vishn');
       })).toBe(true);
       const brandBox = await page.locator('.brand-link-centre').boundingBox();
       expect(Math.abs((brandBox.x + brandBox.width / 2) - width / 2)).toBeLessThan(2);

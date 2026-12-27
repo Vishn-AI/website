@@ -1,0 +1,17 @@
+/* Product entry: a contained dark workbench inside the institutional site. */
+.vidh-product-page{background:#211f1c;color:#eee9df;padding:0 0 1px}
+.vidh-product-intro{width:min(1320px,calc(100% - 104px));margin:auto;padding:54px 0 34px;display:flex;justify-content:space-between;align-items:end;gap:48px}
+.vidh-product-intro>div:first-child{max-width:720px}
+.vidh-kicker,.vidh-intro-meta,.vidh-workspace-bar,.vidh-product-note>span{font:8px 'DM Mono',monospace;letter-spacing:.13em;color:#b7a995}
+.vidh-product-intro h1{font:750 clamp(42px,5vw,64px)/1 'Inter Variable',sans-serif;letter-spacing:-.06em;margin:15px 0}
+.vidh-product-intro h1 em{font:500 1em 'Source Serif 4 Variable',serif;color:#d0a58b}
+.vidh-product-intro p:not(.vidh-kicker){font:18px/1.5 'Source Serif 4 Variable',serif;color:#d0c9bd;max-width:650px;margin:0}
+.vidh-intro-meta{display:flex;flex-direction:column;gap:9px;white-space:nowrap;text-align:right}
+.vidh-workspace{margin:0 auto;width:calc(100% - 48px);border:1px solid #48433b;background:#191816;box-shadow:0 24px 80px rgba(0,0,0,.2)}
+.vidh-workspace-bar{height:39px;padding:0 15px;display:flex;align-items:center;gap:22px;border-bottom:1px solid #38342e;color:#bdb4a7}
+.vidh-workspace-bar>span:first-child{color:#eee9df}.vidh-workspace-bar i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#9eaa83;margin-right:7px}
+.vidh-workspace-bar a{margin-left:auto;color:#eee9df;text-decoration:underline;text-underline-offset:3px}
+.vidh-workspace iframe{display:block;width:100%;height:min(82vh,900px);min-height:680px;border:0;background:#1c1b19}
+.vidh-product-note{width:min(1320px,calc(100% - 104px));margin:0 auto;padding:24px 0 34px;display:grid;grid-template-columns:190px 1fr;gap:25px}
+.vidh-product-note p{font:13px/1.55 'Source Serif 4 Variable',serif;color:#bdb4a7;margin:0;max-width:850px}
+@media(max-width:760px){.vidh-product-intro{width:calc(100% - 36px);padding:42px 0 25px;display:block}.vidh-product-intro h1{font-size:45px}.vidh-product-intro p:not(.vidh-kicker){font-size:16px}.vidh-intro-meta{margin-top:22px;text-align:left;flex-direction:row;flex-wrap:wrap;gap:8px 14px;font-size:7px}.vidh-workspace{width:calc(100% - 16px)}.vidh-workspace-bar{gap:8px;padding:0 9px;font-size:7px}.vidh-workspace-bar>span:nth-child(2){display:none}.vidh-workspace iframe{height:82vh;min-height:650px}.vidh-product-note{width:calc(100% - 36px);grid-template-columns:1fr;gap:8px;padding:18px 0 28px}}

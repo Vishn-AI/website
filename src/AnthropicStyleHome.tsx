@@ -1,16 +1,16 @@
 const Arrow = () => <span aria-hidden="true" className="vh-arrow">↗</span>;
 
 const announcements = [
-  { kind: "RESEARCH", date: "PROGRAMME / 001", title: "Intelligence must be measured by what it can reliably do.", copy: "A research programme on persistent state, evidence-grounded decisions, coordination and verified action.", href: "/research", action: "Explore the research" },
+  { kind: "RESEARCH", date: "PROGRAMME / 001", title: "Intelligence must be examined through what it can reliably do.", copy: "A research programme on representation, memory, reasoning, coordination, adaptation and verified action.", href: "/research", action: "Explore the research" },
   { kind: "SYSTEMS", date: "VIDH / BUSINESS OPERATIONS", title: "From an operational question to an inspectable result.", copy: "VIDH investigates bounded business workflows, reconciles supplied records and produces source-linked findings for review.", href: "/product", action: "Explore VIDH" },
-  { kind: "METHOD", date: "EVALUATION / STANDARD", title: "A result must survive independent scrutiny.", copy: "We publish methods, baselines, limitations and failure analysis alongside the claims they support.", href: "/research#methods", action: "Read our methods" }
+  { kind: "METHOD", date: "EVALUATION / STANDARD", title: "A result must be reproducible, inspectable and open to challenge.", copy: "We publish methods, baselines, limitations and failure analysis alongside the claims they support.", href: "/research#methods", action: "Read our methods" }
 ];
 
 const resources = [
-  { no: "01", tag: "RESEARCH", title: "The foundations of intelligence.", copy: "Questions, hypotheses and experiments concerning systems that maintain context and act reliably.", href: "/research", action: "Explore research", art: "orbit" },
-  { no: "02", tag: "APPLICATION", title: "Intelligence in operation.", copy: "A working business-operations system, with its current capabilities and limits made explicit.", href: "/product", action: "Explore VIDH", art: "ledger" },
-  { no: "03", tag: "EVALUATION", title: "Evidence before assertion.", copy: "Protocols, baselines and verification standards for claims about intelligent systems.", href: "/research#methods", action: "Read the methods", art: "method" },
-  { no: "04", tag: "INSTITUTE", title: "An independent research effort.", copy: "Our purpose, principles and approach to open, accountable engineering.", href: "/company", action: "About Vishn", art: "structure" }
+  { no: "01", tag: "RESEARCH", title: "Reasoning, memory and state.", copy: "How should a system represent a changing world, preserve what matters and reason when its knowledge is incomplete?", href: "/research", action: "Explore research", art: "orbit" },
+  { no: "02", tag: "APPLICATION", title: "Intelligence applied to work.", copy: "VIDH applies bounded operational intelligence to records, exceptions and decisions that people need to inspect.", href: "/product", action: "Explore VIDH", art: "ledger" },
+  { no: "03", tag: "EVALUATION", title: "Methods that make claims testable.", copy: "Protocols, baselines, ablations and failure analysis distinguish a working mechanism from a persuasive demonstration.", href: "/research#methods", action: "Read the methods", art: "method" },
+  { no: "04", tag: "INSTITUTE", title: "An independent research programme.", copy: "A small research and engineering effort, grounded in implementation, explicit uncertainty and public evidence.", href: "/company", action: "About Vishn", art: "structure" }
 ];
 
 function ResearchArtwork({ type }: { type: string }) {
@@ -30,21 +30,21 @@ export function AnthropicStyleHome() {
       <div className="vh-home-hero-grid">
         <div className="vh-home-hero-copy">
           <p className="vh-eyebrow">INDEPENDENT RESEARCH &amp; ENGINEERING</p>
-          <h1><strong>Researching intelligence.</strong><br/><em>Building systems that can act.</em></h1>
+          <h1><strong>Intelligence is more than an answer.</strong><br/><em>It is a system that must learn.</em></h1>
         </div>
         <div className="vh-home-hero-aside">
-          <p>Vishn is an independent research and engineering company studying the foundations of intelligent systems and translating that work into systems for consequential business operations.</p>
+          <p>Vishn AI is an independent research and engineering company investigating how computational systems represent changing environments, reason from incomplete evidence, learn from experience and carry work through to verified outcomes. We turn research questions into working systems, then test what those systems can actually do.</p>
           <a className="vh-dark-link" href="/research">Explore our research <Arrow/></a>
         </div>
       </div>
-      <div className="vh-hero-footnote"><span>RESEARCH / ENGINEERING / EVIDENCE</span><span>VISHN · EST. 2026</span></div>
+      <div className="vh-hero-footnote"><span>REASONING / LEARNING / VERIFICATION</span><span>VISHN · EST. 2026</span></div>
     </section>
 
     <section className="vh-featured" aria-label="Featured research">
       <div className="vh-featured-panel">
         <div className="vh-featured-meta"><span>01 / RESEARCH PROGRAMME</span><span>THE QUESTION OF RELIABILITY</span></div>
         <div className="vh-featured-content">
-          <div><p className="vh-eyebrow">A FOUNDATIONAL QUESTION</p><h2>What does it take for intelligence to act reliably?</h2><p>A capable system must maintain state, reason from evidence, coordinate work and verify the consequences of its actions. We study each mechanism as an engineering and scientific problem.</p><a href="/research">Read the research programme <Arrow/></a></div>
+          <div><p className="vh-eyebrow">A FOUNDATIONAL QUESTION</p><h2>What must a system understand before it can act?</h2><p>Reliable action depends on more than a plausible response. A system must maintain a coherent account of its environment, distinguish evidence from assumption, recognise uncertainty, select an appropriate next step and establish whether the intended result occurred. Each of these is a research problem in its own right.</p><a href="/research">Read the research programme <Arrow/></a></div>
           <div className="vh-featured-figure"><ResearchArtwork type="orbit"/></div>
         </div>
       </div>
@@ -68,7 +68,7 @@ export function AnthropicStyleHome() {
     </section>
 
     <section className="vh-mission">
-      <div className="vh-mission-inner"><p className="vh-eyebrow">OUR PURPOSE</p><h2>Understand intelligence at its foundations. Build systems whose work can be examined.</h2><p>We investigate difficult questions, implement testable systems and report results with their assumptions, methods and limitations. The standard is not the strength of a claim. It is the strength of the evidence.</p><a href="/company">About Vishn <Arrow/></a></div>
+      <div className="vh-mission-inner"><p className="vh-eyebrow">OUR PURPOSE</p><h2>Understand the mechanisms. Test the systems. Publish what the evidence supports.</h2><p>We study the mechanisms behind intelligent behaviour, implement them as explicit systems and evaluate them against defined alternatives. We report the methods, assumptions, failures and limitations alongside every result. The ambition is large; the claims remain answerable to evidence.</p><a href="/company">About Vishn <Arrow/></a></div>
     </section>
   </div>;
 }

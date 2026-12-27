@@ -6,7 +6,7 @@ const root = new URL('..', import.meta.url).pathname;
 test('Vishn identity and operations product are distinct', () => {
   const pages = readFileSync(join(root, 'src/pages.tsx'), 'utf8');
   assert.ok(pages.includes("Vishn is an independent research and engineering company."));
-  assert.ok(pages.includes("Vishn Operations applies this work to business processes."));
+  assert.ok(pages.includes("VIDH applies this research to bounded business operations."));
   assert.ok(!/Vishn researches and builds systems that hold operational state/i.test(pages));
 });
 test('official supplied logo is used and wordmark collapses on scroll', () => {

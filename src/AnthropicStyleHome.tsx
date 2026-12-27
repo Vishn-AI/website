@@ -14,14 +14,36 @@ const resources = [
 ];
 
 function ResearchArtwork({ type }: { type: string }) {
-  return <div className={`vh-artwork vh-artwork-${type}`} aria-hidden="true">
-    <span className="vh-artwork-index">V / {type.toUpperCase()}</span>
-    {type === "orbit" && <><svg viewBox="0 0 440 270"><g fill="none" stroke="currentColor" strokeWidth="1"><ellipse cx="220" cy="132" rx="164" ry="62" transform="rotate(-28 220 132)"/><ellipse cx="220" cy="132" rx="164" ry="62" transform="rotate(28 220 132)"/><ellipse cx="220" cy="132" rx="88" ry="124"/><path d="M32 132H408M220 12V254M78 40 362 224M362 40 78 224" opacity=".38"/><circle cx="220" cy="132" r="12" fill="currentColor"/><circle cx="86" cy="76" r="5" fill="currentColor"/><circle cx="353" cy="188" r="5" fill="currentColor"/><path d="M220 132 86 76M220 132 353 188" strokeDasharray="3 5"/></g></svg><span className="vh-artwork-stamp">FIG. 01 / STATE SPACE</span></>}
-    {type === "ledger" && <><div className="vh-ledger"><i/><i/><i/><i/><i/><b/><b/><b/></div><span className="vh-collage-note">SOURCE / RECORD / TRACE</span></>}
-    {type === "method" && <><div className="vh-method"><span>OBSERVE</span><b>→</b><span>REASON</span><b>→</b><span>VERIFY</span></div><span className="vh-method-orbit"/></>}
-    {type === "structure" && <svg viewBox="0 0 440 270"><g fill="none" stroke="currentColor" strokeWidth="1"><path d="M220 24 74 104v112l146 31 146-31V104z"/><path d="M220 24v223M74 104l146 77 146-77M74 216l146-35 146 35"/><path d="m145 65 150 140M295 65 145 205" opacity=".4"/><circle cx="220" cy="24" r="6" fill="currentColor"/><circle cx="74" cy="104" r="6" fill="currentColor"/><circle cx="366" cy="104" r="6" fill="currentColor"/><circle cx="220" cy="181" r="6" fill="currentColor"/></g></svg>}
-    <span className="vh-artwork-caption">INTELLIGENCE / SYSTEMS / EVIDENCE</span>
-  </div>;
+  const archive = {
+    orbit: {
+      src: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/SEACComputer_047.jpg/960px-SEACComputer_047.jpg",
+      alt: "Researchers operating the SEAC computer image scanner at the United States National Bureau of Standards, 1960.",
+      credit: "National Institute of Standards and Technology · Public domain",
+      href: "https://commons.wikimedia.org/wiki/File:SEACComputer_047.jpg"
+    },
+    ledger: {
+      src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/MetallurgyResearch_004.jpg/1280px-MetallurgyResearch_004.jpg",
+      alt: "A historical metallographic laboratory from the National Institute of Standards and Technology photographic collection.",
+      credit: "National Institute of Standards and Technology · Public domain",
+      href: "https://commons.wikimedia.org/wiki/File:MetallurgyResearch_004.jpg"
+    }
+  }[type as "orbit" | "ledger"];
+
+  if (!archive) {
+    return <div className={`vh-artwork vh-artwork-note vh-artwork-${type}`} aria-hidden="true">
+      <span className="vh-artwork-index">VISHN AI / RESEARCH</span>
+      <span className="vh-artwork-note-title">{type === "method" ? "METHOD / EVIDENCE / REPLICATION" : "QUESTIONS / SYSTEMS / KNOWLEDGE"}</span>
+      <span className="vh-artwork-caption">RESEARCH IN PROGRESS</span>
+    </div>;
+  }
+
+  return <figure className={`vh-artwork vh-artwork-archive vh-artwork-${type}`}>
+    <img src={archive.src} alt={archive.alt} loading="lazy" decoding="async" />
+    <figcaption>
+      <span>{archive.credit}</span>
+      <a href={archive.href} target="_blank" rel="noreferrer">View source ↗</a>
+    </figcaption>
+  </figure>;
 }
 
 export function AnthropicStyleHome() {

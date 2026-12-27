@@ -4,11 +4,11 @@ const baseURL = process.env.BASE_URL || 'https://vishn.pages.dev';
 const release = process.env.RELEASE_ID || 'local';
 const viewports = [1440, 1280, 768, 390, 360];
 const pages = [
-  { path: '/', name: 'home', marker: 'Researching intelligence. Building systems that work.' },
-  { path: '/product', name: 'product', marker: 'Financial operations, checked against evidence.' },
-  { path: '/research', name: 'research', marker: 'Research and evaluation.' },
+  { path: '/', name: 'home', marker: 'Researching intelligence.' },
+  { path: '/product', name: 'product', marker: 'Meet VIDH.' },
+  { path: '/research', name: 'research', marker: 'Intelligence as a system of evidence, decisions and action.' },
   { path: '/company', name: 'company', marker: 'Independent research and engineering.' },
-  { path: '/contact', name: 'contact', marker: 'Discuss research or product evaluation.' },
+  { path: '/contact', name: 'contact', marker: 'Bring us a recurring operational problem.' },
 ];
 
 for (const route of pages) {
@@ -17,18 +17,21 @@ for (const route of pages) {
       await page.setViewportSize({ width, height: 1000 });
       const url = new URL(route.path, baseURL);
       url.searchParams.set('release', release);
-      const response = await page.goto(url.toString(), { waitUntil: 'networkidle' });
+      const response = await page.goto(url.toString(), { waitUntil: 'domcontentloaded' });
       expect(response?.status()).toBe(200);
       await expect(page.locator('main h1').first()).toBeVisible();
       await expect(page.locator('main')).toContainText(route.marker);
+
       if (route.path === '/research') {
-        await expect(page.locator('.study-records')).toContainText('VISHN-R001');
+        await expect(page.locator('#methods')).toBeVisible();
+        await expect(page.locator('.study-records')).toContainText('EXP-001');
       }
       if (route.path === '/product') {
-        await expect(page.locator('a[href="https://sesha.pages.dev/order-exceptions.html"]')).toBeVisible();
-        const merchantWorkflow = page.locator('.workcase-band').filter({ hasText: 'Order exceptions, kept in view.' });
-        await expect(merchantWorkflow).toHaveCount(1);
-        await expect(merchantWorkflow).toContainText('A session-scoped case register is available for follow-up.');
+        const workspace = page.locator('iframe[title="VIDH business operations workspace"]');
+        await expect(workspace).toBeVisible();
+        await expect(workspace).toHaveAttribute('src', 'https://sesha.pages.dev/');
+        await expect(page.locator('.vidh-workspace-bar')).toContainText('VIDH WORKSPACE');
+        await expect(page.locator('.vidh-product-note')).toContainText('read-only');
       }
 
       const dimensions = await page.evaluate(() => ({
@@ -38,33 +41,35 @@ for (const route of pages) {
       }));
       const overflowElements = await page.evaluate(() => Array.from(document.querySelectorAll('body *')).map((el) => {
         const rect = el.getBoundingClientRect();
-        const style = getComputedStyle(el);
-        return { tag: el.tagName, className: typeof el.className === 'string' ? el.className : '', left: Math.round(rect.left), right: Math.round(rect.right), width: Math.round(rect.width), scrollWidth: el.scrollWidth, clientWidth: el.clientWidth, overflowX: style.overflowX };
+        return { tag: el.tagName, className: typeof el.className === 'string' ? el.className : '', left: Math.round(rect.left), right: Math.round(rect.right), width: Math.round(rect.width) };
       }).filter((el) => el.left < -1 || el.right > window.innerWidth + 1).slice(0, 12));
       expect(dimensions.document, 'document must not overflow horizontally: ' + JSON.stringify(overflowElements)).toBeLessThanOrEqual(width);
       expect(dimensions.body, 'body must not overflow horizontally: ' + JSON.stringify(overflowElements)).toBeLessThanOrEqual(width);
 
-      const logo = page.locator('.brand-image').first();
-      await expect(logo).toBeVisible();
-      await expect(page.locator('.brand-wordmark').first()).toHaveText('V/SHN');
-      await expect.poll(() => page.evaluate(async () => {
-        const loaded = await document.fonts.load('27px "Cormorant Garamond Variable"', 'Vishn');
-        await document.fonts.ready;
-        return loaded.length > 0 && document.fonts.check('27px "Cormorant Garamond Variable"', 'Vishn');
-      })).toBe(true);
-      const brandBox = await page.locator('.brand-link-centre').boundingBox();
-      expect(Math.abs((brandBox.x + brandBox.width / 2) - width / 2)).toBeLessThan(2);
-      const cornerAlpha = await logo.evaluate((img) => {
-        const canvas = document.createElement('canvas');
-        canvas.width = canvas.height = 1;
-        const context = canvas.getContext('2d');
-        context.drawImage(img, 0, 0, 1, 1);
-        return context.getImageData(0, 0, 1, 1).data[3];
-      });
-      expect(cornerAlpha, 'logo background must be transparent').toBe(0);
-      expect(await logo.getAttribute('src')).toBe('/vishn-logo.webp');
-      expect(await logo.evaluate((img) => img.complete && img.naturalWidth > 0)).toBe(true);
+      const brand = page.locator('.vh-brand');
+      await expect(brand).toBeVisible();
+      await expect(brand.locator('.vh-brand-word')).toHaveText('V/SHN');
+      await expect(brand.locator('.vh-brand-symbol')).toHaveText('|v⟩');
+      const brandBox = await brand.boundingBox();
+      expect(brandBox.x).toBeLessThan(width * 0.2);
+      const navBox = await page.locator('.vh-nav').boundingBox();
+      if (width > 680) {
+        expect(navBox.x + navBox.width).toBeLessThan(width - 130);
+        expect(navBox.x).toBeGreaterThan(brandBox.x + brandBox.width);
+      }
 
+      await page.evaluate(() => window.scrollTo(0, 120));
+      await expect.poll(() => page.locator('.vh-header').getAttribute('class')).toContain('is-compact');
+      await expect(brand.locator('.vh-brand-symbol')).toBeVisible();
+      await expect(brand.locator('.vh-brand-word')).toBeHidden();
+
+      await expect.poll(() => page.evaluate(async () => {
+        await document.fonts.ready;
+        return document.fonts.check('700 27px "Inter Variable"', 'Vishn') &&
+          document.fonts.check('500 27px "Source Serif 4 Variable"', 'intelligence');
+      })).toBe(true);
+
+      await page.evaluate(() => window.scrollTo(0, 0));
       await page.screenshot({
         path: `artifacts/${route.name}-${width}.png`,
         fullPage: true,
@@ -75,10 +80,12 @@ for (const route of pages) {
         const menuButton = page.getByRole('button', { name: 'Menu' });
         await expect(menuButton).toBeVisible();
         await menuButton.click();
-        await expect(page.getByRole('navigation', { name: 'Mobile navigation' })).toBeVisible();
-        await expect(page.getByRole('navigation', { name: 'Mobile navigation' }).getByRole('link', { name: /Research/ })).toBeVisible();
+        const mobileNav = page.getByRole('navigation', { name: 'Mobile navigation' });
+        await expect(mobileNav).toBeVisible();
+        await expect(mobileNav.getByRole('link', { name: /Research/ })).toBeVisible();
+        await expect(mobileNav.getByRole('link', { name: /VIDH/ })).toBeVisible();
         await page.getByRole('button', { name: 'Close' }).click();
-        await expect(page.getByRole('navigation', { name: 'Mobile navigation' })).toHaveCount(0);
+        await expect(mobileNav).toHaveCount(0);
       }
     });
   }

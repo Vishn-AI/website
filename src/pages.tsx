@@ -64,7 +64,7 @@ export function ProductPage() {
       <div className="vidh-intro-meta"><span>LIVE WORKSPACE</span><span>READ-ONLY EVALUATION</span><span>HUMAN-REVIEWED OUTPUTS</span></div>
     </section>
     <section className="vidh-workspace" aria-label="VIDH working application">
-      <div className="vidh-workspace-bar"><span><i/> VIDH WORKSPACE</span><span>PUBLIC EVALUATION / SYNTHETIC OR AUTHORISED DATA ONLY</span><a href="https://sesha.pages.dev/" target="_blank" rel="noreferrer">Open separately ↗</a></div>
+      <div className="vidh-workspace-bar"><span><i/> VIDH WORKSPACE</span><span>PUBLIC EVALUATION / SYNTHETIC OR AUTHORISED DATA ONLY</span><a href="https://sesha.pages.dev/" target="_blank" rel="noreferrer">Open full workspace ↗</a></div>
       <iframe title="VIDH business operations workspace" src="https://sesha.pages.dev/" loading="eager" allow="clipboard-read; clipboard-write; downloads" referrerPolicy="strict-origin-when-cross-origin"/>
     </section>
     <section className="vidh-product-note"><span>IMPORTANT BOUNDARY</span><p>VIDH currently supports bounded, read-only investigations and draft outputs. It does not connect to live bank, accounting, CRM or ERP systems, and it does not make external changes. Use synthetic or appropriately authorised non-confidential records.</p></section>

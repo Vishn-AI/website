@@ -14,7 +14,7 @@ test('all public routes have page implementations', () => {
 });
 test('research and product claims retain explicit evidence boundaries', () => {
   const app = readFileSync(join(root, 'src/pages.tsx'), 'utf8');
-  assert.ok(app.includes('The research programme asks whether an intelligent system can maintain a revisable, evidence-grounded model'));
+  assert.ok(app.includes('Each programme has a defined question, an executable method'));
   assert.ok(app.includes('READ-ONLY EVALUATION'));
   assert.ok(app.includes('does not connect to live bank, accounting, CRM or ERP systems'));
   assert.ok(app.includes('no simulator, confirmatory result, independent replication or superiority claim is asserted.'));
@@ -42,11 +42,11 @@ test('homepage, header and footer use the official V/SHN identity', () => {
   const home = readFileSync(join(root, 'src/AnthropicStyleHome.tsx'), 'utf8');
   const header = readFileSync(join(root, 'src/components/SiteHeader.tsx'), 'utf8');
   const footer = readFileSync(join(root, 'src/components/SiteFooter.tsx'), 'utf8');
-  assert.ok(home.includes('Researching intelligence.'));
+  assert.ok(home.includes('Understanding intelligence.'));
   assert.ok(home.includes('Explore Vishn'));
-  assert.ok(home.includes('What does it take for intelligence to act reliably?'));
+  assert.ok(home.includes('What allows an intelligent system to act reliably?'));
   assert.ok(header.includes('V/SHN'));
-  assert.ok(header.includes('|v⟩'));
+  assert.ok(header.includes('vishn-logo.webp'));
   assert.ok(footer.includes('V/SHN'));
   assert.ok(!home.includes('images.unsplash.com'));
 });
@@ -55,9 +55,9 @@ test('header keeps the wordmark left-aligned and contracts to the symbol', () =>
   const header = readFileSync(join(root, 'src/components/SiteHeader.tsx'), 'utf8');
   const css = readFileSync(join(root, 'src/styles/editorial-system.css'), 'utf8');
   assert.ok(header.includes('vh-brand-word'));
-  assert.ok(header.includes('vh-brand-symbol'));
+  assert.ok(header.includes('vh-brand-mark'));
   assert.ok(css.includes('grid-template-columns:auto 1fr auto'));
-  assert.ok(css.includes('.vh-header.is-compact .vh-brand-symbol'));
+  assert.ok(css.includes('.vh-header.is-compact .vh-brand-mark'));
 });
 test('VIDH is embedded as the live product workspace with an explicit evaluation boundary', () => {
   const pages = readFileSync(join(root, 'src/pages.tsx'), 'utf8');

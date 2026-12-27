@@ -397,3 +397,13 @@ body{font-size:15px;line-height:1.55}
 @keyframes membrane-drift{from{transform:translateY(-4px) rotate(-.4deg)}to{transform:translateY(5px) rotate(.4deg)}}
 @media(max-width:680px){.research-plate{min-height:190px}.research-plate svg{max-width:520px}}
 @media(prefers-reduced-motion:reduce){.membrane-sheet{animation:none}}
+
+
+/* Keep the wordmark geometrically centred independently of the action controls. */
+@media(max-width:680px){
+  .site-header .header-inner{position:relative;display:flex;justify-content:space-between;align-items:center}
+  .site-header .brand-link-centre{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:1}
+  .site-header .header-actions{margin-left:auto}
+  .site-header .desktop-nav{display:none}
+  .site-header .menu-toggle{display:inline-flex;align-items:center;justify-content:center}
+}

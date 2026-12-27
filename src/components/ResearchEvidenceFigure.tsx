@@ -40,6 +40,18 @@ const records = [
     caveat: '100 seeds × 1,000 cases at each copying probability. Provenance grouping helps under strong copying but discards useful information when reports are independent.',
   },
   {
+    id: 'VISHN-R001',
+    title: 'Verified intervention-based self-correction',
+    unit: 'Recovery across 9,000 synthetic episodes',
+    scale: 100,
+    rows: [
+      { label: 'Fixed one-shot baseline', value: 14.31, shown: '14.31%' },
+      { label: 'Random one-shot baseline', value: 33.74, shown: '33.74%' },
+      { label: 'Verified correction', value: 100, shown: '100.00%' },
+    ],
+    caveat: '30 deterministic seeds × 300 episodes. Mean interventions: 1.0124. Stationary, noiseless, three-symptom simulator; no held-out generator, independent replication or real-world validation. The result is limited to this simulator.',
+  },
+  {
     id: 'EXP-006',
     title: 'Temporal provenance under operational faults',
     unit: 'Rates in an incomplete pilot',

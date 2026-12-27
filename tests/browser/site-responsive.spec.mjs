@@ -6,9 +6,9 @@ const viewports = [1440, 1280, 768, 390, 360];
 const pages = [
   { path: '/', name: 'home', marker: 'Researching intelligence. Building systems that work.' },
   { path: '/product', name: 'product', marker: 'Financial operations, checked against evidence.' },
-  { path: '/research', name: 'research', marker: 'Research and evaluation.' },
+  { path: '/research', name: 'research', marker: 'Intelligence as a system of evidence, decisions and action.' },
   { path: '/company', name: 'company', marker: 'Independent research and engineering.' },
-  { path: '/contact', name: 'contact', marker: 'Discuss research or product evaluation.' },
+  { path: '/contact', name: 'contact', marker: 'Bring us a recurring operational problem.' },
 ];
 
 for (const route of pages) {

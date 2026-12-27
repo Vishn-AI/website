@@ -14,10 +14,10 @@ test('all five public routes have page implementations', () => {
 });
 test('research and product claims retain explicit evidence boundaries', () => {
   const app = readFileSync(join(root, 'src/pages.tsx'), 'utf8');
-  assert.ok(app.includes('Our aim is to make original contributions to AI research.'));
+  assert.ok(app.includes('The research programme asks whether an intelligent system can maintain a revisable, evidence-grounded model'));
   assert.ok(app.includes('No production identity, tenant isolation or completed independent security review.'));
   assert.ok(app.includes('No independently validated commercial performance, recovered-cash result or ROI benchmark.'));
-  assert.ok(app.includes('Full protocols and raw artefacts are not linked here because their availability has not yet been independently verified.'));
+  assert.ok(app.includes('no simulator, confirmatory result, independent replication or superiority claim is asserted.'));
 });
 test('navigation excludes News and site includes the required content areas', () => {
   const header = readFileSync(join(root, 'src/components/SiteHeader.tsx'), 'utf8');

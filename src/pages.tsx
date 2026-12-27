@@ -1,5 +1,3 @@
-import { OperationalMap } from './components/OperationalMap';
-
 const Arrow = () => <span className="arrow" aria-hidden="true">↗</span>;
 const Label = ({ children }: { children: string }) => <p className="eyebrow">{children}</p>;
 

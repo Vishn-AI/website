@@ -64,7 +64,7 @@ export function AnthropicStyleHome() {
     <section className="vh-announcements">
       <div className="vh-section-heading"><span>ANNOUNCEMENTS & CURRENT WORK</span><a href="/research">View all research <Arrow/></a></div>
       <div className="vh-announcement-list">
-        {announcements.map((item, index) => <article className="vh-announcement" key={item.title}>
+        {announcements.map((item) => <article className="vh-announcement" key={item.title}>
           <div className="vh-announcement-meta"><span>{item.category}</span><span>{item.date}</span></div>
           <div className="vh-announcement-copy"><h2><a href={item.href}>{item.title}</a></h2><p>{item.copy}</p><a className="vh-text-link" href={item.href}>Read more <Arrow/></a></div>
           <a className="vh-announcement-art" href={item.href} aria-label={item.title}>{item.visual === "research" ? <ResearchVisual/> : item.visual === "operations" ? <OperationsVisual/> : <MethodsVisual/>}</a>

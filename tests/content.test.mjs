@@ -37,9 +37,9 @@ test('the site uses locally bundled reading and interface fonts', () => {
   assert.ok(css.includes("font-family:'Inter Variable'"));
   assert.ok(!css.includes('fonts.googleapis.com'));
 });
-test('homepage uses original explanatory diagrams rather than unrelated stock manuscript imagery', () => {
-  const app = readFileSync(join(root, 'src/pages.tsx'), 'utf8');
-  assert.ok(app.includes('function ResearchPlate()'));
-  assert.ok(!app.includes('wikipedia.org'));
-  assert.ok(!app.includes('Manuscript'));
+test('homepage uses editorial photography with original Vishn copy', () => {
+  const app = readFileSync(join(root, 'src/AnthropicStyleHome.tsx'), 'utf8');
+  assert.ok(app.includes('vh-feature-image'));
+  assert.ok(app.includes('images.unsplash.com'));
+  assert.ok(app.includes('Intelligence is more than a model.'));
 });

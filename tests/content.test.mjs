@@ -28,6 +28,7 @@ test('navigation excludes fabricated news and keeps institutional routes', () =>
 test('site entry point and styles exist', () => {
   assert.ok(existsSync(join(root, 'src/styles/site.css')));
   assert.ok(existsSync(join(root, 'src/styles/anthropic-reference.css')));
+  assert.ok(existsSync(join(root, 'src/styles/site-refinement.css')));
   assert.ok(existsSync(join(root, 'src/App.tsx')));
 });
 test('site uses locally bundled base fonts', () => {
@@ -53,7 +54,7 @@ test('homepage, header and footer use the official V/SHN identity', () => {
 
 test('header keeps the wordmark left-aligned and contracts to the symbol', () => {
   const header = readFileSync(join(root, 'src/components/SiteHeader.tsx'), 'utf8');
-  const css = readFileSync(join(root, 'src/styles/editorial-system.css'), 'utf8');
+  const css = readFileSync(join(root, 'src/styles/site-refinement.css'), 'utf8');
   assert.ok(header.includes('vh-brand-word'));
   assert.ok(header.includes('vh-brand-mark'));
   assert.ok(css.includes('grid-template-columns:auto 1fr auto'));

@@ -23,7 +23,7 @@ test('navigation excludes fabricated news and keeps institutional routes', () =>
   const header = readFileSync(join(root, 'src/components/SiteHeader.tsx'), 'utf8');
   const app = readFileSync(join(root, 'src/pages.tsx'), 'utf8');
   assert.ok(!/label:\s*['"]News['"]/.test(header));
-  for (const word of ['Research','Company','Contact','Vishn Operations']) assert.ok(app.includes(word));
+  for (const word of ['Research','Company','Contact','VIDH']) assert.ok(app.includes(word));
 });
 test('site entry point and styles exist', () => {
   assert.ok(existsSync(join(root, 'src/styles/site.css')));

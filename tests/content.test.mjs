@@ -29,21 +29,26 @@ test('site entry point and styles exist', () => {
   assert.ok(existsSync(join(root, 'src/styles/site.css')));
   assert.ok(existsSync(join(root, 'src/App.tsx')));
 });
-test('site uses locally bundled fonts', () => {
+test('site uses the intended editorial type pairing with bundled fallbacks', () => {
   const main = readFileSync(join(root, 'src/main.tsx'), 'utf8');
-  const css = readFileSync(join(root, 'src/styles/site.css'), 'utf8');
+  const html = readFileSync(join(root, 'index.html'), 'utf8');
+  const css = readFileSync(join(root, 'src/styles/vishn-home-v2.css'), 'utf8');
   assert.ok(main.includes('@fontsource-variable/inter/index.css'));
   assert.ok(main.includes('@fontsource-variable/cormorant-garamond/index.css'));
-  assert.ok(css.includes("font-family:'Inter Variable'"));
-  assert.ok(!css.includes('fonts.googleapis.com'));
+  assert.ok(html.includes('family=Geist'));
+  assert.ok(html.includes('family=Newsreader'));
+  assert.ok(css.includes("--vh-serif:'Newsreader'"));
+  assert.ok(css.includes("--vh-sans:'Geist'"));
 });
-test('homepage uses the supplied official logo and exact V/SHN title', () => {
+test('homepage uses the supplied artwork and the institutional brand assets', () => {
   const home = readFileSync(join(root, 'src/AnthropicStyleHome.tsx'), 'utf8');
   const header = readFileSync(join(root, 'src/components/SiteHeader.tsx'), 'utf8');
   const footer = readFileSync(join(root, 'src/components/SiteFooter.tsx'), 'utf8');
-  assert.ok(home.includes('src="/vishn-logo.webp"'));
-  assert.ok(home.includes('<h1 id="vh-title">V/SHN</h1>'));
+  assert.ok(home.includes("from './assets/cloudReference'"));
+  assert.ok(home.includes('Researching intelligence.'));
+  assert.ok(home.includes('Building systems that work.'));
   assert.ok(header.includes('src="/vishn-logo.webp"'));
+  assert.ok(header.includes('V/SHN'));
   assert.ok(footer.includes('src="/vishn-logo.webp"'));
   assert.ok(!home.includes('ResearchVisual'));
   assert.ok(!home.includes('OperationsVisual'));

@@ -4,9 +4,9 @@ const baseURL = process.env.BASE_URL || 'https://vishn.pages.dev';
 const release = process.env.RELEASE_ID || 'local';
 const viewports = [1440, 1280, 768, 390, 360];
 const pages = [
-  { path: '/', name: 'home', marker: 'Understanding intelligence.' },
+  { path: '/', name: 'home', marker: 'Intelligence is more than an answer.' },
   { path: '/product', name: 'product', marker: 'Meet VIDH.' },
-  { path: '/research', name: 'research', marker: 'Understanding intelligent systems, from their foundations to their effects.' },
+  { path: '/research', name: 'research', marker: 'How can an intelligent system remain coherent, capable and accountable as its environment changes?' },
   { path: '/company', name: 'company', marker: 'Independent research and engineering.' },
   { path: '/contact', name: 'contact', marker: 'Bring us a recurring operational problem.' },
 ];
@@ -56,24 +56,31 @@ for (const route of pages) {
 
       const brand = page.locator('.vh-brand');
       await expect(brand).toBeVisible();
-      await expect(brand.locator('.vh-brand-word')).toHaveText('VISHN');
-      await expect(brand.locator('.vh-brand-mark')).toHaveAttribute('src', '/vishn-logo.webp');
+      await expect(brand.locator('.vh-brand-word')).toHaveText('VISHN AI');
+      await expect(brand.locator('.vh-brand-logo')).toHaveAttribute('src', '/vishn-logo.webp');
       const brandBox = await brand.boundingBox();
-      expect(brandBox.x).toBeLessThan(width * 0.2);
-      const navBox = await page.locator('.vh-nav').boundingBox();
+      expect(Math.abs(brandBox.x + brandBox.width / 2 - width / 2)).toBeLessThan(3);
+
       if (width > 680) {
-        expect(navBox.x + navBox.width).toBeLessThan(width - 130);
-        expect(navBox.x).toBeGreaterThan(brandBox.x + brandBox.width);
+        const leftNav = await page.locator('.vh-nav-left').boundingBox();
+        const rightNav = await page.locator('.vh-nav-right').boundingBox();
+        expect(leftNav.x + leftNav.width).toBeLessThan(brandBox.x - 18);
+        expect(rightNav.x).toBeGreaterThan(brandBox.x + brandBox.width + 18);
+        await expect(page.locator('.vh-nav-left')).toContainText('Research');
+        await expect(page.locator('.vh-nav-left')).toContainText('Methods');
+        await expect(page.locator('.vh-nav-right')).toContainText('Company');
+        await expect(page.locator('.vh-nav-right')).toContainText('Explore systems');
       }
 
       await page.evaluate(() => window.scrollTo(0, 120));
       await expect.poll(() => page.locator('.vh-header').getAttribute('class')).toContain('is-compact');
-      await expect(brand.locator('.vh-brand-mark')).toBeVisible();
+      await expect(brand.locator('.vh-brand-logo')).toBeVisible();
       await expect(brand.locator('.vh-brand-word')).toBeHidden();
 
       await expect.poll(() => page.evaluate(async () => {
         await document.fonts.ready;
-        return document.fonts.check('700 27px "Inter Variable"', 'Vishn') &&
+        return document.fonts.check('800 23px "Cormorant Garamond Variable"', 'VISHN AI') &&
+          document.fonts.check('700 27px "Inter Variable"', 'Vishn') &&
           document.fonts.check('500 27px "Source Serif 4 Variable"', 'intelligence');
       })).toBe(true);
 
@@ -91,7 +98,7 @@ for (const route of pages) {
         const mobileNav = page.getByRole('navigation', { name: 'Mobile navigation' });
         await expect(mobileNav).toBeVisible();
         await expect(mobileNav.getByRole('link', { name: /Research/ })).toBeVisible();
-        await expect(mobileNav.getByRole('link', { name: /VIDH/ })).toBeVisible();
+        await expect(mobileNav.getByRole('link', { name: /Explore systems/ })).toBeVisible();
         await page.getByRole('button', { name: 'Close' }).click();
         await expect(mobileNav).toHaveCount(0);
       }

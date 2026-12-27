@@ -1,5 +1,3 @@
-import { BrandMark } from './components/BrandMark';
-
 const Arrow = () => <span aria-hidden="true" className="ar-arrow">↗</span>;
 
 const releases = [

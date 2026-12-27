@@ -137,9 +137,9 @@ body{margin:0;background:var(--vh-paper);color:var(--vh-ink);font-family:var(--v
 }
 @media(max-width:680px){
  .vh-header.site-header,.vh-header.site-header.is-compact{height:66px;padding-inline:18px}
- .vh-header-inner{grid-template-columns:1fr auto}.vh-brand{grid-column:1;grid-row:1;justify-content:flex-start}
+ .vh-header-inner{grid-template-columns:1fr auto 1fr}.vh-brand{grid-column:2;grid-row:1;justify-content:center}
  .vh-brand img{width:29px;height:29px}.vh-brand span{font-size:15px}.vh-nav{display:none}
- .vh-header-actions{grid-column:2;grid-row:1}.vh-contact{display:none}
+ .vh-header-actions{grid-column:3;grid-row:1}.vh-contact{display:none}
  .vh-menu-toggle{display:block;border:1px solid var(--vh-line);background:transparent;padding:9px 12px;font:11px var(--vh-sans);color:var(--vh-ink)}
  .vh-mobile-nav{display:flex;position:absolute;top:66px;left:0;right:0;flex-direction:column;background:var(--vh-paper);padding:12px 22px 22px;border-bottom:1px solid var(--vh-line)}
  .vh-mobile-nav a{padding:15px 0;border-bottom:1px solid var(--vh-line);font:14px var(--vh-sans)}

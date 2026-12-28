@@ -4,11 +4,11 @@ const baseURL = process.env.BASE_URL || 'https://vishn.pages.dev';
 const release = process.env.RELEASE_ID || 'local';
 const viewports = [1440, 768, 390];
 const pages = [
-  { path: '/', name: 'home', marker: 'Building systems that can' },
-  { path: '/product', name: 'product', marker: 'A workspace for investigating and managing business operations.' },
-  { path: '/research', name: 'research', marker: 'When does a decision stop being safe to execute?' },
-  { path: '/company', name: 'company', marker: 'Independent research and engineering.' },
-  { path: '/contact', name: 'contact', marker: 'Good work begins with a precise question.' },
+  { path: '/', name: 'home', marker: 'Building systems that can', title: 'Home / Vishn' },
+  { path: '/product', name: 'product', marker: 'A workspace for investigating and managing business operations.', title: 'Systems / Vishn' },
+  { path: '/research', name: 'research', marker: 'When does a decision stop being safe to execute?', title: 'Research / Vishn' },
+  { path: '/company', name: 'company', marker: 'Independent research and engineering.', title: 'Company / Vishn' },
+  { path: '/contact', name: 'contact', marker: 'Good work begins with a precise question.', title: 'Contact / Vishn' },
 ];
 
 for (const route of pages) {
@@ -19,6 +19,7 @@ for (const route of pages) {
       url.searchParams.set('release', release);
       const response = await page.goto(url.toString(), { waitUntil: 'domcontentloaded' });
       expect(response?.status()).toBe(200);
+      await expect(page).toHaveTitle(route.title);
       await expect(page.locator('main h1').first()).toBeVisible();
       await expect(page.locator('main')).toContainText(route.marker);
 

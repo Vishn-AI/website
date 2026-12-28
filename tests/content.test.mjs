@@ -22,8 +22,10 @@ test('all public routes have page implementations', () => {
 test('research and product claims retain explicit evidence boundaries', () => {
   const pages = readFileSync(join(root, 'src/pages.tsx'), 'utf8');
   assert.ok(pages.includes('Vishn investigates computational intelligence as a continuing process'));
-  assert.ok(pages.includes('READ-ONLY EVALUATION'));
-  assert.ok(pages.includes('does not connect to live bank, accounting, CRM or ERP systems'));
+  assert.ok(pages.includes('public evaluation is read-only'));
+  assert.ok(pages.includes('VIDH currently reviews records supplied by the user'));
+  assert.ok(pages.includes('does not connect to a company’s live systems'));
+  assert.ok(pages.includes('does not make external changes'));
   assert.ok(pages.includes('no simulator, confirmatory result, independent replication or superiority claim is asserted.'));
 });
 
@@ -91,6 +93,6 @@ test('VIDH uses its current product domain with an explicit evaluation boundary'
   const pages = readFileSync(join(root, 'src/pages.tsx'), 'utf8');
   assert.ok(pages.includes('https://vidh.pages.dev/'));
   assert.ok(pages.includes('title="VIDH business operations workspace"'));
-  assert.ok(pages.includes('READ-ONLY EVALUATION'));
+  assert.ok(pages.includes('public evaluation is read-only'));
   assert.ok(pages.includes('does not connect to live bank, accounting, CRM or ERP systems'));
 });

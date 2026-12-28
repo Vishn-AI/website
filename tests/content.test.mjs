@@ -24,6 +24,11 @@ test('research and product claims retain explicit evidence boundaries', () => {
   assert.ok(pages.includes('Our current research asks how an intelligent system should preserve the validity of a decision'));
   assert.ok(pages.includes('The public evaluation uses supplied records and public web pages;'));
   assert.ok(pages.includes('VIDH brings business records, operational questions and specialist checks into a single review.'));
+  assert.ok(pages.includes('ONE WORKSPACE / FOUR MODES'));
+  assert.ok(pages.includes('Ask about the work.'));
+  assert.ok(pages.includes('Prepare a working draft.'));
+  assert.ok(pages.includes('Examine financial records.'));
+  assert.ok(pages.includes('Inspect operational progress.'));
   assert.ok(pages.includes('not approved for confidential business information'));
   assert.ok(pages.includes('does not connect to private company systems'));
   assert.ok(pages.includes('No external action is taken by the public evaluation.'));

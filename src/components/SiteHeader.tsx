@@ -6,7 +6,7 @@ const navigation = [
   { href: '/research', label: 'Research' },
   { href: '/policy', label: 'Policy' },
   { href: '/company', label: 'Company' },
-  { href: '/product', label: 'VIDH' },
+  { href: '/product', label: 'Systems' },
 ];
 
 export function SiteHeader({ menuOpen, setMenuOpen }: Props) {

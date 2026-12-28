@@ -58,7 +58,7 @@ export function HomePage() {
 }
 
 export function ProductPage() {
-  return <div className="vidh-product-page"><title>VIDH / Vishn</title>
+  return <div className="vidh-product-page"><title>Systems / Vishn</title>
     <section className="vidh-product-intro">
       <div className="vidh-product-heading">
         <p className="vidh-kicker">A SYSTEM BY VISHN</p>

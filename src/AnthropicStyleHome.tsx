@@ -1,41 +1,23 @@
 const Arrow = () => <span aria-hidden="true" className="vh-arrow">↗</span>;
 
 function ResearchPlate() {
-  return <figure className="vh-research-collage" aria-label="Original diagram of interacting state, evidence and control systems">
-    <div className="vh-plate-top"><span>VISHN / RESEARCH NOTE 001</span><span>STATE · EVIDENCE · CONTROL</span></div>
-    <svg viewBox="0 0 680 360" role="img" aria-labelledby="plate-title plate-desc">
-      <title id="plate-title">A system for reasoning under changing conditions</title>
-      <desc id="plate-desc">A geometric research diagram connecting observation, state estimation, decision and verification through a feedback loop.</desc>
-      <defs><pattern id="vh-grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="currentColor" strokeOpacity=".13" strokeWidth="1"/></pattern></defs>
-      <rect width="680" height="360" fill="url(#vh-grid)"/>
-      <g fill="none" stroke="#a36e4d" strokeWidth="1.5">
-        <path d="M130 180H245M340 180H455M550 180H615V285H340V240"/>
-        <path d="M245 180L234 174M245 180L234 186M455 180L444 174M455 180L444 186M340 285L330 274M340 285L350 274"/>
-        <circle cx="130" cy="180" r="48"/><circle cx="292" cy="180" r="48"/><circle cx="502" cy="180" r="48"/>
-        <path d="M130 132V82H502V132" strokeDasharray="4 5" opacity=".6"/>
-      </g>
-      <g fill="#24231f" fontFamily="Inter, sans-serif" textAnchor="middle">
-        <text x="130" y="176" fontSize="12" letterSpacing="2">OBSERVE</text><text x="130" y="195" fontSize="10" fill="#746d62">sources</text>
-        <text x="292" y="176" fontSize="12" letterSpacing="2">REASON</text><text x="292" y="195" fontSize="10" fill="#746d62">state &amp; evidence</text>
-        <text x="502" y="176" fontSize="12" letterSpacing="2">VERIFY</text><text x="502" y="195" fontSize="10" fill="#746d62">postconditions</text>
-        <text x="340" y="65" fontSize="10" letterSpacing="2" fill="#8b604a">DECISION UNDER UNCERTAINTY</text>
-        <text x="340" y="316" fontSize="10" letterSpacing="2" fill="#8b604a">FEEDBACK · CORRECTION · LEARNING</text>
-      </g>
-    </svg>
-    <figcaption><span>FIG. 01</span><span>Conceptual model · not an experimental result</span></figcaption>
+  return <figure className="vh-research-collage" aria-label="Original engraved study of a classical head and geometric construction">
+    <div className="vh-plate-top"><span>VISHN / RESEARCH PLATE 001</span><span>FORM · OBSERVATION · INFERENCE</span></div>
+    <div className="vh-plate-image"><img src="/artwork/classical-study.svg" alt="Original engraved-style study of a classical marble head within geometric construction lines"/></div>
+    <figcaption><span>FIG. 01</span><span>Original research artwork · conceptual, not empirical</span></figcaption>
   </figure>;
 }
 
 const work = [
-  { tag: 'RESEARCH / 001', title: 'What does a system need to know before it can act?', copy: 'A programme on persistent state, evidence provenance, uncertainty, decision-making and postcondition verification.', href: '/research', action: 'Explore the research' },
-  { tag: 'SYSTEMS / VIDH', title: 'Operational intelligence grounded in records.', copy: 'VIDH is being developed around bounded business workflows, traceable findings and reviewable next steps.', href: '/product', action: 'Explore VIDH' },
-  { tag: 'POLICY / PRINCIPLES', title: 'Capability requires accountability.', copy: 'Our policy sets out how we approach evidence, deployment, privacy, oversight and the limits of autonomous action.', href: '/policy', action: 'Read our policy' },
+  { tag: 'RESEARCH / 001', title: 'What must a system know before it acts?', copy: 'A programme on persistent state, evidence lineage, uncertainty, decision-making and postcondition verification.', href: '/research', action: 'Explore the research' },
+  { tag: 'SYSTEMS / VIDH', title: 'Operational work, grounded in evidence.', copy: 'VIDH investigates bounded business workflows, traces findings to source records and prepares reviewable next steps.', href: '/product', action: 'Explore VIDH' },
+  { tag: 'POLICY / PRINCIPLES', title: 'Capability carries responsibility.', copy: 'Our policy describes the standards governing evidence, deployment, privacy, oversight and consequential action.', href: '/policy', action: 'Read our policy' },
 ];
 
 const areas = [
-  { no: '01', title: 'Representation and memory', copy: 'How should an intelligent system represent a changing world, preserve provenance and resolve conflicting observations?' },
-  { no: '02', title: 'Reasoning and control', copy: 'How can a system choose between acting, gathering information, asking for authority or deferring?' },
-  { no: '03', title: 'Evaluation and reliability', copy: 'Which baselines, tests and independent checks distinguish a robust mechanism from a persuasive demonstration?' },
+  { no: '01', title: 'Representation and memory', copy: 'How should an intelligent system represent a changing world, preserve provenance and resolve conflicting observations?', image: '/artwork/armillary-state.svg', alt: 'Engraved armillary sphere representing nested state and dynamics' },
+  { no: '02', title: 'Reasoning and control', copy: 'How can a system choose between acting, gathering information, requesting authority or deferring?', image: '/artwork/euclidean-construction.svg', alt: 'Euclidean construction of intersecting hypotheses and constraints' },
+  { no: '03', title: 'Evaluation and reliability', copy: 'Which baselines and independent checks distinguish a robust mechanism from a persuasive demonstration?', image: '/artwork/classical-study.svg', alt: 'Engraved classical study used as an editorial research plate' },
 ];
 
 export function AnthropicStyleHome() {
@@ -57,7 +39,7 @@ export function AnthropicStyleHome() {
       <div className="vh-featured-panel">
         <div className="vh-featured-meta"><span>RESEARCH NOTE / 001</span><span>INTELLIGENCE AS A CLOSED LOOP</span></div>
         <div className="vh-featured-content">
-          <div className="vh-featured-copy"><p className="vh-eyebrow">THE CENTRAL QUESTION</p><h2>What must be true before an intelligent system acts?</h2><p>Reliable action requires a coherent representation of the environment, evidence with known provenance, calibrated uncertainty, an explicit decision and a check that the intended outcome occurred. These are separate technical problems. We study them as such.</p><a href="/research">Read the research programme <Arrow/></a></div>
+          <div className="vh-featured-copy"><p className="vh-eyebrow">THE CENTRAL QUESTION</p><h2>What must be true before an intelligent system acts?</h2><p>Reliable action requires a coherent representation of the environment, evidence with known provenance, calibrated uncertainty, an explicit decision and a check that the intended outcome occurred. These are distinct technical problems. We study their interactions and failure modes.</p><a href="/research">Read the research programme <Arrow/></a></div>
           <ResearchPlate/>
         </div>
       </div>
@@ -72,7 +54,7 @@ export function AnthropicStyleHome() {
     <section className="vh-learn">
       <div className="vh-section-head"><h2>Research directions</h2><span>QUESTIONS / MECHANISMS / EVIDENCE</span></div>
       <div className="vh-resource-grid">{areas.map(item => <article className="vh-resource" key={item.no}>
-        <div className="vh-resource-number" aria-hidden="true">{item.no}</div>
+        <div className="vh-artwork"><img src={item.image} alt={item.alt}/><span className="vh-artwork-index">{item.no} / STUDY</span></div>
         <div className="vh-resource-meta"><span>{item.no} / RESEARCH AREA</span></div>
         <h3>{item.title}</h3><p>{item.copy}</p>
       </article>)}</div>

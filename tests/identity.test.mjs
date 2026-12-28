@@ -27,7 +27,7 @@ test('public copy avoids unsupported capability claims and stock photography', (
   const home = readFileSync(join(root, 'src/AnthropicStyleHome.tsx'), 'utf8');
   const pages = readFileSync(join(root, 'src/pages.tsx'), 'utf8');
   assert.ok(!/frontier|revolutionary|world.?s most advanced/i.test(home));
-  assert.ok(home.includes('Conceptual model · not an experimental result'));
+  assert.ok(home.includes('Original research artwork · conceptual, not empirical'));
   assert.ok(!home.includes('Lab-notebook-python-simulation.jpg'));
   assert.ok(pages.includes('does not connect to live bank, accounting, CRM or ERP systems'));
 });
@@ -43,12 +43,12 @@ test('research agenda distinguishes hypotheses from results and includes falsifi
 test('contact page does not publish personal contact coordinates', () => {
   const pages = readFileSync(join(root, 'src/pages.tsx'), 'utf8');
   const contact = pages.slice(pages.indexOf('export function ContactPage'), pages.indexOf('export function NotFoundPage'));
-  assert.ok(contact.includes('Keep private information out of public repositories'));
+  assert.ok(contact.includes('Direct personal email, telephone and social contact details are intentionally not published'));
   assert.ok(!contact.includes('dhairy'));
   assert.ok(!contact.includes('9133404350'));
 });
 
 test('footer logo is rendered in a contrasting light treatment', () => {
-  const css = readFileSync(join(root, 'src/styles/founder-refinement.css'), 'utf8');
+  const css = readFileSync(join(root, 'src/styles/final-editorial.css'), 'utf8');
   assert.ok(css.includes('.vh-footer-lockup img{filter:brightness(0) invert(1)'));
 });

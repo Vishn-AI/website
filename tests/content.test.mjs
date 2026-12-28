@@ -104,7 +104,7 @@ test('VIDH workspace is embedded and its evaluation boundary is explicit', () =>
   const app = readFileSync(join(root, 'src/App.tsx'), 'utf8');
   assert.ok(pages.includes('https://vidh.pages.dev/'));
   assert.ok(pages.includes('title="VIDH business operations workspace"'));
-  assert.ok(pages.includes('Use synthetic records only.'));
+  assert.ok(pages.includes('for evaluation with synthetic records only'));
   assert.ok(pages.includes('does not connect to private company systems'));
   assert.ok(app.includes("'/product': 'Systems / Vishn'"));
 });

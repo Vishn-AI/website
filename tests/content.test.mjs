@@ -22,16 +22,18 @@ test('all public routes have page implementations', () => {
 test('research and product claims retain explicit evidence boundaries', () => {
   const pages = readFileSync(join(root, 'src/pages.tsx'), 'utf8');
   assert.ok(pages.includes('Vishn investigates computational intelligence as a continuing process'));
-  assert.ok(pages.includes('public evaluation is read-only'));
+  assert.ok(pages.includes('The public evaluation uses supplied records and public web pages.'));
+  assert.ok(pages.includes('not approved for confidential business information'));
   assert.ok(pages.includes('VIDH currently reviews records supplied by the user'));
-  assert.ok(pages.includes('does not connect to a company’s live systems'));
+  assert.ok(pages.includes('not approved for confidential business information'));
+  assert.ok(pages.includes('does not connect to private company systems'));
   assert.ok(pages.includes('does not make external changes'));
   assert.ok(pages.includes('no simulator, confirmatory result, independent replication or superiority claim is asserted.'));
 });
 
 test('navigation uses Research, Policy, Company and Explore systems', () => {
   const header = readFileSync(join(root, 'src/components/SiteHeader.tsx'), 'utf8');
-  for (const label of ['Research','Policy','Company','VIDH']) assert.ok(header.includes(label));
+  for (const label of ['Research','Policy','Company','Systems']) assert.ok(header.includes(label));
   assert.ok(header.includes('V/SHN'));
   assert.ok(header.includes('/vishn-mark.svg'));
   assert.ok(header.includes("event.key === 'Escape'"));
@@ -66,10 +68,13 @@ test('homepage uses original research diagrams and evidence-led language', () =>
   const header = readFileSync(join(root, 'src/components/SiteHeader.tsx'), 'utf8');
   const footer = readFileSync(join(root, 'src/components/SiteFooter.tsx'), 'utf8');
   assert.ok(home.includes('Building systems that can'));
-  assert.ok(home.includes('What must be true before an intelligent system acts?'));
+  assert.ok(home.includes('Can a system learn which intervention works—and know when it has?'));
   assert.ok(home.includes('ResearchPlate'));
-  assert.ok(home.includes('Rijksmuseum · Public domain'));
-  assert.ok(home.includes('https://iiif.micr.io/Yatcl/'));
+  assert.ok(home.includes('/artwork/field-memory.svg'));
+  assert.ok(home.includes('/artwork/decision-geometry.svg'));
+  assert.ok(home.includes('/artwork/verification-lattice.svg'));
+  assert.ok(!home.includes('iiif.micr.io'));
+  assert.ok(!home.includes('Rijksmuseum'));
   assert.ok(footer.includes('<span>Vishn</span>'));
   assert.ok(!home.includes('upload.wikimedia.org'));
   assert.ok(header.includes('V/SHN'));
@@ -93,6 +98,7 @@ test('VIDH uses its current product domain with an explicit evaluation boundary'
   const pages = readFileSync(join(root, 'src/pages.tsx'), 'utf8');
   assert.ok(pages.includes('https://vidh.pages.dev/'));
   assert.ok(pages.includes('title="VIDH business operations workspace"'));
-  assert.ok(pages.includes('public evaluation is read-only'));
-  assert.ok(pages.includes('does not connect to live bank, accounting, CRM or ERP systems'));
+  assert.ok(pages.includes('not approved for confidential business information'));
+  assert.ok(pages.includes('does not connect to private company systems'));
+  assert.ok(pages.includes('No external action is taken by the public evaluation.'));
 });

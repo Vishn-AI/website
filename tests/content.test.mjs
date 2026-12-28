@@ -26,7 +26,7 @@ test('research and product claims retain explicit evidence boundaries', () => {
   assert.ok(pages.includes('VIDH brings business records, operational questions and specialist checks into a single review.'));
   assert.ok(pages.includes('not approved for confidential business information'));
   assert.ok(pages.includes('does not connect to private company systems'));
-  assert.ok(pages.includes('does not make external changes'));
+  assert.ok(pages.includes('No external action is taken by the public evaluation.'));
   assert.ok(pages.includes('no simulator, confirmatory result, independent replication or superiority claim is asserted.'));
 });
 

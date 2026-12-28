@@ -7,8 +7,8 @@ const root = new URL('..', import.meta.url).pathname;
 test('Vishn research identity and VIDH operations product are distinct', () => {
   const pages = readFileSync(join(root, 'src/pages.tsx'), 'utf8');
   assert.ok(pages.includes('Vishn is an operational workspace') === false);
-  assert.ok(pages.includes('VIDH brings business records, operational questions and specialist checks into a single review.'));
-  assert.ok(pages.includes('An evidence-led workspace for business operations.'));
+  assert.ok(pages.includes('VIDH brings operational questions, supplied records and structured work into one review.'));
+  assert.ok(pages.includes('A workspace for investigating and managing business operations.'));
   assert.ok(!/Vishn researches and builds systems that hold operational state/i.test(pages));
 });
 
@@ -34,14 +34,17 @@ test('public copy avoids unsupported capability claims and stock photography', (
   assert.ok(!home.includes('iiif.micr.io'));
   assert.ok(!home.includes('Rijksmuseum'));
   assert.ok(!home.includes('Lab-notebook-python-simulation.jpg'));
-  assert.ok(pages.includes('not approved for confidential business information'));
+  assert.ok(pages.includes('for evaluation with synthetic records only'));
   assert.ok(pages.includes('does not connect to private company systems'));
-  assert.ok(pages.includes('No external action is taken by the public evaluation.'));
+  assert.ok(pages.includes('No external business action is taken by this release.'));
 });
 
 test('research agenda distinguishes hypotheses from results and includes falsification tests', () => {
   const pages = readFileSync(join(root, 'src/pages.tsx'), 'utf8');
   assert.ok(pages.includes('Decision validity under changing conditions.'));
+  assert.ok(pages.includes('validation-to-effect-gap.svg'));
+  assert.ok(pages.includes('2026-12-28-validation-to-effect-gap.md'));
+  assert.ok(pages.includes('a synthetic development simulator exists'));
   assert.ok(pages.includes('G0 · Protocol design'));
   assert.ok(pages.includes('OPEN RESEARCH QUESTIONS'));
   assert.ok(pages.includes('Falsification test.'));

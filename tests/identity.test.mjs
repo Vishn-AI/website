@@ -7,7 +7,7 @@ const root = new URL('..', import.meta.url).pathname;
 test('Vishn research identity and VIDH operations product are distinct', () => {
   const pages = readFileSync(join(root, 'src/pages.tsx'), 'utf8');
   assert.ok(pages.includes('Vishn is a research and engineering company focused on intelligent systems.'));
-  assert.ok(pages.includes('VIDH applies this research to bounded business operations.'));
+  assert.ok(pages.includes('VIDH is a workspace for investigating business records, tracing exceptions to their sources and preparing clear next steps.'));
   assert.ok(!/Vishn researches and builds systems that hold operational state/i.test(pages));
 });
 
@@ -30,4 +30,25 @@ test('public copy avoids unsupported capability claims and stock photography', (
   assert.ok(home.includes('Conceptual model · not an experimental result'));
   assert.ok(!home.includes('Lab-notebook-python-simulation.jpg'));
   assert.ok(pages.includes('does not connect to live bank, accounting, CRM or ERP systems'));
+});
+
+test('research agenda distinguishes hypotheses from results and includes falsification tests', () => {
+  const pages = readFileSync(join(root, 'src/pages.tsx'), 'utf8');
+  assert.ok(pages.includes('OPEN RESEARCH QUESTIONS'));
+  assert.ok(pages.includes('Falsification test.'));
+  assert.ok(pages.includes('not yet independently validated'));
+  assert.ok(pages.includes('no end-to-end result claimed'));
+});
+
+test('contact page does not publish personal contact coordinates', () => {
+  const pages = readFileSync(join(root, 'src/pages.tsx'), 'utf8');
+  const contact = pages.slice(pages.indexOf('export function ContactPage'), pages.indexOf('export function NotFoundPage'));
+  assert.ok(contact.includes('Keep private information out of public repositories'));
+  assert.ok(!contact.includes('dhairy'));
+  assert.ok(!contact.includes('9133404350'));
+});
+
+test('footer logo is rendered in a contrasting light treatment', () => {
+  const css = readFileSync(join(root, 'src/styles/founder-refinement.css'), 'utf8');
+  assert.ok(css.includes('.vh-footer-lockup img{filter:brightness(0) invert(1)'));
 });

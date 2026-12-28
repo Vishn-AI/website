@@ -21,6 +21,8 @@ test('all public routes have page implementations', () => {
   assert.ok(existsSync(join(root, 'src/PolicyPage.tsx')));
   assert.ok(app.includes("clean === '/policy'"));
   assert.ok(app.includes("'/product': 'Systems / Vishn'"));
+  const routeMetadata = readFileSync(join(root, 'functions/[[path]].js'), 'utf8');
+  for (const title of ['Home / Vishn', 'Systems / Vishn', 'Research / Vishn', 'Policy / Vishn', 'Company / Vishn', 'Contact / Vishn']) assert.ok(routeMetadata.includes(title));
 });
 
 test('research page links the EXP-005 paper and distinguishes simulator development from validation', () => {

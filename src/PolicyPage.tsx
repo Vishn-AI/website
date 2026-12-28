@@ -1,4 +1,4 @@
-import { Label } from './components/Label';
+const Label = ({ children }: { children: string }) => <p className="eyebrow">{children}</p>;
 
 const principles = [
   ['Evidence and public claims','We distinguish implemented capabilities, active experiments, proposed work and untested hypotheses. Public claims must be traceable to evidence and proportionate to its strength.'],

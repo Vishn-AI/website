@@ -61,9 +61,9 @@ export function ProductPage() {
   return <div className="vidh-product-page">
     <section className="vidh-product-intro">
       <div className="vidh-product-heading">
-        <p className="vidh-kicker">A VISHN SYSTEM</p>
-        <h1>VIDH</h1>
-        <p className="vidh-product-deck">Operational work, made inspectable.</p>
+        <p className="vidh-kicker">A SYSTEM BY VISHN</p>
+        <h1 className="vidh-wordmark">vidh</h1>
+        <p className="vidh-product-deck">An intelligent workspace for operational work.</p>
         <p>VIDH is a workspace for investigating business records, tracing exceptions to their sources and preparing clear next steps. It is designed around the work itself: context, evidence, decisions and review.</p>
       </div>
       <div className="vidh-intro-meta"><span>READ-ONLY EVALUATION</span><span>TRACEABLE FINDINGS</span><span>HUMAN REVIEW</span></div>
@@ -91,33 +91,8 @@ export function ResearchPage() {
         <div className="research-hero-links"><a href="#directions">Research directions <Arrow /></a><a href="#evaluation">Evaluation standards <Arrow /></a></div>
       </div>
       <figure className="research-hero-image research-plate-figure">
-        <svg viewBox="0 0 760 540" role="img" aria-labelledby="research-plate-title research-plate-desc">
-          <title id="research-plate-title">Geometric study of evidence, authority and belief revision</title>
-          <desc id="research-plate-desc">An original technical illustration: nested geometric forms connect observations, a time-indexed state, competing hypotheses and a verification boundary.</desc>
-          <defs>
-            <pattern id="rp-grid" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" fill="none" stroke="#8d8170" strokeOpacity=".18"/></pattern>
-            <linearGradient id="rp-paper" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#f5f1e8"/><stop offset="1" stopColor="#e7dfd1"/></linearGradient>
-          </defs>
-          <rect width="760" height="540" fill="url(#rp-paper)"/><rect width="760" height="540" fill="url(#rp-grid)"/>
-          <g fill="none" stroke="#65594c" strokeWidth="1.15" opacity=".8">
-            <path d="M380 68 568 176 568 392 380 500 192 392 192 176Z"/>
-            <path d="M380 68V500M192 176 568 392M568 176 192 392M192 176H568M192 392H568"/>
-            <path d="M380 68 475 230 380 392 285 230Z" stroke="#9a6b50" strokeWidth="2"/>
-            <path d="M285 230 475 230 568 392 192 392Z" strokeDasharray="5 6"/>
-            <circle cx="380" cy="230" r="95" stroke="#9a6b50" strokeWidth="1.7"/>
-            <circle cx="380" cy="230" r="48" strokeDasharray="3 5"/>
-            <path d="M380 135V325M285 230H475"/>
-            <path d="M108 270H285M475 230H652" stroke="#9a6b50" strokeWidth="1.6"/>
-            <path d="m276 223 9 7-9 7M484 223l-9 7 9 7" stroke="#9a6b50"/>
-          </g>
-          <g fill="#39332c" fontFamily="Georgia,serif" textAnchor="middle">
-            <text x="380" y="221" fontSize="17" fontStyle="italic">state</text><text x="380" y="244" fontSize="11" letterSpacing="2">t · t+1 · …</text>
-            <text x="110" y="252" fontSize="12" letterSpacing="2">OBSERVATIONS</text><text x="650" y="212" fontSize="12" letterSpacing="2">AUTHORITY</text>
-            <text x="380" y="44" fontSize="11" letterSpacing="2">REPRESENTATION</text><text x="380" y="526" fontSize="11" letterSpacing="2">REVISION · VERIFICATION · RECOVERY</text>
-          </g>
-          <g fill="#9a6b50"><circle cx="380" cy="135" r="4"/><circle cx="475" cy="230" r="4"/><circle cx="380" cy="325" r="4"/><circle cx="285" cy="230" r="4"/></g>
-        </svg>
-        <figcaption>Research illustration · an original conceptual plate, not an empirical result.</figcaption>
+        <img src="/artwork/armillary-state.svg" alt="Original engraved scientific plate of nested geometric orbits and state representations"/>
+        <figcaption>Original research artwork · conceptual model, not an empirical result.</figcaption>
       </figure>
     </section>
     <section className="wrap section" id="directions">
@@ -177,20 +152,27 @@ export function CompanyPage() {
 
 export function ContactPage() {
   return <>
-    <section className="subhero wrap contact-hero"><Label>CONTACT / VISHN</Label><h1>Start with the work.</h1><p className="subhero-deck">For research discussion, technical questions and evaluation feedback, use the public work below. Keep private information out of public repositories and issue trackers.</p></section>
+    <section className="subhero wrap contact-hero">
+      <Label>CONTACT / VISHN</Label>
+      <h1>Begin with a specific question.</h1>
+      <p className="subhero-deck">We welcome substantive discussion of research, reproducibility, system evaluation and the practical limits of intelligent software. The best first contact identifies the work and the question at hand.</p>
+    </section>
     <section className="wrap contact-editorial">
       <article className="contact-feature">
-        <Label>SEE THE SYSTEM</Label><h2>Explore VIDH in its current form.</h2><p>Try the public read-only workflow using synthetic or appropriately authorised non-confidential records. Review the product boundaries before using it.</p>
-        <div className="hero-actions"><a className="button button-dark" href="https://vidh.pages.dev/order-exceptions.html" target="_blank" rel="noreferrer">Open the evaluation <Arrow/></a><a className="text-link" href="/product">Product overview <Arrow/></a></div>
+        <Label>RESEARCH & REPRODUCIBILITY</Label>
+        <h2>Discuss a result, protocol or open problem.</h2>
+        <p>Read the research record before opening an issue. Include the relevant experiment, repository path, version, observed behaviour and the evidence needed to reproduce the question.</p>
+        <div className="hero-actions"><a className="button button-dark" href="https://github.com/Vishn-AI/research/issues" target="_blank" rel="noreferrer">Research discussion <Arrow/></a><a className="text-link" href="/research">Read the programme <Arrow/></a></div>
       </article>
       <article className="contact-secondary">
-        <Label>RESEARCH & ENGINEERING</Label><h2>Inspect the implementation.</h2><p>Research protocols, source code and implementation notes are published in the project repositories. Technical discussion should refer to a specific question, experiment or reproducible issue.</p>
-        <a href="https://github.com/Vishn-AI/research" target="_blank" rel="noreferrer">Research repository <Arrow/></a>
-        <a href="https://github.com/Vishn-AI/VishnAI" target="_blank" rel="noreferrer">Core systems repository <Arrow/></a>
-        <a href="https://github.com/Vishn-AI/website/issues" target="_blank" rel="noreferrer">Website feedback <Arrow/></a>
+        <Label>VIDH / SYSTEM EVALUATION</Label>
+        <h2>Evaluate a bounded operational workflow.</h2>
+        <p>VIDH is currently a public, read-only evaluation. Use synthetic or appropriately authorised non-confidential records. Do not submit customer information, financial credentials or private business data.</p>
+        <a href="https://vidh.pages.dev/" target="_blank" rel="noreferrer">Open VIDH <Arrow/></a>
+        <a href="https://github.com/Vishn-AI/Vidh/issues" target="_blank" rel="noreferrer">Report a technical issue <Arrow/></a>
       </article>
     </section>
-    <section className="contact-boundary"><div className="wrap boundary-grid"><div><Label>PRIVATE INFORMATION</Label><h2>Use the right channel.</h2></div><div><p>Do not post personal phone numbers, private email addresses, credentials, customer records or confidential business information in public issues. No private customer-data intake or secure commercial enquiry channel is currently offered through this website.</p><p>Any agreement, customer-data handling or payment arrangement must be reviewed and managed by an authorised adult.</p></div></div></section>
+    <section className="contact-boundary"><div className="wrap boundary-grid"><div><Label>PUBLIC COMMUNICATION</Label><h2>Keep sensitive information private.</h2></div><div><p>Public repository issues are visible to everyone. Do not include personal contact details, customer records, credentials, private correspondence or confidential commercial information.</p><p>Direct personal email, telephone and social contact details are intentionally not published on this site. For now, use the public project channels above and keep discussion technical and non-confidential.</p></div></div></section>
   </>;
 }
 export function NotFoundPage() { return <section className="subhero wrap"><Label>404 / NOT FOUND</Label><h1>This page does not exist.</h1><a className="button button-dark" href="/">Return home <Arrow /></a></section>; }

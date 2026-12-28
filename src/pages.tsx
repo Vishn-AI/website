@@ -73,6 +73,15 @@ export function ProductPage() {
       <article><span>02 / INVESTIGATE</span><h2>Follow the evidence.</h2><p>Identify exceptions, compare related records and preserve the evidence behind each finding rather than returning an unsupported summary.</p></article>
       <article><span>03 / CREATE</span><h2>Turn findings into working documents.</h2><p>Prepare structured reports, CSV exports and draft proposals. Outputs retain their assumptions, source references and unresolved questions.</p></article>
     </section>
+    <section className="vidh-modes-section">
+      <div className="vidh-modes-heading"><div><p className="vidh-kicker">ONE WORKSPACE / FOUR MODES</p><h2>From a question to a verified work record.</h2></div><p>Each mode is connected to the same bounded operational workspace. The current evaluation supports native workspace dialogue, structured proposal work, financial CSV assessment and responsibility review.</p></div>
+      <div className="vidh-modes-grid">
+        <article><span>01 / CHAT</span><h3>Ask about the work.</h3><p>Query recorded responsibilities, activity and saved financial assessments. Answers expose their evidence and limitations.</p></article>
+        <article><span>02 / CREATE</span><h3>Prepare a working draft.</h3><p>Start a client proposal responsibility. Missing business inputs become explicit blockers; the runtime verifies the prepared document.</p></article>
+        <article><span>03 / UPLOAD</span><h3>Examine financial records.</h3><p>Upload synthetic invoice and payment CSV files. Reconcile balances, identify exceptions and produce a saved assessment.</p></article>
+        <article><span>04 / WORK</span><h3>Inspect operational progress.</h3><p>Review responsibilities, status, blockers, execution history and recorded activity in one place.</p></article>
+      </div>
+    </section>
     <section className="vidh-workspace-shell" aria-label="VIDH working application">
       <div className="vidh-workspace-bar"><span><i/> VIDH / WORKSPACE</span><span>LIVE PUBLIC EVALUATION</span><a href="https://vidh.pages.dev/" target="_blank" rel="noreferrer">Open separately <Arrow/></a></div>
       <iframe title="VIDH business operations workspace" src="https://vidh.pages.dev/" loading="eager" allow="clipboard-read; clipboard-write; downloads" referrerPolicy="strict-origin-when-cross-origin"/>

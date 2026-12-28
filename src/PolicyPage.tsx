@@ -11,10 +11,18 @@ const principles = [
 
 export function PolicyPage() {
   return <div className="policy-page">
-    <section className="subhero wrap"><Label>VISHN / POLICY</Label><h1>Principles for responsible research and deployment.</h1><p className="subhero-deck">Our work concerns systems that may increasingly influence decisions and carry out tasks. These principles describe the standards we use to guide research, engineering, evaluation and deployment.</p></section>
-    <section className="wrap section policy-intro"><div className="section-heading"><div><Label>OUR POSITION</Label><h2>Capability does not remove responsibility.</h2></div><p>We aim to build useful systems while remaining clear about what they can do, what they cannot yet do and who remains accountable for their use.</p></div>
+    <section className="subhero wrap"><Label>VISHN / POLICY</Label><h1>A public account of how we work.</h1><p className="subhero-deck">This policy describes the principles governing Vishn's research, engineering and public systems. It is intended to make our commitments and present limitations legible to users, collaborators and independent reviewers.</p></section>
+    <section className="wrap section policy-intro"><div className="section-heading"><div><Label>OUR POSITION</Label><h2>The standard applies at every stage.</h2></div><p>Research, development and deployment are connected responsibilities. A capability is not ready for consequential use merely because it works in a demonstration.</p></div>
       <div className="policy-principles">{principles.map(([title,copy],i)=><article key={title}><span>0{i+1}</span><div><h3>{title}</h3><p>{copy}</p></div></article>)}</div>
     </section>
-    <section className="boundary-band"><div className="wrap boundary-grid"><div><Label>APPLICATION</Label><h2>Safeguards belong in the system.</h2></div><div><p>These principles are implemented through scoped permissions, provenance, evaluation, human review, audit records and postcondition checks. Where those controls are absent or unverified, the capability must be described as limited or unavailable.</p><p>This policy is a statement of current principles, not a certification, legal opinion or claim that every control has been implemented in every system.</p></div></div></section>
+    <section className="wrap section policy-commitments">
+      <div className="section-heading"><div><Label>HOW THE POLICY IS APPLIED</Label><h2>Commitments that can be examined.</h2></div><p>A policy has value only when it changes design decisions and can be checked against the system. These commitments guide implementation and public reporting.</p></div>
+      <div className="policy-commitment-grid">
+        <article><span>01</span><h3>Before development</h3><p>Define the intended use, affected parties, data boundaries, threat assumptions and conditions under which the system must defer.</p></article>
+        <article><span>02</span><h3>Before release</h3><p>Test the stated capability, document known failure modes, review access controls and verify that the public description matches the implementation.</p></article>
+        <article><span>03</span><h3>After release</h3><p>Monitor for regressions, preserve incident context, provide a route to report concerns and correct misleading claims when evidence changes.</p></article>
+      </div>
+    </section>
+    <section className="boundary-band"><div className="wrap boundary-grid"><div><Label>STATUS & SCOPE</Label><h2>Principles are not certifications.</h2></div><div><p>These principles are intended to guide the work. They do not constitute a security certification, legal opinion, guarantee of risk elimination or claim that every safeguard is implemented in every current system.</p><p>Current system capabilities and limitations are described on the relevant product and research pages. Where a control has not been implemented or independently checked, we will not describe it as established.</p><p>Policy owner: Vishn · Applies to public research and systems · Review: as capabilities and evidence change.</p></div></div></section>
   </div>;
 }

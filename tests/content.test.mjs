@@ -21,7 +21,7 @@ test('all public routes have page implementations', () => {
 
 test('research and product claims retain explicit evidence boundaries', () => {
   const pages = readFileSync(join(root, 'src/pages.tsx'), 'utf8');
-  assert.ok(pages.includes('Vishn investigates computational intelligence as a continuing process'));
+  assert.ok(pages.includes('Our current research asks how an intelligent system should preserve the validity of a decision'));
   assert.ok(pages.includes('The public evaluation uses supplied records and public web pages;'));
   assert.ok(pages.includes('VIDH brings business records, operational questions and specialist checks into a single review.'));
   assert.ok(pages.includes('not approved for confidential business information'));

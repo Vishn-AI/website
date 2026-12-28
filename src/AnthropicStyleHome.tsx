@@ -3,21 +3,21 @@ const Arrow = () => <span aria-hidden="true" className="vh-arrow">↗</span>;
 function ResearchPlate() {
   return <figure className="vh-research-collage" aria-label="Original engraved study of a classical head and geometric construction">
     <div className="vh-plate-top"><span>VISHN / RESEARCH PLATE 001</span><span>FORM · OBSERVATION · INFERENCE</span></div>
-    <div className="vh-plate-image"><img src="/artwork/classical-study.svg" alt="Original engraved-style study of a classical marble head within geometric construction lines"/></div>
-    <figcaption><span>FIG. 01</span><span>Original research artwork · conceptual, not empirical</span></figcaption>
+    <div className="vh-plate-image"><img src="https://iiif.micr.io/Yatcl/full/^1024%2C538/0/default.webp" alt="Hendrick Hondius, engraved title page for Samuel Marolois’s Geometrie, 1616"/></div>
+    <figcaption><span>FIG. 01 · HISTORICAL SOURCE</span><a href="https://www.rijksmuseum.nl/en/collection/object/Titelpagina-voor-Sam-Marolois-Geometrie-1616--241c853d1a8b31533f475d4ed9e0fd1f" target="_blank" rel="noreferrer">Hendrick Hondius, 1616 · Rijksmuseum · Public domain</a></figcaption>
   </figure>;
 }
 
 const work = [
-  { tag: 'RESEARCH / 001', title: 'What must a system know before it acts?', copy: 'A programme on persistent state, evidence lineage, uncertainty, decision-making and postcondition verification.', href: '/research', action: 'Explore the research' },
+  { tag: 'RESEARCH / 001', title: 'What must a system know before it acts?', copy: 'Research on persistent state, evidence lineage, uncertainty, decision-making and postcondition verification.', href: '/research', action: 'Explore the research' },
   { tag: 'SYSTEMS / VIDH', title: 'Operational work, grounded in evidence.', copy: 'VIDH investigates bounded business workflows, traces findings to source records and prepares reviewable next steps.', href: '/product', action: 'Explore VIDH' },
   { tag: 'POLICY / PRINCIPLES', title: 'Capability carries responsibility.', copy: 'Our policy describes the standards governing evidence, deployment, privacy, oversight and consequential action.', href: '/policy', action: 'Read our policy' },
 ];
 
 const areas = [
-  { no: '01', title: 'Representation and memory', copy: 'How should an intelligent system represent a changing world, preserve provenance and resolve conflicting observations?', image: '/artwork/armillary-state.svg', alt: 'Engraved armillary sphere representing nested state and dynamics' },
-  { no: '02', title: 'Reasoning and control', copy: 'How can a system choose between acting, gathering information, requesting authority or deferring?', image: '/artwork/euclidean-construction.svg', alt: 'Euclidean construction of intersecting hypotheses and constraints' },
-  { no: '03', title: 'Evaluation and reliability', copy: 'Which baselines and independent checks distinguish a robust mechanism from a persuasive demonstration?', image: '/artwork/classical-study.svg', alt: 'Engraved classical study used as an editorial research plate' },
+  { no: '01', title: 'Representation and memory', copy: 'How should an intelligent system represent a changing world, preserve provenance and resolve conflicting observations?', image: 'https://iiif.micr.io/EpuHj/full/^1024%2C538/0/default.webp', alt: 'Nicolaas van Frankendaal, 1759 engraving of scientific instruments and models' },
+  { no: '02', title: 'Reasoning and control', copy: 'How can a system choose between acting, gathering information, requesting authority or deferring?', image: 'https://iiif.micr.io/KgOAr/full/^1024%2C538/0/default.webp', alt: 'Historical engraving on hydrography and geometry, with measuring instruments' },
+  { no: '03', title: 'Evaluation and reliability', copy: 'Which baselines and independent checks distinguish a robust mechanism from a persuasive demonstration?', image: 'https://iiif.micr.io/Yatcl/full/^1024%2C538/0/default.webp', alt: 'Hendrick Hondius, engraved title page for Samuel Marolois’s Geometrie, 1616' },
 ];
 
 export function AnthropicStyleHome() {
@@ -29,7 +29,7 @@ export function AnthropicStyleHome() {
           <h1>Building systems that can <em>reason, adapt and be examined.</em></h1>
         </div>
         <div className="vh-home-hero-aside">
-          <p>Vishn is an independent research and engineering effort studying the foundations of computational intelligence. We investigate how systems represent changing environments, reason from incomplete evidence, learn from outcomes and carry work through to verifiable results.</p>
+          <p>Vishn studies the computational foundations of intelligence: representation, memory, reasoning, learning, planning and reliable action. We develop executable hypotheses, compare them with established approaches and publish the evidence needed to judge the result.</p>
           <a className="vh-dark-link" href="/research">Explore our research <Arrow/></a>
         </div>
       </div>

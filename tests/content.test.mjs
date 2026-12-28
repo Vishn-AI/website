@@ -40,6 +40,10 @@ test('site entry point and styles exist', () => {
   assert.ok(existsSync(join(root, 'src/styles/anthropic-reference.css')));
   assert.ok(existsSync(join(root, 'src/styles/site-refinement.css')));
   assert.ok(existsSync(join(root, 'src/styles/founder-refinement.css')));
+  assert.ok(existsSync(join(root, 'src/styles/final-editorial.css')));
+  assert.ok(existsSync(join(root, 'public/artwork/classical-study.svg')));
+  assert.ok(existsSync(join(root, 'public/artwork/armillary-state.svg')));
+  assert.ok(existsSync(join(root, 'public/artwork/euclidean-construction.svg')));
   assert.ok(existsSync(join(root, 'src/App.tsx')));
 });
 
@@ -62,7 +66,7 @@ test('homepage uses original research diagrams and evidence-led language', () =>
   assert.ok(home.includes('Building systems that can'));
   assert.ok(home.includes('What must be true before an intelligent system acts?'));
   assert.ok(home.includes('ResearchPlate'));
-  assert.ok(home.includes('Conceptual model · not an experimental result'));
+  assert.ok(home.includes('Original research artwork · conceptual, not empirical'));
   assert.ok(!home.includes('upload.wikimedia.org'));
   assert.ok(header.includes('V/SHN'));
   assert.ok(header.includes('/vishn-mark.svg'));
@@ -71,13 +75,14 @@ test('homepage uses original research diagrams and evidence-led language', () =>
 
 test('centered title contracts to the supplied mark inside floating translucent navigation', () => {
   const header = readFileSync(join(root, 'src/components/SiteHeader.tsx'), 'utf8');
-  const css = readFileSync(join(root, 'src/styles/founder-refinement.css'), 'utf8');
+  const css = readFileSync(join(root, 'src/styles/final-editorial.css'), 'utf8');
   assert.ok(header.includes('vh-brand-word'));
   assert.ok(header.includes('vh-brand-logo'));
   assert.ok(header.includes('is-compact'));
   assert.ok(css.includes('left:50%'));
   assert.ok(css.includes('.vh-header.is-compact .vh-brand-logo'));
-  assert.ok(css.includes('background:rgba(250,249,245,.25)'));
+  assert.ok(css.includes('background:rgba(245,242,235,.25)'));
+  assert.ok(css.includes("font:400 19px/.95 'Syncopate'"));
 });
 
 test('VIDH uses its current product domain with an explicit evaluation boundary', () => {

@@ -3,6 +3,7 @@ import { SiteHeader } from './components/SiteHeader';
 import { SiteFooter } from './components/SiteFooter';
 import { ProductPage, ResearchPage, CompanyPage, ContactPage, NotFoundPage, PolicyPage } from './pages';
 import { AnthropicStyleHome } from './AnthropicStyleHome';
+import { PolicyPage } from './PolicyPage';
 
 function route(path: string) {
   const clean = path.replace(/\/$/, '') || '/';

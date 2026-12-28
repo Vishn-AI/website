@@ -60,14 +60,24 @@ export function HomePage() {
 export function ProductPage() {
   return <div className="vidh-product-page">
     <section className="vidh-product-intro">
-      <div><p className="vidh-kicker">VISHN / BUSINESS OPERATIONS</p><h1>Meet <em>VIDH.</em></h1><p>VIDH is a business-operations workspace for investigating records, tracing exceptions to their sources and producing reviewable next steps. Start with a bounded task; inspect the evidence behind the result.</p></div>
-      <div className="vidh-intro-meta"><span>LIVE WORKSPACE</span><span>READ-ONLY EVALUATION</span><span>HUMAN-REVIEWED OUTPUTS</span></div>
+      <div className="vidh-product-heading">
+        <p className="vidh-kicker">A VISHN SYSTEM</p>
+        <h1>VIDH</h1>
+        <p className="vidh-product-deck">Operational work, made inspectable.</p>
+        <p>VIDH is a workspace for investigating business records, tracing exceptions to their sources and preparing clear next steps. It is designed around the work itself: context, evidence, decisions and review.</p>
+      </div>
+      <div className="vidh-intro-meta"><span>READ-ONLY EVALUATION</span><span>TRACEABLE FINDINGS</span><span>HUMAN REVIEW</span></div>
     </section>
-    <section className="vidh-workspace" aria-label="VIDH working application">
-      <div className="vidh-workspace-bar"><span><i/> VIDH WORKSPACE</span><span>PUBLIC EVALUATION / SYNTHETIC OR AUTHORISED DATA ONLY</span><a href="https://vidh.pages.dev/" target="_blank" rel="noreferrer">Open full workspace ↗</a></div>
+    <section className="vidh-product-capabilities">
+      <article><span>01 / UNDERSTAND</span><h2>Bring the records together.</h2><p>Start with a defined operational question and supplied records. Keep source fields visible and make the scope of the investigation clear.</p></article>
+      <article><span>02 / INVESTIGATE</span><h2>Follow the evidence.</h2><p>Identify exceptions, compare related records and preserve the evidence behind each finding rather than returning an unsupported summary.</p></article>
+      <article><span>03 / REVIEW</span><h2>Make the next step explicit.</h2><p>Produce reviewable findings and draft actions. A person remains responsible for decisions and any consequential external change.</p></article>
+    </section>
+    <section className="vidh-workspace-shell" aria-label="VIDH working application">
+      <div className="vidh-workspace-bar"><span><i/> VIDH / WORKSPACE</span><span>PUBLIC EVALUATION · SYNTHETIC OR AUTHORISED DATA ONLY</span><a href="https://vidh.pages.dev/" target="_blank" rel="noreferrer">Open workspace <Arrow/></a></div>
       <iframe title="VIDH business operations workspace" src="https://vidh.pages.dev/" loading="eager" allow="clipboard-read; clipboard-write; downloads" referrerPolicy="strict-origin-when-cross-origin"/>
     </section>
-    <section className="vidh-product-note"><span>IMPORTANT BOUNDARY</span><p>VIDH currently supports bounded, read-only investigations and draft outputs. It does not connect to live bank, accounting, CRM or ERP systems, and it does not make external changes. Use synthetic or appropriately authorised non-confidential records.</p></section>
+    <section className="vidh-product-note"><span>CAPABILITY BOUNDARY</span><p>The current public system supports bounded, read-only investigations and draft outputs. It does not connect to live bank, accounting, CRM or ERP systems, and it does not make external changes. Use synthetic or appropriately authorised non-confidential records.</p></section>
   </div>;
 }
 
@@ -80,9 +90,34 @@ export function ResearchPage() {
         <p className="subhero-deck">Vishn investigates computational intelligence as a continuing process: representing a changing environment, deciding what information is missing, reasoning under uncertainty, coordinating specialised work, learning from outcomes and verifying what actually changed. The programme is implementation-led and empirical. It separates established mechanisms, active experiments and open questions; a research direction is not presented as a result.</p>
         <div className="research-hero-links"><a href="#directions">Research directions <Arrow /></a><a href="#evaluation">Evaluation standards <Arrow /></a></div>
       </div>
-      <figure className="research-hero-image">
-        <svg viewBox="0 0 560 360" role="img" aria-label="Original geometric diagram of evidence and system verification"><rect width="560" height="360" fill="#eeece4"/><g fill="none" stroke="#9b694f" strokeWidth="2"><circle cx="110" cy="175" r="42"/><circle cx="280" cy="175" r="42"/><circle cx="450" cy="175" r="42"/><path d="M152 175H238M322 175H408M450 217V285H280V217" strokeDasharray="5 5"/></g><g fill="#292720" fontSize="11" textAnchor="middle" fontFamily="Arial"><text x="110" y="179">OBSERVE</text><text x="280" y="179">REASON</text><text x="450" y="179">VERIFY</text><text x="280" y="310">FEEDBACK AND CORRECTION</text></g></svg>
-        <figcaption>Conceptual system model · not an experimental result.</figcaption>
+      <figure className="research-hero-image research-plate-figure">
+        <svg viewBox="0 0 760 540" role="img" aria-labelledby="research-plate-title research-plate-desc">
+          <title id="research-plate-title">Geometric study of evidence, authority and belief revision</title>
+          <desc id="research-plate-desc">An original technical illustration: nested geometric forms connect observations, a time-indexed state, competing hypotheses and a verification boundary.</desc>
+          <defs>
+            <pattern id="rp-grid" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" fill="none" stroke="#8d8170" strokeOpacity=".18"/></pattern>
+            <linearGradient id="rp-paper" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#f5f1e8"/><stop offset="1" stopColor="#e7dfd1"/></linearGradient>
+          </defs>
+          <rect width="760" height="540" fill="url(#rp-paper)"/><rect width="760" height="540" fill="url(#rp-grid)"/>
+          <g fill="none" stroke="#65594c" strokeWidth="1.15" opacity=".8">
+            <path d="M380 68 568 176 568 392 380 500 192 392 192 176Z"/>
+            <path d="M380 68V500M192 176 568 392M568 176 192 392M192 176H568M192 392H568"/>
+            <path d="M380 68 475 230 380 392 285 230Z" stroke="#9a6b50" strokeWidth="2"/>
+            <path d="M285 230 475 230 568 392 192 392Z" strokeDasharray="5 6"/>
+            <circle cx="380" cy="230" r="95" stroke="#9a6b50" strokeWidth="1.7"/>
+            <circle cx="380" cy="230" r="48" strokeDasharray="3 5"/>
+            <path d="M380 135V325M285 230H475"/>
+            <path d="M108 270H285M475 230H652" stroke="#9a6b50" strokeWidth="1.6"/>
+            <path d="m276 223 9 7-9 7M484 223l-9 7 9 7" stroke="#9a6b50"/>
+          </g>
+          <g fill="#39332c" fontFamily="Georgia,serif" textAnchor="middle">
+            <text x="380" y="221" fontSize="17" fontStyle="italic">state</text><text x="380" y="244" fontSize="11" letterSpacing="2">t · t+1 · …</text>
+            <text x="110" y="252" fontSize="12" letterSpacing="2">OBSERVATIONS</text><text x="650" y="212" fontSize="12" letterSpacing="2">AUTHORITY</text>
+            <text x="380" y="44" fontSize="11" letterSpacing="2">REPRESENTATION</text><text x="380" y="526" fontSize="11" letterSpacing="2">REVISION · VERIFICATION · RECOVERY</text>
+          </g>
+          <g fill="#9a6b50"><circle cx="380" cy="135" r="4"/><circle cx="475" cy="230" r="4"/><circle cx="380" cy="325" r="4"/><circle cx="285" cy="230" r="4"/></g>
+        </svg>
+        <figcaption>Research illustration · an original conceptual plate, not an empirical result.</figcaption>
       </figure>
     </section>
     <section className="wrap section" id="directions">
@@ -110,6 +145,14 @@ export function ResearchPage() {
       </div>
       <p className="workcase-boundary">A passing unit test is not scientific validation. A synthetic experiment is not customer evidence. A successful demonstration is not proof of autonomy. Safety, correctness, evidence quality, recovery, latency, human burden and cost remain separately visible; no single weighted score is allowed to conceal a critical failure.</p>
     </section>
+    <section className="wrap section research-questions">
+      <div className="section-heading"><div><Label>OPEN RESEARCH QUESTIONS</Label><h2>Problems worth making precise.</h2></div><p>These are research hypotheses, not established findings. Each is stated so that an experiment can disconfirm it. The programme will publish protocols, implementation details and negative results as they become available.</p></div>
+      <div className="research-question-list">
+        <article><span>QUESTION 01 / EVIDENCE DEPENDENCE</span><h3>When does agreement stop being independent evidence?</h3><p><strong>Hypothesis.</strong> A system that models provenance and shared ancestry can avoid over-counting copied or causally dependent observations compared with a source-agnostic aggregation baseline.</p><p><strong>Falsification test.</strong> Generate controlled evidence graphs with known copying, partial lineage and hidden common causes. Compare calibration and decision quality against majority-vote, independence-assuming and provenance-aware baselines.</p><p className="research-question-status">Status: proposed extension of EXP-004 · not yet independently validated.</p></article>
+        <article><span>QUESTION 02 / TEMPORAL BELIEF REVISION</span><h3>Can a system revise its view without erasing how it got there?</h3><p><strong>Hypothesis.</strong> A bitemporal record of claims, authority and corrections can preserve historical decision context while producing a current view that respects valid time and source authority.</p><p><strong>Falsification test.</strong> Evaluate adversarial event histories containing late arrivals, retroactive corrections, conflicting authorities and clock ambiguity. Measure resolution accuracy, provenance retention and reproducibility against simpler last-write-wins and timestamp-only baselines.</p><p className="research-question-status">Status: proposed extension of EXP-003 · six semantic cases are not a general performance result.</p></article>
+        <article><span>QUESTION 03 / VERIFIABLE EXECUTION</span><h3>What evidence is sufficient to declare work complete?</h3><p><strong>Hypothesis.</strong> Planning around explicit postconditions and independent receipts can reduce false completion reports under retries, partial effects and ambiguous timeouts.</p><p><strong>Falsification test.</strong> Compare completion decisions under injected failures using message acknowledgements alone, state inspection and independent postcondition checks. Report false positives, unresolved outcomes, recovery cost and human intervention.</p><p className="research-question-status">Status: protocol under development · no end-to-end result claimed.</p></article>
+      </div>
+    </section>
     <section className="wrap section study-section"><div className="section-heading"><div><Label>CURRENT RESEARCH STATUS</Label><h2>Early work. Explicit limits.</h2></div><p>The programme is active, early and deliberately bounded. The records below describe the work actually represented in the research repository. They do not establish broad real-world reliability, general intelligence or superiority over other systems.</p></div>
       <div className="study-records">
         <article><div className="record-id">EXP-001</div><div className="record-body"><h3>Adaptive prioritisation</h3><span className="record-status">Initial protocol and implementation</span><p>Investigates bounded adaptation of prioritisation policies from operational outcomes.</p><p className="record-limit">Limit: requires stronger evaluation under distribution shift and feedback bias.</p></div></article>
@@ -134,12 +177,20 @@ export function CompanyPage() {
 
 export function ContactPage() {
   return <>
-    <section className="subhero wrap"><Label>CONTACT / VIDH EVALUATION</Label><h1>Bring us a recurring operational problem.</h1><p className="subhero-deck">VIDH is being evaluated on bounded workflows where records can be inspected, exceptions can be identified and results can be checked. Start with the process, not confidential data.</p></section>
-    <section className="wrap contact-section">
-      <article><Label>SEE THE CURRENT SYSTEM</Label><h2>Run the public evaluation.</h2><p>Inspect the read-only merchant order-exception workflow. It reviews supplied CSV or JSON exports and preserves field-level evidence for each finding.</p><div className="hero-actions"><a className="button button-dark" href="https://vidh.pages.dev/order-exceptions.html" target="_blank" rel="noreferrer">Open VIDH workbench <Arrow /></a><a className="button button-outline" href="/product">Read product boundaries <Arrow /></a></div></article>
-      <article><Label>COMPANY PILOT ENQUIRY</Label><h2>Discuss one measurable workflow.</h2><p>Tell us the public company website, the recurring process and what a useful evaluation would prove. The enquiry form is hosted on GitHub and submissions are public.</p><a className="button button-dark" href="https://github.com/Vishn-AI/Vidh/issues/new?template=pilot-enquiry.yml" target="_blank" rel="noreferrer">Submit a pilot enquiry <Arrow /></a><p>Do not include personal contact details, customer records, credentials, confidential data or private commercial information. A public issue is not a secure customer-data channel.</p></article>
+    <section className="subhero wrap contact-hero"><Label>CONTACT / VISHN</Label><h1>Start with the work.</h1><p className="subhero-deck">For research discussion, technical questions and evaluation feedback, use the public work below. Keep private information out of public repositories and issue trackers.</p></section>
+    <section className="wrap contact-editorial">
+      <article className="contact-feature">
+        <Label>SEE THE SYSTEM</Label><h2>Explore VIDH in its current form.</h2><p>Try the public read-only workflow using synthetic or appropriately authorised non-confidential records. Review the product boundaries before using it.</p>
+        <div className="hero-actions"><a className="button button-dark" href="https://vidh.pages.dev/order-exceptions.html" target="_blank" rel="noreferrer">Open the evaluation <Arrow/></a><a className="text-link" href="/product">Product overview <Arrow/></a></div>
+      </article>
+      <article className="contact-secondary">
+        <Label>RESEARCH & ENGINEERING</Label><h2>Inspect the implementation.</h2><p>Research protocols, source code and implementation notes are published in the project repositories. Technical discussion should refer to a specific question, experiment or reproducible issue.</p>
+        <a href="https://github.com/Vishn-AI/research" target="_blank" rel="noreferrer">Research repository <Arrow/></a>
+        <a href="https://github.com/Vishn-AI/VishnAI" target="_blank" rel="noreferrer">Core systems repository <Arrow/></a>
+        <a href="https://github.com/Vishn-AI/website/issues" target="_blank" rel="noreferrer">Website feedback <Arrow/></a>
+      </article>
     </section>
-    <section className="wrap section"><div className="boundary-grid"><div><Label>COMMERCIAL SCOPE</Label><h2>Evidence before a paid pilot.</h2></div><div><p>Any evaluation begins with a defined workflow, a bounded sample, agreed deliverables and acceptance measures. Current public capabilities are read-only. No live store connector, external remediation, confidential-data environment or independently verified customer outcome is claimed.</p><p>Any commercial agreement, customer-data handling and payment arrangements must be reviewed and managed by an authorised adult.</p></div></div></section>
+    <section className="contact-boundary"><div className="wrap boundary-grid"><div><Label>PRIVATE INFORMATION</Label><h2>Use the right channel.</h2></div><div><p>Do not post personal phone numbers, private email addresses, credentials, customer records or confidential business information in public issues. No private customer-data intake or secure commercial enquiry channel is currently offered through this website.</p><p>Any agreement, customer-data handling or payment arrangement must be reviewed and managed by an authorised adult.</p></div></div></section>
   </>;
 }
 export function NotFoundPage() { return <section className="subhero wrap"><Label>404 / NOT FOUND</Label><h1>This page does not exist.</h1><a className="button button-dark" href="/">Return home <Arrow /></a></section>; }

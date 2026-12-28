@@ -95,7 +95,7 @@ for (const route of pages) {
         const mobileNav = page.getByRole('navigation', { name: 'Mobile navigation' });
         await expect(mobileNav).toBeVisible();
         await expect(mobileNav.getByRole('link', { name: /Research/ })).toBeVisible();
-        await expect(mobileNav.getByRole('link', { name: /Explore systems/ })).toBeVisible();
+        await expect(mobileNav.getByRole('link', { name: /Systems/ })).toBeVisible();
         await page.getByRole('button', { name: 'Close' }).click();
         await expect(mobileNav).toHaveCount(0);
       }

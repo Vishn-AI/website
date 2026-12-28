@@ -63,21 +63,21 @@ export function ProductPage() {
       <div className="vidh-product-heading">
         <p className="vidh-kicker">A SYSTEM BY VISHN</p>
         <h1 className="vidh-wordmark">VIDH</h1>
-        <p className="vidh-product-deck">A clearer way to understand operational work.</p>
-        <p>VIDH is an operational workspace for reviewing business records. It brings related information into one investigation, traces findings to their source and prepares next steps for human review. The public evaluation is read-only and uses supplied records; live integrations and external actions are not enabled.</p>
+        <p className="vidh-product-deck">An evidence-led workspace for business operations.</p>
+        <p>VIDH brings business records, operational questions and specialist checks into a single review. It identifies discrepancies, preserves the source behind each finding and prepares structured reports and draft next steps. The current public release is an evaluation system, not a connected company operator.</p>
       </div>
       <div className="vidh-intro-meta"><span>RECORDS IN CONTEXT</span><span>SOURCE-LINKED FINDINGS</span><span>HUMAN REVIEW</span></div>
     </section>
     <section className="vidh-product-capabilities">
       <article><span>01 / UNDERSTAND</span><h2>Bring the records together.</h2><p>Start with a defined operational question and supplied records. Keep source fields visible and make the scope of the investigation clear.</p></article>
       <article><span>02 / INVESTIGATE</span><h2>Follow the evidence.</h2><p>Identify exceptions, compare related records and preserve the evidence behind each finding rather than returning an unsupported summary.</p></article>
-      <article><span>03 / REVIEW</span><h2>Make the next step explicit.</h2><p>Produce reviewable findings and draft actions. A person remains responsible for decisions and any consequential external change.</p></article>
+      <article><span>03 / CREATE</span><h2>Turn findings into working documents.</h2><p>Prepare structured reports, CSV exports and draft proposals. Outputs retain their assumptions, source references and unresolved questions.</p></article>
     </section>
     <section className="vidh-workspace-shell" aria-label="VIDH working application">
       <div className="vidh-workspace-bar"><span><i/> VIDH / WORKSPACE</span><span>LIVE PUBLIC EVALUATION</span><a href="https://vidh.pages.dev/" target="_blank" rel="noreferrer">Open separately <Arrow/></a></div>
       <iframe title="VIDH business operations workspace" src="https://vidh.pages.dev/" loading="eager" allow="clipboard-read; clipboard-write; downloads" referrerPolicy="strict-origin-when-cross-origin"/>
     </section>
-    <section className="vidh-product-note"><span>PUBLIC EVALUATION / CAPABILITY BOUNDARY</span><p>VIDH currently reviews records supplied by the user and produces source-linked findings for inspection. It does not connect to a company’s live systems, contact customers, change records or execute remediation. Use synthetic or appropriately anonymised data. Verify every finding in the authoritative source before acting.</p></section>
+    <section className="vidh-product-note"><span>SAFETY / PUBLIC EVALUATION</span><p>The public workspace is not approved for confidential business information. Use synthetic records only. It has no production tenant isolation, company identity controls or independently completed security review. Do not upload customer names, employee records, bank statements, credentials or private financial data. Findings are decision support, not accounting, legal or compliance advice. No external action is taken by the public evaluation.</p></section>
   </div>;
 }
 
@@ -91,8 +91,8 @@ export function ResearchPage() {
         <div className="research-hero-links"><a href="#directions">Research directions <Arrow /></a><a href="#evaluation">Evaluation standards <Arrow /></a></div>
       </div>
       <figure className="research-hero-image research-plate-figure">
-        <img src="https://iiif.micr.io/EpuHj/full/^1024%2C538/0/default.webp" alt="Nicolaas van Frankendaal, 1759 engraving of scientific instruments and models"/>
-        <figcaption><a href="https://www.rijksmuseum.nl/en/collection/object/Natuurkundige-instrumenten-en-modellen--41835ed99d1500369dc27fc93a35ccd3" target="_blank" rel="noreferrer">Nicolaas van Frankendaal, 1759 · Rijksmuseum · Public domain</a></figcaption>
+        <img src="/artwork/field-memory.svg" alt="Original diagram of observations, temporal paths and changing state"/>
+        <figcaption>VISHN RESEARCH / TEMPORAL STATE AND PROVENANCE</figcaption>
       </figure>
     </section>
     <section className="wrap section research-programmes">
@@ -144,6 +144,8 @@ export function ResearchPage() {
         <article><div className="record-id">EXP-003</div><div className="record-body"><h3>Bitemporal authority selection</h3><span className="record-status">Six-case semantic evaluation</span><p>Tests whether temporal authority selection resolves constructed histories as specified.</p><p className="record-limit">Limit: six semantic counterexamples are not a statistical performance estimate or a novelty claim.</p></div></article>
         <article><div className="record-id">EXP-004</div><div className="record-body"><h3>Correlated evidence and false independence</h3><span className="record-status">Executed synthetic mechanism study</span><p>Examines how known source-copying structure changes the value of apparent agreement.</p><p className="record-limit">Limit: the generator is binary and synthetic; unknown real-world source lineage remains open.</p></div></article>
         <article><div className="record-id">EXP-005</div><div className="record-body"><h3>Evidence-aware operational control</h3><span className="record-status">G0 protocol draft · not executed</span><p>Proposes an end-to-end study of evidence, selective inspection, coordination, execution, verification and recovery.</p><p className="record-limit">Limit: no simulator, confirmatory result, independent replication or superiority claim is asserted.</p></div></article>
+        <article><div className="record-id">EXP-006</div><div className="record-body"><h3>Temporal provenance</h3><span className="record-status">G1 reference implementation · synthetic pilot</span><p>Tests how temporal provenance changes the reconstruction of operational state from event histories.</p><p className="record-limit">Limit: exploratory synthetic results; not a statistical estimate of real-world performance.</p></div></article>
+        <article><div className="record-id">EXP-007</div><div className="record-body"><h3>Provenance- and time-constrained memory retrieval</h3><span className="record-status">G1 registered synthetic benchmark</span><p>Compares a guarded retrieval procedure with a recency-only baseline under temporal validity, verification, provenance and visibility constraints.</p><p className="record-limit">Limit: constructed records only; semantic retrieval, adversarial access control and production memory isolation remain untested.</p><a href="https://github.com/Vishn-AI/research/tree/main/experiments/EXP-007-provenance-temporal-memory-retrieval" target="_blank" rel="noreferrer">Read the protocol <Arrow/></a></div></article>
       </div>
       <a className="button button-dark" href="https://github.com/Vishn-AI/research" target="_blank" rel="noreferrer">Inspect research repository <Arrow /></a>
     </section>

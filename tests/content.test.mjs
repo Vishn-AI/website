@@ -27,7 +27,7 @@ test('research page links the EXP-005 paper and distinguishes simulator developm
   const pages = readFileSync(join(root, 'src/pages.tsx'), 'utf8');
   assert.ok(pages.includes('validation-to-effect-gap.svg'));
   assert.ok(pages.includes('2026-12-28-validation-to-effect-gap.md'));
-  assert.ok(pages.includes('a synthetic development simulator exists'));
+  assert.ok(pages.includes('an earlier synthetic mechanism harness exists'));
   assert.ok(pages.includes('no confirmatory result, production calibration, independent replication or superiority claim is asserted.'));
   assert.ok(pages.includes('The proposed Decision Validity Envelope is not yet a novelty claim.'));
 });

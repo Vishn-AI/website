@@ -25,15 +25,16 @@ export function App() {
     return () => window.removeEventListener('popstate', onPop);
   }, []);
   useEffect(() => {
+    const clean = path.replace(/\/$/, '') || '/';
     const titles: Record<string, string> = {
-      '/': 'V/SHN — Independent research',
-      '/product': 'VIDH — Business operations intelligence',
-      '/research': 'Research — V/SHN',
-      '/policy': 'Policy — V/SHN',
-      '/company': 'Company — V/SHN',
-      '/contact': 'Contact — V/SHN',
+      '/': 'Home / Vishn',
+      '/product': 'VIDH / Vishn',
+      '/research': 'Research / Vishn',
+      '/policy': 'Policy / Vishn',
+      '/company': 'Company / Vishn',
+      '/contact': 'Contact / Vishn',
     };
-    document.title = titles[path.replace(/\/$/, '') || '/'] || 'V/SHN';
+    document.title = titles[clean] || 'Vishn';
     window.scrollTo({ top: 0, behavior: 'instant' });
   }, [path]);
   return <div className="site-shell">

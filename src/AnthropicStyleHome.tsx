@@ -21,7 +21,7 @@ const areas = [
 ];
 
 export function AnthropicStyleHome() {
-  return <div className="vh-home">
+  return <div className="vh-home"><title>Home / Vishn</title>
     <section className="vh-home-hero">
       <div className="vh-home-hero-grid">
         <div className="vh-home-hero-copy">

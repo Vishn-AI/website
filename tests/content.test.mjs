@@ -24,6 +24,10 @@ test('all public routes have page implementations', () => {
   const packageJson = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'));
   assert.ok(packageJson.scripts.build.includes('scripts/prerender-routes.mjs'));
   assert.ok(existsSync(join(root, 'scripts/prerender-routes.mjs')));
+  const prerender = readFileSync(join(root, 'scripts/prerender-routes.mjs'), 'utf8');
+  const redirects = readFileSync(join(root, 'public/_redirects'), 'utf8');
+  assert.ok(prerender.includes('route + ".html"'));
+  for (const route of ['product', 'research', 'policy', 'company', 'contact']) assert.ok(redirects.includes('/' + route + ' /' + route + '.html 200'));
   const routeMetadata = readFileSync(join(root, 'functions/[[path]].js'), 'utf8');
   for (const title of ['Home / Vishn', 'Systems / Vishn', 'Research / Vishn', 'Policy / Vishn', 'Company / Vishn', 'Contact / Vishn']) assert.ok(routeMetadata.includes(title));
 });

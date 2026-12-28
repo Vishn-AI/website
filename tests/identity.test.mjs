@@ -41,6 +41,8 @@ test('public copy avoids unsupported capability claims and stock photography', (
 
 test('research agenda distinguishes hypotheses from results and includes falsification tests', () => {
   const pages = readFileSync(join(root, 'src/pages.tsx'), 'utf8');
+  assert.ok(pages.includes('Decision validity under changing conditions.'));
+  assert.ok(pages.includes('G0 · Protocol design'));
   assert.ok(pages.includes('OPEN RESEARCH QUESTIONS'));
   assert.ok(pages.includes('Falsification test.'));
   assert.ok(pages.includes('not yet independently validated'));

@@ -44,6 +44,18 @@ export function AnthropicStyleHome() {
         </div>
       </div>
     </section>
+    <section className="vh-current-question">
+      <div className="vh-current-question-copy">
+        <p className="vh-eyebrow">CURRENT FOCAL STUDY / EXP-005 · G0</p>
+        <h2>What can a system guarantee between validation and action?</h2>
+        <p>An agent may check its evidence and authority, then act after either has changed. This study examines the gap between a final validation and an external effect—and distinguishes a recent observation from a condition the target can enforce atomically.</p>
+        <a href="/research">Read the research question <Arrow/></a>
+      </div>
+      <figure className="vh-current-question-art">
+        <img src="/artwork/validation-to-effect-gap.svg" alt="Original timeline diagram of validation, an intervening authority change and an external effect."/>
+        <figcaption><span>EXP-005 / VALIDATION-TO-EFFECT GAP</span><span>CONCEPTUAL MODEL</span></figcaption>
+      </figure>
+    </section>
     <section className="vh-announcements">
       <div className="vh-section-head"><h2>Current work</h2><a href="/research">Research programme <Arrow/></a></div>
       <div className="vh-announcement-list">{work.map(item => <article className="vh-announcement" key={item.tag}>

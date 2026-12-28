@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useLayoutEffect, useState } from 'react';
 import { SiteHeader } from './components/SiteHeader';
 import { SiteFooter } from './components/SiteFooter';
 import { ProductPage, ResearchPage, CompanyPage, ContactPage, NotFoundPage } from './pages';
@@ -24,7 +24,7 @@ export function App() {
     window.addEventListener('popstate', onPop);
     return () => window.removeEventListener('popstate', onPop);
   }, []);
-  useEffect(() => {
+  useLayoutEffect(() => {
     const clean = path.replace(/\/$/, '') || '/';
     const titles: Record<string, string> = {
       '/': 'Home / Vishn',

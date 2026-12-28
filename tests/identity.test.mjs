@@ -31,7 +31,8 @@ test('public copy avoids unsupported capability claims and stock photography', (
   assert.ok(home.includes('Rijksmuseum · Public domain'));
   assert.ok(home.includes('https://iiif.micr.io/Yatcl/'));
   assert.ok(!home.includes('Lab-notebook-python-simulation.jpg'));
-  assert.ok(pages.includes('does not connect to live bank, accounting, CRM or ERP systems'));
+  assert.ok(pages.includes('does not connect to a company’s live systems'));
+  assert.ok(pages.includes('does not make external changes'));
 });
 
 test('research agenda distinguishes hypotheses from results and includes falsification tests', () => {

@@ -30,6 +30,10 @@ test('research page links the EXP-005 paper and distinguishes simulator developm
   assert.ok(pages.includes('an earlier synthetic mechanism harness exists'));
   assert.ok(pages.includes('no confirmatory result, production calibration, independent replication or superiority claim is asserted.'));
   assert.ok(pages.includes('The proposed Decision Validity Envelope is not yet a novelty claim.'));
+  assert.ok(pages.includes('does not yet schedule changes between final validation and effect'));
+  assert.ok(pages.includes('WORKING PAPERS &amp; RESEARCH NOTES'));
+  assert.ok(pages.includes('Operational state integrity: a research programme proposal'));
+  assert.ok(!pages.includes('\\n      <figure className=\"focal-gap-figure\"'));
 });
 
 test('product copy describes bounded capabilities and protects sensitive information', () => {
@@ -82,6 +86,8 @@ test('homepage uses original research diagrams and evidence-led language', () =>
   assert.ok(home.includes('/artwork/field-memory.svg'));
   assert.ok(home.includes('/artwork/decision-geometry.svg'));
   assert.ok(home.includes('/artwork/verification-lattice.svg'));
+  assert.ok(home.includes('What can a system guarantee between validation and action?'));
+  assert.ok(home.includes('/artwork/validation-to-effect-gap.svg'));
   assert.ok(footer.includes('<span>Vishn</span>'));
   assert.ok(footer.includes('/vishn-mark.svg'));
 });

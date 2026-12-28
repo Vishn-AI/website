@@ -1,3 +1,8 @@
 /VishnAILogo.png /VishnAILogo.png 200
 /assets/* /assets/:splat 200
+/product /product/index.html 200
+/research /research/index.html 200
+/policy /policy/index.html 200
+/company /company/index.html 200
+/contact /contact/index.html 200
 /* /index.html 200

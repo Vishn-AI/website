@@ -78,7 +78,7 @@ export function ResearchPage() {
         <Label>RESEARCH / PROGRAMMES &amp; EVALUATIONS</Label>
         <h1>How can an intelligent system remain coherent, capable and accountable as its environment changes?</h1>
         <p className="subhero-deck">Vishn investigates computational intelligence as a continuing process: representing a changing environment, deciding what information is missing, reasoning under uncertainty, coordinating specialised work, learning from outcomes and verifying what actually changed. The programme is implementation-led and empirical. It separates established mechanisms, active experiments and open questions; a research direction is not presented as a result.</p>
-        <div className="research-hero-links"><a href="#directions">Research directions <Arrow /></a><a href="#methods">Methods &amp; evaluation <Arrow /></a></div>
+        <div className="research-hero-links"><a href="#directions">Research directions <Arrow /></a><a href="#evaluation">Evaluation standards <Arrow /></a></div>
       </div>
       <figure className="research-hero-image">
         <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Lab-notebook-python-simulation.jpg/960px-Lab-notebook-python-simulation.jpg" alt="A computational research notebook beside a computer displaying a text editor" loading="lazy"/>
@@ -97,7 +97,7 @@ export function ResearchPage() {
       </div>
     </section>
     <section className="dark-band"><div className="wrap dark-grid"><div><Label>WORKING MODEL</Label><h2>Observe. Reconcile. Decide. Verify.</h2></div><div><p>We study intelligence as a closed loop over partially observed state. The system observes, updates its representation, chooses whether to reason, gather more information, request authority, act or defer, and then checks the resulting state. Each transition must preserve its evidence and remain open to inspection. A fluent explanation is not a substitute for a correct state transition.</p><a className="light-link" href="https://github.com/Vishn-AI/research/blob/main/RESEARCH-PROGRAMME.md" target="_blank" rel="noreferrer">Read the full research programme <Arrow /></a></div></div></section>
-    <section className="wrap section" id="methods"><div className="section-heading"><div><Label>METHODS & EVALUATION</Label><h2>Evidence gates, not demonstrations.</h2></div><p>Every claim must identify the system version, research question, protocol, comparison baseline, measured outcome and known boundary. The methods are designed to expose failure—not to decorate a successful demonstration.</p></div>
+    <section className="wrap section" id="evaluation"><div className="section-heading"><div><Label>EVALUATION STANDARDS</Label><h2>Evaluation that can withstand scrutiny.</h2></div><p>Every claim must identify the system version, research question, protocol, comparison baseline, measured outcome and known boundary. The methods are designed to expose failure—not to decorate a successful demonstration.</p></div>
       <div className="steps-grid">
         {[
           ['G0','Specification','Define the question, prior art, assumptions, hypotheses and a frozen protocol.'],

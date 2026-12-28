@@ -4,30 +4,34 @@ import { readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 const root = new URL('..', import.meta.url).pathname;
 
-test('official Vishn logo is present as WebP', () => {
+test('official logo assets are present', () => {
   const b = readFileSync(join(root, 'public/vishn-logo.webp'));
   assert.equal(b.subarray(0,4).toString('ascii'), 'RIFF');
   assert.equal(b.subarray(8,12).toString('ascii'), 'WEBP');
+  assert.ok(existsSync(join(root, 'public/vishn-mark.svg')));
 });
 
 test('all public routes have page implementations', () => {
-  const app = readFileSync(join(root, 'src/pages.tsx'), 'utf8');
-  for (const name of ['ProductPage','ResearchPage','CompanyPage','ContactPage']) assert.ok(app.includes('function '+name));
+  const pages = readFileSync(join(root, 'src/pages.tsx'), 'utf8');
+  const app = readFileSync(join(root, 'src/App.tsx'), 'utf8');
+  for (const name of ['ProductPage','ResearchPage','CompanyPage','ContactPage']) assert.ok(pages.includes('function '+name));
+  assert.ok(existsSync(join(root, 'src/PolicyPage.tsx')));
+  assert.ok(app.includes("clean === '/policy'"));
 });
 
 test('research and product claims retain explicit evidence boundaries', () => {
-  const app = readFileSync(join(root, 'src/pages.tsx'), 'utf8');
-  assert.ok(app.includes('Vishn investigates computational intelligence as a continuing process'));
-  assert.ok(app.includes('READ-ONLY EVALUATION'));
-  assert.ok(app.includes('does not connect to live bank, accounting, CRM or ERP systems'));
-  assert.ok(app.includes('no simulator, confirmatory result, independent replication or superiority claim is asserted.'));
+  const pages = readFileSync(join(root, 'src/pages.tsx'), 'utf8');
+  assert.ok(pages.includes('Vishn investigates computational intelligence as a continuing process'));
+  assert.ok(pages.includes('READ-ONLY EVALUATION'));
+  assert.ok(pages.includes('does not connect to live bank, accounting, CRM or ERP systems'));
+  assert.ok(pages.includes('no simulator, confirmatory result, independent replication or superiority claim is asserted.'));
 });
 
-test('navigation uses the requested four destinations', () => {
+test('navigation uses Research, Policy, Company and Explore systems', () => {
   const header = readFileSync(join(root, 'src/components/SiteHeader.tsx'), 'utf8');
-  for (const label of ['Research','Methods','Company','Explore systems']) assert.ok(header.includes(label));
-  assert.ok(header.includes('VISHN AI'));
-  assert.ok(header.includes('/vishn-logo.webp'));
+  for (const label of ['Research','Policy','Company','Explore systems']) assert.ok(header.includes(label));
+  assert.ok(header.includes('V/SHN'));
+  assert.ok(header.includes('/vishn-mark.svg'));
   assert.ok(header.includes("event.key === 'Escape'"));
 });
 
@@ -35,46 +39,50 @@ test('site entry point and styles exist', () => {
   assert.ok(existsSync(join(root, 'src/styles/site.css')));
   assert.ok(existsSync(join(root, 'src/styles/anthropic-reference.css')));
   assert.ok(existsSync(join(root, 'src/styles/site-refinement.css')));
+  assert.ok(existsSync(join(root, 'src/styles/founder-refinement.css')));
   assert.ok(existsSync(join(root, 'src/App.tsx')));
 });
 
-test('site uses locally bundled base fonts', () => {
+test('site uses locally bundled base fonts and a dedicated V/SHN display face', () => {
   const main = readFileSync(join(root, 'src/main.tsx'), 'utf8');
   const css = readFileSync(join(root, 'src/styles/site.css'), 'utf8');
+  const design = readFileSync(join(root, 'src/styles/founder-refinement.css'), 'utf8');
+  const html = readFileSync(join(root, 'index.html'), 'utf8');
   assert.ok(main.includes('@fontsource-variable/inter/index.css'));
-  assert.ok(main.includes('@fontsource-variable/cormorant-garamond/index.css'));
+  assert.ok(main.includes('@fontsource-variable/source-serif-4/index.css'));
   assert.ok(css.includes("font-family:'Inter Variable'"));
-  assert.ok(!css.includes('fonts.googleapis.com'));
+  assert.ok(design.includes("font:700 19px/.95 'Syncopate'"));
+  assert.ok(html.includes('family=Syncopate'));
 });
 
-test('homepage uses evidence-led language and sourced research photography', () => {
+test('homepage uses original research diagrams and evidence-led language', () => {
   const home = readFileSync(join(root, 'src/AnthropicStyleHome.tsx'), 'utf8');
   const header = readFileSync(join(root, 'src/components/SiteHeader.tsx'), 'utf8');
   const footer = readFileSync(join(root, 'src/components/SiteFooter.tsx'), 'utf8');
-  assert.ok(home.includes('Intelligence is more than an answer.'));
-  assert.ok(home.includes('What must a system understand before it can act?'));
-  assert.ok(home.includes('ResearchCollage'));
-  assert.ok(home.includes('Lab-notebook-python-simulation.jpg'));
-  assert.ok(!home.includes('ResearchArtwork'));
-  assert.ok(header.includes('VISHN AI'));
-  assert.ok(header.includes('/vishn-logo.webp'));
-  assert.ok(footer.includes('/vishn-logo.webp'));
+  assert.ok(home.includes('Building systems that can'));
+  assert.ok(home.includes('What must be true before an intelligent system acts?'));
+  assert.ok(home.includes('ResearchPlate'));
+  assert.ok(home.includes('Conceptual model · not an experimental result'));
+  assert.ok(!home.includes('upload.wikimedia.org'));
+  assert.ok(header.includes('V/SHN'));
+  assert.ok(header.includes('/vishn-mark.svg'));
+  assert.ok(footer.includes('/vishn-mark.svg'));
 });
 
-test('centered title contracts to the supplied logo inside floating translucent navigation', () => {
+test('centered title contracts to the supplied mark inside floating translucent navigation', () => {
   const header = readFileSync(join(root, 'src/components/SiteHeader.tsx'), 'utf8');
-  const css = readFileSync(join(root, 'src/styles/site-refinement.css'), 'utf8');
+  const css = readFileSync(join(root, 'src/styles/founder-refinement.css'), 'utf8');
   assert.ok(header.includes('vh-brand-word'));
   assert.ok(header.includes('vh-brand-logo'));
   assert.ok(header.includes('is-compact'));
   assert.ok(css.includes('left:50%'));
   assert.ok(css.includes('.vh-header.is-compact .vh-brand-logo'));
-  assert.ok(css.includes('backdrop-filter:blur(22px'));
+  assert.ok(css.includes('background:rgba(250,249,245,.25)'));
 });
 
-test('VIDH is embedded as the live product workspace with an explicit evaluation boundary', () => {
+test('VIDH uses its current product domain with an explicit evaluation boundary', () => {
   const pages = readFileSync(join(root, 'src/pages.tsx'), 'utf8');
-  assert.ok(pages.includes('https://sesha.pages.dev/'));
+  assert.ok(pages.includes('https://vidh.pages.dev/'));
   assert.ok(pages.includes('title="VIDH business operations workspace"'));
   assert.ok(pages.includes('READ-ONLY EVALUATION'));
   assert.ok(pages.includes('does not connect to live bank, accounting, CRM or ERP systems'));

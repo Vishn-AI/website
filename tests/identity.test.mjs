@@ -7,8 +7,8 @@ const root = new URL('..', import.meta.url).pathname;
 test('Vishn research identity and VIDH operations product are distinct', () => {
   const pages = readFileSync(join(root, 'src/pages.tsx'), 'utf8');
   assert.ok(pages.includes('Vishn is an operational workspace') === false);
-  assert.ok(pages.includes('VIDH is an operational workspace for reviewing business records.'));
-  assert.ok(pages.includes('A clearer way to understand operational work.'));
+  assert.ok(pages.includes('VIDH brings business records, operational questions and specialist checks into a single review.'));
+  assert.ok(pages.includes('An evidence-led workspace for business operations.'));
   assert.ok(!/Vishn researches and builds systems that hold operational state/i.test(pages));
 });
 
@@ -28,10 +28,14 @@ test('public copy avoids unsupported capability claims and stock photography', (
   const home = readFileSync(join(root, 'src/AnthropicStyleHome.tsx'), 'utf8');
   const pages = readFileSync(join(root, 'src/pages.tsx'), 'utf8');
   assert.ok(!/frontier|revolutionary|world.?s most advanced/i.test(home));
-  assert.ok(home.includes('Rijksmuseum · Public domain'));
-  assert.ok(home.includes('https://iiif.micr.io/Yatcl/'));
+  assert.ok(home.includes('/artwork/field-memory.svg'));
+  assert.ok(home.includes('/artwork/decision-geometry.svg'));
+  assert.ok(home.includes('/artwork/verification-lattice.svg'));
+  assert.ok(!home.includes('iiif.micr.io'));
+  assert.ok(!home.includes('Rijksmuseum'));
   assert.ok(!home.includes('Lab-notebook-python-simulation.jpg'));
-  assert.ok(pages.includes('does not connect to a company’s live systems'));
+  assert.ok(pages.includes('not approved for confidential business information'));
+  assert.ok(pages.includes('does not connect to private company systems'));
   assert.ok(pages.includes('does not make external changes'));
 });
 

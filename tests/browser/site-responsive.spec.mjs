@@ -4,9 +4,9 @@ const baseURL = process.env.BASE_URL || 'https://vishn.pages.dev';
 const release = process.env.RELEASE_ID || 'local';
 const viewports = [1440, 1280, 768, 390, 360];
 const pages = [
-  { path: '/', name: 'home', marker: 'Intelligence is more than an answer.' },
-  { path: '/product', name: 'product', marker: 'Meet VIDH.' },
-  { path: '/research', name: 'research', marker: 'How can an intelligent system remain coherent, capable and accountable as its environment changes?' },
+  { path: '/', name: 'home', marker: 'Building systems that can' },
+  { path: '/product', name: 'product', marker: 'An evidence-led workspace for business operations.' },
+  { path: '/research', name: 'research', marker: 'When does a decision stop being safe to execute?' },
   { path: '/company', name: 'company', marker: 'Independent research and engineering.' },
   { path: '/contact', name: 'contact', marker: 'Bring us a recurring operational problem.' },
 ];
@@ -23,17 +23,18 @@ for (const route of pages) {
       await expect(page.locator('main')).toContainText(route.marker);
 
       if (route.path === '/research') {
-        await expect(page.locator('#methods')).toBeVisible();
+        await expect(page.locator('#focal-study')).toBeVisible();
+        await expect(page.locator('#focal-study')).toContainText('Decision validity under changing conditions.');
         await expect(page.locator('.study-records')).toContainText('EXP-001');
       }
       if (route.path === '/product') {
         const workspace = page.locator('iframe[title="VIDH business operations workspace"]');
         await expect(workspace).toBeVisible();
-        await expect(workspace).toHaveAttribute('src', 'https://sesha.pages.dev/');
+        await expect(workspace).toHaveAttribute('src', 'https://vidh.pages.dev/');
         await expect(page.locator('.vidh-workspace-bar')).toContainText('VIDH WORKSPACE');
-        await expect(page.locator('.vidh-product-note')).toContainText('read-only');
+        await expect(page.locator('.vidh-product-note')).toContainText('not approved for confidential business information');
         const app = page.frameLocator('iframe[title="VIDH business operations workspace"]');
-        await expect(app.locator('#welcome')).toContainText('Know what is owed.');
+        await expect(app.locator('#welcome')).toContainText('Good work begins with clear evidence.');
         const health = await app.locator('body').evaluate(async () => {
           const response = await fetch('/api/health');
           return { status: response.status, body: await response.json() };
@@ -56,8 +57,8 @@ for (const route of pages) {
 
       const brand = page.locator('.vh-brand');
       await expect(brand).toBeVisible();
-      await expect(brand.locator('.vh-brand-word')).toHaveText('VISHN AI');
-      await expect(brand.locator('.vh-brand-logo')).toHaveAttribute('src', '/vishn-logo.webp');
+      await expect(brand.locator('.vh-brand-word')).toHaveText('V/SHN');
+      await expect(brand.locator('.vh-brand-logo')).toHaveAttribute('src', '/vishn-mark.svg');
       const brandBox = await brand.boundingBox();
       expect(Math.abs(brandBox.x + brandBox.width / 2 - width / 2)).toBeLessThan(3);
 
@@ -67,9 +68,9 @@ for (const route of pages) {
         expect(leftNav.x + leftNav.width).toBeLessThan(brandBox.x - 18);
         expect(rightNav.x).toBeGreaterThan(brandBox.x + brandBox.width + 18);
         await expect(page.locator('.vh-nav-left')).toContainText('Research');
-        await expect(page.locator('.vh-nav-left')).toContainText('Methods');
+        await expect(page.locator('.vh-nav-left')).toContainText('Policy');
         await expect(page.locator('.vh-nav-right')).toContainText('Company');
-        await expect(page.locator('.vh-nav-right')).toContainText('Explore systems');
+        await expect(page.locator('.vh-nav-right')).toContainText('Systems');
       }
 
       await page.evaluate(() => window.scrollTo(0, 120));

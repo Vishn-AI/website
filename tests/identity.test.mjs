@@ -44,8 +44,8 @@ test('research agenda distinguishes hypotheses from results and includes falsifi
   assert.ok(pages.includes('Decision validity under changing conditions.'));
   assert.ok(pages.includes('validation-to-effect-gap.svg'));
   assert.ok(pages.includes('2026-12-28-validation-to-effect-gap.md'));
-  assert.ok(pages.includes('a synthetic development simulator exists'));
-  assert.ok(pages.includes('G0 · Protocol design'));
+  assert.ok(pages.includes('an earlier synthetic mechanism harness exists'));
+  assert.ok(pages.includes('G0 · Formalisation and simulator development'));
   assert.ok(pages.includes('OPEN RESEARCH QUESTIONS'));
   assert.ok(pages.includes('Falsification test.'));
   assert.ok(pages.includes('not yet independently validated'));

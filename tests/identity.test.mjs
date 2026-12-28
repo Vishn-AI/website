@@ -36,7 +36,7 @@ test('public copy avoids unsupported capability claims and stock photography', (
   assert.ok(!home.includes('Lab-notebook-python-simulation.jpg'));
   assert.ok(pages.includes('not approved for confidential business information'));
   assert.ok(pages.includes('does not connect to private company systems'));
-  assert.ok(pages.includes('does not make external changes'));
+  assert.ok(pages.includes('No external action is taken by the public evaluation.'));
 });
 
 test('research agenda distinguishes hypotheses from results and includes falsification tests', () => {

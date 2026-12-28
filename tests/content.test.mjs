@@ -19,20 +19,20 @@ test('all public routes have page implementations', () => {
   assert.ok(app.includes("clean === '/policy'"));
 });
 
-test('research and product claims retain explicit evidence boundaries', () => {
+test('research and product claims retain explicit evidence boundaries and a formal working paper', () => {
   const pages = readFileSync(join(root, 'src/pages.tsx'), 'utf8');
   assert.ok(pages.includes('Our current research asks how an intelligent system should preserve the validity of a decision'));
-  assert.ok(pages.includes('The public evaluation uses supplied records and public web pages;'));
-  assert.ok(pages.includes('VIDH brings business records, operational questions and specialist checks into a single review.'));
-  assert.ok(pages.includes('ONE WORKSPACE / FOUR MODES'));
+  assert.ok(pages.includes('The current public release is a bounded evaluation.'));
+  assert.ok(pages.includes('VIDH brings operational questions, supplied records and structured work into one review.'));
+  assert.ok(pages.includes('ONE WORKSPACE / FOUR MODES'));\n  assert.ok(pages.includes('validation-to-effect-gap.svg'));\n  assert.ok(pages.includes('2026-12-28-validation-to-effect-gap.md'));
   assert.ok(pages.includes('Ask about the work.'));
   assert.ok(pages.includes('Prepare a working draft.'));
   assert.ok(pages.includes('Examine financial records.'));
   assert.ok(pages.includes('Inspect operational progress.'));
-  assert.ok(pages.includes('not approved for confidential business information'));
+  assert.ok(pages.includes('for evaluation with synthetic records only'));
   assert.ok(pages.includes('does not connect to private company systems'));
-  assert.ok(pages.includes('No external action is taken by the public evaluation.'));
-  assert.ok(pages.includes('no simulator, confirmatory result, independent replication or superiority claim is asserted.'));
+  assert.ok(pages.includes('No external business action is taken by this release.'));
+  assert.ok(pages.includes('a synthetic development simulator exists, but no confirmatory result, production calibration, independent replication or superiority claim is asserted.'));
 });
 
 test('navigation uses Research, Policy, Company and Explore systems', () => {
@@ -51,7 +51,7 @@ test('site entry point and styles exist', () => {
   assert.ok(existsSync(join(root, 'src/styles/final-editorial.css')));
   assert.ok(existsSync(join(root, 'public/artwork/classical-study.svg')));
   assert.ok(existsSync(join(root, 'public/artwork/armillary-state.svg')));
-  assert.ok(existsSync(join(root, 'public/artwork/euclidean-construction.svg')));
+  assert.ok(existsSync(join(root, 'public/artwork/euclidean-construction.svg')));\n  assert.ok(existsSync(join(root, 'public/artwork/validation-to-effect-gap.svg')));
   assert.ok(existsSync(join(root, 'src/App.tsx')));
 });
 
@@ -100,7 +100,7 @@ test('centered title contracts to the supplied mark inside floating translucent 
 
 test('VIDH uses its current product domain with an explicit evaluation boundary', () => {
   const pages = readFileSync(join(root, 'src/pages.tsx'), 'utf8');
-  assert.ok(pages.includes('https://vidh.pages.dev/'));
+  assert.ok(pages.includes('https://vidh.pages.dev/'));\n  const app = readFileSync(join(root, 'src/App.tsx'), 'utf8');\n  assert.ok(app.includes("'/product': 'Systems / Vishn'"));
   assert.ok(pages.includes('title="VIDH business operations workspace"'));
   assert.ok(pages.includes('not approved for confidential business information'));
   assert.ok(pages.includes('does not connect to private company systems'));

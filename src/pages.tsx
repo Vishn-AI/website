@@ -186,7 +186,7 @@ export function ContactPage() {
         <article>
           <Label>02 / VIDH</Label>
           <h2>Evaluate an operational workflow.</h2>
-          <p>Explore the public evaluation with synthetic or appropriately anonymised records. Current capabilities are read-only; no live business integration is offered through this page.</p>
+          <p>Explore the public evaluation with synthetic records only. It is not approved for confidential company data and does not provide live business integrations or external execution.</p>
           <a href="https://vidh.pages.dev/" target="_blank" rel="noreferrer">Open the VIDH workspace <Arrow/></a>
           <a href="https://github.com/Vishn-AI/Vidh/issues" target="_blank" rel="noreferrer">Report a product issue <Arrow/></a>
         </article>

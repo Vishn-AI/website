@@ -37,9 +37,9 @@ export function AnthropicStyleHome() {
     </section>
     <section className="vh-featured" aria-label="Featured research">
       <div className="vh-featured-panel">
-        <div className="vh-featured-meta"><span>RESEARCH NOTE / 001</span><span>INTELLIGENCE AS A CLOSED LOOP</span></div>
+        <div className="vh-featured-meta"><span>VISHN-R001 / RESEARCH RECORD</span><span>VERIFIED INTERVENTION-BASED SELF-CORRECTION</span></div>
         <div className="vh-featured-content">
-          <div className="vh-featured-copy"><p className="vh-eyebrow">THE CENTRAL QUESTION</p><h2>What must be true before an intelligent system acts?</h2><p>Reliable action requires a coherent representation of the environment, evidence with known provenance, calibrated uncertainty, an explicit decision and a check that the intended outcome occurred. These are distinct technical problems. We study their interactions and failure modes.</p><a href="/research">Read the research programme <Arrow/></a></div>
+          <div className="vh-featured-copy"><p className="vh-eyebrow">A REPRODUCIBLE SYNTHETIC STUDY</p><h2>Can a system learn which intervention works—and know when it has?</h2><p>VISHN-R001 tests a narrow control mechanism: try bounded interventions, verify the resulting state independently, and retain a correction only when its postcondition is observed. In the registered simulator, the verified policy recovered 100% of 9,000 episodes across 30 seeds, against 14.31% for a fixed one-shot baseline and 33.74% for a random one-shot baseline.</p><p className="vh-evidence-boundary">The environment is stationary, noiseless and deliberately small. This result does not establish general causal reasoning or performance outside the simulator.</p><a href="https://github.com/Vishn-AI/research/tree/main/VISHN-R001" target="_blank" rel="noreferrer">Inspect protocol and results <Arrow/></a></div>
           <ResearchPlate/>
         </div>
       </div>

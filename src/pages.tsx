@@ -64,7 +64,7 @@ export function ProductPage() {
         <p className="vidh-kicker">A SYSTEM BY VISHN</p>
         <h1 className="vidh-wordmark">VIDH</h1>
         <p className="vidh-product-deck">An evidence-led workspace for business operations.</p>
-        <p>VIDH brings business records, operational questions and specialist checks into a single review. It identifies discrepancies, preserves the source behind each finding and prepares structured reports and draft next steps. The current public release is an evaluation system, not a connected company operator.</p>
+        <p>VIDH brings business records, operational questions and specialist checks into a single review. It identifies discrepancies, preserves the source behind each finding and prepares structured reports and draft next steps. The current public release is an evaluation system, not a connected company operator. The public evaluation uses supplied records and public web pages; it does not connect to private company systems or make external changes.</p>
       </div>
       <div className="vidh-intro-meta"><span>RECORDS IN CONTEXT</span><span>SOURCE-LINKED FINDINGS</span><span>HUMAN REVIEW</span></div>
     </section>

@@ -28,7 +28,7 @@ test('research page links the EXP-005 paper and distinguishes simulator developm
   assert.ok(pages.includes('validation-to-effect-gap.svg'));
   assert.ok(pages.includes('2026-12-28-validation-to-effect-gap.md'));
   assert.ok(pages.includes('an earlier synthetic mechanism harness exists'));
-  assert.ok(pages.includes('no confirmatory result, production calibration, independent replication or superiority claim is asserted.'));
+  assert.ok(pages.includes('It is not a confirmatory experiment and is not calibrated to production traces.'));
   assert.ok(pages.includes('The proposed Decision Validity Envelope is not yet a novelty claim.'));
   assert.ok(pages.includes('does not yet schedule changes between final validation and effect'));
   assert.ok(pages.includes('WORKING PAPERS &amp; RESEARCH NOTES'));

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { SiteHeader } from './components/SiteHeader';
 import { SiteFooter } from './components/SiteFooter';
-import { ProductPage, ResearchPage, CompanyPage, ContactPage, NotFoundPage } from './pages';
+import { ProductPage, ResearchPage, CompanyPage, ContactPage, NotFoundPage, PolicyPage } from './pages';
 import { AnthropicStyleHome } from './AnthropicStyleHome';
 
 function route(path: string) {
@@ -9,6 +9,7 @@ function route(path: string) {
   if (clean === '/') return <AnthropicStyleHome />;
   if (clean === '/product') return <ProductPage />;
   if (clean === '/research') return <ResearchPage />;
+  if (clean === '/policy') return <PolicyPage />;
   if (clean === '/company') return <CompanyPage />;
   if (clean === '/contact') return <ContactPage />;
   return <NotFoundPage />;
@@ -24,13 +25,14 @@ export function App() {
   }, []);
   useEffect(() => {
     const titles: Record<string, string> = {
-      '/': 'Vishn — Independent intelligence research',
-      '/product': 'Vishn Operations — Vishn',
-      '/research': 'Research — Vishn',
-      '/company': 'Company — Vishn',
-      '/contact': 'Contact — Vishn',
+      '/': 'V/SHN — Independent research',
+      '/product': 'VIDH — Business operations intelligence',
+      '/research': 'Research — V/SHN',
+      '/policy': 'Policy — V/SHN',
+      '/company': 'Company — V/SHN',
+      '/contact': 'Contact — V/SHN',
     };
-    document.title = titles[path.replace(/\/$/, '') || '/'] || 'Vishn';
+    document.title = titles[path.replace(/\/$/, '') || '/'] || 'V/SHN';
     window.scrollTo({ top: 0, behavior: 'instant' });
   }, [path]);
   return <div className="site-shell">

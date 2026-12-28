@@ -13,7 +13,7 @@ const principles = [
 ];
 
 export function PolicyPage() {
-  return <div className="policy-page">
+  return <div className="policy-page"><title>Policy / Vishn</title>
     <section className="subhero wrap policy-hero">
       <Label>VISHN / POLICY</Label>
       <h1>Principles for responsible research and engineering.</h1>

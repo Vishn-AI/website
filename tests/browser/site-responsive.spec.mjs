@@ -76,7 +76,7 @@ for (const route of pages) {
       await page.evaluate(() => window.scrollTo(0, 120));
       await expect.poll(() => page.locator('.vh-header').getAttribute('class')).toContain('is-compact');
       await expect(brand.locator('.vh-brand-logo')).toBeVisible();
-      await expect(brand.locator('.vh-brand-word')).toBeHidden();
+      await expect.poll(() => brand.locator('.vh-brand-word').evaluate(el => getComputedStyle(el).opacity)).toBe('0');
 
       await expect.poll(() => page.evaluate(async () => {
         await document.fonts.ready;

@@ -43,7 +43,7 @@ export function HomePage() {
         </div>
         <ResearchPlate />
       </div>
-      <div className="hero-foot"><span>FOUNDATIONS / METHODS / EVIDENCE</span><span>RESEARCH NOTE 001</span></div>
+      <div className="hero-foot"><span>FOUNDATIONS / REASONING / EVIDENCE</span><span>RESEARCH NOTE 001</span></div>
     </section>
     <section className="thesis-band"><div className="wrap thesis-grid"><Label>THE CENTRAL QUESTION</Label><div><h2>What makes an intelligent system reliable?</h2><p>It must retain useful context, reason from evidence, adapt to new information and check the result. These capabilities must be demonstrated, not assumed.</p></div></div></section>
     <section className="wrap section"><div className="section-heading"><div><Label>RESEARCH DIRECTIONS</Label><h2>Three areas of investigation.</h2></div><p>Our work focuses on the mechanisms behind dependable intelligent systems.</p></div><div className="direction-grid">
@@ -64,8 +64,8 @@ export function ProductPage() {
       <div className="vidh-intro-meta"><span>LIVE WORKSPACE</span><span>READ-ONLY EVALUATION</span><span>HUMAN-REVIEWED OUTPUTS</span></div>
     </section>
     <section className="vidh-workspace" aria-label="VIDH working application">
-      <div className="vidh-workspace-bar"><span><i/> VIDH WORKSPACE</span><span>PUBLIC EVALUATION / SYNTHETIC OR AUTHORISED DATA ONLY</span><a href="https://sesha.pages.dev/" target="_blank" rel="noreferrer">Open full workspace ↗</a></div>
-      <iframe title="VIDH business operations workspace" src="https://sesha.pages.dev/" loading="eager" allow="clipboard-read; clipboard-write; downloads" referrerPolicy="strict-origin-when-cross-origin"/>
+      <div className="vidh-workspace-bar"><span><i/> VIDH WORKSPACE</span><span>PUBLIC EVALUATION / SYNTHETIC OR AUTHORISED DATA ONLY</span><a href="https://vidh.pages.dev/" target="_blank" rel="noreferrer">Open full workspace ↗</a></div>
+      <iframe title="VIDH business operations workspace" src="https://vidh.pages.dev/" loading="eager" allow="clipboard-read; clipboard-write; downloads" referrerPolicy="strict-origin-when-cross-origin"/>
     </section>
     <section className="vidh-product-note"><span>IMPORTANT BOUNDARY</span><p>VIDH currently supports bounded, read-only investigations and draft outputs. It does not connect to live bank, accounting, CRM or ERP systems, and it does not make external changes. Use synthetic or appropriately authorised non-confidential records.</p></section>
   </div>;
@@ -81,8 +81,8 @@ export function ResearchPage() {
         <div className="research-hero-links"><a href="#directions">Research directions <Arrow /></a><a href="#evaluation">Evaluation standards <Arrow /></a></div>
       </div>
       <figure className="research-hero-image">
-        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Lab-notebook-python-simulation.jpg/960px-Lab-notebook-python-simulation.jpg" alt="A computational research notebook beside a computer displaying a text editor" loading="lazy"/>
-        <figcaption>Computational research in practice. Photo by <a href="https://commons.wikimedia.org/wiki/File:Lab-notebook-python-simulation.jpg" target="_blank" rel="noreferrer">MikeRun</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">CC BY-SA 4.0</a>; cropped.</figcaption>
+        <svg viewBox="0 0 560 360" role="img" aria-label="Original geometric diagram of evidence and system verification"><rect width="560" height="360" fill="#eeece4"/><g fill="none" stroke="#9b694f" strokeWidth="2"><circle cx="110" cy="175" r="42"/><circle cx="280" cy="175" r="42"/><circle cx="450" cy="175" r="42"/><path d="M152 175H238M322 175H408M450 217V285H280V217" strokeDasharray="5 5"/></g><g fill="#292720" fontSize="11" textAnchor="middle" fontFamily="Arial"><text x="110" y="179">OBSERVE</text><text x="280" y="179">REASON</text><text x="450" y="179">VERIFY</text><text x="280" y="310">FEEDBACK AND CORRECTION</text></g></svg>
+        <figcaption>Conceptual system model · not an experimental result.</figcaption>
       </figure>
     </section>
     <section className="wrap section" id="directions">
@@ -97,7 +97,7 @@ export function ResearchPage() {
       </div>
     </section>
     <section className="dark-band"><div className="wrap dark-grid"><div><Label>WORKING MODEL</Label><h2>Observe. Reconcile. Decide. Verify.</h2></div><div><p>We study intelligence as a closed loop over partially observed state. The system observes, updates its representation, chooses whether to reason, gather more information, request authority, act or defer, and then checks the resulting state. Each transition must preserve its evidence and remain open to inspection. A fluent explanation is not a substitute for a correct state transition.</p><a className="light-link" href="https://github.com/Vishn-AI/research/blob/main/RESEARCH-PROGRAMME.md" target="_blank" rel="noreferrer">Read the full research programme <Arrow /></a></div></div></section>
-    <section className="wrap section" id="evaluation"><div className="section-heading"><div><Label>EVALUATION STANDARDS</Label><h2>Evaluation that can withstand scrutiny.</h2></div><p>Every claim must identify the system version, research question, protocol, comparison baseline, measured outcome and known boundary. The methods are designed to expose failure—not to decorate a successful demonstration.</p></div>
+    <section className="wrap section" id="evaluation"><div className="section-heading"><div><Label>EVALUATION STANDARDS</Label><h2>Evaluation that can withstand scrutiny.</h2></div><p>Every claim must identify the system version, research question, protocol, comparison baseline, measured outcome and known boundary. The evaluation protocol is designed to expose failure—not to decorate a successful demonstration.</p></div>
       <div className="steps-grid">
         {[
           ['G0','Specification','Define the question, prior art, assumptions, hypotheses and a frozen protocol.'],
@@ -128,7 +128,7 @@ export function CompanyPage() {
   return <>
     <section className="subhero wrap"><Label>VISHN / COMPANY</Label><h1>Independent research and engineering.</h1><p className="subhero-deck">Vishn is a research and engineering company focused on intelligent systems. Its work combines formal investigation, implementation and empirical evaluation.</p></section>
     <section className="wrap section company-grid"><div><Label>POSITION</Label><h2>Build what can be examined.</h2></div><div><p>We do not treat scale, fluency or a product demonstration as proof of intelligence. We ask what mechanisms are present, what they can do, where they fail and whether the result survives independent testing.</p><p>The ambition is substantial. The public claims remain deliberately modest until the evidence changes.</p></div></section>
-    <section className="thesis-band"><div className="wrap thesis-grid"><Label>WORKING PRINCIPLES</Label><div className="principles">{[['Evidence before assertion','Every result retains its assumptions, source and limitations.'],['Methods before claims','Research is judged by problem definition, baselines and experiments.'],['Verification after execution','A successful call is not completion until the postcondition is checked.'],['Negative findings remain visible','Failures and inconclusive results are part of the record.']].map(([t,d])=><article key={t}><h3>{t}</h3><p>{d}</p></article>)}</div></div></section>
+    <section className="thesis-band"><div className="wrap thesis-grid"><Label>WORKING PRINCIPLES</Label><div className="principles">{[['Evidence before assertion','Every result retains its assumptions, source and limitations.'],['Evidence before claims','Research is judged by problem definition, baselines and experiments.'],['Verification after execution','A successful call is not completion until the postcondition is checked.'],['Negative findings remain visible','Failures and inconclusive results are part of the record.']].map(([t,d])=><article key={t}><h3>{t}</h3><p>{d}</p></article>)}</div></div></section>
   </>;
 }
 
@@ -136,7 +136,7 @@ export function ContactPage() {
   return <>
     <section className="subhero wrap"><Label>CONTACT / VIDH EVALUATION</Label><h1>Bring us a recurring operational problem.</h1><p className="subhero-deck">VIDH is being evaluated on bounded workflows where records can be inspected, exceptions can be identified and results can be checked. Start with the process, not confidential data.</p></section>
     <section className="wrap contact-section">
-      <article><Label>SEE THE CURRENT SYSTEM</Label><h2>Run the public evaluation.</h2><p>Inspect the read-only merchant order-exception workflow. It reviews supplied CSV or JSON exports and preserves field-level evidence for each finding.</p><div className="hero-actions"><a className="button button-dark" href="https://sesha.pages.dev/order-exceptions.html" target="_blank" rel="noreferrer">Open VIDH workbench <Arrow /></a><a className="button button-outline" href="/product">Read product boundaries <Arrow /></a></div></article>
+      <article><Label>SEE THE CURRENT SYSTEM</Label><h2>Run the public evaluation.</h2><p>Inspect the read-only merchant order-exception workflow. It reviews supplied CSV or JSON exports and preserves field-level evidence for each finding.</p><div className="hero-actions"><a className="button button-dark" href="https://vidh.pages.dev/order-exceptions.html" target="_blank" rel="noreferrer">Open VIDH workbench <Arrow /></a><a className="button button-outline" href="/product">Read product boundaries <Arrow /></a></div></article>
       <article><Label>COMPANY PILOT ENQUIRY</Label><h2>Discuss one measurable workflow.</h2><p>Tell us the public company website, the recurring process and what a useful evaluation would prove. The enquiry form is hosted on GitHub and submissions are public.</p><a className="button button-dark" href="https://github.com/Vishn-AI/Vidh/issues/new?template=pilot-enquiry.yml" target="_blank" rel="noreferrer">Submit a pilot enquiry <Arrow /></a><p>Do not include personal contact details, customer records, credentials, confidential data or private commercial information. A public issue is not a secure customer-data channel.</p></article>
     </section>
     <section className="wrap section"><div className="boundary-grid"><div><Label>COMMERCIAL SCOPE</Label><h2>Evidence before a paid pilot.</h2></div><div><p>Any evaluation begins with a defined workflow, a bounded sample, agreed deliverables and acceptance measures. Current public capabilities are read-only. No live store connector, external remediation, confidential-data environment or independently verified customer outcome is claimed.</p><p>Any commercial agreement, customer-data handling and payment arrangements must be reviewed and managed by an authorised adult.</p></div></div></section>

@@ -63,10 +63,10 @@ export function ProductPage() {
       <div className="vidh-product-heading">
         <p className="vidh-kicker">A SYSTEM BY VISHN</p>
         <h1 className="vidh-wordmark">VIDH</h1>
-        <p className="vidh-product-deck">Operational intelligence for work that must be understood, checked and completed.</p>
-        <p>VIDH is an operational workspace for investigating business processes. It brings records, exceptions, decisions and review into one traceable workflow. The present public release is read-only; its purpose is to make the reasoning and evidence inspectable before any wider operational responsibility is claimed.</p>
+        <p className="vidh-product-deck">A clearer way to understand operational work.</p>
+        <p>VIDH is an operational workspace for reviewing business records. It brings related information into one investigation, traces findings to their source and prepares next steps for human review. The public evaluation is read-only and uses supplied records; live integrations and external actions are not enabled.</p>
       </div>
-      <div className="vidh-intro-meta"><span>READ-ONLY EVALUATION</span><span>TRACEABLE FINDINGS</span><span>HUMAN REVIEW</span></div>
+      <div className="vidh-intro-meta"><span>RECORDS IN CONTEXT</span><span>SOURCE-LINKED FINDINGS</span><span>HUMAN REVIEW</span></div>
     </section>
     <section className="vidh-product-capabilities">
       <article><span>01 / UNDERSTAND</span><h2>Bring the records together.</h2><p>Start with a defined operational question and supplied records. Keep source fields visible and make the scope of the investigation clear.</p></article>
@@ -74,10 +74,10 @@ export function ProductPage() {
       <article><span>03 / REVIEW</span><h2>Make the next step explicit.</h2><p>Produce reviewable findings and draft actions. A person remains responsible for decisions and any consequential external change.</p></article>
     </section>
     <section className="vidh-workspace-shell" aria-label="VIDH working application">
-      <div className="vidh-workspace-bar"><span><i/> VIDH / WORKSPACE</span><span>PUBLIC EVALUATION · SYNTHETIC OR AUTHORISED DATA ONLY</span><a href="https://vidh.pages.dev/" target="_blank" rel="noreferrer">Open workspace <Arrow/></a></div>
+      <div className="vidh-workspace-bar"><span><i/> VIDH / WORKSPACE</span><span>LIVE PUBLIC EVALUATION</span><a href="https://vidh.pages.dev/" target="_blank" rel="noreferrer">Open separately <Arrow/></a></div>
       <iframe title="VIDH business operations workspace" src="https://vidh.pages.dev/" loading="eager" allow="clipboard-read; clipboard-write; downloads" referrerPolicy="strict-origin-when-cross-origin"/>
     </section>
-    <section className="vidh-product-note"><span>CAPABILITY BOUNDARY</span><p>The current public system supports bounded, read-only investigations and draft outputs. It does not connect to live bank, accounting, CRM or ERP systems, and it does not make external changes. Use synthetic or appropriately authorised non-confidential records.</p></section>
+    <section className="vidh-product-note"><span>PUBLIC EVALUATION / CAPABILITY BOUNDARY</span><p>VIDH currently reviews records supplied by the user and produces source-linked findings for inspection. It does not connect to a company’s live systems, contact customers, change records or execute remediation. Use synthetic or appropriately anonymised data. Verify every finding in the authoritative source before acting.</p></section>
   </div>;
 }
 
@@ -91,8 +91,8 @@ export function ResearchPage() {
         <div className="research-hero-links"><a href="#directions">Research directions <Arrow /></a><a href="#evaluation">Evaluation standards <Arrow /></a></div>
       </div>
       <figure className="research-hero-image research-plate-figure">
-        <img src="/artwork/armillary-state.svg" alt="Original engraved scientific plate of nested geometric orbits and state representations"/>
-        <figcaption>Original research artwork · conceptual model, not an empirical result.</figcaption>
+        <img src="https://iiif.micr.io/EpuHj/full/^1024%2C538/0/default.webp" alt="Nicolaas van Frankendaal, 1759 engraving of scientific instruments and models"/>
+        <figcaption><a href="https://www.rijksmuseum.nl/en/collection/object/Natuurkundige-instrumenten-en-modellen--41835ed99d1500369dc27fc93a35ccd3" target="_blank" rel="noreferrer">Nicolaas van Frankendaal, 1759 · Rijksmuseum · Public domain</a></figcaption>
       </figure>
     </section>
     <section className="wrap section" id="directions">
@@ -154,39 +154,40 @@ export function ContactPage() {
   return <>
     <section className="subhero wrap contact-hero">
       <Label>CONTACT / VISHN</Label>
-      <h1>Start with the work.</h1>
-      <p className="subhero-deck">We welcome careful technical discussion, independent scrutiny and collaboration on difficult questions in computational intelligence. Choose the channel that best fits the subject; keep public submissions free of confidential information.</p>
+      <h1>Good work begins with a precise question.</h1>
+      <p className="subhero-deck">We welcome technical scrutiny, reproducibility reports and thoughtful collaboration. Start with the relevant research question, system or public record. Please do not send confidential material through public channels.</p>
     </section>
     <section className="wrap contact-editorial">
       <article className="contact-feature">
         <Label>RESEARCH / COLLABORATION</Label>
-        <h2>Question a result. Reproduce an experiment. Extend the work.</h2>
-        <p>For research discussion, identify the relevant programme or experiment, cite the version or commit, and state the claim or result you want to examine. Reproducibility reports and technically specific criticism are welcome.</p>
-        <a className="contact-primary-link" href="https://github.com/Vishn-AI/research/issues" target="_blank" rel="noreferrer">Open a research discussion <Arrow/></a>
+        <h2>Examine a claim. Reproduce a result. Challenge an assumption.</h2>
+        <p>For a research discussion, identify the programme or experiment, cite the relevant version and describe the result or assumption you want to examine. Reproducibility reports, technical criticism and well-defined extensions are welcome.</p>
+        <a className="contact-primary-link" href="https://github.com/Vishn-AI/research/issues" target="_blank" rel="noreferrer">Discuss the research in public <Arrow/></a>
+        <p className="contact-channel-note">Research issues are public. Do not include private contact details, credentials, customer records or unpublished material.</p>
       </article>
       <div className="contact-pathways">
         <article>
           <Label>01 / ENGINEERING</Label>
-          <h2>Implementation and reliability</h2>
-          <p>Report a reproducible defect in the public code, runtime or documentation. Include a minimal example and the environment in which it occurs.</p>
+          <h2>Report a reproducible issue.</h2>
+          <p>For implementation defects, include the affected component, version, expected behaviour and a minimal reproducible example.</p>
           <a href="https://github.com/Vishn-AI/VishnAI/issues" target="_blank" rel="noreferrer">Vishn engineering issues <Arrow/></a>
         </article>
         <article>
           <Label>02 / VIDH</Label>
-          <h2>Evaluate an operational workflow</h2>
-          <p>Explore the current read-only workspace or report a product issue. Use synthetic or authorised non-confidential records only.</p>
-          <a href="https://vidh.pages.dev/" target="_blank" rel="noreferrer">Open VIDH <Arrow/></a>
-          <a href="https://github.com/Vishn-AI/Vidh/issues" target="_blank" rel="noreferrer">VIDH technical issues <Arrow/></a>
+          <h2>Evaluate an operational workflow.</h2>
+          <p>Explore the public evaluation with synthetic or appropriately anonymised records. Current capabilities are read-only; no live business integration is offered through this page.</p>
+          <a href="https://vidh.pages.dev/" target="_blank" rel="noreferrer">Open the VIDH workspace <Arrow/></a>
+          <a href="https://github.com/Vishn-AI/Vidh/issues" target="_blank" rel="noreferrer">Report a product issue <Arrow/></a>
         </article>
         <article>
-          <Label>03 / PUBLIC RECORD</Label>
-          <h2>Review the source</h2>
-          <p>Research protocols, implementation and the website are available for inspection. Public discussion should refer to specific evidence rather than broad capability claims.</p>
+          <Label>03 / PUBLIC WORK</Label>
+          <h2>Inspect the research record.</h2>
+          <p>Read the research programme, inspect the implementation and compare the published claims with the available evidence.</p>
           <a href="https://github.com/Vishn-AI/research" target="_blank" rel="noreferrer">Research repository <Arrow/></a>
         </article>
       </div>
     </section>
-    <section className="contact-boundary"><div className="wrap boundary-grid"><div><Label>INFORMATION BOUNDARY</Label><h2>Do not send sensitive material through public channels.</h2></div><div><p>GitHub issues and discussions are public. Never include personal contact details, customer records, financial credentials, access tokens, private correspondence or confidential commercial information.</p><p>VIDH is currently a bounded, read-only evaluation. It is not a secure channel for customer data, and no live operational integration or independently verified customer outcome is claimed.</p></div></div></section>
+    <section className="contact-boundary"><div className="wrap boundary-grid"><div><Label>SAFE COMMUNICATION</Label><h2>Keep sensitive information out of public channels.</h2></div><div><p>GitHub issues and discussions are public. Do not submit customer records, financial data, credentials, access tokens, private correspondence or confidential commercial information. A public repository is not a secure support channel.</p><p>Commercial enquiries, agreements and customer-data arrangements must be handled by an authorised adult through an appropriate private channel. No private customer-data intake is provided here.</p></div></div></section>
   </>;
 }
 

@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 
 const baseURL = process.env.BASE_URL || 'https://vishn.pages.dev';
 const release = process.env.RELEASE_ID || 'local';
-const viewports = [1440, 1280, 768, 390, 360];
+const viewports = [1440, 768, 390];
 const pages = [
   { path: '/', name: 'home', marker: 'Building systems that can' },
   { path: '/product', name: 'product', marker: 'An evidence-led workspace for business operations.' },

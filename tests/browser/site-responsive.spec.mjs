@@ -8,7 +8,7 @@ const pages = [
   { path: '/product', name: 'product', marker: 'An evidence-led workspace for business operations.' },
   { path: '/research', name: 'research', marker: 'When does a decision stop being safe to execute?' },
   { path: '/company', name: 'company', marker: 'Independent research and engineering.' },
-  { path: '/contact', name: 'contact', marker: 'Bring us a recurring operational problem.' },
+  { path: '/contact', name: 'contact', marker: 'Good work begins with a precise question.' },
 ];
 
 for (const route of pages) {
@@ -31,7 +31,7 @@ for (const route of pages) {
         const workspace = page.locator('iframe[title="VIDH business operations workspace"]');
         await expect(workspace).toBeVisible();
         await expect(workspace).toHaveAttribute('src', 'https://vidh.pages.dev/');
-        await expect(page.locator('.vidh-workspace-bar')).toContainText('VIDH WORKSPACE');
+        await expect(page.locator('.vidh-workspace-bar')).toContainText('VIDH / WORKSPACE');
         await expect(page.locator('.vidh-product-note')).toContainText('not approved for confidential business information');
         const app = page.frameLocator('iframe[title="VIDH business operations workspace"]');
         await expect(app.locator('#welcome')).toContainText('Good work begins with clear evidence.');
@@ -80,7 +80,7 @@ for (const route of pages) {
 
       await expect.poll(() => page.evaluate(async () => {
         await document.fonts.ready;
-        return document.fonts.check('800 23px "Cormorant Garamond Variable"', 'VISHN AI') &&
+        return document.fonts.check('600 23px "Cormorant Garamond Variable"', 'VISHN AI') &&
           document.fonts.check('700 27px "Inter Variable"', 'Vishn') &&
           document.fonts.check('500 27px "Source Serif 4 Variable"', 'intelligence');
       })).toBe(true);

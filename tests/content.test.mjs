@@ -21,6 +21,9 @@ test('all public routes have page implementations', () => {
   assert.ok(existsSync(join(root, 'src/PolicyPage.tsx')));
   assert.ok(app.includes("clean === '/policy'"));
   assert.ok(app.includes("'/product': 'Systems / Vishn'"));
+  const packageJson = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'));
+  assert.ok(packageJson.scripts.build.includes('scripts/prerender-routes.mjs'));
+  assert.ok(existsSync(join(root, 'scripts/prerender-routes.mjs')));
   const routeMetadata = readFileSync(join(root, 'functions/[[path]].js'), 'utf8');
   for (const title of ['Home / Vishn', 'Systems / Vishn', 'Research / Vishn', 'Policy / Vishn', 'Company / Vishn', 'Contact / Vishn']) assert.ok(routeMetadata.includes(title));
 });

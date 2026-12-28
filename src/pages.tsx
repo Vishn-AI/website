@@ -86,14 +86,32 @@ export function ResearchPage() {
     <section className="research-hero wrap">
       <div className="research-hero-copy">
         <Label>RESEARCH / PROGRAMMES &amp; EVALUATIONS</Label>
-        <h1>How can an intelligent system remain coherent, capable and accountable as its environment changes?</h1>
-        <p className="subhero-deck">Vishn investigates computational intelligence as a continuing process: representing a changing environment, deciding what information is missing, reasoning under uncertainty, coordinating specialised work, learning from outcomes and verifying what actually changed. The programme is implementation-led and empirical. It separates established mechanisms, active experiments and open questions; a research direction is not presented as a result.</p>
+        <h1>When does a decision stop being safe to execute?</h1>
+        <p className="subhero-deck">Our current research asks how an intelligent system should preserve the validity of a decision while evidence changes, authority is revoked and execution is delayed. We are developing a testable model of decision validity, then comparing it with established transaction, security and verification mechanisms. The work is early. The question, protocol and failure criteria come before any claim of novelty.</p>
         <div className="research-hero-links"><a href="#directions">Research directions <Arrow /></a><a href="#evaluation">Evaluation standards <Arrow /></a></div>
       </div>
       <figure className="research-hero-image research-plate-figure">
         <img src="/artwork/field-memory.svg" alt="Original diagram of observations, temporal paths and changing state"/>
         <figcaption>VISHN RESEARCH / TEMPORAL STATE AND PROVENANCE</figcaption>
       </figure>
+    </section>
+    <section className="wrap section focal-study" id="focal-study">
+      <div className="focal-study-heading">
+        <div><Label>CURRENT FOCAL STUDY / EXP-005</Label><h2>Decision validity under changing conditions.</h2></div>
+        <div className="focal-status"><span className="status-dot"></span><span>G0 · Protocol design</span></div>
+      </div>
+      <p className="focal-study-lead">A decision may be correct when it is made and unsafe by the time it is executed. Its evidence may have changed. A permission may have been revoked. A dependency may have moved. A retry may repeat an effect. The system needs a principled way to decide whether the original authority to act still holds.</p>
+      <div className="focal-mechanism">
+        <article><span>01 / BIND</span><h3>Preserve the decision basis</h3><p>Bind an operation to its evidence snapshot, source lineage, temporal validity, policy version, authority scope, revocation epoch and expected postcondition.</p></article>
+        <article><span>02 / REVALIDATE</span><h3>Check at the execution boundary</h3><p>Recheck preconditions, expiry, authority and dependency versions immediately before an effect. Reject stale decisions or request renewed authorisation.</p></article>
+        <article><span>03 / VERIFY</span><h3>Establish what changed</h3><p>Use an independent postcondition check. Distinguish confirmed success, confirmed failure and unknown outcome; never infer completion from an acknowledgement alone.</p></article>
+      </div>
+      <div className="focal-study-detail">
+        <div><Label>COMPARATIVE DESIGN</Label><h3>Test the mechanism against competent alternatives.</h3><p>The planned comparison includes check-once execution, evidence-only revalidation, authority-only revalidation, ordinary version checks, and the combined envelope with independent postcondition verification.</p></div>
+        <div><Label>PRIMARY MEASURES</Label><ul><li>Stale side effects and false authorisation</li><li>False blocking and unnecessary re-authorisation</li><li>Recovery after retries, timeouts and partial effects</li><li>Latency and human intervention burden</li></ul></div>
+      </div>
+      <div className="focal-boundary"><strong>Research boundary.</strong> The proposed Decision Validity Envelope is not yet a novelty claim. It intersects with optimistic concurrency control, leases, fencing tokens, capability security, policy enforcement and time-of-check/time-of-use mitigation. The closest prior work must be compared directly. The experiment has not yet been executed; no performance result is claimed.</div>
+      <div className="focal-links"><a href="https://github.com/Vishn-AI/research/tree/main/exp-005-dve" target="_blank" rel="noreferrer">Inspect the experiment design <Arrow/></a><a href="https://github.com/Vishn-AI/research/blob/main/research-notes/2026-12-23-decision-validity-prior-art.md" target="_blank" rel="noreferrer">Read the prior-art review <Arrow/></a><a href="https://github.com/Vishn-AI/research/blob/main/RESEARCH-PROGRAMME.md#12-current-focal-question-decision-validity-across-time" target="_blank" rel="noreferrer">Read the formal research question <Arrow/></a></div>
     </section>
     <section className="wrap section research-programmes">
       <div className="section-heading"><div><Label>RESEARCH PROGRAMMES</Label><h2>From formal models to working intelligence.</h2></div><p>The programme spans general capabilities and the systems needed to make them reliable. Each line of work has a defined scope, an implementation record and an explicit evidence threshold.</p></div>

@@ -29,7 +29,7 @@ test('research and product claims retain explicit evidence boundaries', () => {
 
 test('navigation uses Research, Policy, Company and Explore systems', () => {
   const header = readFileSync(join(root, 'src/components/SiteHeader.tsx'), 'utf8');
-  for (const label of ['Research','Policy','Company','Explore systems']) assert.ok(header.includes(label));
+  for (const label of ['Research','Policy','Company','VIDH']) assert.ok(header.includes(label));
   assert.ok(header.includes('V/SHN'));
   assert.ok(header.includes('/vishn-mark.svg'));
   assert.ok(header.includes("event.key === 'Escape'"));
@@ -66,7 +66,9 @@ test('homepage uses original research diagrams and evidence-led language', () =>
   assert.ok(home.includes('Building systems that can'));
   assert.ok(home.includes('What must be true before an intelligent system acts?'));
   assert.ok(home.includes('ResearchPlate'));
-  assert.ok(home.includes('Original research artwork · conceptual, not empirical'));
+  assert.ok(home.includes('Rijksmuseum · Public domain'));
+  assert.ok(home.includes('https://iiif.micr.io/Yatcl/'));
+  assert.ok(footer.includes('<span>Vishn</span>'));
   assert.ok(!home.includes('upload.wikimedia.org'));
   assert.ok(header.includes('V/SHN'));
   assert.ok(header.includes('/vishn-mark.svg'));
@@ -82,7 +84,7 @@ test('centered title contracts to the supplied mark inside floating translucent 
   assert.ok(css.includes('left:50%'));
   assert.ok(css.includes('.vh-header.is-compact .vh-brand-logo'));
   assert.ok(css.includes('background:rgba(245,242,235,.25)'));
-  assert.ok(css.includes("font:400 19px/.95 'Syncopate'"));
+  assert.ok(css.includes("font:700 19px/.95 'Syncopate'"));
 });
 
 test('VIDH uses its current product domain with an explicit evaluation boundary', () => {

@@ -6,8 +6,9 @@ const root = new URL('..', import.meta.url).pathname;
 
 test('Vishn research identity and VIDH operations product are distinct', () => {
   const pages = readFileSync(join(root, 'src/pages.tsx'), 'utf8');
-  assert.ok(pages.includes('Vishn is a research and engineering company focused on intelligent systems.'));
-  assert.ok(pages.includes('VIDH is a workspace for investigating business records, tracing exceptions to their sources and preparing clear next steps.'));
+  assert.ok(pages.includes('Vishn is an operational workspace') === false);
+  assert.ok(pages.includes('VIDH is an operational workspace for reviewing business records.'));
+  assert.ok(pages.includes('A clearer way to understand operational work.'));
   assert.ok(!/Vishn researches and builds systems that hold operational state/i.test(pages));
 });
 
@@ -27,7 +28,8 @@ test('public copy avoids unsupported capability claims and stock photography', (
   const home = readFileSync(join(root, 'src/AnthropicStyleHome.tsx'), 'utf8');
   const pages = readFileSync(join(root, 'src/pages.tsx'), 'utf8');
   assert.ok(!/frontier|revolutionary|world.?s most advanced/i.test(home));
-  assert.ok(home.includes('Original research artwork · conceptual, not empirical'));
+  assert.ok(home.includes('Rijksmuseum · Public domain'));
+  assert.ok(home.includes('https://iiif.micr.io/Yatcl/'));
   assert.ok(!home.includes('Lab-notebook-python-simulation.jpg'));
   assert.ok(pages.includes('does not connect to live bank, accounting, CRM or ERP systems'));
 });
@@ -43,7 +45,8 @@ test('research agenda distinguishes hypotheses from results and includes falsifi
 test('contact page does not publish personal contact coordinates', () => {
   const pages = readFileSync(join(root, 'src/pages.tsx'), 'utf8');
   const contact = pages.slice(pages.indexOf('export function ContactPage'), pages.indexOf('export function NotFoundPage'));
-  assert.ok(contact.includes('Direct personal email, telephone and social contact details are intentionally not published'));
+  assert.ok(contact.includes('Commercial enquiries, agreements and customer-data arrangements must be handled by an authorised adult'));
+  assert.ok(contact.includes('Research issues are public.'));
   assert.ok(!contact.includes('dhairy'));
   assert.ok(!contact.includes('9133404350'));
 });
@@ -51,4 +54,6 @@ test('contact page does not publish personal contact coordinates', () => {
 test('footer logo is rendered in a contrasting light treatment', () => {
   const css = readFileSync(join(root, 'src/styles/final-editorial.css'), 'utf8');
   assert.ok(css.includes('.vh-footer-lockup img{filter:brightness(0) invert(1)'));
+  const footer = readFileSync(join(root, 'src/components/SiteFooter.tsx'), 'utf8');
+  assert.ok(footer.includes('<span>Vishn</span>'));
 });

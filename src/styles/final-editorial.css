@@ -149,3 +149,36 @@ body{font-size:15px;line-height:1.58}
 .study-records article{grid-template-columns:120px 1fr}
 .study-records article a{display:inline-block;margin-top:8px;font-size:12px;text-decoration:underline;text-underline-offset:3px}
 @media(max-width:680px){.vidh-product-note{width:calc(100% - 36px);padding:22px 18px!important;margin-bottom:36px}.study-records article{grid-template-columns:1fr;gap:5px}}
+
+/* Focal research study: one question, one falsifiable programme, explicit evidence gates. */
+.focal-study{padding-top:18px!important;border-top:1px solid rgba(73,58,42,.18)}
+.focal-study-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:28px;margin-bottom:22px}
+.focal-study-heading h2{max-width:690px;margin:12px 0 0;font:500 clamp(31px,3.4vw,45px)/1.12 'Source Serif 4 Variable',Georgia,serif;letter-spacing:-.035em;color:#28231e}
+.focal-status{display:flex;align-items:center;gap:9px;white-space:nowrap;padding:8px 11px;border:1px solid rgba(92,75,53,.22);border-radius:999px;color:#74644f;font:500 10px 'DM Mono',monospace}
+.status-dot{width:7px;height:7px;border-radius:50%;background:#a27a52}
+.focal-study-lead{max-width:850px;margin:0 0 28px;color:#62594e;font:400 17px/1.75 'Source Serif 4 Variable',Georgia,serif}
+.focal-mechanism{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid rgba(73,58,42,.2);border-bottom:1px solid rgba(73,58,42,.2)}
+.focal-mechanism article{padding:23px 25px 24px 0}
+.focal-mechanism article+article{padding-left:25px;border-left:1px solid rgba(73,58,42,.16)}
+.focal-mechanism article>span,.focal-study-detail .label{color:#8c7154;font:500 9px 'DM Mono',monospace;letter-spacing:.1em}
+.focal-mechanism h3,.focal-study-detail h3{margin:12px 0 9px;color:#2d2822;font:500 22px/1.2 'Source Serif 4 Variable',Georgia,serif}
+.focal-mechanism p,.focal-study-detail p,.focal-study-detail li{color:#6e655a;font:400 13px/1.75 'Inter Variable',Arial,sans-serif}
+.focal-study-detail{display:grid;grid-template-columns:1.2fr .8fr;gap:56px;padding:27px 0 25px;border-bottom:1px solid rgba(73,58,42,.18)}
+.focal-study-detail h3{max-width:450px;font-size:25px}
+.focal-study-detail p{max-width:570px}
+.focal-study-detail ul{margin:13px 0 0;padding-left:18px}
+.focal-study-detail li{margin:5px 0}
+.focal-boundary{margin-top:22px;padding:15px 18px;background:rgba(232,224,211,.42);border-left:2px solid #9b7655;color:#6e6254;font:12px/1.75 'Inter Variable',Arial,sans-serif}
+.focal-boundary strong{color:#44392e;font-weight:600}
+.focal-links{display:flex;flex-wrap:wrap;gap:24px;margin-top:22px}
+.focal-links a{color:#77583f;font:500 11px/1.5 'Inter Variable',Arial,sans-serif;text-decoration:none;border-bottom:1px solid rgba(119,88,63,.35);padding-bottom:4px}
+.focal-links a:hover{color:#a56a43;border-color:#a56a43}
+@media(max-width:760px){
+ .focal-study-heading{align-items:flex-start;flex-direction:column;gap:14px}
+ .focal-mechanism{grid-template-columns:1fr}
+ .focal-mechanism article,.focal-mechanism article+article{padding:20px 0;border-left:0}
+ .focal-mechanism article+article{border-top:1px solid rgba(73,58,42,.16)}
+ .focal-study-detail{grid-template-columns:1fr;gap:20px}
+ .focal-study-lead{font-size:15px}
+ .focal-links{gap:14px;flex-direction:column;align-items:flex-start}
+}

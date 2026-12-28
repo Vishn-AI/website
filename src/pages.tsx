@@ -58,7 +58,7 @@ export function HomePage() {
 }
 
 export function ProductPage() {
-  return <div className="vidh-product-page">
+  return <div className="vidh-product-page"><title>VIDH / Vishn</title>
     <section className="vidh-product-intro">
       <div className="vidh-product-heading">
         <p className="vidh-kicker">A SYSTEM BY VISHN</p>
@@ -82,7 +82,7 @@ export function ProductPage() {
 }
 
 export function ResearchPage() {
-  return <>
+  return <><title>Research / Vishn</title>
     <section className="research-hero wrap">
       <div className="research-hero-copy">
         <Label>RESEARCH / PROGRAMMES &amp; EVALUATIONS</Label>
@@ -152,7 +152,7 @@ export function ResearchPage() {
 }
 
 export function CompanyPage() {
-  return <>
+  return <><title>Company / Vishn</title>
     <section className="subhero wrap"><Label>VISHN / COMPANY</Label><h1>Independent research and engineering.</h1><p className="subhero-deck">Vishn is a research and engineering company focused on intelligent systems. Its work combines formal investigation, implementation and empirical evaluation.</p></section>
     <section className="wrap section company-grid"><div><Label>POSITION</Label><h2>Build what can be examined.</h2></div><div><p>We do not treat scale, fluency or a product demonstration as proof of intelligence. We ask what mechanisms are present, what they can do, where they fail and whether the result survives independent testing.</p><p>The ambition is substantial. The public claims remain deliberately modest until the evidence changes.</p></div></section>
     <section className="thesis-band"><div className="wrap thesis-grid"><Label>WORKING PRINCIPLES</Label><div className="principles">{[['Evidence before assertion','Every result retains its assumptions, source and limitations.'],['Evidence before claims','Research is judged by problem definition, baselines and experiments.'],['Verification after execution','A successful call is not completion until the postcondition is checked.'],['Negative findings remain visible','Failures and inconclusive results are part of the record.']].map(([t,d])=><article key={t}><h3>{t}</h3><p>{d}</p></article>)}</div></div></section>
@@ -160,7 +160,7 @@ export function CompanyPage() {
 }
 
 export function ContactPage() {
-  return <>
+  return <><title>Contact / Vishn</title>
     <section className="subhero wrap contact-hero">
       <Label>CONTACT / VISHN</Label>
       <h1>Good work begins with a precise question.</h1>
@@ -200,4 +200,4 @@ export function ContactPage() {
   </>;
 }
 
-export function NotFoundPage() { return <section className="subhero wrap"><Label>404 / NOT FOUND</Label><h1>This page does not exist.</h1><a className="button button-dark" href="/">Return home <Arrow /></a></section>; }
+export function NotFoundPage() { return <><title>Not found / Vishn</title><section className="subhero wrap"><Label>404 / NOT FOUND</Label><h1>This page does not exist.</h1><a className="button button-dark" href="/">Return home <Arrow /></a></section></>; }

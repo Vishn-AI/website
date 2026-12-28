@@ -1,4 +1,4 @@
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 
 const output = new URL("../dist/", import.meta.url).pathname;
@@ -36,7 +36,5 @@ for (const [route, metadata] of Object.entries(routes)) {
   html = html.replace(/<title>[\s\S]*?<\/title>/i, "<title>" + escapeAttribute(metadata.title) + "</title>");
   html = html.replace(/<meta\s+name=["']description["'][^>]*>/i,
     '<meta name="description" content="' + escapeAttribute(metadata.description) + '">');
-  const directory = join(output, route);
-  await mkdir(directory, { recursive: true });
-  await writeFile(join(directory, "index.html"), html);
+  await writeFile(join(output, route + ".html"), html);
 }

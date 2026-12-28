@@ -47,14 +47,15 @@ test('site uses locally bundled base fonts', () => {
   assert.ok(!css.includes('fonts.googleapis.com'));
 });
 
-test('homepage uses evidence-led language and sourced research photography', () => {
+test('homepage uses an original systems diagram and evidence-led language', () => {
   const home = readFileSync(join(root, 'src/AnthropicStyleHome.tsx'), 'utf8');
   const header = readFileSync(join(root, 'src/components/SiteHeader.tsx'), 'utf8');
   const footer = readFileSync(join(root, 'src/components/SiteFooter.tsx'), 'utf8');
   assert.ok(home.includes('Intelligence is more than an answer.'));
   assert.ok(home.includes('What must a system understand before it can act?'));
-  assert.ok(home.includes('ResearchCollage'));
-  assert.ok(home.includes('Lab-notebook-python-simulation.jpg'));
+  assert.ok(home.includes('function ResearchDiagram()'));
+  assert.ok(home.includes('OBSERVE · REASON · VERIFY'));
+  assert.ok(home.includes('Representation · evidence · controlled action'));
   assert.ok(!home.includes('ResearchArtwork'));
   assert.ok(header.includes('VISHN AI'));
   assert.ok(header.includes('/vishn-logo.webp'));

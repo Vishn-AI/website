@@ -1,5 +1,4 @@
 const Arrow = () => <span aria-hidden="true" className="vh-arrow">↗</span>;
-const researchPhoto = "https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Lab-notebook-python-simulation.jpg/960px-Lab-notebook-python-simulation.jpg";
 
 const announcements = [
   { kind: "RESEARCH", ref: "PROGRAMME / 001", title: "Intelligence must be examined through what it can reliably do.", copy: "A research programme on representation, memory, reasoning, coordination, adaptation and verified action.", href: "/research", action: "Explore the research" },
@@ -8,17 +7,39 @@ const announcements = [
 ];
 
 const resources = [
-  { no: "01", tag: "RESEARCH", title: "Reasoning, memory and state.", copy: "How should a system represent a changing world, preserve what matters and reason when its knowledge is incomplete?", href: "/research", action: "Explore research", art: "orbit" },
-  { no: "02", tag: "APPLICATION", title: "Intelligence applied to work.", copy: "VIDH applies bounded operational intelligence to records, exceptions and decisions that people need to inspect.", href: "/product", action: "Explore VIDH", art: "ledger" },
-  { no: "03", tag: "EVALUATION", title: "Methods that make claims testable.", copy: "Protocols, baselines, ablations and failure analysis distinguish a working mechanism from a persuasive demonstration.", href: "/research#methods", action: "Read the methods", art: "method" },
-  { no: "04", tag: "COMPANY", title: "An independent research programme.", copy: "A research and engineering effort grounded in implementation, explicit uncertainty and public evidence.", href: "/company", action: "About Vishn", art: "structure" }
+  { no: "01", tag: "RESEARCH", title: "Reasoning, memory and state.", copy: "How should a system represent a changing world, preserve what matters and reason when its knowledge is incomplete?", href: "/research", action: "Explore research" },
+  { no: "02", tag: "APPLICATION", title: "Intelligence applied to work.", copy: "VIDH applies bounded operational intelligence to records, exceptions and decisions that people need to inspect.", href: "/product", action: "Explore VIDH" },
+  { no: "03", tag: "EVALUATION", title: "Methods that make claims testable.", copy: "Protocols, baselines, ablations and failure analysis distinguish a working mechanism from a persuasive demonstration.", href: "/research#methods", action: "Read the methods" },
+  { no: "04", tag: "COMPANY", title: "An independent research programme.", copy: "A research and engineering effort grounded in implementation, explicit uncertainty and public evidence.", href: "/company", action: "About Vishn" }
 ];
 
-function ResearchCollage() {
-  return <figure className="vh-research-collage">
-    <div className="vh-research-photo-frame"><img src={researchPhoto} alt="A computational research notebook beside a computer displaying a text editor" loading="lazy" /></div>
-    <div className="vh-research-collage-note"><span>FIELD NOTE / 001</span><span>COMPUTATIONAL RESEARCH</span></div>
-    <figcaption>Research notebook and code. Photo by <a href="https://commons.wikimedia.org/wiki/File:Lab-notebook-python-simulation.jpg" target="_blank" rel="noreferrer">MikeRun</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">CC BY-SA 4.0</a>; cropped.</figcaption>
+function ResearchDiagram() {
+  return <figure className="vh-research-collage" aria-label="Abstract diagram of a system observing, reasoning and verifying">
+    <div className="vh-research-photo-frame">
+      <div className="vh-research-collage-note"><span>FIG. 01 / SYSTEM MODEL</span><span>OBSERVE · REASON · VERIFY</span></div>
+      <svg viewBox="0 0 520 300" role="img" aria-hidden="true">
+        <g fill="none" stroke="#a16f54" strokeWidth="1.2">
+          <ellipse cx="260" cy="150" rx="170" ry="76" transform="rotate(-25 260 150)"/>
+          <ellipse cx="260" cy="150" rx="170" ry="76" transform="rotate(35 260 150)"/>
+          <circle cx="260" cy="150" r="48" stroke="#6d675c"/>
+          <path d="M260 38V102M260 198V262M94 150H211M309 150H426"/>
+          <path d="M253 94l7 8 7-8M253 206l7-8 7 8M203 143l8 7-8 7M317 143l-8 7 8 7"/>
+          <circle cx="260" cy="150" r="8" fill="#a16f54" stroke="none"/>
+          <circle cx="260" cy="38" r="4" fill="#a16f54" stroke="none"/>
+          <circle cx="260" cy="262" r="4" fill="#a16f54" stroke="none"/>
+          <circle cx="94" cy="150" r="4" fill="#a16f54" stroke="none"/>
+          <circle cx="426" cy="150" r="4" fill="#a16f54" stroke="none"/>
+        </g>
+        <g fill="#5e594f" fontFamily="DM Mono, monospace" fontSize="10" letterSpacing="1.5">
+          <text x="260" y="20" textAnchor="middle">OBSERVE</text>
+          <text x="260" y="286" textAnchor="middle">VERIFY</text>
+          <text x="30" y="154">EVIDENCE</text>
+          <text x="490" y="154" textAnchor="end">ACTION</text>
+          <text x="260" y="155" textAnchor="middle" fontSize="9">STATE</text>
+        </g>
+      </svg>
+    </div>
+    <figcaption>Representation · evidence · controlled action</figcaption>
   </figure>;
 }
 
@@ -43,14 +64,14 @@ export function AnthropicStyleHome() {
         <div className="vh-featured-meta"><span>01 / RESEARCH PROGRAMME</span><span>INTELLIGENCE AS A SYSTEM</span></div>
         <div className="vh-featured-content">
           <div className="vh-featured-copy"><p className="vh-eyebrow">THE CENTRAL QUESTION</p><h2>What must a system understand before it can act?</h2><p>Reliable action depends on more than a plausible response. A system must maintain a coherent account of its environment, distinguish evidence from assumption, recognise uncertainty, select an appropriate next step and establish whether the intended result occurred. Each of these is a research problem in its own right.</p><a href="/research">Read the research programme <Arrow/></a></div>
-          <ResearchCollage/>
+          <ResearchDiagram/>
         </div>
       </div>
     </section>
 
     <section className="vh-announcements">
       <div className="vh-section-head"><h2>What we are working on</h2><a href="/research">Research programme <Arrow/></a></div>
-      <div className="vh-announcement-list">{announcements.map((item) => <article className="vh-announcement" key={item.kind}>
+      <div className="vh-announcement-list">{announcements.map(item => <article className="vh-announcement" key={item.kind}>
         <div className="vh-announcement-meta"><span>{item.kind}</span><span>{item.ref}</span></div>
         <div className="vh-announcement-copy"><h3><a href={item.href}>{item.title}</a></h3><p>{item.copy}</p><a className="vh-underlined-link" href={item.href}>{item.action} <Arrow/></a></div>
       </article>)}</div>

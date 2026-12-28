@@ -23,11 +23,12 @@ test('centered Vishn AI title contracts to the supplied logo on scroll', () => {
   assert.ok(css.includes('.vh-header.is-compact .vh-brand-logo'));
 });
 
-test('public copy avoids unsupported claims and synthetic decorative artwork', () => {
+test('public copy avoids unsupported claims and decorative stock artwork', () => {
   const home = readFileSync(join(root, 'src/AnthropicStyleHome.tsx'), 'utf8');
   const pages = readFileSync(join(root, 'src/pages.tsx'), 'utf8');
   assert.ok(!/frontier|revolutionary|world.?s most advanced/i.test(home));
-  assert.ok(home.includes('Lab-notebook-python-simulation.jpg'));
+  assert.ok(home.includes('function ResearchDiagram()'));
+  assert.ok(home.includes('OBSERVE · REASON · VERIFY'));
   assert.ok(!home.includes('ResearchArtwork'));
   assert.ok(pages.includes('does not connect to live bank, accounting, CRM or ERP systems'));
 });

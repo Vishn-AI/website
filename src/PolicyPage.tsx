@@ -1,28 +1,37 @@
 const Label = ({ children }: { children: string }) => <p className="eyebrow">{children}</p>;
 
 const principles = [
-  ['Evidence and public claims','We distinguish implemented capabilities, active experiments, proposed work and untested hypotheses. Public claims must be traceable to evidence and proportionate to its strength.'],
-  ['Human authority and consequential action','Systems should not infer permission from capability. Actions with financial, legal, security or material operational consequences require explicit authority, scoped permissions and a record of the decision.'],
-  ['Privacy and data stewardship','Collect only information needed for a defined purpose. Minimise retention, restrict access, protect credentials and avoid placing confidential customer records in public channels or demonstrations.'],
-  ['Reliability and independent verification','A requested action is not a completed action until its postconditions are checked against an appropriate source. Unknown, partial and failed outcomes must remain distinguishable.'],
-  ['Evaluation and disclosure','Evaluation should include competent baselines, adversarial cases, failure analysis and reproducible protocols. Material limitations and known incidents should be communicated clearly.'],
-  ['Learning and change control','System updates should be measured against a stable reference, reviewed for regressions and reversible where practical. An improvement claim requires comparative evidence.'],
+  ['Truthful capability claims','We distinguish shipped behaviour, evaluated behaviour, active experiments, proposals and aspirations. A claim must identify the system and version to which it applies, the evidence supporting it and the conditions under which it may fail.'],
+  ['Human authority','Technical capability does not confer permission. Consequential actions require an identified authority, a defined scope and a record of approval. Where authority is absent, unclear or revoked, the system must not proceed.'],
+  ['Evidence and provenance','Material conclusions should retain their source, time, scope and transformation history. Conflicting observations must remain visible until reconciled; missing information must not be silently converted into certainty.'],
+  ['Safety and controlled execution','Systems should operate within explicit capability and resource boundaries. Irreversible or externally consequential operations require stronger controls, independent checks and a recoverable plan.'],
+  ['Privacy and security','Collect only information necessary for a defined purpose. Restrict access, protect credentials, minimise retention and keep confidential information out of public repositories, demonstrations and support channels.'],
+  ['Verification and recovery','An acknowledgement is not proof of an outcome. Completion requires an appropriate postcondition check. Partial, delayed, failed and unknown outcomes must remain distinct, with recovery paths documented.'],
+  ['Evaluation and disclosure','Evaluation should use relevant baselines, repeated trials where appropriate, adversarial cases, error analysis and reproducible protocols. Negative and inconclusive results are part of the record.'],
+  ['Learning and change control','Changes should be evaluated against a stable reference, checked for regressions and reversible where practical. An improvement claim requires comparative evidence; updates must not silently widen permissions.'],
+  ['Incident response and correction','Material errors, security concerns and misleading public statements should be investigated and corrected. The record should preserve what was known, what changed and why.'],
 ];
 
 export function PolicyPage() {
   return <div className="policy-page">
-    <section className="subhero wrap"><Label>VISHN / POLICY</Label><h1>A public account of how we work.</h1><p className="subhero-deck">This policy describes the principles governing Vishn's research, engineering and public systems. It is intended to make our commitments and present limitations legible to users, collaborators and independent reviewers.</p></section>
-    <section className="wrap section policy-intro"><div className="section-heading"><div><Label>OUR POSITION</Label><h2>The standard applies at every stage.</h2></div><p>Research, development and deployment are connected responsibilities. A capability is not ready for consequential use merely because it works in a demonstration.</p></div>
+    <section className="subhero wrap policy-hero">
+      <Label>VISHN / POLICY</Label>
+      <h1>Principles for responsible research and engineering.</h1>
+      <p className="subhero-deck">This policy sets out the standards that guide Vishn's research, systems and public communication. It applies across design, evaluation, deployment and revision. The commitments below describe the intended standard; they are not a certification that every control is already implemented.</p>
+      <div className="policy-meta"><span>POLICY / 001</span><span>PUBLIC VERSION · DECEMBER 2026</span><span>REVIEWED AS THE WORK CHANGES</span></div>
+    </section>
+    <section className="wrap section policy-intro">
+      <div className="section-heading"><div><Label>OUR POSITION</Label><h2>Capability is not evidence. Access is not authority.</h2></div><p>We build and study systems that may influence real decisions. Their design must account for uncertainty, affected people, operational context and the possibility of failure. Ambition does not relax the standard of proof.</p></div>
       <div className="policy-principles">{principles.map(([title,copy],i)=><article key={title}><span>0{i+1}</span><div><h3>{title}</h3><p>{copy}</p></div></article>)}</div>
     </section>
     <section className="wrap section policy-commitments">
-      <div className="section-heading"><div><Label>HOW THE POLICY IS APPLIED</Label><h2>Commitments that can be examined.</h2></div><p>A policy has value only when it changes design decisions and can be checked against the system. These commitments guide implementation and public reporting.</p></div>
+      <div className="section-heading"><div><Label>IMPLEMENTATION</Label><h2>How these principles shape the work.</h2></div><p>Policy is useful only when it changes engineering decisions and can be examined against actual system behaviour.</p></div>
       <div className="policy-commitment-grid">
-        <article><span>01</span><h3>Before development</h3><p>Define the intended use, affected parties, data boundaries, threat assumptions and conditions under which the system must defer.</p></article>
-        <article><span>02</span><h3>Before release</h3><p>Test the stated capability, document known failure modes, review access controls and verify that the public description matches the implementation.</p></article>
-        <article><span>03</span><h3>After release</h3><p>Monitor for regressions, preserve incident context, provide a route to report concerns and correct misleading claims when evidence changes.</p></article>
+        <article><span>BEFORE DEVELOPMENT</span><h3>Define the boundary</h3><p>Specify intended use, excluded use, data scope, authority model, threat assumptions, resource limits and conditions requiring deferral.</p></article>
+        <article><span>BEFORE RELEASE</span><h3>Test the claim</h3><p>Verify the implementation, evaluate relevant failure modes, review access controls and ensure public descriptions match shipped behaviour.</p></article>
+        <article><span>AFTER RELEASE</span><h3>Preserve accountability</h3><p>Monitor regressions, retain incident context, provide a route for reporting concerns and revise claims when the evidence changes.</p></article>
       </div>
     </section>
-    <section className="boundary-band"><div className="wrap boundary-grid"><div><Label>STATUS & SCOPE</Label><h2>Principles are not certifications.</h2></div><div><p>These principles are intended to guide the work. They do not constitute a security certification, legal opinion, guarantee of risk elimination or claim that every safeguard is implemented in every current system.</p><p>Current system capabilities and limitations are described on the relevant product and research pages. Where a control has not been implemented or independently checked, we will not describe it as established.</p><p>Policy owner: Vishn · Applies to public research and systems · Review: as capabilities and evidence change.</p></div></div></section>
+    <section className="boundary-band"><div className="wrap boundary-grid"><div><Label>SCOPE AND LIMITATIONS</Label><h2>A public commitment, not a guarantee.</h2></div><div><p>This policy is not legal advice, a security certification or a guarantee that risk can be eliminated. It does not imply that every listed safeguard is active in every current system.</p><p>Current capabilities and limitations are described on the relevant research and product pages. Where a control has not been implemented or independently evaluated, we will say so.</p><p>Policy owner: Vishn. Scope: public research, engineering and systems. Review: when material capabilities, risks or operating conditions change.</p></div></div></section>
   </div>;
 }

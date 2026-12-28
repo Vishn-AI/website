@@ -62,9 +62,9 @@ export function ProductPage() {
     <section className="vidh-product-intro">
       <div className="vidh-product-heading">
         <p className="vidh-kicker">A SYSTEM BY VISHN</p>
-        <h1 className="vidh-wordmark">vidh</h1>
-        <p className="vidh-product-deck">An intelligent workspace for operational work.</p>
-        <p>VIDH is a workspace for investigating business records, tracing exceptions to their sources and preparing clear next steps. It is designed around the work itself: context, evidence, decisions and review.</p>
+        <h1 className="vidh-wordmark">VIDH</h1>
+        <p className="vidh-product-deck">Operational intelligence for work that must be understood, checked and completed.</p>
+        <p>VIDH is an operational workspace for investigating business processes. It brings records, exceptions, decisions and review into one traceable workflow. The present public release is read-only; its purpose is to make the reasoning and evidence inspectable before any wider operational responsibility is claimed.</p>
       </div>
       <div className="vidh-intro-meta"><span>READ-ONLY EVALUATION</span><span>TRACEABLE FINDINGS</span><span>HUMAN REVIEW</span></div>
     </section>
@@ -154,25 +154,40 @@ export function ContactPage() {
   return <>
     <section className="subhero wrap contact-hero">
       <Label>CONTACT / VISHN</Label>
-      <h1>Begin with a specific question.</h1>
-      <p className="subhero-deck">We welcome substantive discussion of research, reproducibility, system evaluation and the practical limits of intelligent software. The best first contact identifies the work and the question at hand.</p>
+      <h1>Start with the work.</h1>
+      <p className="subhero-deck">We welcome careful technical discussion, independent scrutiny and collaboration on difficult questions in computational intelligence. Choose the channel that best fits the subject; keep public submissions free of confidential information.</p>
     </section>
     <section className="wrap contact-editorial">
       <article className="contact-feature">
-        <Label>RESEARCH & REPRODUCIBILITY</Label>
-        <h2>Discuss a result, protocol or open problem.</h2>
-        <p>Read the research record before opening an issue. Include the relevant experiment, repository path, version, observed behaviour and the evidence needed to reproduce the question.</p>
-        <div className="hero-actions"><a className="button button-dark" href="https://github.com/Vishn-AI/research/issues" target="_blank" rel="noreferrer">Research discussion <Arrow/></a><a className="text-link" href="/research">Read the programme <Arrow/></a></div>
+        <Label>RESEARCH / COLLABORATION</Label>
+        <h2>Question a result. Reproduce an experiment. Extend the work.</h2>
+        <p>For research discussion, identify the relevant programme or experiment, cite the version or commit, and state the claim or result you want to examine. Reproducibility reports and technically specific criticism are welcome.</p>
+        <a className="contact-primary-link" href="https://github.com/Vishn-AI/research/issues" target="_blank" rel="noreferrer">Open a research discussion <Arrow/></a>
       </article>
-      <article className="contact-secondary">
-        <Label>VIDH / SYSTEM EVALUATION</Label>
-        <h2>Evaluate a bounded operational workflow.</h2>
-        <p>VIDH is currently a public, read-only evaluation. Use synthetic or appropriately authorised non-confidential records. Do not submit customer information, financial credentials or private business data.</p>
-        <a href="https://vidh.pages.dev/" target="_blank" rel="noreferrer">Open VIDH <Arrow/></a>
-        <a href="https://github.com/Vishn-AI/Vidh/issues" target="_blank" rel="noreferrer">Report a technical issue <Arrow/></a>
-      </article>
+      <div className="contact-pathways">
+        <article>
+          <Label>01 / ENGINEERING</Label>
+          <h2>Implementation and reliability</h2>
+          <p>Report a reproducible defect in the public code, runtime or documentation. Include a minimal example and the environment in which it occurs.</p>
+          <a href="https://github.com/Vishn-AI/VishnAI/issues" target="_blank" rel="noreferrer">Vishn engineering issues <Arrow/></a>
+        </article>
+        <article>
+          <Label>02 / VIDH</Label>
+          <h2>Evaluate an operational workflow</h2>
+          <p>Explore the current read-only workspace or report a product issue. Use synthetic or authorised non-confidential records only.</p>
+          <a href="https://vidh.pages.dev/" target="_blank" rel="noreferrer">Open VIDH <Arrow/></a>
+          <a href="https://github.com/Vishn-AI/Vidh/issues" target="_blank" rel="noreferrer">VIDH technical issues <Arrow/></a>
+        </article>
+        <article>
+          <Label>03 / PUBLIC RECORD</Label>
+          <h2>Review the source</h2>
+          <p>Research protocols, implementation and the website are available for inspection. Public discussion should refer to specific evidence rather than broad capability claims.</p>
+          <a href="https://github.com/Vishn-AI/research" target="_blank" rel="noreferrer">Research repository <Arrow/></a>
+        </article>
+      </div>
     </section>
-    <section className="contact-boundary"><div className="wrap boundary-grid"><div><Label>PUBLIC COMMUNICATION</Label><h2>Keep sensitive information private.</h2></div><div><p>Public repository issues are visible to everyone. Do not include personal contact details, customer records, credentials, private correspondence or confidential commercial information.</p><p>Direct personal email, telephone and social contact details are intentionally not published on this site. For now, use the public project channels above and keep discussion technical and non-confidential.</p></div></div></section>
+    <section className="contact-boundary"><div className="wrap boundary-grid"><div><Label>INFORMATION BOUNDARY</Label><h2>Do not send sensitive material through public channels.</h2></div><div><p>GitHub issues and discussions are public. Never include personal contact details, customer records, financial credentials, access tokens, private correspondence or confidential commercial information.</p><p>VIDH is currently a bounded, read-only evaluation. It is not a secure channel for customer data, and no live operational integration or independently verified customer outcome is claimed.</p></div></div></section>
   </>;
 }
+
 export function NotFoundPage() { return <section className="subhero wrap"><Label>404 / NOT FOUND</Label><h1>This page does not exist.</h1><a className="button button-dark" href="/">Return home <Arrow /></a></section>; }

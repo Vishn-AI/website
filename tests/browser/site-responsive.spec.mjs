@@ -5,7 +5,7 @@ const release = process.env.RELEASE_ID || 'local';
 const viewports = [1440, 768, 390];
 const pages = [
   { path: '/', name: 'home', marker: 'Building systems that can' },
-  { path: '/product', name: 'product', marker: 'An evidence-led workspace for business operations.' },
+  { path: '/product', name: 'product', marker: 'A workspace for investigating and managing business operations.' },
   { path: '/research', name: 'research', marker: 'When does a decision stop being safe to execute?' },
   { path: '/company', name: 'company', marker: 'Independent research and engineering.' },
   { path: '/contact', name: 'contact', marker: 'Good work begins with a precise question.' },
@@ -32,7 +32,7 @@ for (const route of pages) {
         await expect(workspace).toBeVisible();
         await expect(workspace).toHaveAttribute('src', 'https://vidh.pages.dev/');
         await expect(page.locator('.vidh-workspace-bar')).toContainText('VIDH / WORKSPACE');
-        await expect(page.locator('.vidh-product-note')).toContainText('not approved for confidential business information');
+        await expect(page.locator('.vidh-product-note')).toContainText('for evaluation with synthetic records only');
         const app = page.frameLocator('iframe[title="VIDH business operations workspace"]');
         await expect(app.locator('#welcome')).toContainText('Good work begins with clear evidence.');
         const health = await app.locator('body').evaluate(async () => {

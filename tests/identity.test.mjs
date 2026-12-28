@@ -45,6 +45,8 @@ test('research agenda distinguishes hypotheses from results and includes falsifi
   assert.ok(pages.includes('validation-to-effect-gap.svg'));
   assert.ok(pages.includes('2026-12-28-validation-to-effect-gap.md'));
   assert.ok(pages.includes('an earlier synthetic mechanism harness exists'));
+  assert.ok(pages.includes('does not yet schedule changes between final validation and effect'));
+  assert.ok(pages.includes('WORKING PAPERS &amp; RESEARCH NOTES'));
   assert.ok(pages.includes('G0 · Formalisation and simulator development'));
   assert.ok(pages.includes('OPEN RESEARCH QUESTIONS'));
   assert.ok(pages.includes('Falsification test.'));

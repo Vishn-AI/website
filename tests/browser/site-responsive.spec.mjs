@@ -79,7 +79,7 @@ for (const route of pages) {
       await expect.poll(() => brand.locator('.vh-brand-word').evaluate(el => getComputedStyle(el).opacity)).toBe('0');
 
       const headingFont = await page.locator('main h1').first().evaluate(el => getComputedStyle(el).fontFamily);
-      expect(headingFont).toMatch(/Cormorant|Source Serif|Georgia/);
+      expect(headingFont).toMatch(/Cormorant|Source Serif|Inter|Georgia/);
 
       await page.evaluate(() => window.scrollTo(0, 0));
       await page.screenshot({

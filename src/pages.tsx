@@ -176,12 +176,12 @@ export function ResearchPage() {
           <div className="research-publication-copy"><h3><a href="https://github.com/Vishn-AI/research/blob/main/research-notes/2026-12-28-validation-to-effect-gap.md" target="_blank" rel="noreferrer">The validation-to-effect gap in agentic operations</a></h3><p>Formalises the interval between final validation and an external effect. Distinguishes observation, conditional commit, fencing, idempotency and postcondition verification.</p><span>G0 · Formalisation; no confirmatory result</span></div>
         </article>
         <article className="research-publication">
-          <div className="research-publication-art research-publication-art--state"><img src={archive.compass} alt="" loading="lazy"/></div>
+          <div className="research-publication-art research-publication-art--state"><img src={researchArt.state} alt="" loading="lazy"/></div>
           <div className="research-publication-meta"><span>23 DEC 2026</span><span>RESEARCH PROPOSAL</span></div>
           <div className="research-publication-copy"><h3><a href="https://github.com/Vishn-AI/research/blob/main/research-notes/2026-12-23-operational-state-integrity-programme.md" target="_blank" rel="noreferrer">Operational state integrity: a research programme proposal</a></h3><p>Studies divergence between what a system believes, what it is authorised to do and what has changed in the external environment.</p><span>G0 · Hypotheses and protocol not yet preregistered</span></div>
         </article>
         <article className="research-publication">
-          <div className="research-publication-art research-publication-art--memory"><img src={archive.nautilus} alt="" loading="lazy"/></div>
+          <div className="research-publication-art research-publication-art--memory"><img src={researchArt.kernel} alt="" loading="lazy"/></div>
           <div className="research-publication-meta"><span>21 DEC 2026</span><span>EXP-003 / SEMANTIC STUDY</span></div>
           <div className="research-publication-copy"><h3><a href="https://github.com/Vishn-AI/research/blob/main/research-notes/2026-12-21-bitemporal-evidence-projection.md" target="_blank" rel="noreferrer">Bitemporal evidence projection: a counterexample study</a></h3><p>Examines whether authority-ranked evidence can select a fact that is no longer valid at the business time being queried.</p><span>Executable semantic test · no novelty claim</span></div>
         </article>

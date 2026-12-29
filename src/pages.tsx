@@ -102,8 +102,8 @@ export function ResearchPage() {
       <div className="research-index-hero-inner">
         <div className="research-index-copy">
           <Label>VISHN / RESEARCH</Label>
-          <h1>Understanding the systems that make intelligence dependable.</h1>
-          <p>We investigate how intelligent systems represent the world, learn from evidence, reason under uncertainty and act without losing track of what is true. Our work moves between mathematical questions, executable systems and controlled evaluation.</p>
+          <h1>Understanding how intelligent systems work—and when they can be relied upon.</h1>
+          <p>Intelligent systems are often judged by their outputs. That leaves harder questions unanswered: what information shaped a decision, how uncertainty was handled, whether conditions changed and whether an action achieved its intended result. We investigate these questions through mathematical models, working implementations and controlled evaluation.</p>
           <div className="research-index-links"><a href="#programmes">Explore research <Arrow/></a><a href="#publications">Read our work <Arrow/></a></div>
         </div>
         <div className="research-index-art" aria-label="Archival scientific illustrations arranged as an editorial collage">
@@ -121,14 +121,14 @@ export function ResearchPage() {
     <section className="research-index-intro">
       <div className="research-index-intro-inner">
         <Label>OUR RESEARCH</Label>
-        <div><h2>Intelligence is not one capability.</h2><p>It is a collection of interacting processes: forming representations, retaining useful information, deciding what to investigate, coordinating work and checking whether an action changed the world as expected. We study these processes separately and as parts of a larger system.</p></div>
+        <div><h2>Intelligence is a set of interacting capabilities.</h2><p>A system must represent its environment, retain relevant information, decide what to investigate, coordinate work and compare expected outcomes with what actually happened. We study these mechanisms individually and in combination.</p></div>
       </div>
     </section>
 
     <section className="research-index-section" id="programmes">
       <div className="research-index-section-head">
-        <div><Label>RESEARCH PROGRAMMES</Label><h2>Questions that guide the work.</h2></div>
-        <p>Each programme defines a research direction. Projects and publications below show the current state of the work; a programme description is not a claim that every question has been solved.</p>
+        <div><Label>RESEARCH PROGRAMMES</Label><h2>Research questions, defined before conclusions.</h2></div>
+        <p>These programmes describe questions, not completed solutions. Each project is labelled by its current stage, and each result is limited to the conditions under which it was obtained.</p>
       </div>
       <div className="research-programme-cards">
         <article className="research-programme-card">
@@ -137,11 +137,11 @@ export function ResearchPage() {
         </article>
         <article className="research-programme-card">
           <div className="research-programme-image research-programme-image--formal"><img src={researchArt.state} alt="Original state transition and invariant diagram" loading="lazy"/><div className="research-geometric-plate" aria-hidden="true"><i/><i/><i/><b/><b/></div></div>
-          <div className="research-programme-card-copy"><span>FORMAL SYSTEMS / CED-001 · V0.1</span><h3>Computational existence and dynamics</h3><p>A bounded declarative formalism for typed entities, relations, state, guarded transitions and invariants, with a deterministic reference interpreter and conformance tests. Its current scope is finite and executable.</p><a href="#programmes">Inspect specification and runtime <Arrow/></a></div>
+          <div className="research-programme-card-copy"><span>FORMAL SYSTEMS / CED-001 · V0.1</span><h3>Computational existence and dynamics</h3><p>A bounded declarative formalism for typed entities, relations, state, guarded transitions and invariants, with a deterministic reference interpreter and conformance tests. Its current scope is finite and executable.</p><a href="#programmes">Read the programme specification <Arrow/></a></div>
         </article>
         <article className="research-programme-card">
           <div className="research-programme-image research-programme-image--kernel"><img src={researchArt.kernel} alt="Research kernel execution and verification cycle" loading="lazy"/></div>
-          <div className="research-programme-card-copy"><span>RESEARCH INFRASTRUCTURE / VSK-001</span><h3>A verifiable research kernel</h3><p>An executable prototype for objective-bearing task graphs, bounded planner proposals, allowlisted capabilities, independent verification and a hash-linked evidence ledger. It does not yet write arbitrary code, deploy itself or improve without external research components.</p><a href="#programmes">Inspect the seed kernel <Arrow/></a></div>
+          <div className="research-programme-card-copy"><span>RESEARCH INFRASTRUCTURE / VSK-001</span><h3>A verifiable research kernel</h3><p>An executable prototype for objective-bearing task graphs, bounded planner proposals, allowlisted capabilities, independent verification and a hash-linked evidence ledger. It does not yet write arbitrary code, deploy itself or improve without external research components.</p><a href="#programmes">Inspect the research infrastructure <Arrow/></a></div>
         </article>
         <article className="research-programme-card">
           <div className="research-programme-image research-programme-image--control"><img src={researchArt.intervention} alt="Verified intervention experiment response" loading="lazy"/></div>
@@ -166,8 +166,8 @@ export function ResearchPage() {
 
     <section className="research-index-section" id="publications">
       <div className="research-index-section-head">
-        <div><Label>PUBLICATIONS &amp; RESEARCH NOTES</Label><h2>Work in progress, made inspectable.</h2></div>
-        <p>We publish at the stage a project has reached. Proposals, semantic studies, working papers and executed evaluations are labelled distinctly.</p>
+        <div><Label>PUBLICATIONS &amp; RESEARCH NOTES</Label><h2>Research publications and working papers.</h2></div>
+        <p>Each publication identifies what was investigated, how the work was conducted, what the evidence supports and what remains unresolved. Proposals are not presented as findings; synthetic evaluations are not presented as operational results.</p>
       </div>
       <div className="research-publication-list">
         <article className="research-publication research-publication-feature">
@@ -178,17 +178,17 @@ export function ResearchPage() {
         <article className="research-publication">
           <div className="research-publication-art research-publication-art--state"><img src={researchArt.state} alt="" loading="lazy"/></div>
           <div className="research-publication-meta"><span>23 DEC 2026</span><span>RESEARCH PROPOSAL</span></div>
-          <div className="research-publication-copy"><h3><a href="#directions">Operational state integrity: a research programme proposal</a></h3><p>Studies divergence between what a system believes, what it is authorised to do and what has changed in the external environment.</p><span>G0 · Hypotheses and protocol not yet preregistered</span></div>
+          <div className="research-publication-copy"><h3><a href="/research/operational-state-integrity">Operational state integrity: a research programme proposal</a></h3><p>Studies divergence between what a system believes, what it is authorised to do and what has changed in the external environment.</p><span>G0 · Hypotheses and protocol not yet preregistered</span></div>
         </article>
         <article className="research-publication">
           <div className="research-publication-art research-publication-art--memory"><img src={researchArt.kernel} alt="" loading="lazy"/></div>
           <div className="research-publication-meta"><span>21 DEC 2026</span><span>EXP-003 / SEMANTIC STUDY</span></div>
-          <div className="research-publication-copy"><h3><a href="#programmes">Bitemporal evidence projection: a counterexample study</a></h3><p>Examines whether authority-ranked evidence can select a fact that is no longer valid at the business time being queried.</p><span>Executable semantic test · no novelty claim</span></div>
+          <div className="research-publication-copy"><h3><a href="/research/bitemporal-evidence-projection">Bitemporal evidence projection: a counterexample study</a></h3><p>Examines whether authority-ranked evidence can select a fact that is no longer valid at the business time being queried.</p><span>Executable semantic test · no novelty claim</span></div>
         </article>
         <article className="research-publication">
           <div className="research-publication-art research-publication-art--prior"><div className="research-publication-prior-art" aria-hidden="true"><i/><i/><i/><i/><i/></div></div>
           <div className="research-publication-meta"><span>23 DEC 2026</span><span>PRIOR-ART REVIEW</span></div>
-          <div className="research-publication-copy"><h3><a href="#evaluation">Decision validity across time: a targeted prior-art map</a></h3><p>Maps adjacent work in distributed systems, transaction validation, capability security, agent monitoring and runtime assurance.</p><span>Initial targeted review · not systematic</span></div>
+          <div className="research-publication-copy"><h3><a href="/research/decision-validity-prior-art">Decision validity across time: a targeted prior-art map</a></h3><p>Maps adjacent work in distributed systems, transaction validation, capability security, agent monitoring and runtime assurance.</p><span>Initial targeted review · not systematic</span></div>
         </article>
       </div>
       <div className="research-index-more"><a href="/research#publications">Browse all research records <Arrow/></a></div>
@@ -210,8 +210,8 @@ export function ResearchPage() {
 
     <section className="research-index-section research-evaluation" id="evaluation">
       <div className="research-index-section-head">
-        <div><Label>EVALUATION STANDARDS</Label><h2>Evidence before assertion.</h2></div>
-        <p>Every claim identifies the system version, question, protocol, baseline, measured outcome and known boundary. Evaluation is designed to expose failure, not decorate a successful demonstration.</p>
+        <div><Label>EVALUATION STANDARDS</Label><h2>A result is only as useful as its method and its limits.</h2></div>
+        <p>We report the system version, research question, protocol, comparison baseline, measured outcomes and known limitations. Evaluations should make failures visible, not merely produce a successful demonstration.</p>
       </div>
       <div className="research-evaluation-grid">
         {[
@@ -227,8 +227,8 @@ export function ResearchPage() {
     </section>
 
     <section className="research-index-bottom">
-      <div><Label>RESEARCH INTEGRITY</Label><h2>No claim outruns its evidence.</h2></div>
-      <div><p>Novelty requires comparison with the closest prior work, not a new name for a known combination. Comparative claims require competent baselines, comparable tools and budgets, held-out tasks, repeated trials and uncertainty estimates.</p><p>Vishn does not claim parity with leading AI systems, general intelligence or scientific priority. Negative findings and protocol deviations remain part of the record.</p><a href="/research#evaluation">Read the research programme and publication standards <Arrow/></a></div>
+      <div><Label>RESEARCH INTEGRITY</Label><h2>Claims must remain within the evidence.</h2></div>
+      <div><p>A new name does not make an established technique novel. Claims of novelty require comparison with the closest prior work. Performance claims require relevant baselines, comparable resources, held-out tasks and uncertainty estimates.</p><p>We do not claim general intelligence or scientific priority. Negative findings, deviations from protocol and inconclusive results belong in the research record.</p><a href="/research#evaluation">Read the research programme and publication standards <Arrow/></a></div>
     </section>
   </div>;
 }

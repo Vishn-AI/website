@@ -91,70 +91,128 @@ export function ProductPage() {
 }
 
 export function ResearchPage() {
-  return <><title>Research / Vishn</title>
-    <section className="research-hero wrap">
-      <div className="research-hero-copy">
-        <Label>RESEARCH / PROGRAMMES &amp; EVALUATIONS</Label>
-        <h1>When does a decision stop being safe to execute?</h1>
-        <p className="subhero-deck">Our current research asks how an intelligent system should preserve the validity of a decision while evidence changes, authority is revoked and execution is delayed. We are developing a testable model of decision validity, then comparing it with established transaction, security and verification mechanisms. The work is early. The question, protocol and failure criteria come before any claim of novelty.</p>
-        <div className="research-hero-links"><a href="#directions">Research directions <Arrow /></a><a href="#evaluation">Evaluation standards <Arrow /></a></div>
+  const archive = {
+    botanical: 'https://upload.wikimedia.org/wikipedia/commons/4/42/Botanical_illustration_MET_DP875309.jpg',
+    nautilus: 'https://upload.wikimedia.org/wikipedia/commons/3/36/Natural_History_-_Mollusca_-_Paper_Nautilus.png',
+    chart: 'https://upload.wikimedia.org/wikipedia/commons/3/32/1852_Vuillemin_Astronomical_and_Cosmographical_Chart_-_Geographicus_-_Cosmographique-vuillemin-1852.jpg',
+  };
+  return <div className="research-editorial">
+    <section className="research-index-hero">
+      <div className="research-index-hero-inner">
+        <div className="research-index-copy">
+          <Label>VISHN / RESEARCH</Label>
+          <h1>Understanding the systems that make intelligence dependable.</h1>
+          <p>We investigate how intelligent systems represent the world, learn from evidence, reason under uncertainty and act without losing track of what is true. Our work moves between mathematical questions, executable systems and controlled evaluation.</p>
+          <div className="research-index-links"><a href="#programmes">Explore research <Arrow/></a><a href="#publications">Read our work <Arrow/></a></div>
+        </div>
+        <div className="research-index-art" aria-label="Archival scientific illustrations arranged as an editorial collage">
+          <div className="research-index-art-paper research-index-art-paper-a"></div>
+          <div className="research-index-art-paper research-index-art-paper-b"></div>
+          <img className="research-index-art-chart" src={archive.chart} alt="" />
+          <img className="research-index-art-botanical" src={archive.botanical} alt="" />
+          <img className="research-index-art-shell" src={archive.nautilus} alt="" />
+          <div className="research-index-art-grid"></div>
+        </div>
       </div>
-      <figure className="research-hero-image research-plate-figure">
-        <img src="/artwork/field-memory.svg" alt="Original diagram of observations, temporal paths and changing state"/>
-        <figcaption>VISHN RESEARCH / TEMPORAL STATE AND PROVENANCE</figcaption>
-      </figure>
+      <div className="research-index-foot"><span>MATHEMATICAL FOUNDATIONS / ADAPTATION / REASONING / CONTROL</span><span>INDEPENDENT RESEARCH</span></div>
     </section>
-    <section className="wrap section focal-study" id="focal-study">
-      <div className="focal-study-heading">
-        <div><Label>CURRENT FOCAL STUDY / EXP-005</Label><h2>Decision validity under changing conditions.</h2></div>
-        <div className="focal-status"><span className="status-dot"></span><span>G0 · Formalisation and simulator development</span></div>
-      </div>
-      <p className="focal-study-lead">A decision may be correct when it is made and unsafe by the time it is executed. Evidence may be corrected; authority may be revoked; a resource may change; a retry may repeat an effect. The research question is what a system can actually guarantee when those changes occur between validation and an external action.</p>
-      <figure className="focal-gap-figure"><img src="/artwork/validation-to-effect-gap.svg" alt="Timeline showing a decision, a successful validation, an intervening authority change, an external effect and a later verification."/><figcaption><span>FIGURE 01 / THE VALIDATION-TO-EFFECT GAP</span><span>CONCEPTUAL MODEL · NOT EXPERIMENTAL DATA</span></figcaption></figure>
-      <div className="focal-mechanism">
-        <article><span>01 / BIND</span><h3>Preserve the decision basis</h3><p>Bind an operation to its evidence snapshot, source lineage, temporal validity, policy version, authority scope, revocation epoch and expected postcondition.</p></article>
-        <article><span>02 / REVALIDATE</span><h3>Check at the execution boundary</h3><p>Recheck preconditions, expiry, authority and dependency versions immediately before an effect. Reject stale decisions or request renewed authorisation.</p></article>
-        <article><span>03 / VERIFY</span><h3>Establish what changed</h3><p>Use an independent postcondition check. Distinguish confirmed success, confirmed failure and unknown outcome; never infer completion from an acknowledgement alone.</p></article>
-      </div>
-      <div className="focal-study-detail">
-        <div><Label>COMPARATIVE DESIGN</Label><h3>Test the mechanism against competent alternatives.</h3><p>The planned comparison includes check-once execution, evidence-only revalidation, authority-only revalidation, ordinary version checks, and the combined envelope with independent postcondition verification.</p></div>
-        <div><Label>PRIMARY MEASURES</Label><ul><li>Stale side effects and false authorisation</li><li>False blocking and unnecessary re-authorisation</li><li>Recovery after retries, timeouts and partial effects</li><li>Latency and human intervention burden</li></ul></div>
-      </div>
-      <div className="focal-boundary"><strong>Research boundary.</strong> The proposed Decision Validity Envelope is not yet a novelty claim. It intersects with optimistic concurrency control, leases, fencing tokens, capability security, policy enforcement and time-of-check/time-of-use mitigation. The closest prior work must be compared directly. A deterministic synthetic development simulator and unit tests exist for an earlier mechanism comparison. The harness does not yet schedule changes between final validation and effect, model target-side atomic commits or test the race described here. It is not a confirmatory experiment and is not calibrated to production traces.</div>
-      <div className="focal-links"><a href="https://github.com/Vishn-AI/research/blob/main/research-notes/2026-12-28-validation-to-effect-gap.md" target="_blank" rel="noreferrer">Read the working paper <Arrow/></a><a href="https://github.com/Vishn-AI/research/tree/main/exp-005-dve" target="_blank" rel="noreferrer">Inspect the simulator and tests <Arrow/></a><a href="https://github.com/Vishn-AI/research/blob/main/research-notes/2026-12-23-decision-validity-prior-art.md" target="_blank" rel="noreferrer">Read the prior-art review <Arrow/></a><a href="https://github.com/Vishn-AI/research/blob/main/RESEARCH-PROGRAMME.md#12-current-focal-question-decision-validity-across-time" target="_blank" rel="noreferrer">Read the formal research question <Arrow/></a></div>
-    </section>
-    <section className="wrap section research-programmes">
-      <div className="section-heading"><div><Label>RESEARCH PROGRAMMES</Label><h2>From formal models to working intelligence.</h2></div><p>The programme spans general capabilities and the systems needed to make them reliable. Each line of work has a defined scope, an implementation record and an explicit evidence threshold.</p></div>
-      <div className="research-programme-grid">
-        <article><span>PROGRAMME / VAI-GIR · AGENDA 0.1</span><h3>General intelligence</h3><p>Investigate representation, reasoning, memory, learning, planning, coordination, tool use and scientific research across task families. Progress requires held-out evaluation, competent baselines, comparable budgets and independent review.</p><a href="https://github.com/Vishn-AI/research/blob/main/GENERAL-INTELLIGENCE-PROGRAMME.md" target="_blank" rel="noreferrer">Read the programme <Arrow/></a></article>
-        <article><span>FORMAL SYSTEMS / CED-001 · V0.1</span><h3>Computational existence and dynamics</h3><p>A bounded declarative formalism for typed entities, relations, state, guarded transitions and invariants, with a deterministic reference interpreter and conformance tests. Its current scope is finite and executable; no new physical dimension or scientific priority is claimed.</p><a href="https://github.com/Vishn-AI/research/tree/main/CED-001" target="_blank" rel="noreferrer">Inspect specification and runtime <Arrow/></a></article>
-        <article><span>RESEARCH INFRASTRUCTURE / VSK-001</span><h3>A verifiable research kernel</h3><p>An executable prototype for objective-bearing task graphs, bounded planner proposals, allowlisted capabilities, independent verification and a hash-linked evidence ledger. It does not yet write arbitrary code, deploy itself or improve without external research components.</p><a href="https://github.com/Vishn-AI/research/tree/main/VSK-001" target="_blank" rel="noreferrer">Inspect the seed kernel <Arrow/></a></article>
-        <article><span>CONTROL STUDY / VISHN-R001 · G1</span><h3>Verified intervention-based correction</h3><p>In a stationary, noiseless synthetic environment, a controller retained symptom-to-intervention associations only after an independently checked postcondition. The registered run covered 30 seeds and 9,000 episodes; its narrow result does not establish general causal reasoning.</p><a href="https://github.com/Vishn-AI/research/tree/main/VISHN-R001" target="_blank" rel="noreferrer">Read protocol, results and limits <Arrow/></a></article>
+
+    <section className="research-index-intro">
+      <div className="research-index-intro-inner">
+        <Label>OUR RESEARCH</Label>
+        <div><h2>Intelligence is not one capability.</h2><p>It is a collection of interacting processes: forming representations, retaining useful information, deciding what to investigate, coordinating work and checking whether an action changed the world as expected. We study these processes separately and as parts of a larger system.</p></div>
       </div>
     </section>
-    <section className="wrap section research-library">
-      <div className="section-heading"><div><Label>WORKING PAPERS &amp; RESEARCH NOTES</Label><h2>Questions, methods and the evidence record.</h2></div><p>Research is published at the stage it has reached. Proposals, executable studies, targeted literature reviews and confirmatory results are identified separately.</p></div>
-      <div className="research-library-list">
-        <article><div className="research-library-meta"><span>28 DEC 2026</span><span>WORKING PAPER / EXP-005</span></div><div><h3><a href="https://github.com/Vishn-AI/research/blob/main/research-notes/2026-12-28-validation-to-effect-gap.md" target="_blank" rel="noreferrer">The validation-to-effect gap in agentic operations</a></h3><p>Formalises the interval between final validation and an external effect. Distinguishes observation, conditional commit, fencing, idempotency and postcondition verification.</p><span className="research-library-status">G0 · Formalisation; no confirmatory result</span></div></article>
-        <article><div className="research-library-meta"><span>23 DEC 2026</span><span>RESEARCH PROPOSAL</span></div><div><h3><a href="https://github.com/Vishn-AI/research/blob/main/research-notes/2026-12-23-operational-state-integrity-programme.md" target="_blank" rel="noreferrer">Operational state integrity: a research programme proposal</a></h3><p>Studies divergence between what a system believes, what it is authorised to do and what has changed in the external environment.</p><span className="research-library-status">G0 · Hypotheses and protocol not yet preregistered</span></div></article>
-        <article><div className="research-library-meta"><span>21 DEC 2026</span><span>EXP-003 / SEMANTIC STUDY</span></div><div><h3><a href="https://github.com/Vishn-AI/research/blob/main/research-notes/2026-12-21-bitemporal-evidence-projection.md" target="_blank" rel="noreferrer">Bitemporal evidence projection: a counterexample study</a></h3><p>Examines whether authority-ranked evidence can select a fact that is no longer valid at the business time being queried.</p><span className="research-library-status">Executable semantic test · no novelty claim</span></div></article>
-        <article><div className="research-library-meta"><span>23 DEC 2026</span><span>PRIOR-ART REVIEW</span></div><div><h3><a href="https://github.com/Vishn-AI/research/blob/main/research-notes/2026-12-23-decision-validity-prior-art.md" target="_blank" rel="noreferrer">Decision validity across time: a targeted prior-art map</a></h3><p>Maps adjacent work in distributed systems, transaction validation, capability security, agent monitoring and runtime assurance.</p><span className="research-library-status">Initial targeted review · not systematic</span></div></article>
+
+    <section className="research-index-section" id="programmes">
+      <div className="research-index-section-head">
+        <div><Label>RESEARCH PROGRAMMES</Label><h2>Questions that guide the work.</h2></div>
+        <p>Each programme defines a research direction. Projects and publications below show the current state of the work; a programme description is not a claim that every question has been solved.</p>
+      </div>
+      <div className="research-programme-cards">
+        <article className="research-programme-card">
+          <div className="research-programme-image research-programme-image--math"><img src={archive.chart} alt="Historical astronomical chart with geometric markings" loading="lazy"/><span className="research-image-index">01</span></div>
+          <div className="research-programme-card-copy"><span>PROGRAMME / VAI-GIR · AGENDA 0.1</span><h3>General intelligence</h3><p>Investigate representation, reasoning, memory, learning, planning, coordination, tool use and scientific research across task families. Progress requires held-out evaluation, competent baselines, comparable budgets and independent review.</p><a href="https://github.com/Vishn-AI/research/blob/main/GENERAL-INTELLIGENCE-PROGRAMME.md" target="_blank" rel="noreferrer">Read the programme <Arrow/></a></div>
+        </article>
+        <article className="research-programme-card">
+          <div className="research-programme-image research-programme-image--formal"><div className="research-geometric-plate" aria-hidden="true"><i/><i/><i/><b/><b/></div><span className="research-image-index">02</span></div>
+          <div className="research-programme-card-copy"><span>FORMAL SYSTEMS / CED-001 · V0.1</span><h3>Computational existence and dynamics</h3><p>A bounded declarative formalism for typed entities, relations, state, guarded transitions and invariants, with a deterministic reference interpreter and conformance tests. Its current scope is finite and executable.</p><a href="https://github.com/Vishn-AI/research/tree/main/CED-001" target="_blank" rel="noreferrer">Inspect specification and runtime <Arrow/></a></div>
+        </article>
+        <article className="research-programme-card">
+          <div className="research-programme-image research-programme-image--kernel"><img src={archive.botanical} alt="Archival botanical engraving" loading="lazy"/><span className="research-image-index">03</span></div>
+          <div className="research-programme-card-copy"><span>RESEARCH INFRASTRUCTURE / VSK-001</span><h3>A verifiable research kernel</h3><p>An executable prototype for objective-bearing task graphs, bounded planner proposals, allowlisted capabilities, independent verification and a hash-linked evidence ledger. It does not yet write arbitrary code, deploy itself or improve without external research components.</p><a href="https://github.com/Vishn-AI/research/tree/main/VSK-001" target="_blank" rel="noreferrer">Inspect the seed kernel <Arrow/></a></div>
+        </article>
+        <article className="research-programme-card">
+          <div className="research-programme-image research-programme-image--control"><img src={archive.nautilus} alt="Paper nautilus shell study" loading="lazy"/><span className="research-image-index">04</span></div>
+          <div className="research-programme-card-copy"><span>CONTROL STUDY / VISHN-R001 · G1</span><h3>Verified intervention-based correction</h3><p>In a stationary, noiseless synthetic environment, a controller retained symptom-to-intervention associations only after an independently checked postcondition. The registered run covered 30 seeds and 9,000 episodes; it does not establish general causal reasoning.</p><a href="https://github.com/Vishn-AI/research/tree/main/VISHN-R001" target="_blank" rel="noreferrer">Read protocol, results and limits <Arrow/></a></div>
+        </article>
       </div>
     </section>
-    <section className="wrap section" id="directions">
-      <div className="section-heading"><div><Label>THE CENTRAL QUESTION</Label><h2>What does a system need to know before it can act?</h2></div><p>An intelligent system does not operate on a complete, static description of reality. Its information is partial, delayed, contradictory and unevenly authoritative. The central problem is to maintain a useful model despite those conditions—and to know when that model is not strong enough to support a decision.</p></div>
-      <div className="direction-grid">
-        <article><span>01 / REPRESENTATION</span><h3>State, memory and provenance</h3><p>Represent observations, source lineage, valid time, authority, uncertainty, commitments, decisions and outcomes. Preserve corrections and contradictions rather than flattening them into a single current value.</p></article>
-        <article><span>02 / DECISION & CONTROL</span><h3>Evidence and information acquisition</h3><p>Determine when available evidence is sufficient to act, when more information is needed, when authorisation is required and when the correct decision is to defer.</p></article>
-        <article><span>03 / COORDINATION</span><h3>Decomposition and specialist work</h3><p>Test whether specialist decomposition improves quality, reliability or cost against a competent single-worker and deterministic baseline. Measure coordination overhead and failure modes.</p></article>
-        <article><span>04 / EXECUTION</span><h3>Partial effects and recovery</h3><p>Specify behaviour under retries, duplicate delivery, timeouts, process restarts and ambiguous receipts. A completion message is not evidence that an external state changed.</p></article>
-        <article><span>05 / VERIFICATION</span><h3>Postconditions and accountability</h3><p>Identify what independent evidence establishes that an action achieved its intended result. Preserve unknown outcomes and prevent false completion claims.</p></article>
-        <article><span>06 / ADAPTATION</span><h3>Learning under constraints</h3><p>Measure improvement under changed conditions while preserving safety limits, calibration, rollback and a stable incumbent policy.</p></article>
+
+    <section className="research-featured-study" id="focal-study">
+      <div className="research-featured-study-inner">
+        <div className="research-featured-study-copy">
+          <Label>CURRENT FOCAL STUDY / EXP-005</Label>
+          <p className="research-featured-status"><i/> G0 · Formalisation and simulator development</p>
+          <h2>When does a decision stop being safe to execute?</h2>
+          <p>A decision may be correct when it is made and unsafe by the time it is executed. Evidence may be corrected, authority may be revoked and resources may change between validation and an external effect. We are formalising this interval and asking what a system can guarantee across it.</p>
+          <a href="https://github.com/Vishn-AI/research/blob/main/research-notes/2026-12-28-validation-to-effect-gap.md" target="_blank" rel="noreferrer">Read the working paper <Arrow/></a>
+        </div>
+        <figure className="research-featured-study-figure"><img src="/artwork/validation-to-effect-gap.svg" alt="Conceptual timeline of a decision, validation, an intervening change, an external effect and a later verification"/><figcaption><span>THE VALIDATION-TO-EFFECT GAP</span><span>CONCEPTUAL MODEL · NOT EXPERIMENTAL DATA</span></figcaption></figure>
+      </div>
+      <div className="research-featured-study-boundary"><strong>What exists today.</strong> A deterministic synthetic development simulator and unit tests exist for an earlier mechanism comparison. The harness does not yet schedule changes between final validation and effect, model target-side atomic commits or test the race described here. The proposed Decision Validity Envelope is not a novelty claim; its prior art includes transaction validation, leases, fencing tokens, capability security and time-of-check/time-of-use mitigation.</div>
+    </section>
+
+    <section className="research-index-section" id="publications">
+      <div className="research-index-section-head">
+        <div><Label>PUBLICATIONS &amp; RESEARCH NOTES</Label><h2>Work in progress, made inspectable.</h2></div>
+        <p>We publish at the stage a project has reached. Proposals, semantic studies, working papers and executed evaluations are labelled distinctly.</p>
+      </div>
+      <div className="research-publication-list">
+        <article className="research-publication research-publication-feature">
+          <div className="research-publication-art research-publication-art--gap"><img src="/artwork/validation-to-effect-gap.svg" alt="" loading="lazy"/></div>
+          <div className="research-publication-meta"><span>28 DEC 2026</span><span>WORKING PAPER / EXP-005</span></div>
+          <div className="research-publication-copy"><h3><a href="https://github.com/Vishn-AI/research/blob/main/research-notes/2026-12-28-validation-to-effect-gap.md" target="_blank" rel="noreferrer">The validation-to-effect gap in agentic operations</a></h3><p>Formalises the interval between final validation and an external effect. Distinguishes observation, conditional commit, fencing, idempotency and postcondition verification.</p><span>G0 · Formalisation; no confirmatory result</span></div>
+        </article>
+        <article className="research-publication">
+          <div className="research-publication-art research-publication-art--state"><img src={archive.chart} alt="" loading="lazy"/></div>
+          <div className="research-publication-meta"><span>23 DEC 2026</span><span>RESEARCH PROPOSAL</span></div>
+          <div className="research-publication-copy"><h3><a href="https://github.com/Vishn-AI/research/blob/main/research-notes/2026-12-23-operational-state-integrity-programme.md" target="_blank" rel="noreferrer">Operational state integrity: a research programme proposal</a></h3><p>Studies divergence between what a system believes, what it is authorised to do and what has changed in the external environment.</p><span>G0 · Hypotheses and protocol not yet preregistered</span></div>
+        </article>
+        <article className="research-publication">
+          <div className="research-publication-art research-publication-art--memory"><img src={archive.nautilus} alt="" loading="lazy"/></div>
+          <div className="research-publication-meta"><span>21 DEC 2026</span><span>EXP-003 / SEMANTIC STUDY</span></div>
+          <div className="research-publication-copy"><h3><a href="https://github.com/Vishn-AI/research/blob/main/research-notes/2026-12-21-bitemporal-evidence-projection.md" target="_blank" rel="noreferrer">Bitemporal evidence projection: a counterexample study</a></h3><p>Examines whether authority-ranked evidence can select a fact that is no longer valid at the business time being queried.</p><span>Executable semantic test · no novelty claim</span></div>
+        </article>
+        <article className="research-publication">
+          <div className="research-publication-art research-publication-art--prior"><div className="research-publication-prior-art" aria-hidden="true"><i/><i/><i/><i/><i/></div></div>
+          <div className="research-publication-meta"><span>23 DEC 2026</span><span>PRIOR-ART REVIEW</span></div>
+          <div className="research-publication-copy"><h3><a href="https://github.com/Vishn-AI/research/blob/main/research-notes/2026-12-23-decision-validity-prior-art.md" target="_blank" rel="noreferrer">Decision validity across time: a targeted prior-art map</a></h3><p>Maps adjacent work in distributed systems, transaction validation, capability security, agent monitoring and runtime assurance.</p><span>Initial targeted review · not systematic</span></div>
+        </article>
+      </div>
+      <div className="research-index-more"><a href="https://github.com/Vishn-AI/research" target="_blank" rel="noreferrer">Browse all research records <Arrow/></a></div>
+    </section>
+
+    <section className="research-directions-band" id="directions">
+      <div className="research-directions-inner">
+        <div><Label>RESEARCH DIRECTIONS</Label><h2>From information to accountable action.</h2></div>
+        <div className="research-direction-grid">
+          <article><span>01 / REPRESENTATION</span><h3>State, memory and provenance</h3><p>Represent observations, source lineage, valid time, authority, uncertainty, commitments, decisions and outcomes. Preserve corrections and contradictions rather than flattening them into one value.</p></article>
+          <article><span>02 / DECISION &amp; CONTROL</span><h3>Evidence and information acquisition</h3><p>Determine when evidence is sufficient to act, when more information is needed, when authorisation is required and when the correct decision is to defer.</p></article>
+          <article><span>03 / COORDINATION</span><h3>Decomposition and specialist work</h3><p>Test whether specialist decomposition improves quality, reliability or cost against competent single-worker and deterministic baselines.</p></article>
+          <article><span>04 / EXECUTION</span><h3>Partial effects and recovery</h3><p>Specify behaviour under retries, duplicate delivery, timeouts, process restarts and ambiguous receipts. An acknowledgement is not proof that external state changed.</p></article>
+          <article><span>05 / VERIFICATION</span><h3>Postconditions and accountability</h3><p>Identify what independent evidence establishes that an action achieved its intended result. Preserve unknown outcomes and prevent false completion claims.</p></article>
+          <article><span>06 / ADAPTATION</span><h3>Learning under constraints</h3><p>Measure improvement under changed conditions while preserving safety limits, calibration, rollback and a stable incumbent policy.</p></article>
+        </div>
       </div>
     </section>
-    <section className="dark-band"><div className="wrap dark-grid"><div><Label>WORKING MODEL</Label><h2>Observe. Reconcile. Decide. Verify.</h2></div><div><p>We study intelligence as a closed loop over partially observed state. The system observes, updates its representation, chooses whether to reason, gather more information, request authority, act or defer, and then checks the resulting state. Each transition must preserve its evidence and remain open to inspection. A fluent explanation is not a substitute for a correct state transition.</p><a className="light-link" href="https://github.com/Vishn-AI/research/blob/main/RESEARCH-PROGRAMME.md" target="_blank" rel="noreferrer">Read the full research programme <Arrow /></a></div></div></section>
-    <section className="wrap section" id="evaluation"><div className="section-heading"><div><Label>EVALUATION STANDARDS</Label><h2>Evaluation that can withstand scrutiny.</h2></div><p>Every claim must identify the system version, research question, protocol, comparison baseline, measured outcome and known boundary. The evaluation protocol is designed to expose failure—not to decorate a successful demonstration.</p></div>
-      <div className="steps-grid">
+
+    <section className="research-index-section research-evaluation" id="evaluation">
+      <div className="research-index-section-head">
+        <div><Label>EVALUATION STANDARDS</Label><h2>Evidence before assertion.</h2></div>
+        <p>Every claim identifies the system version, question, protocol, baseline, measured outcome and known boundary. Evaluation is designed to expose failure, not decorate a successful demonstration.</p>
+      </div>
+      <div className="research-evaluation-grid">
         {[
           ['G0','Specification','Define the question, prior art, assumptions, hypotheses and a frozen protocol.'],
           ['G1','Implementation','Publish executable code, tests, schemas and a reproducible environment.'],
@@ -164,32 +222,15 @@ export function ResearchPage() {
           ['G5','Public claim','State only what the accumulated evidence supports.']
         ].map(([n,t,d])=><article key={n}><span>{n}</span><h3>{t}</h3><p>{d}</p></article>)}
       </div>
-      <p className="workcase-boundary">A passing unit test is not scientific validation. A synthetic experiment is not customer evidence. A successful demonstration is not proof of autonomy. Safety, correctness, evidence quality, recovery, latency, human burden and cost remain separately visible; no single weighted score is allowed to conceal a critical failure.</p>
+      <p className="research-evaluation-note">A passing unit test is not scientific validation. A synthetic experiment is not customer evidence. A successful demonstration is not proof of autonomy. Safety, correctness, evidence quality, recovery, latency, human burden and cost remain separately visible.</p>
     </section>
-    <section className="wrap section research-questions">
-      <div className="section-heading"><div><Label>OPEN RESEARCH QUESTIONS</Label><h2>Problems worth making precise.</h2></div><p>These are research hypotheses, not established findings. Each is stated so that an experiment can disconfirm it. The programme will publish protocols, implementation details and negative results as they become available.</p></div>
-      <div className="research-question-list">
-        <article><span>QUESTION 01 / EVIDENCE DEPENDENCE</span><h3>When does agreement stop being independent evidence?</h3><p><strong>Hypothesis.</strong> A system that models provenance and shared ancestry can avoid over-counting copied or causally dependent observations compared with a source-agnostic aggregation baseline.</p><p><strong>Falsification test.</strong> Generate controlled evidence graphs with known copying, partial lineage and hidden common causes. Compare calibration and decision quality against majority-vote, independence-assuming and provenance-aware baselines.</p><p className="research-question-status">Status: proposed extension of EXP-004 · not yet independently validated.</p></article>
-        <article><span>QUESTION 02 / TEMPORAL BELIEF REVISION</span><h3>Can a system revise its view without erasing how it got there?</h3><p><strong>Hypothesis.</strong> A bitemporal record of claims, authority and corrections can preserve historical decision context while producing a current view that respects valid time and source authority.</p><p><strong>Falsification test.</strong> Evaluate adversarial event histories containing late arrivals, retroactive corrections, conflicting authorities and clock ambiguity. Measure resolution accuracy, provenance retention and reproducibility against simpler last-write-wins and timestamp-only baselines.</p><p className="research-question-status">Status: proposed extension of EXP-003 · six semantic cases are not a general performance result.</p></article>
-        <article><span>QUESTION 03 / VERIFIABLE EXECUTION</span><h3>What evidence is sufficient to declare work complete?</h3><p><strong>Hypothesis.</strong> Planning around explicit postconditions and independent receipts can reduce false completion reports under retries, partial effects and ambiguous timeouts.</p><p><strong>Falsification test.</strong> Compare completion decisions under injected failures using message acknowledgements alone, state inspection and independent postcondition checks. Report false positives, unresolved outcomes, recovery cost and human intervention.</p><p className="research-question-status">Status: protocol under development · no end-to-end result claimed.</p></article>
-      </div>
-    </section>
-    <section className="wrap section study-section"><div className="section-heading"><div><Label>CURRENT RESEARCH STATUS</Label><h2>Early work. Explicit limits.</h2></div><p>The programme is active and early. Each record is classified by what exists: a specification, implementation, synthetic evaluation or independently checked result. These stages are not interchangeable. The work does not establish broad real-world reliability, general intelligence or superiority over other systems.</p></div>
-      <div className="study-records">
-        <article><div className="record-id">EXP-001</div><div className="record-body"><h3>Adaptive prioritisation</h3><span className="record-status">Initial protocol and implementation</span><p>Investigates bounded adaptation of prioritisation policies from operational outcomes.</p><p className="record-limit">Limit: requires stronger evaluation under distribution shift and feedback bias.</p></div></article>
-        <article><div className="record-id">EXP-002</div><div className="record-body"><h3>Evidence-bound operational decisions</h3><span className="record-status">Executed synthetic mechanism study</span><p>Tests decision controls under a known-authority synthetic generator.</p><p className="record-limit">Limit: simulator assumptions do not establish production reliability or a real-world safety guarantee.</p></div></article>
-        <article><div className="record-id">EXP-003</div><div className="record-body"><h3>Bitemporal authority selection</h3><span className="record-status">Six-case semantic evaluation</span><p>Tests whether temporal authority selection resolves constructed histories as specified.</p><p className="record-limit">Limit: six semantic counterexamples are not a statistical performance estimate or a novelty claim.</p></div></article>
-        <article><div className="record-id">EXP-004</div><div className="record-body"><h3>Correlated evidence and false independence</h3><span className="record-status">Executed synthetic mechanism study</span><p>Examines how known source-copying structure changes the value of apparent agreement.</p><p className="record-limit">Limit: the generator is binary and synthetic; unknown real-world source lineage remains open.</p></div></article>
-        <article><div className="record-id">EXP-005</div><div className="record-body"><h3>Evidence-aware operational control</h3><span className="record-status">G0 protocol draft · not executed</span><p>Studies whether a runtime can preserve the validity of an operation across the interval between its final check and an external effect.</p><p className="record-limit">Limit: an earlier synthetic mechanism harness exists, but it does not yet model the validation-to-effect timing gap. No confirmatory result, production calibration, independent replication or superiority claim is asserted.</p></div></article>
-        <article><div className="record-id">EXP-006</div><div className="record-body"><h3>Temporal provenance</h3><span className="record-status">G1 reference implementation · synthetic pilot</span><p>Tests how temporal provenance changes the reconstruction of operational state from event histories.</p><p className="record-limit">Limit: exploratory synthetic results; not a statistical estimate of real-world performance.</p></div></article>
-        <article><div className="record-id">EXP-007</div><div className="record-body"><h3>Provenance- and time-constrained memory retrieval</h3><span className="record-status">G1 registered synthetic benchmark</span><p>Compares a guarded retrieval procedure with a recency-only baseline under temporal validity, verification, provenance and visibility constraints.</p><p className="record-limit">Limit: constructed records only; semantic retrieval, adversarial access control and production memory isolation remain untested.</p><a href="https://github.com/Vishn-AI/research/tree/main/experiments/EXP-007-provenance-temporal-memory-retrieval" target="_blank" rel="noreferrer">Read the protocol <Arrow/></a></div></article>
-      </div>
-      <a className="button button-dark" href="https://github.com/Vishn-AI/research" target="_blank" rel="noreferrer">Inspect research repository <Arrow /></a>
-    </section>
-    <section className="boundary-band"><div className="wrap boundary-grid"><div><Label>RESEARCH INTEGRITY</Label><h2>No claim outruns its evidence.</h2></div><div><p>Novelty requires comparison with the closest prior work, not a new name for a known combination. Comparative claims require competent baselines, comparable tools and budgets, held-out tasks, repeated trials and uncertainty estimates.</p><p>Vishn does not claim parity with leading AI systems, general intelligence or scientific priority. Negative findings and protocol deviations remain part of the record.</p><a className="text-link" href="https://github.com/Vishn-AI/research/blob/main/RESEARCH-PROGRAMME.md" target="_blank" rel="noreferrer">Read programme, baselines and publication standards <Arrow /></a></div></div></section>
-  </>;
-}
 
+    <section className="research-index-bottom">
+      <div><Label>RESEARCH INTEGRITY</Label><h2>No claim outruns its evidence.</h2></div>
+      <div><p>Novelty requires comparison with the closest prior work, not a new name for a known combination. Comparative claims require competent baselines, comparable tools and budgets, held-out tasks, repeated trials and uncertainty estimates.</p><p>Vishn does not claim parity with leading AI systems, general intelligence or scientific priority. Negative findings and protocol deviations remain part of the record.</p><a href="https://github.com/Vishn-AI/research/blob/main/RESEARCH-PROGRAMME.md" target="_blank" rel="noreferrer">Read the research programme and publication standards <Arrow/></a></div>
+    </section>
+  </div>;
+}
 export function CompanyPage() {
   return <><title>Company / Vishn</title>
     <section className="subhero wrap"><Label>VISHN / COMPANY</Label><h1>Independent research and engineering.</h1><p className="subhero-deck">Vishn is a research and engineering company focused on intelligent systems. Its work combines formal investigation, implementation and empirical evaluation.</p></section>

@@ -91,12 +91,11 @@ export function ProductPage() {
 }
 
 export function ResearchPage() {
-  const archive = {
-    botanical: 'https://upload.wikimedia.org/wikipedia/commons/4/42/Botanical_illustration_MET_DP875309.jpg',
-    nautilus: 'https://upload.wikimedia.org/wikipedia/commons/3/36/Natural_History_-_Mollusca_-_Paper_Nautilus.png',
-    chart: 'https://upload.wikimedia.org/wikipedia/commons/3/32/1852_Vuillemin_Astronomical_and_Cosmographical_Chart_-_Geographicus_-_Cosmographique-vuillemin-1852.jpg',
-    column: 'https://commons.wikimedia.org/wiki/Special:FilePath/Sebald_Beham,_Capital_and_Base_of_a_Column,_1543,_NGA_4343.jpg',
-    compass: 'https://commons.wikimedia.org/wiki/Special:FilePath/Compass_rose_detail_from_1748_Bowen_Mariner%E2%80%99s_Compass_and_Armillary_Sphere_-_Geographicus_-_CircleofWinds-bowen-1747_(cropped).jpg',
+  const researchArt = {
+    capabilities: '/artwork/research-capability-map.svg',
+    state: '/artwork/research-state-dynamics.svg',
+    kernel: '/artwork/research-kernel-loop.svg',
+    intervention: '/artwork/research-intervention-study.svg',
   };
   return <div className="research-editorial">
     <section className="research-index-hero">
@@ -110,9 +109,9 @@ export function ResearchPage() {
         <div className="research-index-art" aria-label="Archival scientific illustrations arranged as an editorial collage">
           <div className="research-index-art-paper research-index-art-paper-a"></div>
           <div className="research-index-art-paper research-index-art-paper-b"></div>
-          <img className="research-index-art-chart" src={archive.column} alt="" />
-          <img className="research-index-art-botanical" src={archive.compass} alt="" />
-          <img className="research-index-art-shell" src={archive.nautilus} alt="" />
+          <img className="research-index-art-chart" src={researchArt.capabilities} alt="" />
+          <img className="research-index-art-botanical" src={researchArt.state} alt="" />
+          <img className="research-index-art-shell" src={researchArt.kernel} alt="" />
           <div className="research-index-art-grid"></div>
         </div>
       </div>
@@ -133,19 +132,19 @@ export function ResearchPage() {
       </div>
       <div className="research-programme-cards">
         <article className="research-programme-card">
-          <div className="research-programme-image research-programme-image--math"><img src={archive.chart} alt="Historical astronomical chart with geometric markings" loading="lazy"/></div>
+          <div className="research-programme-image research-programme-image--math"><img src={researchArt.capabilities} alt="Original diagram of interacting capability domains" loading="lazy"/></div>
           <div className="research-programme-card-copy"><span>PROGRAMME / VAI-GIR · AGENDA 0.1</span><h3>General intelligence</h3><p>Investigate representation, reasoning, memory, learning, planning, coordination, tool use and scientific research across task families. Progress requires held-out evaluation, competent baselines, comparable budgets and independent review.</p><a href="https://github.com/Vishn-AI/research/blob/main/GENERAL-INTELLIGENCE-PROGRAMME.md" target="_blank" rel="noreferrer">Read the programme <Arrow/></a></div>
         </article>
         <article className="research-programme-card">
-          <div className="research-programme-image research-programme-image--formal"><img src={archive.compass} alt="Engraved historical compass rose" loading="lazy"/><div className="research-geometric-plate" aria-hidden="true"><i/><i/><i/><b/><b/></div></div>
+          <div className="research-programme-image research-programme-image--formal"><img src={archive.compass} alt="Original state transition and invariant diagram" loading="lazy"/><div className="research-geometric-plate" aria-hidden="true"><i/><i/><i/><b/><b/></div></div>
           <div className="research-programme-card-copy"><span>FORMAL SYSTEMS / CED-001 · V0.1</span><h3>Computational existence and dynamics</h3><p>A bounded declarative formalism for typed entities, relations, state, guarded transitions and invariants, with a deterministic reference interpreter and conformance tests. Its current scope is finite and executable.</p><a href="https://github.com/Vishn-AI/research/tree/main/CED-001" target="_blank" rel="noreferrer">Inspect specification and runtime <Arrow/></a></div>
         </article>
         <article className="research-programme-card">
-          <div className="research-programme-image research-programme-image--kernel"><img src={archive.botanical} alt="Archival botanical engraving" loading="lazy"/></div>
+          <div className="research-programme-image research-programme-image--kernel"><img src={researchArt.intervention} alt="Original verified intervention experiment diagram" loading="lazy"/></div>
           <div className="research-programme-card-copy"><span>RESEARCH INFRASTRUCTURE / VSK-001</span><h3>A verifiable research kernel</h3><p>An executable prototype for objective-bearing task graphs, bounded planner proposals, allowlisted capabilities, independent verification and a hash-linked evidence ledger. It does not yet write arbitrary code, deploy itself or improve without external research components.</p><a href="https://github.com/Vishn-AI/research/tree/main/VSK-001" target="_blank" rel="noreferrer">Inspect the seed kernel <Arrow/></a></div>
         </article>
         <article className="research-programme-card">
-          <div className="research-programme-image research-programme-image--control"><img src={archive.nautilus} alt="Paper nautilus shell study" loading="lazy"/></div>
+          <div className="research-programme-image research-programme-image--control"><img src={archive.nautilus} alt="Original research kernel task and verification cycle" loading="lazy"/></div>
           <div className="research-programme-card-copy"><span>CONTROL STUDY / VISHN-R001 · G1</span><h3>Verified intervention-based correction</h3><p>In a stationary, noiseless synthetic environment, a controller retained symptom-to-intervention associations only after an independently checked postcondition. The registered run covered 30 seeds and 9,000 episodes; it does not establish general causal reasoning.</p><a href="https://github.com/Vishn-AI/research/tree/main/VISHN-R001" target="_blank" rel="noreferrer">Read protocol, results and limits <Arrow/></a></div>
         </article>
       </div>

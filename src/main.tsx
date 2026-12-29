@@ -13,5 +13,6 @@ import './styles/vidh-embed.css';
 import './styles/site-refinement.css';
 import './styles/founder-refinement.css';
 import './styles/final-editorial.css';
+import './styles/vishn-editorial-collage.css';
 import { App } from './App';
 ReactDOM.createRoot(document.getElementById('root')!).render(<React.StrictMode><App /></React.StrictMode>);

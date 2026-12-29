@@ -128,7 +128,7 @@ export function ResearchRecordPage({ slug }: { slug: string }) {
         <div className="rp-section-no">{String(index + 1).padStart(2, '0')}</div>
         <div><h2>{section.title}</h2>
           {section.paragraphs?.map((paragraph, i) => <p key={i}>{paragraph}</p>)}
-          {section.bullets && <ul>{section.bullets.map((item, i) => <li key={i}>{item.startsWith('http') ? <a href={item} target="_blank" rel="noreferrer">{item}</a> : item}</li>)}</ul>}
+          {section.bullets && <ul>{section.bullets.map((item, i) => { const urlAt = item.indexOf('https://'); return <li key={i}>{urlAt >= 0 ? <>{item.slice(0, urlAt)}<a href={item.slice(urlAt)} target="_blank" rel="noreferrer">{item.slice(urlAt)}</a></> : item}</li>; })}</ul>}
         </div>
       </section>)}
     </div>

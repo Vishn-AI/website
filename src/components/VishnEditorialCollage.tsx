@@ -1,5 +1,3 @@
-import React from 'react';
-
 type PlateVariant = 'hero' | 'featured' | 'memory' | 'reasoning' | 'verification';
 const plates: Record<PlateVariant, { src: string; label: string }> = {
   hero: { src: '/artwork/plate-celestial.svg', label: 'A celestial instrument study with intersecting orbital paths and measured geometry.' },

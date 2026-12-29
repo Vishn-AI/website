@@ -95,6 +95,8 @@ export function ResearchPage() {
     botanical: 'https://upload.wikimedia.org/wikipedia/commons/4/42/Botanical_illustration_MET_DP875309.jpg',
     nautilus: 'https://upload.wikimedia.org/wikipedia/commons/3/36/Natural_History_-_Mollusca_-_Paper_Nautilus.png',
     chart: 'https://upload.wikimedia.org/wikipedia/commons/3/32/1852_Vuillemin_Astronomical_and_Cosmographical_Chart_-_Geographicus_-_Cosmographique-vuillemin-1852.jpg',
+    column: 'https://commons.wikimedia.org/wiki/Special:FilePath/Sebald_Beham,_Capital_and_Base_of_a_Column,_1543,_NGA_4343.jpg',
+    compass: 'https://commons.wikimedia.org/wiki/Special:FilePath/Compass_rose_detail_from_1748_Bowen_Mariner%E2%80%99s_Compass_and_Armillary_Sphere_-_Geographicus_-_CircleofWinds-bowen-1747_(cropped).jpg',
   };
   return <div className="research-editorial">
     <section className="research-index-hero">
@@ -108,8 +110,8 @@ export function ResearchPage() {
         <div className="research-index-art" aria-label="Archival scientific illustrations arranged as an editorial collage">
           <div className="research-index-art-paper research-index-art-paper-a"></div>
           <div className="research-index-art-paper research-index-art-paper-b"></div>
-          <img className="research-index-art-chart" src={archive.chart} alt="" />
-          <img className="research-index-art-botanical" src={archive.botanical} alt="" />
+          <img className="research-index-art-chart" src={archive.column} alt="" />
+          <img className="research-index-art-botanical" src={archive.compass} alt="" />
           <img className="research-index-art-shell" src={archive.nautilus} alt="" />
           <div className="research-index-art-grid"></div>
         </div>
@@ -131,19 +133,19 @@ export function ResearchPage() {
       </div>
       <div className="research-programme-cards">
         <article className="research-programme-card">
-          <div className="research-programme-image research-programme-image--math"><img src={archive.chart} alt="Historical astronomical chart with geometric markings" loading="lazy"/><span className="research-image-index">01</span></div>
+          <div className="research-programme-image research-programme-image--math"><img src={archive.chart} alt="Historical astronomical chart with geometric markings" loading="lazy"/></div>
           <div className="research-programme-card-copy"><span>PROGRAMME / VAI-GIR · AGENDA 0.1</span><h3>General intelligence</h3><p>Investigate representation, reasoning, memory, learning, planning, coordination, tool use and scientific research across task families. Progress requires held-out evaluation, competent baselines, comparable budgets and independent review.</p><a href="https://github.com/Vishn-AI/research/blob/main/GENERAL-INTELLIGENCE-PROGRAMME.md" target="_blank" rel="noreferrer">Read the programme <Arrow/></a></div>
         </article>
         <article className="research-programme-card">
-          <div className="research-programme-image research-programme-image--formal"><div className="research-geometric-plate" aria-hidden="true"><i/><i/><i/><b/><b/></div><span className="research-image-index">02</span></div>
+          <div className="research-programme-image research-programme-image--formal"><img src={archive.compass} alt="Engraved historical compass rose" loading="lazy"/><div className="research-geometric-plate" aria-hidden="true"><i/><i/><i/><b/><b/></div></div>
           <div className="research-programme-card-copy"><span>FORMAL SYSTEMS / CED-001 · V0.1</span><h3>Computational existence and dynamics</h3><p>A bounded declarative formalism for typed entities, relations, state, guarded transitions and invariants, with a deterministic reference interpreter and conformance tests. Its current scope is finite and executable.</p><a href="https://github.com/Vishn-AI/research/tree/main/CED-001" target="_blank" rel="noreferrer">Inspect specification and runtime <Arrow/></a></div>
         </article>
         <article className="research-programme-card">
-          <div className="research-programme-image research-programme-image--kernel"><img src={archive.botanical} alt="Archival botanical engraving" loading="lazy"/><span className="research-image-index">03</span></div>
+          <div className="research-programme-image research-programme-image--kernel"><img src={archive.botanical} alt="Archival botanical engraving" loading="lazy"/></div>
           <div className="research-programme-card-copy"><span>RESEARCH INFRASTRUCTURE / VSK-001</span><h3>A verifiable research kernel</h3><p>An executable prototype for objective-bearing task graphs, bounded planner proposals, allowlisted capabilities, independent verification and a hash-linked evidence ledger. It does not yet write arbitrary code, deploy itself or improve without external research components.</p><a href="https://github.com/Vishn-AI/research/tree/main/VSK-001" target="_blank" rel="noreferrer">Inspect the seed kernel <Arrow/></a></div>
         </article>
         <article className="research-programme-card">
-          <div className="research-programme-image research-programme-image--control"><img src={archive.nautilus} alt="Paper nautilus shell study" loading="lazy"/><span className="research-image-index">04</span></div>
+          <div className="research-programme-image research-programme-image--control"><img src={archive.nautilus} alt="Paper nautilus shell study" loading="lazy"/></div>
           <div className="research-programme-card-copy"><span>CONTROL STUDY / VISHN-R001 · G1</span><h3>Verified intervention-based correction</h3><p>In a stationary, noiseless synthetic environment, a controller retained symptom-to-intervention associations only after an independently checked postcondition. The registered run covered 30 seeds and 9,000 episodes; it does not establish general causal reasoning.</p><a href="https://github.com/Vishn-AI/research/tree/main/VISHN-R001" target="_blank" rel="noreferrer">Read protocol, results and limits <Arrow/></a></div>
         </article>
       </div>
@@ -175,7 +177,7 @@ export function ResearchPage() {
           <div className="research-publication-copy"><h3><a href="https://github.com/Vishn-AI/research/blob/main/research-notes/2026-12-28-validation-to-effect-gap.md" target="_blank" rel="noreferrer">The validation-to-effect gap in agentic operations</a></h3><p>Formalises the interval between final validation and an external effect. Distinguishes observation, conditional commit, fencing, idempotency and postcondition verification.</p><span>G0 · Formalisation; no confirmatory result</span></div>
         </article>
         <article className="research-publication">
-          <div className="research-publication-art research-publication-art--state"><img src={archive.chart} alt="" loading="lazy"/></div>
+          <div className="research-publication-art research-publication-art--state"><img src={archive.compass} alt="" loading="lazy"/></div>
           <div className="research-publication-meta"><span>23 DEC 2026</span><span>RESEARCH PROPOSAL</span></div>
           <div className="research-publication-copy"><h3><a href="https://github.com/Vishn-AI/research/blob/main/research-notes/2026-12-23-operational-state-integrity-programme.md" target="_blank" rel="noreferrer">Operational state integrity: a research programme proposal</a></h3><p>Studies divergence between what a system believes, what it is authorised to do and what has changed in the external environment.</p><span>G0 · Hypotheses and protocol not yet preregistered</span></div>
         </article>

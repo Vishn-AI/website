@@ -28,9 +28,9 @@ test('public copy avoids unsupported capability claims and stock photography', (
   const home = readFileSync(join(root, 'src/AnthropicStyleHome.tsx'), 'utf8');
   const pages = readFileSync(join(root, 'src/pages.tsx'), 'utf8');
   assert.ok(!/frontier|revolutionary|world.?s most advanced/i.test(home));
-  assert.ok(home.includes('/artwork/field-memory.svg'));
-  assert.ok(home.includes('/artwork/decision-geometry.svg'));
-  assert.ok(home.includes('/artwork/verification-lattice.svg'));
+  assert.ok(home.includes('VishnEditorialCollage'));
+  assert.ok(home.includes('variant="memory"'));
+  assert.ok(home.includes('variant="verification"'));
   assert.ok(!home.includes('iiif.micr.io'));
   assert.ok(!home.includes('Rijksmuseum'));
   assert.ok(!home.includes('Lab-notebook-python-simulation.jpg'));

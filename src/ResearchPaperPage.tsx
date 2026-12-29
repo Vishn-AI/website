@@ -1,5 +1,5 @@
 import type React from 'react';
-const Section = ({n,title,children}:{n:string;title:string;children:React.ReactNode}) => <section className="rp-section"><div className="rp-section-no">{n}</div><div><h2>{title}</h2>{children}</div></section>;
+const Section = ({n,title,children}:{n:string;title:string;children:React.ReactNode}) => <section className="rp-section" id={`section-${n}`}><div className="rp-section-no">{n}</div><div><h2>{title}</h2>{children}</div></section>;
 
 export function ResearchPaperPage(){
  return <article className="research-paper-page">
@@ -11,6 +11,7 @@ export function ResearchPaperPage(){
    <div className="rp-meta"><span>VERSION 0.1</span><span>28 DECEMBER 2026</span><span>WORKING PAPER</span><span>G0 · FORMALISATION</span></div>
   </header>
   <div className="rp-status"><strong>Research status</strong><span>No confirmatory results are claimed. The current simulator does not yet schedule a validity-changing event between final validation and the external effect. The hypotheses below remain untested.</span></div>
+  <nav className="rp-toc" aria-label="Contents"><strong>CONTENTS</strong>{["Abstract","Problem statement","Formal model","Distinct control guarantees","Candidate contract","Falsifiable hypotheses","Evaluation protocol","Prior work and novelty boundary","Current status and limitations","Decision rule"].map((title,i)=><a key={title} href={`#section-${String(i+1).padStart(2,"0")}`}>{title}</a>)}</nav>
   <div className="rp-body">
    <Section n="01" title="Abstract"><p>A decision is justified by the state of the world at the time it is made. Between the final validation and the external effect, evidence can be corrected, authority can be revoked, policy can change or a resource can move. A check establishes that its conditions held when it ran. It does not, by itself, establish that they still hold when the operation takes effect.</p><p>This note separates observational revalidation, conditional commit, fencing, idempotency and postcondition verification. It asks whether an explicit, machine-checkable contract for delegated agent actions can make the residual guarantee precise and testable across heterogeneous execution providers. No empirical or confirmatory result is claimed.</p></Section>
    <Section n="02" title="Problem statement"><p>Let an operation be proposed at time <i>t₀</i>, checked at <i>tᵥ</i> and applied at <i>tₑ</i>, with <i>t₀ ≤ tᵥ ≤ tₑ</i>. The validation-to-effect gap is <i>Δ = tₑ − tᵥ</i>. It is not merely network latency. It is the interval in which the assumptions supporting an action can change without the action boundary necessarily observing those changes.</p><blockquote>What can a runtime honestly guarantee when the evidence and permissions supporting an action may change before that action takes effect?</blockquote><p>A last-moment read narrows the interval. It does not eliminate the race if the target can change after the read and before the write.</p></Section>

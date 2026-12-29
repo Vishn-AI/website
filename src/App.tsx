@@ -14,7 +14,7 @@ function route(path: string) {
   if (clean === '/product') return <ProductExperiencePage />;
   if (clean === '/research') return <ResearchPage />;
   if (clean === '/research/exp-005') return <ResearchPaperPage />;
-  const researchRecord = clean.match(/^\\/research\\/(operational-state-integrity|bitemporal-evidence-projection|decision-validity-prior-art)$/);
+  const researchRecord = clean.match(/^\/research\/(operational-state-integrity|bitemporal-evidence-projection|decision-validity-prior-art)$/);
   if (researchRecord) return <ResearchRecordPage slug={researchRecord[1]} />;
   if (clean === '/policy') return <PolicyPage />;
   if (clean === '/company') return <CompanyPage />;

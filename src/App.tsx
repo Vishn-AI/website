@@ -1,14 +1,15 @@
 import { useEffect, useLayoutEffect, useState } from 'react';
 import { SiteHeader } from './components/SiteHeader';
 import { SiteFooter } from './components/SiteFooter';
-import { ProductPage, ResearchPage, CompanyPage, ContactPage, NotFoundPage } from './pages';
+import { ResearchPage, CompanyPage, ContactPage, NotFoundPage } from './pages';
+import { ProductExperiencePage } from './ProductExperiencePage';
 import { AnthropicStyleHome } from './AnthropicStyleHome';
 import { PolicyPage } from './PolicyPage';
 
 function route(path: string) {
   const clean = path.replace(/\/$/, '') || '/';
   if (clean === '/') return <AnthropicStyleHome />;
-  if (clean === '/product') return <ProductPage />;
+  if (clean === '/product') return <ProductExperiencePage />;
   if (clean === '/research') return <ResearchPage />;
   if (clean === '/policy') return <PolicyPage />;
   if (clean === '/company') return <CompanyPage />;
@@ -28,7 +29,7 @@ export function App() {
     const clean = path.replace(/\/$/, '') || '/';
     const titles: Record<string, string> = {
       '/': 'Home / Vishn',
-      '/product': 'Systems / Vishn',
+      '/product': 'Product / Vishn',
       '/research': 'Research / Vishn',
       '/policy': 'Policy / Vishn',
       '/company': 'Company / Vishn',
@@ -36,7 +37,7 @@ export function App() {
     };
     const descriptions: Record<string, string> = {
       '/': 'Vishn is an independent research and engineering company studying the foundations of intelligent systems.',
-      '/product': 'VIDH is a bounded workspace for investigating business operations, assessing supplied records and preparing reviewable work.',
+      '/product': 'A workspace for investigating business operations, examining evidence and producing reviewable work.',
       '/research': 'Research at Vishn on representation, memory, reasoning, decision validity and reliable execution.',
       '/policy': 'The principles governing Vishn research, engineering, evidence, privacy, oversight and controlled execution.',
       '/company': 'Vishn is an independent research and engineering company focused on the foundations of intelligent systems.',

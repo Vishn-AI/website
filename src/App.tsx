@@ -3,6 +3,7 @@ import { SiteHeader } from './components/SiteHeader';
 import { SiteFooter } from './components/SiteFooter';
 import { ResearchPage, CompanyPage, ContactPage, NotFoundPage } from './pages';
 import { ProductExperiencePage } from './ProductExperiencePage';
+import { ResearchPaperPage } from './ResearchPaperPage';
 import { AnthropicStyleHome } from './AnthropicStyleHome';
 import { PolicyPage } from './PolicyPage';
 
@@ -11,6 +12,7 @@ function route(path: string) {
   if (clean === '/') return <AnthropicStyleHome />;
   if (clean === '/product') return <ProductExperiencePage />;
   if (clean === '/research') return <ResearchPage />;
+  if (clean === '/research/exp-005') return <ResearchPaperPage />;
   if (clean === '/policy') return <PolicyPage />;
   if (clean === '/company') return <CompanyPage />;
   if (clean === '/contact') return <ContactPage />;
@@ -31,6 +33,7 @@ export function App() {
       '/': 'Home / Vishn',
       '/product': 'Product / Vishn',
       '/research': 'Research / Vishn',
+      '/research/exp-005': 'The validation-to-effect gap / Vishn',
       '/policy': 'Policy / Vishn',
       '/company': 'Company / Vishn',
       '/contact': 'Contact / Vishn',
@@ -39,6 +42,7 @@ export function App() {
       '/': 'Vishn is an independent research and engineering company studying the foundations of intelligent systems.',
       '/product': 'A workspace for investigating business operations, examining evidence and producing reviewable work.',
       '/research': 'Research at Vishn on representation, memory, reasoning, decision validity and reliable execution.',
+      '/research/exp-005': 'A working paper on the interval between validation and external effect in agentic operations.',
       '/policy': 'The principles governing Vishn research, engineering, evidence, privacy, oversight and controlled execution.',
       '/company': 'Vishn is an independent research and engineering company focused on the foundations of intelligent systems.',
       '/contact': 'Contact Vishn about research, reproducibility, engineering and evaluation.'

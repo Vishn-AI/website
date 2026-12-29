@@ -102,8 +102,8 @@ export function ResearchPage() {
       <div className="research-index-hero-inner">
         <div className="research-index-copy">
           <Label>VISHN / RESEARCH</Label>
-          <h1>Understanding the systems that make intelligence dependable.</h1>
-          <p>We investigate how intelligent systems represent the world, learn from evidence, reason under uncertainty and act without losing track of what is true. Our work moves between mathematical questions, executable systems and controlled evaluation.</p>
+          <h1>Understanding how intelligent systems work—and when they can be relied upon.</h1>
+          <p>Intelligent systems are often judged by their outputs. That leaves harder questions unanswered: what information shaped a decision, how uncertainty was handled, whether conditions changed and whether an action achieved its intended result. We investigate these questions through mathematical models, working implementations and controlled evaluation.</p>
           <div className="research-index-links"><a href="#programmes">Explore research <Arrow/></a><a href="#publications">Read our work <Arrow/></a></div>
         </div>
         <div className="research-index-art" aria-label="Archival scientific illustrations arranged as an editorial collage">
@@ -121,14 +121,14 @@ export function ResearchPage() {
     <section className="research-index-intro">
       <div className="research-index-intro-inner">
         <Label>OUR RESEARCH</Label>
-        <div><h2>Intelligence is not one capability.</h2><p>It is a collection of interacting processes: forming representations, retaining useful information, deciding what to investigate, coordinating work and checking whether an action changed the world as expected. We study these processes separately and as parts of a larger system.</p></div>
+        <div><h2>Intelligence is a set of interacting capabilities.</h2><p>A system must represent its environment, retain relevant information, decide what to investigate, coordinate work and compare expected outcomes with what actually happened. We study these mechanisms individually and in combination.</p></div>
       </div>
     </section>
 
     <section className="research-index-section" id="programmes">
       <div className="research-index-section-head">
-        <div><Label>RESEARCH PROGRAMMES</Label><h2>Questions that guide the work.</h2></div>
-        <p>Each programme defines a research direction. Projects and publications below show the current state of the work; a programme description is not a claim that every question has been solved.</p>
+        <div><Label>RESEARCH PROGRAMMES</Label><h2>Research questions, defined before conclusions.</h2></div>
+        <p>These programmes describe questions, not completed solutions. Each project is labelled by its current stage, and each result is limited to the conditions under which it was obtained.</p>
       </div>
       <div className="research-programme-cards">
         <article className="research-programme-card">
@@ -166,8 +166,8 @@ export function ResearchPage() {
 
     <section className="research-index-section" id="publications">
       <div className="research-index-section-head">
-        <div><Label>PUBLICATIONS &amp; RESEARCH NOTES</Label><h2>Work in progress, made inspectable.</h2></div>
-        <p>We publish at the stage a project has reached. Proposals, semantic studies, working papers and executed evaluations are labelled distinctly.</p>
+        <div><Label>PUBLICATIONS &amp; RESEARCH NOTES</Label><h2>Research publications and working papers.</h2></div>
+        <p>Each publication identifies what was investigated, how the work was conducted, what the evidence supports and what remains unresolved. Proposals are not presented as findings; synthetic evaluations are not presented as operational results.</p>
       </div>
       <div className="research-publication-list">
         <article className="research-publication research-publication-feature">
@@ -210,8 +210,8 @@ export function ResearchPage() {
 
     <section className="research-index-section research-evaluation" id="evaluation">
       <div className="research-index-section-head">
-        <div><Label>EVALUATION STANDARDS</Label><h2>Evidence before assertion.</h2></div>
-        <p>Every claim identifies the system version, question, protocol, baseline, measured outcome and known boundary. Evaluation is designed to expose failure, not decorate a successful demonstration.</p>
+        <div><Label>EVALUATION STANDARDS</Label><h2>A result is only as useful as its method and its limits.</h2></div>
+        <p>We report the system version, research question, protocol, comparison baseline, measured outcomes and known limitations. Evaluations should make failures visible, not merely produce a successful demonstration.</p>
       </div>
       <div className="research-evaluation-grid">
         {[
@@ -227,8 +227,8 @@ export function ResearchPage() {
     </section>
 
     <section className="research-index-bottom">
-      <div><Label>RESEARCH INTEGRITY</Label><h2>No claim outruns its evidence.</h2></div>
-      <div><p>Novelty requires comparison with the closest prior work, not a new name for a known combination. Comparative claims require competent baselines, comparable tools and budgets, held-out tasks, repeated trials and uncertainty estimates.</p><p>Vishn does not claim parity with leading AI systems, general intelligence or scientific priority. Negative findings and protocol deviations remain part of the record.</p><a href="/research#evaluation">Read the research programme and publication standards <Arrow/></a></div>
+      <div><Label>RESEARCH INTEGRITY</Label><h2>Claims must remain within the evidence.</h2></div>
+      <div><p>A new name does not make an established technique novel. Claims of novelty require comparison with the closest prior work. Performance claims require relevant baselines, comparable resources, held-out tasks and uncertainty estimates.</p><p>We do not claim general intelligence or scientific priority. Negative findings, deviations from protocol and inconclusive results belong in the research record.</p><a href="/research#evaluation">Read the research programme and publication standards <Arrow/></a></div>
     </section>
   </div>;
 }

@@ -1,71 +1,58 @@
-import { test } from 'node:test';
+import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
-const root = new URL('..', import.meta.url).pathname;
+import {readFileSync} from 'node:fs';
+import {join} from 'node:path';
+const root=new URL('..',import.meta.url).pathname;
+const read=p=>readFileSync(join(root,p),'utf8');
 
-test('Vishn research identity and VIDH operations product are distinct', () => {
-  const pages = readFileSync(join(root, 'src/pages.tsx'), 'utf8');
-  assert.ok(pages.includes('Vishn is an operational workspace') === false);
-  assert.ok(pages.includes('VIDH brings operational questions, supplied records and structured work into one review.'));
-  assert.ok(pages.includes('A workspace for investigating and managing business operations.'));
-  assert.ok(!/Vishn researches and builds systems that hold operational state/i.test(pages));
+test('Vishn is presented as a research and engineering identity',()=>{
+ const home=read('src/AnthropicStyleHome.tsx'),pages=read('src/pages.tsx');
+ assert.ok(home.includes('VISHN — INDEPENDENT RESEARCH & ENGINEERING'));
+ assert.ok(home.includes('We study the foundations of intelligent systems'));
+ assert.ok(pages.includes('Vishn is an independent research and engineering company'));
+ assert.ok(!/Vishn researches and builds systems that hold operational state/i.test(pages));
 });
 
-test('centered V/SHN title contracts to the supplied logo on scroll', () => {
-  const header = readFileSync(join(root, 'src/components/SiteHeader.tsx'), 'utf8');
-  const css = readFileSync(join(root, 'src/styles/founder-refinement.css'), 'utf8');
-  assert.ok(header.includes('V/SHN'));
-  assert.ok(header.includes('vh-brand-word'));
-  assert.ok(header.includes('vh-brand-logo'));
-  assert.ok(header.includes('/vishn-mark.svg'));
-  assert.ok(header.includes('is-compact'));
-  assert.ok(css.includes('.vh-header.is-compact .vh-brand-word'));
-  assert.ok(css.includes('.vh-header.is-compact .vh-brand-logo'));
+test('brand title contracts to the supplied mark on scroll',()=>{
+ const header=read('src/components/SiteHeader.tsx'),css=read('src/styles/founder-refinement.css');
+ assert.ok(header.includes('V/SHN')&&header.includes('vh-brand-word')&&header.includes('vh-brand-logo'));
+ assert.ok(header.includes('/vishn-mark.svg')&&header.includes('is-compact'));
+ assert.ok(css.includes('.vh-header.is-compact .vh-brand-word'));
+ assert.ok(css.includes('.vh-header.is-compact .vh-brand-logo'));
 });
 
-test('public copy avoids unsupported capability claims and stock photography', () => {
-  const home = readFileSync(join(root, 'src/AnthropicStyleHome.tsx'), 'utf8');
-  const pages = readFileSync(join(root, 'src/pages.tsx'), 'utf8');
-  assert.ok(!/frontier|revolutionary|world.?s most advanced/i.test(home));
-  assert.ok(home.includes('VishnEditorialCollage'));
-  assert.ok(home.includes("variant: 'memory' as const"));
-  assert.ok(home.includes("variant: 'verification' as const"));
-  assert.ok(!home.includes('iiif.micr.io'));
-  assert.ok(!home.includes('Rijksmuseum'));
-  assert.ok(!home.includes('Lab-notebook-python-simulation.jpg'));
-  assert.ok(pages.includes('for evaluation with synthetic records only'));
-  assert.ok(pages.includes('does not connect to private company systems'));
-  assert.ok(pages.includes('No external business action is taken by this release.'));
+test('public copy avoids unsupported claims and external stock imagery',()=>{
+ const home=read('src/AnthropicStyleHome.tsx'),pages=read('src/pages.tsx');
+ assert.ok(!/frontier|revolutionary|world.?s most advanced/i.test(home));
+ assert.ok(home.includes('9,000')&&home.includes('stationary, noiseless'));
+ assert.ok(home.includes('/artwork/armillary-state.svg'));
+ assert.ok(!home.includes('iiif.micr.io')&&!home.includes('Rijksmuseum'));
+ assert.ok(pages.includes('for evaluation with synthetic records only'));
+ assert.ok(pages.includes('does not connect to private company systems'));
 });
 
-test('research agenda distinguishes hypotheses from results and includes falsification tests', () => {
-  const pages = readFileSync(join(root, 'src/pages.tsx'), 'utf8');
-  assert.ok(pages.includes('Decision validity under changing conditions.'));
-  assert.ok(pages.includes('validation-to-effect-gap.svg'));
-  assert.ok(pages.includes('2026-12-28-validation-to-effect-gap.md'));
-  assert.ok(pages.includes('an earlier synthetic mechanism harness exists'));
-  assert.ok(pages.includes('does not yet schedule changes between final validation and effect'));
-  assert.ok(pages.includes('WORKING PAPERS &amp; RESEARCH NOTES'));
-  assert.ok(pages.includes('G0 · Formalisation and simulator development'));
-  assert.ok(pages.includes('OPEN RESEARCH QUESTIONS'));
-  assert.ok(pages.includes('Falsification test.'));
-  assert.ok(pages.includes('not yet independently validated'));
-  assert.ok(pages.includes('no end-to-end result claimed'));
+test('research publication page separates hypotheses from findings',()=>{
+ const p=read('src/ResearchPaperPage.tsx'),index=read('src/pages.tsx');
+ assert.ok(p.includes('No confirmatory results are claimed.'));
+ assert.ok(p.includes('H1 · Conditional enforcement.'));
+ assert.ok(p.includes('None is presented as a finding.'));
+ assert.ok(index.includes('G0 · Formalisation and simulator development'));
+ assert.ok(index.includes('does not yet schedule changes between final validation and effect'));
 });
 
-test('contact page does not publish personal contact coordinates', () => {
-  const pages = readFileSync(join(root, 'src/pages.tsx'), 'utf8');
-  const contact = pages.slice(pages.indexOf('export function ContactPage'), pages.indexOf('export function NotFoundPage'));
-  assert.ok(contact.includes('Commercial enquiries, agreements and customer-data arrangements must be handled by an authorised adult'));
-  assert.ok(contact.includes('Research issues are public.'));
-  assert.ok(!contact.includes('dhairy'));
-  assert.ok(!contact.includes('9133404350'));
+test('footer includes one GitHub destination, Discord and email',()=>{
+ const f=read('src/components/SiteFooter.tsx');
+ assert.equal((f.match(/aria-label="GitHub"/g)||[]).length,1);
+ assert.equal((f.match(/aria-label="Discord"/g)||[]).length,1);
+ assert.equal((f.match(/aria-label="Email"/g)||[]).length,1);
+ assert.ok(f.includes('https://discord.gg/g2ZrucgvT'));
+ assert.ok(f.includes('mailto:dhairytopia@gmail.com'));
 });
 
-test('footer logo is rendered in a contrasting light treatment', () => {
-  const css = readFileSync(join(root, 'src/styles/final-editorial.css'), 'utf8');
-  assert.ok(css.includes('.vh-footer-lockup img{filter:brightness(0) invert(1)'));
-  const footer = readFileSync(join(root, 'src/components/SiteFooter.tsx'), 'utf8');
-  assert.ok(footer.includes('<span>Vishn</span>'));
+test('contact page keeps direct contact coordinates out of page copy',()=>{
+ const p=read('src/pages.tsx');
+ const contact=p.slice(p.indexOf('export function ContactPage'),p.indexOf('export function NotFoundPage'));
+ assert.ok(contact.includes('Research issues are public.'));
+ assert.ok(!contact.includes('dhairy'));
+ assert.ok(!contact.includes('9133404350'));
 });

@@ -1,11 +1,9 @@
+import { VishnEditorialCollage } from './components/VishnEditorialCollage';
+
 const Arrow = () => <span aria-hidden="true" className="vh-arrow">↗</span>;
 
 function ResearchPlate() {
-  return <figure className="vh-research-collage" aria-label="Original diagram of a changing evidence field and temporal memory">
-    <div className="vh-plate-top"><span>VISHN / RESEARCH PLATE 001</span><span>FORM · OBSERVATION · INFERENCE</span></div>
-    <div className="vh-plate-image"><img src="/artwork/field-memory.svg" alt="Original diagram of observations, temporal paths and changing state"/></div>
-    <figcaption><span>FIG. 01 · VISHN RESEARCH</span><span>OBSERVATIONS / VALID TIME / PROVENANCE</span></figcaption>
-  </figure>;
+  return <VishnEditorialCollage variant="featured" className="vh-research-collage" />;
 }
 
 const work = [
@@ -15,9 +13,9 @@ const work = [
 ];
 
 const areas = [
-  { no: '01', title: 'Representation and memory', copy: 'How should an intelligent system represent a changing world, preserve provenance and resolve conflicting observations?', image: '/artwork/field-memory.svg', alt: 'Original diagram of observations, temporal paths and changing state' },
-  { no: '02', title: 'Reasoning and control', copy: 'How can a system choose between acting, gathering information, requesting authority or deferring?', image: '/artwork/decision-geometry.svg', alt: 'Original diagram of constraints and a feasible decision region' },
-  { no: '03', title: 'Evaluation and reliability', copy: 'Which baselines and independent checks distinguish a robust mechanism from a persuasive demonstration?', image: '/artwork/verification-lattice.svg', alt: 'Original diagram of independent verification and postcondition checks' },
+  { no: '01', title: 'Representation and memory', copy: 'How should an intelligent system represent a changing world, preserve provenance and resolve conflicting observations?', variant: 'memory' as const },
+  { no: '02', title: 'Reasoning and control', copy: 'How can a system choose between acting, gathering information, requesting authority or deferring?', variant: 'reasoning' as const },
+  { no: '03', title: 'Evaluation and reliability', copy: 'Which baselines and independent checks distinguish a robust mechanism from a persuasive demonstration?', variant: 'verification' as const },
 ];
 
 export function AnthropicStyleHome() {
@@ -34,6 +32,7 @@ export function AnthropicStyleHome() {
         </div>
       </div>
       <div className="vh-hero-footnote"><span>REPRESENTATION / REASONING / VERIFICATION</span><span>INDEPENDENT RESEARCH</span></div>
+      <VishnEditorialCollage variant="hero" />
     </section>
     <section className="vh-featured" aria-label="Featured research">
       <div className="vh-featured-panel">
@@ -66,7 +65,7 @@ export function AnthropicStyleHome() {
     <section className="vh-learn">
       <div className="vh-section-head"><h2>Research directions</h2><span>QUESTIONS / MECHANISMS / EVIDENCE</span></div>
       <div className="vh-resource-grid">{areas.map(item => <article className="vh-resource" key={item.no}>
-        <div className="vh-artwork"><img src={item.image} alt={item.alt}/><span className="vh-artwork-index">{item.no} / STUDY</span></div>
+        <div className="vh-artwork"><VishnEditorialCollage variant={item.variant} /><span className="vh-artwork-index">{item.no} / STUDY</span></div>
         <div className="vh-resource-meta"><span>{item.no} / RESEARCH AREA</span></div>
         <h3>{item.title}</h3><p>{item.copy}</p>
       </article>)}</div>

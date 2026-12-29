@@ -1,77 +1,85 @@
 import { VishnEditorialCollage } from './components/VishnEditorialCollage';
 
-const Arrow = () => <span aria-hidden="true" className="vh-arrow">↗</span>;
+const Arrow=()=> <span aria-hidden="true" className="finish-arrow">↗</span>;
 
-function ResearchPlate() {
-  return <VishnEditorialCollage variant="featured" className="vh-research-collage" />;
-}
-
-const work = [
-  { tag: 'RESEARCH / 001', title: 'What must a system know before it acts?', copy: 'Research on state, evidence lineage, uncertainty, decision-making and independently checked postconditions.', href: '/research', action: 'Explore the research' },
-  { tag: 'SYSTEMS / VIDH', title: 'Operational decisions, grounded in evidence.', copy: 'VIDH investigates bounded business workflows, traces findings to source records and prepares reviewable next steps.', href: '/product', action: 'Explore systems' },
-  { tag: 'POLICY / PRINCIPLES', title: 'Capability carries responsibility.', copy: 'Our policy describes the standards governing evidence, deployment, privacy, oversight and consequential action.', href: '/policy', action: 'Read our policy' },
+const studies=[
+ {id:'01',type:'REPRESENTATION',title:'A world that changes',text:'How should a system preserve state, source lineage and uncertainty as observations conflict or expire?',image:'/artwork/field-memory.svg',alt:'Layered temporal fields and a network of observations.',href:'/research#directions'},
+ {id:'02',type:'DECISION & CONTROL',title:'A decision under constraints',text:'How can a system distinguish what is possible, what is permitted and what remains justified at the point of action?',image:'/artwork/decision-geometry.svg',alt:'Geometric construction of intersecting constraints and an admissible region.',href:'/research#directions'},
+ {id:'03',type:'VERIFICATION',title:'An outcome that can be checked',text:'What independent evidence is sufficient to establish that an operation achieved its intended postcondition?',image:'/artwork/verification-lattice.svg',alt:'A branching verification lattice with return paths and outcome checks.',href:'/research#evaluation'}
 ];
 
-const areas = [
-  { no: '01', title: 'Representation and memory', copy: 'How should an intelligent system represent a changing world, preserve provenance and resolve conflicting observations?', variant: 'memory' as const },
-  { no: '02', title: 'Reasoning and control', copy: 'How can a system choose between acting, gathering information, requesting authority or deferring?', variant: 'reasoning' as const },
-  { no: '03', title: 'Evaluation and reliability', copy: 'Which baselines and independent checks distinguish a robust mechanism from a persuasive demonstration?', variant: 'verification' as const },
-];
+export function AnthropicStyleHome(){
+ return <div className="finish-home">
+  <section className="fh-hero">
+   <div className="fh-hero-top">
+    <div className="fh-hero-copy">
+     <p className="fh-kicker">VISHN — INDEPENDENT RESEARCH & ENGINEERING</p>
+     <h1>Intelligence should be understood by what it <em>can demonstrate.</em></h1>
+    </div>
+    <div className="fh-hero-aside">
+     <p>We study the foundations of intelligent systems: how they represent a changing world, reason from evidence, learn, coordinate and act. We build working mechanisms, test them against explicit alternatives and publish what the evidence supports.</p>
+     <a className="fh-text-link" href="/research">Explore the research <Arrow/></a>
+    </div>
+   </div>
+   <figure className="fh-hero-plate">
+    <img src="/artwork/armillary-state.svg" alt="An original armillary study of nested state spaces, intersecting orbital planes and geometric invariants."/>
+    <figcaption><span>FIG. 01 / NESTED REPRESENTATIONS</span><span>STATE · DYNAMICS · INVARIANCE</span></figcaption>
+    <div className="fh-plate-index" aria-hidden="true">V / R—001</div>
+   </figure>
+   <div className="fh-hero-rule"><span>MATHEMATICAL FOUNDATIONS</span><span>EXECUTABLE SYSTEMS</span><span>REPRODUCIBLE EVIDENCE</span></div>
+  </section>
 
-export function AnthropicStyleHome() {
-  return <div className="vh-home"><title>Home / Vishn</title>
-    <section className="vh-home-hero">
-      <div className="vh-home-hero-grid">
-        <div className="vh-home-hero-copy">
-          <p className="vh-eyebrow">INDEPENDENT RESEARCH &amp; ENGINEERING</p>
-          <h1>Building systems that can <em>reason, adapt and be examined.</em></h1>
-        </div>
-        <div className="vh-home-hero-aside">
-          <p>Vishn studies the computational foundations of intelligence: representation, memory, reasoning, learning, planning and reliable action. We develop executable hypotheses, compare them with established approaches and publish the evidence needed to judge the result.</p>
-          <a className="vh-dark-link" href="/research">Explore our research <Arrow/></a>
-        </div>
-      </div>
-      <div className="vh-hero-footnote"><span>REPRESENTATION / REASONING / VERIFICATION</span><span>INDEPENDENT RESEARCH</span></div>
-      <VishnEditorialCollage variant="hero" />
-    </section>
-    <section className="vh-featured" aria-label="Featured research">
-      <div className="vh-featured-panel">
-        <div className="vh-featured-meta"><span>VISHN-R001 / RESEARCH RECORD</span><span>VERIFIED INTERVENTION-BASED SELF-CORRECTION</span></div>
-        <div className="vh-featured-content">
-          <div className="vh-featured-copy"><p className="vh-eyebrow">A REPRODUCIBLE SYNTHETIC STUDY</p><h2>Can a system learn which intervention works—and know when it has?</h2><p>VISHN-R001 tests a narrow control mechanism: try bounded interventions, verify the resulting state independently, and retain a correction only when its postcondition is observed. In the registered simulator, the verified policy recovered 100% of 9,000 episodes across 30 seeds, against 14.31% for a fixed one-shot baseline and 33.74% for a random one-shot baseline.</p><p className="vh-evidence-boundary">The environment is stationary, noiseless and deliberately small. This result does not establish general causal reasoning or performance outside the simulator.</p><a href="/research#programmes">Inspect protocol and results <Arrow/></a></div>
-          <ResearchPlate/>
-        </div>
-      </div>
-    </section>
-    <section className="vh-current-question">
-      <div className="vh-current-question-copy">
-        <p className="vh-eyebrow">CURRENT FOCAL STUDY / EXP-005 · G0</p>
-        <h2>What can a system guarantee between validation and action?</h2>
-        <p>An agent may check its evidence and authority, then act after either has changed. This study examines the gap between a final validation and an external effect—and distinguishes a recent observation from a condition the target can enforce atomically.</p>
-        <a href="/research/exp-005">Read the working paper <Arrow/></a>
-      </div>
-      <figure className="vh-current-question-art">
-        <img src="/artwork/validation-to-effect-gap.svg" alt="Original timeline diagram of validation, an intervening authority change and an external effect."/>
-        <figcaption><span>EXP-005 / VALIDATION-TO-EFFECT GAP</span><span>CONCEPTUAL MODEL</span></figcaption>
-      </figure>
-    </section>
-    <section className="vh-announcements">
-      <div className="vh-section-head"><h2>Current work</h2><a href="/research">Research programme <Arrow/></a></div>
-      <div className="vh-announcement-list">{work.map(item => <article className="vh-announcement" key={item.tag}>
-        <div className="vh-announcement-meta"><span>{item.tag}</span></div>
-        <div className="vh-announcement-copy"><h3><a href={item.href}>{item.title}</a></h3><p>{item.copy}</p><a className="vh-underlined-link" href={item.href}>{item.action} <Arrow/></a></div>
-      </article>)}</div>
-    </section>
-    <section className="vh-learn">
-      <div className="vh-section-head"><h2>Research directions</h2><span>QUESTIONS / MECHANISMS / EVIDENCE</span></div>
-      <div className="vh-resource-grid">{areas.map(item => <article className="vh-resource" key={item.no}>
-        <VishnEditorialCollage variant={item.variant} className="vh-resource-image" />
-        <div className="vh-resource-meta"><span>{item.no} / RESEARCH AREA</span></div>
-        <h3>{item.title}</h3><p>{item.copy}</p>
-      </article>)}</div>
-    </section>
-    <section className="vh-mission">
-      <div className="vh-mission-inner"><p className="vh-eyebrow">OUR APPROACH</p><h2>Ambitious questions. Measured claims.</h2><p>We develop mechanisms, specify experiments and report what the evidence supports. Research status, baselines, assumptions and limitations remain visible. An open question is not a result; a demonstration is not a guarantee.</p><a href="/company">About Vishn <Arrow/></a></div>
-    </section>
-  </div>;
+  <section className="fh-thesis">
+   <div className="fh-section-label">THE QUESTION</div>
+   <div className="fh-thesis-copy"><h2>What does it take for a system to be reliable?</h2><p>Not fluent output alone. A reliable system must know what it has observed, distinguish evidence from inference, recognise when its authority has changed, and verify the effects of its actions. Each is a technical problem. Together, they define a research programme.</p></div>
+  </section>
+
+  <section className="fh-feature">
+   <div className="fh-feature-meta"><span>VISHN-R001 / CONTROL STUDY</span><span>EXECUTED SYNTHETIC EVALUATION</span></div>
+   <div className="fh-feature-body">
+    <div className="fh-feature-copy">
+     <p className="fh-kicker">A REPRODUCIBLE STUDY</p>
+     <h2>Can a system learn which intervention works—and verify that it did?</h2>
+     <p>VISHN-R001 examines a bounded control mechanism: apply a candidate intervention, inspect the resulting state independently and retain a correction only when its postcondition is observed.</p>
+     <div className="fh-result-row"><div><strong>9,000</strong><span>SIMULATED EPISODES</span></div><div><strong>30</strong><span>RANDOM SEEDS</span></div><div><strong>100%</strong><span>RECOVERY IN THIS SETUP</span></div></div>
+     <p className="fh-caveat">The environment is stationary, noiseless and deliberately small. These results do not establish general causal reasoning or performance outside the simulator.</p>
+     <a className="fh-text-link" href="/research#programmes">Read the protocol and limitations <Arrow/></a>
+    </div>
+    <figure className="fh-feature-art"><img src="/artwork/research-intervention-study.svg" alt="A controlled intervention path and independently observed state transition."/></figure>
+   </div>
+  </section>
+
+  <section className="fh-current">
+   <div className="fh-current-copy">
+    <p className="fh-kicker">CURRENT FOCAL STUDY / EXP-005 · G0</p>
+    <h2>The interval between a decision and its effect.</h2>
+    <p>A system may validate evidence and authority, then act after either has changed. EXP-005 formalises this validation-to-effect gap and asks what guarantees remain when the target cannot enforce the original conditions atomically.</p>
+    <a className="fh-text-link" href="/research/exp-005">Read the working paper <Arrow/></a>
+   </div>
+   <figure className="fh-current-art"><img src="/artwork/validation-to-effect-gap.svg" alt="Conceptual timeline showing validation, an intervening change and an external effect."/><figcaption>EXP-005 / CONCEPTUAL MODEL — NOT EXPERIMENTAL DATA</figcaption></figure>
+  </section>
+
+  <section className="fh-directions">
+   <div className="fh-section-head"><div><p className="fh-kicker">RESEARCH DIRECTIONS</p><h2>Questions before conclusions.</h2></div><a href="/research">All research <Arrow/></a></div>
+   <div className="fh-study-grid">{studies.map(s=><article className="fh-study" key={s.id}>
+    <a className="fh-study-image" href={s.href}><img src={s.image} alt={s.alt} loading="lazy"/><span>{s.id}</span></a>
+    <p className="fh-study-type">{s.type}</p><h3>{s.title}</h3><p>{s.text}</p><a className="fh-study-link" href={s.href}>Explore the programme <Arrow/></a>
+   </article>)}</div>
+  </section>
+
+  <section className="fh-systems">
+   <figure className="fh-systems-art"><img src="/artwork/research-kernel-loop.svg" alt="A bounded research kernel represented as a closed loop of planning, execution and verification."/></figure>
+   <div className="fh-systems-copy"><p className="fh-kicker">FROM RESEARCH TO ENGINEERING</p><h2>Mechanisms should survive contact with reality.</h2><p>Our applied systems translate research into bounded workflows. They preserve source context, expose uncertainty and produce work that can be reviewed. Capabilities are described at the level implemented—not the level imagined.</p><a className="fh-text-link" href="/product">Explore the product <Arrow/></a></div>
+  </section>
+
+  <section className="fh-principles">
+   <div><p className="fh-kicker">HOW WE WORK</p><h2>Ambitious questions. Measured claims.</h2></div>
+   <div className="fh-principle-list">
+    <article><span>01</span><div><h3>Specify before testing</h3><p>State the hypothesis, assumptions, baselines and failure conditions before interpreting an outcome.</p></div></article>
+    <article><span>02</span><div><h3>Build what can be inspected</h3><p>Publish implementations, test fixtures and evaluation procedures where disclosure is appropriate.</p></div></article>
+    <article><span>03</span><div><h3>Report the boundary</h3><p>Separate synthetic results from operational evidence. Preserve negative findings, limitations and unresolved questions.</p></div></article>
+   </div>
+  </section>
+  <section className="fh-end"><p className="fh-kicker">VISHN / OPEN RESEARCH</p><h2>Judge the work by the evidence.</h2><p>Research questions, working papers and implemented systems are available for inspection.</p><div><a href="/research">Research index <Arrow/></a><a href="/company">About Vishn <Arrow/></a></div></section>
+ </div>;
 }

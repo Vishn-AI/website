@@ -1,5 +1,3 @@
-import React from 'react';
-
 const Section = ({n,title,children}:{n:string;title:string;children:React.ReactNode}) => <section className="rp-section"><div className="rp-section-no">{n}</div><div><h2>{title}</h2>{children}</div></section>;
 
 export function ResearchPaperPage(){

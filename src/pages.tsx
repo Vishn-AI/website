@@ -172,7 +172,7 @@ export function ResearchPage() {
       <div className="research-publication-list">
         <article className="research-publication research-publication-feature">
           <div className="research-publication-art research-publication-art--gap"><img src="/artwork/validation-to-effect-gap.svg" alt="" loading="lazy"/></div>
-          <div className="research-publication-meta"><span>28 DEC 2026</span><span>WORKING PAPER / EXP-005</span></div>
+          <div className="research-publication-meta"><span>29 DEC 2026</span><span>WORKING PAPER / EXP-005</span></div>
           <div className="research-publication-copy"><h3><a href="/research/exp-005">The validation-to-effect gap in agentic operations</a></h3><p>Formalises the interval between final validation and an external effect. Distinguishes observation, conditional commit, fencing, idempotency and postcondition verification.</p><span>G0 · Formalisation; no confirmatory result</span></div>
         </article>
         <article className="research-publication">
@@ -228,7 +228,7 @@ export function ResearchPage() {
 
     <section className="research-index-bottom">
       <div><Label>RESEARCH INTEGRITY</Label><h2>No claim outruns its evidence.</h2></div>
-      <div><p>Novelty requires comparison with the closest prior work, not a new name for a known combination. Comparative claims require competent baselines, comparable tools and budgets, held-out tasks, repeated trials and uncertainty estimates.</p><p>Vishn does not claim parity with leading AI systems, general intelligence or scientific priority. Negative findings and protocol deviations remain part of the record.</p><a href="/research#publications/blob/main/RESEARCH-PROGRAMME.md">Read the research programme and publication standards <Arrow/></a></div>
+      <div><p>Novelty requires comparison with the closest prior work, not a new name for a known combination. Comparative claims require competent baselines, comparable tools and budgets, held-out tasks, repeated trials and uncertainty estimates.</p><p>Vishn does not claim parity with leading AI systems, general intelligence or scientific priority. Negative findings and protocol deviations remain part of the record.</p><a href="/research#evaluation">Read the research programme and publication standards <Arrow/></a></div>
     </section>
   </div>;
 }

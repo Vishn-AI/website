@@ -16,5 +16,6 @@ import './styles/final-editorial.css';
 import './styles/vishn-editorial-collage.css';
 import './styles/product-experience.css';
 import './styles/research-paper.css';
+import './styles/finish-pass.css';
 import { App } from './App';
 ReactDOM.createRoot(document.getElementById('root')!).render(<React.StrictMode><App /></React.StrictMode>);

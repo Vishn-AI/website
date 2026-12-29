@@ -92,9 +92,9 @@ test('homepage uses original research diagrams and evidence-led language', () =>
   const footer = readFileSync(join(root, 'src/components/SiteFooter.tsx'), 'utf8');
   assert.ok(home.includes('Building systems that can'));
   assert.ok(home.includes('Can a system learn which intervention works—and know when it has?'));
-  assert.ok(home.includes('/artwork/field-memory.svg'));
-  assert.ok(home.includes('/artwork/decision-geometry.svg'));
-  assert.ok(home.includes('/artwork/verification-lattice.svg'));
+  assert.ok(home.includes("import { VishnEditorialCollage } from './components/VishnEditorialCollage'"));
+  assert.ok(home.includes('variant="hero"'));
+  assert.ok(home.includes('variant={item.variant}'));
   assert.ok(home.includes('What can a system guarantee between validation and action?'));
   assert.ok(home.includes('/artwork/validation-to-effect-gap.svg'));
   assert.ok(footer.includes('<span>Vishn</span>'));

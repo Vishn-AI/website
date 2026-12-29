@@ -65,7 +65,7 @@ export function AnthropicStyleHome() {
     <section className="vh-learn">
       <div className="vh-section-head"><h2>Research directions</h2><span>QUESTIONS / MECHANISMS / EVIDENCE</span></div>
       <div className="vh-resource-grid">{areas.map(item => <article className="vh-resource" key={item.no}>
-        <div className="vh-artwork"><VishnEditorialCollage variant={item.variant} /><span className="vh-artwork-index">{item.no} / STUDY</span></div>
+        <VishnEditorialCollage variant={item.variant} className="vh-resource-image" />
         <div className="vh-resource-meta"><span>{item.no} / RESEARCH AREA</span></div>
         <h3>{item.title}</h3><p>{item.copy}</p>
       </article>)}</div>

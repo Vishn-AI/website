@@ -383,3 +383,13 @@ body{font-size:15px;line-height:1.58}
 }
 @media(max-width:420px){.research-programme-card{grid-template-columns:1fr}.research-programme-image{aspect-ratio:1.5;min-height:170px}.research-publication{grid-template-columns:86px 1fr}.research-publication-art{height:88px}}
 @media(prefers-reduced-motion:reduce){.research-editorial *{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+
+/* Slow optical movement in the archival collage; no autoplay video or decorative text overlays. */
+.research-index-art-chart{animation:research-plate-chart 28s ease-in-out infinite alternate}
+.research-index-art-botanical{animation:research-plate-botanical 34s ease-in-out infinite alternate}
+.research-index-art-shell{animation:research-plate-shell 24s ease-in-out infinite alternate}
+@keyframes research-plate-chart{from{transform:rotate(-4deg) translate3d(0,0,0)}to{transform:rotate(-2.8deg) translate3d(5px,-4px,0)}}
+@keyframes research-plate-botanical{from{transform:rotate(4deg) translate3d(0,0,0)}to{transform:rotate(5.2deg) translate3d(-4px,5px,0)}}
+@keyframes research-plate-shell{from{transform:rotate(-8deg) translate3d(0,0,0)}to{transform:rotate(-5deg) translate3d(3px,-5px,0)}}
+@media(prefers-reduced-motion:reduce){.research-index-art-chart,.research-index-art-botanical,.research-index-art-shell{animation:none}}

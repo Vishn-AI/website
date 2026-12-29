@@ -29,3 +29,11 @@ The Vishn editorial collage combines public-domain archival illustrations, arran
 - M. Vuillemin, *Tableau Uranographique et Cosmographique* (1852). Public Domain Mark via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:1852_Vuillemin_Astronomical_and_Cosmographical_Chart_-_Geographicus_-_Cosmographique-vuillemin-1852.jpg
 
 The images are used as source fragments in original Vishn compositions; no Anthropic artwork or brand assets are reused.
+
+
+## Additional research-page archival imagery
+
+- Sebald Beham, *Capital and Base of a Column* (1543), National Gallery of Art, Washington. Public domain / CC0: https://commons.wikimedia.org/wiki/File:Sebald_Beham,_Capital_and_Base_of_a_Column,_1543,_NGA_4343.jpg
+- Emanuel Bowen, *A Circle of Winds / Mariner's Compass* (1747), public-domain engraving: https://commons.wikimedia.org/wiki/File:Compass_rose_detail_from_1748_Bowen_Mariner%E2%80%99s_Compass_and_Armillary_Sphere_-_Geographicus_-_CircleofWinds-bowen-1747_(cropped).jpg
+
+These archival sources are arranged as new Vishn research-page compositions. The page uses no Anthropic image files or video assets.

@@ -1,19 +1,51 @@
-/* Original Vishn visual studies: atmospheric landscape, painterly layers and restrained geometry. */
-.vishn-artwork{position:relative;isolation:isolate;overflow:hidden;margin:0;min-width:0;aspect-ratio:1.42;background:#d9c8ae;color:#292820;border:1px solid rgba(55,45,35,.12);box-shadow:0 18px 48px rgba(48,39,29,.09)}
-.vishn-artwork-canvas{display:block;width:100%;height:100%;position:absolute;inset:0}
-.vishn-artwork--hero{aspect-ratio:2.05;max-height:540px;margin:30px 0 0;border:0;box-shadow:0 22px 60px rgba(45,38,30,.12)}
-.vishn-artwork-index{position:absolute;z-index:2;left:22px;top:20px;padding:8px 11px;background:rgba(248,246,239,.68);color:#393b34;font:8px 'DM Mono',monospace;letter-spacing:.14em;backdrop-filter:blur(10px)}
-.vishn-artwork figcaption{position:absolute;z-index:3;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 16px;background:rgba(248,246,239,.78);backdrop-filter:blur(12px);color:#514a40}
-.vishn-artwork-caption-title{font:500 14px/1.2 'Source Serif 4 Variable',Georgia,serif}
-.vishn-artwork-caption-credit{font:7px/1.5 'DM Mono',monospace;letter-spacing:.09em;opacity:.72}
-.vishn-artwork--featured{aspect-ratio:1.08;max-height:430px;box-shadow:0 14px 40px rgba(20,18,15,.15)}
-.vishn-artwork--featured .vishn-artwork-index{left:14px;top:14px}
-.vishn-artwork--memory,.vishn-artwork--reasoning,.vishn-artwork--verification{aspect-ratio:1.32;box-shadow:0 12px 30px rgba(48,39,29,.075)}
-.vishn-artwork--memory .vishn-artwork-canvas{filter:hue-rotate(-17deg) saturate(.82)}
-.vishn-artwork--reasoning .vishn-artwork-canvas{filter:hue-rotate(24deg) saturate(.78)}
-.vishn-artwork--verification .vishn-artwork-canvas{filter:hue-rotate(48deg) saturate(.72)}
-.vishn-artwork--memory .vishn-artwork-orbit{transform:translate(-170px,35px) scale(1.18);transform-origin:830px 270px}
-.vishn-artwork--reasoning .vishn-artwork-orbit{transform:translate(90px,-30px) scale(.82);transform-origin:830px 270px}
-.vishn-artwork--verification .vishn-artwork-orbit{transform:translate(-30px,-45px) scale(1.3);transform-origin:830px 270px}
-@media(max-width:680px){.vishn-artwork--hero{aspect-ratio:1.18;margin-top:20px}.vishn-artwork-index{left:10px;top:10px;font-size:6px;padding:6px 8px}.vishn-artwork figcaption{align-items:flex-start;flex-direction:column;gap:3px;padding:8px 10px}.vishn-artwork-caption-title{font-size:11px}.vishn-artwork-caption-credit{font-size:6px}.vishn-artwork--featured{aspect-ratio:1.08}.vishn-artwork--memory,.vishn-artwork--reasoning,.vishn-artwork--verification{aspect-ratio:1.12}}
-@media(prefers-reduced-motion:reduce){.vishn-artwork *{animation:none!important;transition:none!important}}
+/* Vishn image direction: archival image fragments, cut-paper colour and quiet editorial composition. No labels or text are placed over the artwork. */
+.vishn-collage{position:relative;isolation:isolate;display:block;overflow:hidden;width:100%;min-width:0;aspect-ratio:1.62;margin:0;background:#d9d1c1;contain:paint}
+.vishn-collage:before{content:"";position:absolute;inset:0;background:#d9d1c1;z-index:-3}
+.vishn-collage-paper{position:absolute;display:block;z-index:-2}
+.vishn-collage-paper--one{inset:0 0 0 48%;background:#b9c1b4}
+.vishn-collage-paper--two{left:7%;top:12%;width:31%;height:74%;background:#d5a88d;transform:rotate(-5deg)}
+.vishn-collage-image{position:absolute;display:block;object-fit:contain;max-width:none;mix-blend-mode:multiply;filter:grayscale(1) contrast(1.04);user-select:none;pointer-events:none}
+.vishn-collage-chart{z-index:0;left:-5%;top:7%;width:57%;height:86%;object-fit:cover;object-position:49% 48%;opacity:.78;transform:rotate(-4deg);box-shadow:0 12px 28px rgba(48,39,28,.12)}
+.vishn-collage-botanical{z-index:2;right:4%;top:2%;height:97%;width:42%;object-fit:contain;opacity:.94;filter:grayscale(1) contrast(1.13);transform:rotate(3deg)}
+.vishn-collage-nautilus{z-index:3;left:36%;bottom:-8%;width:39%;height:58%;object-fit:contain;opacity:.9;transform:rotate(-7deg);filter:grayscale(1) contrast(1.1)}
+.vishn-collage-grid{position:absolute;z-index:4;inset:0;pointer-events:none;opacity:.15;background-image:radial-gradient(#625d50 .7px,transparent .7px);background-size:9px 9px;mask-image:linear-gradient(120deg,transparent 5%,#000 40%,transparent 88%)}
+.vishn-collage--hero{aspect-ratio:2.22;background:#c7c7b8}
+.vishn-collage--hero .vishn-collage-paper--one{left:42%;background:#9eafb0}
+.vishn-collage--hero .vishn-collage-paper--two{left:8%;top:18%;width:25%;height:68%;background:#d6b18f;transform:rotate(-7deg)}
+.vishn-collage--hero .vishn-collage-chart{left:0;top:-12%;width:49%;height:119%;transform:rotate(-5deg);opacity:.76}
+.vishn-collage--hero .vishn-collage-botanical{right:6%;top:-4%;height:108%;width:35%;transform:rotate(5deg)}
+.vishn-collage--hero .vishn-collage-nautilus{left:38%;bottom:-16%;width:30%;height:66%;transform:rotate(-9deg)}
+.vishn-collage--featured{aspect-ratio:1.13;background:#b7c0b2}
+.vishn-collage--featured .vishn-collage-paper--one{inset:0 0 0 42%;background:#c8a78e}
+.vishn-collage--featured .vishn-collage-paper--two{left:5%;top:8%;width:39%;height:84%;background:#e3d8c4;transform:rotate(4deg)}
+.vishn-collage--featured .vishn-collage-chart{left:-12%;top:7%;width:63%;height:77%;transform:rotate(-7deg);opacity:.62}
+.vishn-collage--featured .vishn-collage-botanical{right:0;top:1%;height:91%;width:55%;transform:rotate(7deg)}
+.vishn-collage--featured .vishn-collage-nautilus{left:22%;bottom:-12%;width:47%;height:55%}
+.vishn-collage--memory{aspect-ratio:1.25;background:#d4b49a}
+.vishn-collage--memory .vishn-collage-paper--one{inset:0 0 0 45%;background:#aab7a7}
+.vishn-collage--memory .vishn-collage-paper--two{left:10%;top:6%;width:45%;height:88%;background:#e8dfcf;transform:rotate(-4deg)}
+.vishn-collage--memory .vishn-collage-chart{left:0;top:0;width:50%;height:100%;opacity:.35;transform:rotate(-6deg)}
+.vishn-collage--memory .vishn-collage-botanical{right:5%;top:1%;height:100%;width:52%;transform:rotate(5deg)}
+.vishn-collage--reasoning{aspect-ratio:1.25;background:#b6c3c2}
+.vishn-collage--reasoning .vishn-collage-paper--one{inset:0 0 0 53%;background:#d8b493}
+.vishn-collage--reasoning .vishn-collage-paper--two{left:4%;top:12%;width:42%;height:76%;background:#e9dfcc;transform:rotate(4deg)}
+.vishn-collage--reasoning .vishn-collage-chart{left:-10%;top:0;width:76%;height:100%;transform:rotate(-5deg);opacity:.82}
+.vishn-collage--reasoning .vishn-collage-nautilus{left:53%;bottom:-6%;width:44%;height:64%;transform:rotate(9deg)}
+.vishn-collage--verification{aspect-ratio:1.25;background:#c8c4b3}
+.vishn-collage--verification .vishn-collage-paper--one{inset:0 0 0 50%;background:#a9b9b1}
+.vishn-collage--verification .vishn-collage-paper--two{left:8%;top:9%;width:39%;height:83%;background:#d8ad91;transform:rotate(-5deg)}
+.vishn-collage--verification .vishn-collage-botanical{left:4%;top:0;height:101%;width:54%;transform:rotate(-5deg)}
+.vishn-collage--verification .vishn-collage-nautilus{right:-1%;left:auto;bottom:-6%;width:54%;height:70%;transform:rotate(8deg)}
+.vh-resource .vishn-collage{width:100%;height:100%;aspect-ratio:1.32}
+.vh-resource .vishn-collage-image{filter:grayscale(1) contrast(1.08)}
+.vh-resource .vishn-collage-grid{opacity:.11}
+.vh-featured-content .vishn-collage{width:100%;height:100%;min-height:300px}
+.vh-featured-content .vh-research-collage{min-width:0}
+@media(max-width:680px){
+  .vishn-collage--hero{aspect-ratio:1.3}
+  .vishn-collage--hero .vishn-collage-chart{width:55%;left:-8%}
+  .vishn-collage--hero .vishn-collage-botanical{right:-1%;width:43%}
+  .vishn-collage--hero .vishn-collage-nautilus{left:33%;width:39%;height:56%}
+  .vh-featured-content .vishn-collage{min-height:230px}
+  .vh-resource .vishn-collage{aspect-ratio:1.2}
+}

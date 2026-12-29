@@ -260,14 +260,14 @@ export function ContactPage() {
           <Label>01 / ENGINEERING</Label>
           <h2>Report a reproducible issue.</h2>
           <p>For implementation defects, include the affected component, version, expected behaviour and a minimal reproducible example.</p>
-          <a href="mailto:dhairytopia@gmail.com?subject=Engineering%20enquiry">Vishn engineering issues <Arrow/></a>
+          <a href="https://github.com/Vishn-AI/VishnAI/issues">Vishn engineering issues <Arrow/></a>
         </article>
         <article>
-          <Label>02 / VIDH</Label>
+          <Label>02 / SYSTEMS</Label>
           <h2>Evaluate an operational workflow.</h2>
           <p>Explore the public evaluation with synthetic records only. It is not approved for confidential company data and does not provide live business integrations or external execution.</p>
-          <a href="https://vidh.pages.dev/">Open the VIDH workspace <Arrow/></a>
-          <a href="mailto:dhairytopia@gmail.com?subject=Product%20feedback">Report a product issue <Arrow/></a>
+          <a href="https://vidh.pages.dev/">Open the public workspace <Arrow/></a>
+          <a href="https://discord.gg/g2ZrucgvT">Report a product issue <Arrow/></a>
         </article>
         <article>
           <Label>03 / PUBLIC WORK</Label>

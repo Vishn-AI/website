@@ -51,9 +51,9 @@ export function HomePage() {
       <article><span>02 / REASONING</span><h3>Reasoning and verification</h3><p>Compare explanations, apply constraints and verify conclusions against evidence.</p></article>
       <article><span>03 / ADAPTATION</span><h3>Learning and adaptation</h3><p>Measure changes against baselines. Track regressions and retain the evidence behind each update.</p></article>
     </div></section>
-    <section className="dark-band"><div className="wrap dark-grid"><div><Label>ENGINEERING PRINCIPLE</Label><h2>Research must work in practice.</h2></div><div><p>We turn research questions into executable systems, test them against defined conditions and document their limits.</p><a className="light-link" href="https://github.com/Vishn-AI/VishnAI" target="_blank" rel="noreferrer">Inspect the core repository <Arrow /></a></div></div></section>
+    <section className="dark-band"><div className="wrap dark-grid"><div><Label>ENGINEERING PRINCIPLE</Label><h2>Research must work in practice.</h2></div><div><p>We turn research questions into executable systems, test them against defined conditions and document their limits.</p><a className="light-link" href="https://github.com/Vishn-AI/VishnAI">Inspect the core repository <Arrow /></a></div></div></section>
     <section className="wrap application-section"><div className="application-visual"><div className="app-label">EXAMPLE / FINANCIAL EXCEPTION REVIEW</div><div className="case-screen"><div className="case-screen-head"><span>CASE / FRT-0248</span><span className="case-status">REVIEW REQUIRED</span></div><div className="case-amount"><small>UNRECONCILED BALANCE</small><strong>₹18,420</strong><span>Illustrative interface · synthetic figures</span></div><div className="case-rows"><div><span>Invoice</span><strong>₹84,600</strong><em>Source record</em></div><div><span>Remittance</span><strong>₹66,180</strong><em>Matched amount</em></div><div><span>Deduction</span><strong>₹18,420</strong><em>Evidence unresolved</em></div></div><div className="case-trace"><span>01&nbsp; RECORDS</span><i></i><span>02&nbsp; RECONCILE</span><i></i><span>03&nbsp; VERIFY</span></div></div><div className="app-caption">Synthetic example · no external action taken</div></div><div className="application-copy"><Label>APPLIED SYSTEMS</Label><h2>Business operations, built on research.</h2><p>VIDH applies this research to bounded business operations. The current evaluation covers supplied records, financial reconciliation, evidence checks and draft findings for human review.</p><a className="button button-dark" href="/product">View product <Arrow /></a></div></section>
-    <section className="closing-band"><div className="wrap closing-grid"><div><Label>OPEN WORK</Label><h2>See the work. Inspect the evidence.</h2><p>Our research and engineering work is open to inspection. Results are reported with their assumptions and limitations.</p></div><div className="closing-links"><a href="https://github.com/Vishn-AI/VishnAI" target="_blank" rel="noreferrer">Core implementation <Arrow /></a><a href="https://github.com/Vishn-AI/website" target="_blank" rel="noreferrer">Website source <Arrow /></a><a href="/contact">Research and evaluation enquiries <Arrow /></a></div></div></section>
+    <section className="closing-band"><div className="wrap closing-grid"><div><Label>OPEN WORK</Label><h2>See the work. Inspect the evidence.</h2><p>Our research and engineering work is open to inspection. Results are reported with their assumptions and limitations.</p></div><div className="closing-links"><a href="https://github.com/Vishn-AI/VishnAI">Core implementation <Arrow /></a><a href="https://github.com/Vishn-AI/website">Website source <Arrow /></a><a href="/contact">Research and evaluation enquiries <Arrow /></a></div></div></section>
   </>;
 }
 
@@ -83,7 +83,7 @@ export function ProductPage() {
       </div>
     </section>
     <section className="vidh-workspace-shell" aria-label="VIDH working application">
-      <div className="vidh-workspace-bar"><span><i/> VIDH / WORKSPACE</span><span>LIVE PUBLIC EVALUATION</span><a href="https://vidh.pages.dev/" target="_blank" rel="noreferrer">Open separately <Arrow/></a></div>
+      <div className="vidh-workspace-bar"><span><i/> VIDH / WORKSPACE</span><span>LIVE PUBLIC EVALUATION</span><a href="https://vidh.pages.dev/">Open separately <Arrow/></a></div>
       <iframe title="VIDH business operations workspace" src="https://vidh.pages.dev/" loading="eager" allow="clipboard-read; clipboard-write; downloads" referrerPolicy="strict-origin-when-cross-origin"/>
     </section>
     <section className="vidh-product-note"><span>SAFETY / PUBLIC EVALUATION</span><p>The public workspace is for evaluation with synthetic records only. It does not provide production tenant isolation, verified company identity controls or an independently completed security review. Do not upload customer or employee records, bank statements, credentials or confidential financial information. Findings are decision support, not accounting, legal or compliance advice. No external business action is taken by this release.</p></section>
@@ -133,19 +133,19 @@ export function ResearchPage() {
       <div className="research-programme-cards">
         <article className="research-programme-card">
           <div className="research-programme-image research-programme-image--math"><img src={researchArt.capabilities} alt="Original diagram of interacting capability domains" loading="lazy"/></div>
-          <div className="research-programme-card-copy"><span>PROGRAMME / VAI-GIR · AGENDA 0.1</span><h3>General intelligence</h3><p>Investigate representation, reasoning, memory, learning, planning, coordination, tool use and scientific research across task families. Progress requires held-out evaluation, competent baselines, comparable budgets and independent review.</p><a href="https://github.com/Vishn-AI/research/blob/main/GENERAL-INTELLIGENCE-PROGRAMME.md" target="_blank" rel="noreferrer">Read the programme <Arrow/></a></div>
+          <div className="research-programme-card-copy"><span>PROGRAMME / VAI-GIR · AGENDA 0.1</span><h3>General intelligence</h3><p>Investigate representation, reasoning, memory, learning, planning, coordination, tool use and scientific research across task families. Progress requires held-out evaluation, competent baselines, comparable budgets and independent review.</p><a href="#directions">Read the programme <Arrow/></a></div>
         </article>
         <article className="research-programme-card">
           <div className="research-programme-image research-programme-image--formal"><img src={researchArt.state} alt="Original state transition and invariant diagram" loading="lazy"/><div className="research-geometric-plate" aria-hidden="true"><i/><i/><i/><b/><b/></div></div>
-          <div className="research-programme-card-copy"><span>FORMAL SYSTEMS / CED-001 · V0.1</span><h3>Computational existence and dynamics</h3><p>A bounded declarative formalism for typed entities, relations, state, guarded transitions and invariants, with a deterministic reference interpreter and conformance tests. Its current scope is finite and executable.</p><a href="https://github.com/Vishn-AI/research/tree/main/CED-001" target="_blank" rel="noreferrer">Inspect specification and runtime <Arrow/></a></div>
+          <div className="research-programme-card-copy"><span>FORMAL SYSTEMS / CED-001 · V0.1</span><h3>Computational existence and dynamics</h3><p>A bounded declarative formalism for typed entities, relations, state, guarded transitions and invariants, with a deterministic reference interpreter and conformance tests. Its current scope is finite and executable.</p><a href="#programmes">Inspect specification and runtime <Arrow/></a></div>
         </article>
         <article className="research-programme-card">
           <div className="research-programme-image research-programme-image--kernel"><img src={researchArt.kernel} alt="Research kernel execution and verification cycle" loading="lazy"/></div>
-          <div className="research-programme-card-copy"><span>RESEARCH INFRASTRUCTURE / VSK-001</span><h3>A verifiable research kernel</h3><p>An executable prototype for objective-bearing task graphs, bounded planner proposals, allowlisted capabilities, independent verification and a hash-linked evidence ledger. It does not yet write arbitrary code, deploy itself or improve without external research components.</p><a href="https://github.com/Vishn-AI/research/tree/main/VSK-001" target="_blank" rel="noreferrer">Inspect the seed kernel <Arrow/></a></div>
+          <div className="research-programme-card-copy"><span>RESEARCH INFRASTRUCTURE / VSK-001</span><h3>A verifiable research kernel</h3><p>An executable prototype for objective-bearing task graphs, bounded planner proposals, allowlisted capabilities, independent verification and a hash-linked evidence ledger. It does not yet write arbitrary code, deploy itself or improve without external research components.</p><a href="#programmes">Inspect the seed kernel <Arrow/></a></div>
         </article>
         <article className="research-programme-card">
           <div className="research-programme-image research-programme-image--control"><img src={researchArt.intervention} alt="Verified intervention experiment response" loading="lazy"/></div>
-          <div className="research-programme-card-copy"><span>CONTROL STUDY / VISHN-R001 · G1</span><h3>Verified intervention-based correction</h3><p>In a stationary, noiseless synthetic environment, a controller retained symptom-to-intervention associations only after an independently checked postcondition. The registered run covered 30 seeds and 9,000 episodes; it does not establish general causal reasoning.</p><a href="https://github.com/Vishn-AI/research/tree/main/VISHN-R001" target="_blank" rel="noreferrer">Read protocol, results and limits <Arrow/></a></div>
+          <div className="research-programme-card-copy"><span>CONTROL STUDY / VISHN-R001 · G1</span><h3>Verified intervention-based correction</h3><p>In a stationary, noiseless synthetic environment, a controller retained symptom-to-intervention associations only after an independently checked postcondition. The registered run covered 30 seeds and 9,000 episodes; it does not establish general causal reasoning.</p><a href="#evaluation">Read protocol, results and limits <Arrow/></a></div>
         </article>
       </div>
     </section>
@@ -157,7 +157,7 @@ export function ResearchPage() {
           <p className="research-featured-status"><i/> G0 · Formalisation and simulator development</p>
           <h2>When does a decision stop being safe to execute?</h2>
           <p>A decision may be correct when it is made and unsafe by the time it is executed. Evidence may be corrected, authority may be revoked and resources may change between validation and an external effect. We are formalising this interval and asking what a system can guarantee across it.</p>
-          <a href="https://github.com/Vishn-AI/research/blob/main/research-notes/2026-12-28-validation-to-effect-gap.md" target="_blank" rel="noreferrer">Read the working paper <Arrow/></a>
+          <a href="/research/exp-005">Read the working paper <Arrow/></a>
         </div>
         <figure className="research-featured-study-figure"><img src="/artwork/validation-to-effect-gap.svg" alt="Conceptual timeline of a decision, validation, an intervening change, an external effect and a later verification"/><figcaption><span>THE VALIDATION-TO-EFFECT GAP</span><span>CONCEPTUAL MODEL · NOT EXPERIMENTAL DATA</span></figcaption></figure>
       </div>
@@ -173,25 +173,25 @@ export function ResearchPage() {
         <article className="research-publication research-publication-feature">
           <div className="research-publication-art research-publication-art--gap"><img src="/artwork/validation-to-effect-gap.svg" alt="" loading="lazy"/></div>
           <div className="research-publication-meta"><span>28 DEC 2026</span><span>WORKING PAPER / EXP-005</span></div>
-          <div className="research-publication-copy"><h3><a href="https://github.com/Vishn-AI/research/blob/main/research-notes/2026-12-28-validation-to-effect-gap.md" target="_blank" rel="noreferrer">The validation-to-effect gap in agentic operations</a></h3><p>Formalises the interval between final validation and an external effect. Distinguishes observation, conditional commit, fencing, idempotency and postcondition verification.</p><span>G0 · Formalisation; no confirmatory result</span></div>
+          <div className="research-publication-copy"><h3><a href="/research/exp-005">The validation-to-effect gap in agentic operations</a></h3><p>Formalises the interval between final validation and an external effect. Distinguishes observation, conditional commit, fencing, idempotency and postcondition verification.</p><span>G0 · Formalisation; no confirmatory result</span></div>
         </article>
         <article className="research-publication">
           <div className="research-publication-art research-publication-art--state"><img src={researchArt.state} alt="" loading="lazy"/></div>
           <div className="research-publication-meta"><span>23 DEC 2026</span><span>RESEARCH PROPOSAL</span></div>
-          <div className="research-publication-copy"><h3><a href="https://github.com/Vishn-AI/research/blob/main/research-notes/2026-12-23-operational-state-integrity-programme.md" target="_blank" rel="noreferrer">Operational state integrity: a research programme proposal</a></h3><p>Studies divergence between what a system believes, what it is authorised to do and what has changed in the external environment.</p><span>G0 · Hypotheses and protocol not yet preregistered</span></div>
+          <div className="research-publication-copy"><h3><a href="#directions">Operational state integrity: a research programme proposal</a></h3><p>Studies divergence between what a system believes, what it is authorised to do and what has changed in the external environment.</p><span>G0 · Hypotheses and protocol not yet preregistered</span></div>
         </article>
         <article className="research-publication">
           <div className="research-publication-art research-publication-art--memory"><img src={researchArt.kernel} alt="" loading="lazy"/></div>
           <div className="research-publication-meta"><span>21 DEC 2026</span><span>EXP-003 / SEMANTIC STUDY</span></div>
-          <div className="research-publication-copy"><h3><a href="https://github.com/Vishn-AI/research/blob/main/research-notes/2026-12-21-bitemporal-evidence-projection.md" target="_blank" rel="noreferrer">Bitemporal evidence projection: a counterexample study</a></h3><p>Examines whether authority-ranked evidence can select a fact that is no longer valid at the business time being queried.</p><span>Executable semantic test · no novelty claim</span></div>
+          <div className="research-publication-copy"><h3><a href="#programmes">Bitemporal evidence projection: a counterexample study</a></h3><p>Examines whether authority-ranked evidence can select a fact that is no longer valid at the business time being queried.</p><span>Executable semantic test · no novelty claim</span></div>
         </article>
         <article className="research-publication">
           <div className="research-publication-art research-publication-art--prior"><div className="research-publication-prior-art" aria-hidden="true"><i/><i/><i/><i/><i/></div></div>
           <div className="research-publication-meta"><span>23 DEC 2026</span><span>PRIOR-ART REVIEW</span></div>
-          <div className="research-publication-copy"><h3><a href="https://github.com/Vishn-AI/research/blob/main/research-notes/2026-12-23-decision-validity-prior-art.md" target="_blank" rel="noreferrer">Decision validity across time: a targeted prior-art map</a></h3><p>Maps adjacent work in distributed systems, transaction validation, capability security, agent monitoring and runtime assurance.</p><span>Initial targeted review · not systematic</span></div>
+          <div className="research-publication-copy"><h3><a href="#evaluation">Decision validity across time: a targeted prior-art map</a></h3><p>Maps adjacent work in distributed systems, transaction validation, capability security, agent monitoring and runtime assurance.</p><span>Initial targeted review · not systematic</span></div>
         </article>
       </div>
-      <div className="research-index-more"><a href="https://github.com/Vishn-AI/research" target="_blank" rel="noreferrer">Browse all research records <Arrow/></a></div>
+      <div className="research-index-more"><a href="/research#publications">Browse all research records <Arrow/></a></div>
     </section>
 
     <section className="research-directions-band" id="directions">
@@ -228,7 +228,7 @@ export function ResearchPage() {
 
     <section className="research-index-bottom">
       <div><Label>RESEARCH INTEGRITY</Label><h2>No claim outruns its evidence.</h2></div>
-      <div><p>Novelty requires comparison with the closest prior work, not a new name for a known combination. Comparative claims require competent baselines, comparable tools and budgets, held-out tasks, repeated trials and uncertainty estimates.</p><p>Vishn does not claim parity with leading AI systems, general intelligence or scientific priority. Negative findings and protocol deviations remain part of the record.</p><a href="https://github.com/Vishn-AI/research/blob/main/RESEARCH-PROGRAMME.md" target="_blank" rel="noreferrer">Read the research programme and publication standards <Arrow/></a></div>
+      <div><p>Novelty requires comparison with the closest prior work, not a new name for a known combination. Comparative claims require competent baselines, comparable tools and budgets, held-out tasks, repeated trials and uncertainty estimates.</p><p>Vishn does not claim parity with leading AI systems, general intelligence or scientific priority. Negative findings and protocol deviations remain part of the record.</p><a href="/research#publications/blob/main/RESEARCH-PROGRAMME.md">Read the research programme and publication standards <Arrow/></a></div>
     </section>
   </div>;
 }
@@ -252,7 +252,7 @@ export function ContactPage() {
         <Label>RESEARCH / COLLABORATION</Label>
         <h2>Examine a claim. Reproduce a result. Challenge an assumption.</h2>
         <p>For a research discussion, identify the programme or experiment, cite the relevant version and describe the result or assumption you want to examine. Reproducibility reports, technical criticism and well-defined extensions are welcome.</p>
-        <a className="contact-primary-link" href="https://github.com/Vishn-AI/research/issues" target="_blank" rel="noreferrer">Discuss the research in public <Arrow/></a>
+        <a className="contact-primary-link" href="/research#publications/issues">Discuss the research in public <Arrow/></a>
         <p className="contact-channel-note">Research issues are public. Do not include private contact details, credentials, customer records or unpublished material.</p>
       </article>
       <div className="contact-pathways">
@@ -260,20 +260,20 @@ export function ContactPage() {
           <Label>01 / ENGINEERING</Label>
           <h2>Report a reproducible issue.</h2>
           <p>For implementation defects, include the affected component, version, expected behaviour and a minimal reproducible example.</p>
-          <a href="https://github.com/Vishn-AI/VishnAI/issues" target="_blank" rel="noreferrer">Vishn engineering issues <Arrow/></a>
+          <a href="mailto:dhairytopia@gmail.com?subject=Engineering%20enquiry">Vishn engineering issues <Arrow/></a>
         </article>
         <article>
           <Label>02 / VIDH</Label>
           <h2>Evaluate an operational workflow.</h2>
           <p>Explore the public evaluation with synthetic records only. It is not approved for confidential company data and does not provide live business integrations or external execution.</p>
-          <a href="https://vidh.pages.dev/" target="_blank" rel="noreferrer">Open the VIDH workspace <Arrow/></a>
-          <a href="https://github.com/Vishn-AI/Vidh/issues" target="_blank" rel="noreferrer">Report a product issue <Arrow/></a>
+          <a href="https://vidh.pages.dev/">Open the VIDH workspace <Arrow/></a>
+          <a href="mailto:dhairytopia@gmail.com?subject=Product%20feedback">Report a product issue <Arrow/></a>
         </article>
         <article>
           <Label>03 / PUBLIC WORK</Label>
           <h2>Inspect the research record.</h2>
           <p>Read the research programme, inspect the implementation and compare the published claims with the available evidence.</p>
-          <a href="https://github.com/Vishn-AI/research" target="_blank" rel="noreferrer">Research repository <Arrow/></a>
+          <a href="/research#publications">Research repository <Arrow/></a>
         </article>
       </div>
     </section>

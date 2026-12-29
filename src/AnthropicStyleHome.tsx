@@ -1,5 +1,3 @@
-import { VishnEditorialCollage } from './components/VishnEditorialCollage';
-
 const Arrow=()=> <span aria-hidden="true" className="finish-arrow">↗</span>;
 
 const studies=[

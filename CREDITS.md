@@ -19,3 +19,13 @@ All fonts are distributed under the SIL Open Font License 1.1 and are bundled lo
 ## Geometric figures
 
 - Icons, orbit geometry, evidence bar charts and schematic diagrams are original parametric SVG code in this repository (`src/components/Icons.tsx`, `src/components/EvidenceChart.tsx`, `src/components/StudyFigure.tsx`) generated from verified data values or labelled formal models.
+
+
+## Editorial collage imagery
+
+The Vishn editorial collage combines public-domain archival illustrations, arranged in original compositions using local site CSS:
+- Félix Leblanc, *Botanical illustration* (19th century), Metropolitan Museum of Art, object 33.104.864. CC0 via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Botanical_illustration_MET_DP875309.jpg
+- Philip Henry Gosse, *Paper Nautilus* (1854), from *Natural History: Mollusca*. Public Domain Mark via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Natural_History_-_Mollusca_-_Paper_Nautilus.png
+- M. Vuillemin, *Tableau Uranographique et Cosmographique* (1852). Public Domain Mark via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:1852_Vuillemin_Astronomical_and_Cosmographical_Chart_-_Geographicus_-_Cosmographique-vuillemin-1852.jpg
+
+The images are used as source fragments in original Vishn compositions; no Anthropic artwork or brand assets are reused.

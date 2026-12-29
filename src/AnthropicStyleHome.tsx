@@ -38,7 +38,7 @@ export function AnthropicStyleHome() {
       <div className="vh-featured-panel">
         <div className="vh-featured-meta"><span>VISHN-R001 / RESEARCH RECORD</span><span>VERIFIED INTERVENTION-BASED SELF-CORRECTION</span></div>
         <div className="vh-featured-content">
-          <div className="vh-featured-copy"><p className="vh-eyebrow">A REPRODUCIBLE SYNTHETIC STUDY</p><h2>Can a system learn which intervention works—and know when it has?</h2><p>VISHN-R001 tests a narrow control mechanism: try bounded interventions, verify the resulting state independently, and retain a correction only when its postcondition is observed. In the registered simulator, the verified policy recovered 100% of 9,000 episodes across 30 seeds, against 14.31% for a fixed one-shot baseline and 33.74% for a random one-shot baseline.</p><p className="vh-evidence-boundary">The environment is stationary, noiseless and deliberately small. This result does not establish general causal reasoning or performance outside the simulator.</p><a href="https://github.com/Vishn-AI/research/tree/main/VISHN-R001" target="_blank" rel="noreferrer">Inspect protocol and results <Arrow/></a></div>
+          <div className="vh-featured-copy"><p className="vh-eyebrow">A REPRODUCIBLE SYNTHETIC STUDY</p><h2>Can a system learn which intervention works—and know when it has?</h2><p>VISHN-R001 tests a narrow control mechanism: try bounded interventions, verify the resulting state independently, and retain a correction only when its postcondition is observed. In the registered simulator, the verified policy recovered 100% of 9,000 episodes across 30 seeds, against 14.31% for a fixed one-shot baseline and 33.74% for a random one-shot baseline.</p><p className="vh-evidence-boundary">The environment is stationary, noiseless and deliberately small. This result does not establish general causal reasoning or performance outside the simulator.</p><a href="/research#programmes">Inspect protocol and results <Arrow/></a></div>
           <ResearchPlate/>
         </div>
       </div>
@@ -48,7 +48,7 @@ export function AnthropicStyleHome() {
         <p className="vh-eyebrow">CURRENT FOCAL STUDY / EXP-005 · G0</p>
         <h2>What can a system guarantee between validation and action?</h2>
         <p>An agent may check its evidence and authority, then act after either has changed. This study examines the gap between a final validation and an external effect—and distinguishes a recent observation from a condition the target can enforce atomically.</p>
-        <a href="/research">Read the research question <Arrow/></a>
+        <a href="/research/exp-005">Read the working paper <Arrow/></a>
       </div>
       <figure className="vh-current-question-art">
         <img src="/artwork/validation-to-effect-gap.svg" alt="Original timeline diagram of validation, an intervening authority change and an external effect."/>

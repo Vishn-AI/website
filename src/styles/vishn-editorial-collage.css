@@ -1,43 +1,135 @@
-/* Vishn editorial collage system. Archival source material is recomposed, not used as standalone page imagery. */
-.vishn-editorial-plate{--plate-paper:#eee9de;--plate-ink:#282720;--plate-rust:#c16e54;--plate-blue:#7d9eae;--plate-sage:#899078;position:relative;isolation:isolate;overflow:hidden;margin:0;min-width:0;aspect-ratio:1.48;background:var(--plate-paper);color:var(--plate-ink);border:1px solid rgba(51,45,36,.16);box-shadow:0 18px 50px rgba(45,38,28,.08)}
-.vishn-plate-paper{position:absolute;inset:0;z-index:-3;background:radial-gradient(ellipse at 22% 18%,rgba(255,255,255,.78),transparent 48%),linear-gradient(135deg,#f0ece2 0%,#e5dfd2 52%,#eee9df 100%)}
-.vishn-plate-grid{position:absolute;inset:0;z-index:-2;opacity:.42;background-image:linear-gradient(rgba(50,55,53,.15) 1px,transparent 1px),linear-gradient(90deg,rgba(50,55,53,.15) 1px,transparent 1px);background-size:32px 32px;mask-image:linear-gradient(120deg,transparent 3%,#000 48%,transparent 100%)}
-.vishn-plate-kicker{position:absolute;z-index:8;top:17px;left:19px;right:19px;display:flex;justify-content:space-between;gap:12px;font:8px 'DM Mono',monospace;letter-spacing:.12em;color:#655e52}
-.vishn-plate-layer{position:absolute;overflow:hidden;mix-blend-mode:multiply}
-.vishn-plate-layer img{display:block;width:100%;height:100%;object-fit:contain;filter:grayscale(1) contrast(1.08);opacity:.9}
-.vishn-plate-layer--doric{z-index:2;left:7%;top:17%;width:58%;height:65%;padding:5%;background:rgba(250,248,242,.72);transform:rotate(-4deg);box-shadow:8px 12px 30px rgba(49,43,33,.13)}
-.vishn-plate-layer--doric img{object-fit:cover;object-position:center 46%}
-.vishn-plate-layer--armillary{z-index:4;right:8%;top:17%;width:36%;height:54%;padding:2%;background:rgba(238,234,224,.78);transform:rotate(7deg);border:1px solid rgba(52,49,42,.14)}
-.vishn-plate-layer--armillary img{object-fit:contain}
-.vishn-plate-layer--acanthus{z-index:3;right:3%;bottom:5%;width:30%;height:38%;padding:2%;background:#d6b5a0;transform:rotate(-8deg);box-shadow:0 8px 20px rgba(49,43,33,.14)}
-.vishn-plate-layer--acanthus img{object-fit:cover;object-position:center 48%;mix-blend-mode:multiply}
-.vishn-plate-geometry{position:absolute;z-index:5;inset:4% 2%;width:96%;height:92%;stroke:rgba(75,111,126,.68);stroke-width:.8;vector-effect:non-scaling-stroke}
-.vishn-plate-colour-block{position:absolute;z-index:1;right:0;top:0;width:30%;height:100%;background:linear-gradient(155deg,rgba(125,158,174,.78),rgba(125,158,174,.05) 72%);clip-path:polygon(42% 0,100% 0,100% 100%,0 100%)}
-.vishn-plate-stamp{position:absolute;z-index:7;left:8%;bottom:12%;width:64px;height:64px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#c16e54;color:#f8f4eb;transform:rotate(-12deg);box-shadow:0 4px 16px rgba(47,39,29,.16)}
-.vishn-plate-stamp span,.vishn-plate-stamp i{font:7px 'DM Mono',monospace;letter-spacing:.1em;font-style:normal}
-.vishn-plate-stamp strong{font:500 23px 'Source Serif 4 Variable',serif;line-height:1}
-.vishn-editorial-plate figcaption{position:absolute;z-index:9;bottom:0;left:0;right:0;display:flex;justify-content:space-between;gap:12px;padding:10px 14px;background:rgba(247,244,236,.86);backdrop-filter:blur(8px);font:7px 'DM Mono',monospace;letter-spacing:.07em;color:#655e52}
-.vishn-plate-credit{max-width:56%;text-align:right;opacity:.75}
-.vishn-plate--hero{aspect-ratio:1.9;max-height:490px;margin:26px 0 0}
-.vishn-plate--hero .vishn-plate-layer--doric{left:13%;width:42%;height:69%;top:14%}
-.vishn-plate--hero .vishn-plate-layer--armillary{right:18%;width:27%;height:56%;top:17%}
-.vishn-plate--hero .vishn-plate-layer--acanthus{right:6%;width:24%;height:36%;bottom:9%}
-.vishn-plate--featured{aspect-ratio:1.08;max-height:390px;border-color:rgba(235,225,209,.18);background:#d6cbb9}
-.vishn-plate--featured .vishn-plate-layer--doric{left:5%;top:16%;width:57%;height:62%}
-.vishn-plate--featured .vishn-plate-layer--armillary{right:5%;top:20%;width:43%;height:58%}
-.vishn-plate--featured .vishn-plate-layer--acanthus{right:2%;bottom:5%;width:29%;height:31%}
-.vishn-plate--memory,.vishn-plate--reasoning,.vishn-plate--verification{aspect-ratio:1.35}
-.vishn-plate--memory .vishn-plate-layer--armillary{right:13%;top:16%;width:49%;height:65%;background:#d4b09b}
-.vishn-plate--memory .vishn-plate-layer--doric{left:2%;top:28%;width:40%;height:48%;opacity:.68}
-.vishn-plate--memory .vishn-plate-layer--acanthus{right:2%;width:23%;height:36%}
-.vishn-plate--reasoning .vishn-plate-layer--doric{left:13%;top:28%;width:72%;height:44%;background:#d5e0df;transform:rotate(2deg)}
-.vishn-plate--reasoning .vishn-plate-layer--armillary{right:4%;top:8%;width:30%;height:48%;opacity:.68}
-.vishn-plate--reasoning .vishn-plate-layer--acanthus{left:1%;right:auto;bottom:6%;width:25%;height:36%;transform:rotate(8deg)}
-.vishn-plate--verification .vishn-plate-layer--acanthus{left:20%;top:14%;width:48%;height:73%;background:#d7b49d;transform:rotate(-3deg)}
-.vishn-plate--verification .vishn-plate-layer--armillary{right:5%;top:12%;width:35%;height:60%;background:#d6e0dc}
-.vishn-plate--verification .vishn-plate-layer--doric{left:1%;top:46%;width:34%;height:37%;opacity:.55}
-.vishn-plate--memory .vishn-plate-colour-block{background:linear-gradient(150deg,rgba(193,110,84,.75),rgba(193,110,84,.04))}
-.vishn-plate--reasoning .vishn-plate-colour-block{background:linear-gradient(150deg,rgba(125,158,174,.78),rgba(125,158,174,.04))}
-.vishn-plate--verification .vishn-plate-colour-block{background:linear-gradient(150deg,rgba(137,144,120,.8),rgba(137,144,120,.04))}
-@media(max-width:680px){.vishn-plate--hero{aspect-ratio:1.18;margin-top:20px}.vishn-plate--hero .vishn-plate-layer--doric{left:4%;top:19%;width:57%;height:60%}.vishn-plate--hero .vishn-plate-layer--armillary{right:5%;top:19%;width:39%;height:49%}.vishn-plate--hero .vishn-plate-layer--acanthus{right:1%;bottom:8%;width:32%;height:33%}.vishn-plate-kicker{font-size:6px;left:10px;right:10px;top:10px}.vishn-editorial-plate figcaption{font-size:5px;padding:8px}.vishn-plate-credit{display:none}.vishn-plate--featured{aspect-ratio:1.1}.vishn-plate--memory,.vishn-plate--reasoning,.vishn-plate--verification{aspect-ratio:1.2}}
-@media(prefers-reduced-motion:reduce){.vishn-editorial-plate *{animation:none!important;transition:none!important}}
+/* Vishn art direction: fine-art atmosphere, considered crops and quiet editorial framing. */
+.vishn-artwork{
+  --art-paper:#f4f0e7;
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  margin:0;
+  min-width:0;
+  aspect-ratio:1.42;
+  background:var(--art-paper);
+  color:#24211d;
+  border:1px solid rgba(55,45,35,.12);
+  box-shadow:0 18px 48px rgba(48,39,29,.09);
+}
+.vishn-artwork-main{
+  position:absolute;
+  inset:0;
+  overflow:hidden;
+  background:#d9d5ca;
+}
+.vishn-artwork-main img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center;
+  transform:scale(1.012);
+}
+.vishn-artwork--hero{
+  aspect-ratio:2.05;
+  max-height:540px;
+  margin:30px 0 0;
+  background:#d8d6d0;
+  border:0;
+  box-shadow:0 22px 60px rgba(45,38,30,.12);
+}
+.vishn-artwork--hero .vishn-artwork-main img{
+  object-position:center 43%;
+  filter:saturate(.86) contrast(.97);
+}
+.vishn-artwork-inset{
+  position:absolute;
+  overflow:hidden;
+  border:7px solid rgba(248,246,239,.94);
+  box-shadow:0 16px 38px rgba(31,28,25,.2);
+}
+.vishn-artwork-inset img{display:block;width:100%;height:100%;object-fit:cover}
+.vishn-artwork-inset--sea{
+  right:7%;
+  bottom:12%;
+  width:28%;
+  height:42%;
+  transform:rotate(2.2deg);
+}
+.vishn-artwork-inset--wave{
+  right:31%;
+  top:9%;
+  width:15%;
+  height:39%;
+  transform:rotate(-2.5deg);
+  border-width:5px;
+}
+.vishn-artwork-inset--wave img{object-position:52% center}
+.vishn-artwork-note{
+  position:absolute;
+  z-index:3;
+  left:22px;
+  top:20px;
+  padding:8px 11px;
+  background:rgba(248,246,239,.84);
+  color:#39342d;
+  font:8px 'DM Mono',monospace;
+  letter-spacing:.14em;
+  backdrop-filter:blur(10px);
+}
+.vishn-artwork figcaption{
+  position:absolute;
+  z-index:4;
+  left:0;
+  right:0;
+  bottom:0;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  padding:11px 15px;
+  background:rgba(248,246,239,.88);
+  backdrop-filter:blur(12px);
+  color:#514a40;
+}
+.vishn-artwork-caption-title{
+  font:500 13px/1.2 'Source Serif 4 Variable',Georgia,serif;
+}
+.vishn-artwork-caption-credit{
+  max-width:58%;
+  text-align:right;
+  font:7px/1.5 'DM Mono',monospace;
+  letter-spacing:.045em;
+  opacity:.78;
+}
+.vishn-artwork--featured{
+  aspect-ratio:1.08;
+  max-height:430px;
+  border:1px solid rgba(235,225,209,.18);
+  box-shadow:0 14px 40px rgba(20,18,15,.15);
+}
+.vishn-artwork--featured .vishn-artwork-main img{
+  object-position:50% 48%;
+  filter:saturate(.83);
+}
+.vishn-artwork--featured .vishn-artwork-note{
+  left:14px;
+  top:14px;
+}
+.vishn-artwork--memory,.vishn-artwork--reasoning,.vishn-artwork--verification{
+  aspect-ratio:1.32;
+  box-shadow:0 12px 30px rgba(48,39,29,.075);
+}
+.vishn-artwork--memory .vishn-artwork-main img{object-position:50% 48%}
+.vishn-artwork--reasoning .vishn-artwork-main img{object-position:52% 48%}
+.vishn-artwork--verification .vishn-artwork-main img{object-position:50% 54%}
+.vishn-artwork--memory figcaption,.vishn-artwork--reasoning figcaption,.vishn-artwork--verification figcaption{padding:9px 11px}
+.vishn-artwork--memory .vishn-artwork-caption-credit,.vishn-artwork--reasoning .vishn-artwork-caption-credit,.vishn-artwork--verification .vishn-artwork-caption-credit{font-size:6px}
+@media(max-width:680px){
+  .vishn-artwork--hero{aspect-ratio:1.18;margin-top:20px}
+  .vishn-artwork-inset--sea{right:5%;bottom:15%;width:36%;height:36%;border-width:5px}
+  .vishn-artwork-inset--wave{right:39%;top:12%;width:19%;height:32%;border-width:4px}
+  .vishn-artwork-note{left:10px;top:10px;font-size:6px;padding:6px 8px}
+  .vishn-artwork figcaption{align-items:flex-start;flex-direction:column;gap:3px;padding:8px 10px}
+  .vishn-artwork-caption-title{font-size:11px}
+  .vishn-artwork-caption-credit{max-width:100%;text-align:left;font-size:6px}
+  .vishn-artwork--featured{aspect-ratio:1.08}
+  .vishn-artwork--memory,.vishn-artwork--reasoning,.vishn-artwork--verification{aspect-ratio:1.12}
+}
+@media(prefers-reduced-motion:reduce){.vishn-artwork *{animation:none!important;transition:none!important}}

@@ -4,7 +4,7 @@ const release=process.env.RELEASE_ID||'local';
 const viewports=[1440,768,390];
 const routes=[
  {path:'/',name:'home',marker:'Intelligence should be understood by what it',title:'Home / Vishn'},
- {path:'/product',name:'product',marker:'An operational workspace for investigating business questions',title:'Systems / Vishn'},
+ {path:'/product',name:'product',marker:'An operational workspace for investigating business questions',title:'Product / Vishn'},
  {path:'/research',name:'research',marker:'When does a decision stop being safe to execute?',title:'Research / Vishn'},
  {path:'/company',name:'company',marker:'Independent research and engineering.',title:'Company / Vishn'},
  {path:'/contact',name:'contact',marker:'Good work begins with a precise question.',title:'Contact / Vishn'}

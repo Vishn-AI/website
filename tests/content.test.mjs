@@ -42,7 +42,7 @@ test('product page explains implemented workflow, live workspace and data bounda
 
 test('navigation and footer expose the correct destinations',()=>{
  const h=read('src/components/SiteHeader.tsx'),f=read('src/components/SiteFooter.tsx');
- for(const label of ['Research','Policy','Company','Systems']) assert.ok(h.includes(label));
+ for(const label of ['Research','Product','Company','Contact']) assert.ok(h.includes(label));
  assert.ok(h.includes('V/SHN')&&h.includes('/vishn-mark.svg')&&h.includes("event.key === 'Escape'"));
  assert.ok(f.includes('https://github.com/Vishn-AI/VishnAI'));
  assert.ok(f.includes('https://discord.gg/g2ZrucgvT'));
@@ -51,8 +51,9 @@ test('navigation and footer expose the correct destinations',()=>{
 
 test('homepage uses distinct original artwork and evidence-led language',()=>{
  const h=read('src/AnthropicStyleHome.tsx');
- for(const phrase of ['Intelligence should be understood by what it','VISHN-R001','9,000','EXP-005','/artwork/armillary-state.svg','/artwork/field-memory.svg','/artwork/decision-geometry.svg','/artwork/verification-lattice.svg','Ambitious questions. Measured claims.']) assert.ok(h.includes(phrase),phrase);
+ for(const phrase of ['Intelligence should be understood by what it','VISHN-R001','2,500','EXP-005','/artwork/armillary-state.svg','/artwork/field-memory.svg','/artwork/decision-geometry.svg','/artwork/verification-lattice.svg','Ambitious questions. Measured claims.']) assert.ok(h.includes(phrase),phrase);
  assert.ok(!/frontier|revolutionary|world.?s most advanced/i.test(h));
+ assert.ok(!h.includes('9,000')&&!h.includes('100%'));
 });
 
 test('styles include responsive and reduced-motion behaviour',()=>{

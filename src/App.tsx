@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useState } from 'react';
 import { SiteHeader } from './components/SiteHeader';
 import { SiteFooter } from './components/SiteFooter';
-import { ResearchPage, CompanyPage, NotFoundPage } from './pages';
+import { ResearchPage, CompanyPage, ContactPage, NotFoundPage } from './pages';
 import { ProductExperiencePage } from './ProductExperiencePage';
 import { ResearchPaperPage } from './ResearchPaperPage';
 import { ResearchArticlePage } from './ResearchArticles';

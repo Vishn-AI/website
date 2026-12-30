@@ -54,11 +54,16 @@ const routes = {
   },
   policy: {
     file: "policy.html", path: "/policy", title: "Policy / Vishn",
-    description: "The principles governing Vishn research, engineering, evidence, privacy, oversight and controlled execution.",
+    description: "The standards Vishn intends its research, engineering, public claims, data practices and controlled execution to meet.",
     image: "/vishn-logo.webp"
   },
+  conjectures: {
+    file: "conjectures.html", path: "/conjectures", title: "Conjectures / Vishn",
+    description: "Open research propositions from Vishn, each stated with a test that could revise or reject it.",
+    image: "/artwork/vishn-geometric-field.svg"
+  },
   company: {
-    file: "company.html", path: "/company", title: "Company / Vishn",
+    file: "company.html", path: "/company", title: "About / Vishn",
     description: "Vishn is an independent research and engineering organisation focused on the foundations of intelligent systems.",
     image: "/vishn-logo.webp"
   },
@@ -69,7 +74,7 @@ const routes = {
   },
   "research/exp-005": {
     file: "research/exp-005/index.html", path: "/research/exp-005",
-    title: "EXP-005 / Research / Vishn",
+    title: "EXP-005 / Vishn",
     description: "A working paper on the interval between final validation and external effect in agentic operations.",
     image: "/artwork/validation-to-effect-gap.svg", type: "article", publishedTime: "2026-12-28"
   },

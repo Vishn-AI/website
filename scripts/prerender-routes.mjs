@@ -81,7 +81,22 @@ function renderMetadata(html, metadata) {
   const canonical = '<link rel="canonical" href="' + origin + metadata.path + '">';
   if (/<link\s+rel=["']canonical["'][^>]*>/i.test(html)) html = html.replace(/<link\s+rel=["']canonical["'][^>]*>/i, canonical);
   else html = html.replace(/<\/head>/i, canonical + "\n</head>");
-  if (metadata.publishedTime) html = upsertMeta(html, "property", "article:published_time", metadata.publishedTime);
+  if (metadata.publishedTime) {
+    html = upsertMeta(html, "property", "article:published_time", metadata.publishedTime);
+    const articleData = {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": metadata.title,
+      "description": metadata.description,
+      "datePublished": metadata.publishedTime,
+      "dateModified": metadata.publishedTime,
+      "mainEntityOfPage": origin + metadata.path,
+      "image": origin + metadata.image,
+      "publisher": { "@type": "Organization", "name": "Vishn" }
+    };
+    const structuredData = '<script type="application/ld+json">' + JSON.stringify(articleData).replace(/</g, "\\u003c") + '</script>';
+    html = html.replace(/<\\/head>/i, structuredData + "\\n</head>");
+  }
   return html;
 }
 

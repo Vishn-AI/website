@@ -8,13 +8,49 @@ const origin = "https://vishn.pages.dev";
 const routes = {
   product: {
     file: "product.html", path: "/product", title: "Product / Vishn",
-    description: "Explore the public evaluation workspace for investigating operational questions, analysing supplied records and producing reviewable work.",
+    description: "Applied systems and working prototypes developed alongside Vishn research.",
     image: "/artwork/evolution-gate.svg"
   },
   research: {
     file: "research.html", path: "/research", title: "Research / Vishn",
-    description: "Research programmes, working papers, experiments and engineering notes from Vishn.",
+    description: "Foundational research into general intelligence, learning, reasoning, mathematics, cybernetics and reliable agency.",
     image: "/artwork/research-capability-map.svg"
+  },
+  "research/general-intelligence": {
+    file: "research/general-intelligence/index.html", path: "/research/general-intelligence",
+    title: "General Intelligence Research Programme / Vishn",
+    description: "A research agenda for representation, reasoning, memory, learning, planning, scientific discovery and broad capability evaluation.",
+    image: "/artwork/research-capability-map.svg"
+  },
+  "research/exp-002": {
+    file: "research/exp-002/index.html", path: "/research/exp-002",
+    title: "Evidence-bound operational decisions / Vishn",
+    description: "A synthetic experiment on evidence-bound decisions under delayed corrections, with correctness and blocking costs reported separately.",
+    image: "/artwork/verification-lattice.svg", type: "article"
+  },
+  "research/exp-003": {
+    file: "research/exp-003/index.html", path: "/research/exp-003",
+    title: "Bitemporal authority selection / Vishn",
+    description: "A six-history semantic counterexample study of valid time, transaction time and authority-ranked evidence.",
+    image: "/artwork/research-state-dynamics.svg", type: "article", publishedTime: "2026-12-21"
+  },
+  "research/exp-004": {
+    file: "research/exp-004/index.html", path: "/research/exp-004",
+    title: "Correlated evidence and false independence / Vishn",
+    description: "A 100-seed synthetic study of evidence aggregation under known source-copying dependence.",
+    image: "/artwork/research-intervention-study.svg", type: "article", publishedTime: "2026-12-23"
+  },
+  "research/exp-006": {
+    file: "research/exp-006/index.html", path: "/research/exp-006",
+    title: "Provenance-aware operational state / Vishn",
+    description: "A synthetic pilot and negative result for provenance-aware temporal state under operational faults.",
+    image: "/artwork/r001-evidence-timeline.svg", type: "article", publishedTime: "2026-12-24"
+  },
+  "research/vishn-r001": {
+    file: "research/vishn-r001/index.html", path: "/research/vishn-r001",
+    title: "Verified intervention-based self-correction / Vishn",
+    description: "A bounded synthetic evaluation of postcondition-verified intervention learning in a finite control environment.",
+    image: "/artwork/research-kernel-loop.svg", type: "article", publishedTime: "2026-12-26"
   },
   policy: {
     file: "policy.html", path: "/policy", title: "Policy / Vishn",

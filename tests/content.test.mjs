@@ -9,7 +9,7 @@ test('official brand assets and original editorial artwork exist',()=>{
  const logo=readFileSync(join(root,'public/vishn-logo.webp'));
  assert.equal(logo.subarray(0,4).toString('ascii'),'RIFF');
  assert.equal(logo.subarray(8,12).toString('ascii'),'WEBP');
- for(const p of ['public/vishn-mark.svg','public/artwork/armillary-state.svg','public/artwork/field-memory.svg','public/artwork/decision-geometry.svg','public/artwork/verification-lattice.svg','public/artwork/research-intervention-study.svg','public/artwork/research-kernel-loop.svg','public/artwork/validation-to-effect-gap.svg','public/artwork/intelligence-state-space.svg','public/artwork/intelligence-field.svg','public/artwork/validity-contract.svg','public/artwork/compositional-operators.svg','public/artwork/learning-transfer.svg','public/artwork/scientific-method.svg','public/artwork/vishn-geometric-field.svg']) assert.ok(existsSync(join(root,p)),p);
+ for(const p of ['public/vishn-mark.svg','public/artwork/armillary-state.svg','public/artwork/field-memory.svg','public/artwork/decision-geometry.svg','public/artwork/verification-lattice.svg','public/artwork/research-intervention-study.svg','public/artwork/research-kernel-loop.svg','public/artwork/validation-to-effect-gap.svg','public/artwork/intelligence-state-space.svg','public/artwork/intelligence-field.svg','public/artwork/validity-contract.svg','public/artwork/compositional-operators.svg','public/artwork/learning-transfer.svg','public/artwork/scientific-method.svg','public/artwork/vishn-geometric-field.svg','public/artwork/vishn-research-plate.svg']) assert.ok(existsSync(join(root,p)),p);
 });
 
 test('all public routes have implementations and prerender metadata',()=>{

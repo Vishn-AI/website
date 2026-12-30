@@ -5,12 +5,14 @@ import {join} from 'node:path';
 const root=new URL('..',import.meta.url).pathname;
 const read=p=>readFileSync(join(root,p),'utf8');
 
-test('Vishn is presented as a research and engineering identity',()=>{
- const home=read('src/AnthropicStyleHome.tsx'),pages=read('src/pages.tsx');
- assert.ok(home.includes('VISHN — INDEPENDENT RESEARCH & ENGINEERING'));
- assert.ok(home.includes('We study the foundations of intelligent systems'));
- assert.ok(pages.includes('Vishn is an independent research and engineering company'));
- assert.ok(!/Vishn researches and builds systems that hold operational state/i.test(pages));
+test('Vishn is presented first as a general-intelligence research organisation',()=>{
+ const home=read('src/AnthropicStyleHome.tsx'),pages=read('src/pages.tsx'),programme=read('src/GeneralIntelligenceProgrammePage.tsx');
+ assert.ok(home.includes('VISHN / INDEPENDENT RESEARCH'));
+ assert.ok(home.includes('The foundations of'));
+ assert.ok(home.includes('general intelligence'));
+ assert.ok(pages.includes('Researching the foundations of general intelligence.'));
+ assert.ok(programme.includes('long-term objective'));
+ assert.ok(!/claims parity with or superiority/i.test(home));
 });
 
 test('brand title contracts to the supplied mark on scroll',()=>{
@@ -21,32 +23,20 @@ test('brand title contracts to the supplied mark on scroll',()=>{
  assert.ok(css.includes('.vh-header.is-compact .vh-brand-logo'));
 });
 
-test('public copy avoids unsupported claims and external stock imagery',()=>{
- const home=read('src/AnthropicStyleHome.tsx'),pages=read('src/pages.tsx');
- assert.ok(!/frontier|revolutionary|world.?s most advanced/i.test(home));
- assert.ok(home.includes('9,000')&&home.includes('stationary, noiseless'));
- assert.ok(home.includes('/artwork/armillary-state.svg'));
- assert.ok(!home.includes('iiif.micr.io')&&!home.includes('Rijksmuseum'));
- assert.ok(pages.includes('for evaluation with synthetic records only'));
- assert.ok(pages.includes('does not connect to private company systems'));
+test('public copy distinguishes ambition from achieved capability',()=>{
+ const home=read('src/AnthropicStyleHome.tsx'),pages=read('src/pages.tsx'),product=read('src/ProductExperiencePage.tsx');
+ assert.ok(home.includes('Ambition sets the direction; evidence determines what can be claimed.'));
+ assert.ok(home.includes('Negative results belong in the record.'));
+ assert.ok(home.includes('Synthetic mechanism study'));
+ assert.ok(pages.includes('We do not claim parity with or superiority over any research laboratory.'));
+ assert.ok(product.includes('does not connect to private company systems'));
 });
 
-test('research publication page separates hypotheses from findings',()=>{
- const p=read('src/ResearchPaperPage.tsx'),index=read('src/pages.tsx');
- assert.ok(p.includes('No confirmatory results are claimed.'));
- assert.ok(p.includes('H1 · Conditional enforcement.'));
- assert.ok(p.includes('None is presented as a finding.'));
- assert.ok(index.includes('G0 · Formalisation and simulator development'));
- assert.ok(index.includes('does not yet schedule changes between final validation and effect'));
-});
-
-test('footer includes one GitHub destination, Discord and email',()=>{
+test('footer contains research links and no personal contact coordinates',()=>{
  const f=read('src/components/SiteFooter.tsx');
- assert.equal((f.match(/aria-label="GitHub"/g)||[]).length,1);
- assert.equal((f.match(/aria-label="Discord"/g)||[]).length,1);
- assert.equal((f.match(/aria-label="Email"/g)||[]).length,1);
- assert.ok(f.includes('https://discord.gg/g2ZrucgvT'));
- assert.ok(f.includes('mailto:dhairytopia@gmail.com'));
+ assert.ok(f.includes('https://github.com/Vishn-AI/research'));
+ assert.ok(f.includes('https://github.com/Vishn-AI/VishnAI'));
+ assert.ok(!f.includes('mailto:')&&!f.includes('dhairytopia@gmail.com'));
 });
 
 test('contact page keeps direct contact coordinates out of page copy',()=>{

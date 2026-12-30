@@ -1,240 +1,37 @@
-const Arrow = () => <span className="arrow" aria-hidden="true">↗</span>;
-const Label = ({ children }: { children: string }) => <p className="eyebrow">{children}</p>;
-
-function ResearchPlate() {
-  return <div className="research-plate" role="img" aria-label="A clear, curved glass membrane catching a narrow line of light">
-    <svg viewBox="0 0 760 500" aria-hidden="true">
-      <defs>
-        <linearGradient id="membrane-fill" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#ffffff" stopOpacity=".42" />
-          <stop offset=".42" stopColor="#ffffff" stopOpacity=".08" />
-          <stop offset="1" stopColor="#ffffff" stopOpacity=".2" />
-        </linearGradient>
-        <linearGradient id="membrane-edge" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#ffffff" stopOpacity=".9" />
-          <stop offset=".5" stopColor="#9c9285" stopOpacity=".28" />
-          <stop offset="1" stopColor="#ffffff" stopOpacity=".72" />
-        </linearGradient>
-        <filter id="membrane-shadow" x="-30%" y="-30%" width="160%" height="160%">
-          <feGaussianBlur stdDeviation="13" />
-        </filter>
-      </defs>
-      <ellipse cx="390" cy="390" rx="250" ry="34" fill="#655b50" opacity=".12" filter="url(#membrane-shadow)" />
-      <path className="membrane-sheet" d="M82 296 C148 94 293 40 427 112 C548 176 596 82 681 113 C635 199 655 285 573 335 C468 399 315 340 213 388 C139 423 80 379 82 296Z" fill="url(#membrane-fill)" stroke="url(#membrane-edge)" strokeWidth="2"/>
-      <path d="M94 291 C160 118 291 70 419 133 C538 192 596 112 661 130" fill="none" stroke="#fff" strokeOpacity=".82" strokeWidth="2.2"/>
-      <path d="M112 321 C205 250 296 226 393 256 C497 288 576 248 632 194" fill="none" stroke="#fff" strokeOpacity=".48" strokeWidth="1.4"/>
-      <path d="M144 355 C242 302 327 300 421 322 C504 341 564 316 603 281" fill="none" stroke="#766b5e" strokeOpacity=".2" strokeWidth="1"/>
-      <path d="M172 152 C245 87 328 91 392 126" fill="none" stroke="#fff" strokeOpacity=".55" strokeWidth="1.5"/>
-      <path d="M500 350 C553 338 596 309 623 267" fill="none" stroke="#fff" strokeOpacity=".65" strokeWidth="1.5"/>
-    </svg>
-  </div>;
-}
-
-export function HomePage() {
-  return <>
-    <section className="hero wrap">
-      <div className="hero-meta"><Label>INDEPENDENT RESEARCH & ENGINEERING</Label><span>INDIA · 2026</span></div>
-      <div className="hero-grid">
-        <div className="hero-copy">
-          <h1>Researching intelligence. Building systems that work.</h1>
-          <p className="hero-deck"><strong>Vishn is an independent research and engineering company.</strong> We study how intelligent systems represent information, reason, coordinate and act — then test those capabilities in working systems.</p>
-          <p className="hero-detail">Our research is grounded in implementation and evaluation. We publish what works, what fails and what remains unknown.</p>
-          <div className="hero-actions"><a className="button button-dark" href="/research">Explore research <Arrow /></a><a className="text-link" href="/company">About Vishn <Arrow /></a></div>
-        </div>
-        <ResearchPlate />
-      </div>
-      <div className="hero-foot"><span>FOUNDATIONS / REASONING / EVIDENCE</span><span>RESEARCH NOTE 001</span></div>
-    </section>
-    <section className="thesis-band"><div className="wrap thesis-grid"><Label>THE CENTRAL QUESTION</Label><div><h2>What makes an intelligent system reliable?</h2><p>It must retain useful context, reason from evidence, adapt to new information and check the result. These capabilities must be demonstrated, not assumed.</p></div></div></section>
-    <section className="wrap section"><div className="section-heading"><div><Label>RESEARCH DIRECTIONS</Label><h2>Three areas of investigation.</h2></div><p>Our work focuses on the mechanisms behind dependable intelligent systems.</p></div><div className="direction-grid">
-      <article><span>01 / REPRESENTATION</span><h3>State and memory</h3><p>Represent information with its source, timing and uncertainty. Keep changes traceable.</p></article>
-      <article><span>02 / REASONING</span><h3>Reasoning and verification</h3><p>Compare explanations, apply constraints and verify conclusions against evidence.</p></article>
-      <article><span>03 / ADAPTATION</span><h3>Learning and adaptation</h3><p>Measure changes against baselines. Track regressions and retain the evidence behind each update.</p></article>
-    </div></section>
-    <section className="dark-band"><div className="wrap dark-grid"><div><Label>ENGINEERING PRINCIPLE</Label><h2>Research must work in practice.</h2></div><div><p>We turn research questions into executable systems, test them against defined conditions and document their limits.</p><a className="light-link" href="https://github.com/Vishn-AI/VishnAI">Inspect the core repository <Arrow /></a></div></div></section>
-    <section className="wrap application-section"><div className="application-visual"><div className="app-label">EXAMPLE / FINANCIAL EXCEPTION REVIEW</div><div className="case-screen"><div className="case-screen-head"><span>CASE / FRT-0248</span><span className="case-status">REVIEW REQUIRED</span></div><div className="case-amount"><small>UNRECONCILED BALANCE</small><strong>₹18,420</strong><span>Illustrative interface · synthetic figures</span></div><div className="case-rows"><div><span>Invoice</span><strong>₹84,600</strong><em>Source record</em></div><div><span>Remittance</span><strong>₹66,180</strong><em>Matched amount</em></div><div><span>Deduction</span><strong>₹18,420</strong><em>Evidence unresolved</em></div></div><div className="case-trace"><span>01&nbsp; RECORDS</span><i></i><span>02&nbsp; RECONCILE</span><i></i><span>03&nbsp; VERIFY</span></div></div><div className="app-caption">Synthetic example · no external action taken</div></div><div className="application-copy"><Label>APPLIED SYSTEMS</Label><h2>Business operations, built on research.</h2><p>VIDH applies this research to bounded business operations. The current evaluation covers supplied records, financial reconciliation, evidence checks and draft findings for human review.</p><a className="button button-dark" href="/product">View product <Arrow /></a></div></section>
-    <section className="closing-band"><div className="wrap closing-grid"><div><Label>OPEN WORK</Label><h2>See the work. Inspect the evidence.</h2><p>Our research and engineering work is open to inspection. Results are reported with their assumptions and limitations.</p></div><div className="closing-links"><a href="https://github.com/Vishn-AI/VishnAI">Core implementation <Arrow /></a><a href="https://github.com/Vishn-AI/website">Website source <Arrow /></a><a href="/contact">Research and evaluation enquiries <Arrow /></a></div></div></section>
-  </>;
-}
-
-export function ProductPage() {
-  return <div className="vidh-product-page"><title>Systems / Vishn</title>
-    <section className="vidh-product-intro">
-      <div className="vidh-product-heading">
-        <p className="vidh-kicker">A SYSTEM BY VISHN</p>
-        <h1 className="vidh-wordmark">VIDH</h1>
-        <p className="vidh-product-deck">A workspace for investigating and managing business operations.</p>
-        <p>VIDH brings operational questions, supplied records and structured work into one review. It can investigate defined business questions, assess supported financial CSVs, prepare proposal drafts and track operational responsibilities. The current public release is a bounded evaluation. It does not connect to private company systems, access external company accounts or perform external business actions.</p>
-      </div>
-      <div className="vidh-intro-meta"><span>RECORDS IN CONTEXT</span><span>SOURCE-LINKED FINDINGS</span><span>HUMAN REVIEW</span></div>
-    </section>
-    <section className="vidh-product-capabilities">
-      <article><span>01 / UNDERSTAND</span><h2>Bring the records together.</h2><p>Start with a defined operational question and supplied records. Keep source fields visible and make the scope of the investigation clear.</p></article>
-      <article><span>02 / INVESTIGATE</span><h2>Follow the evidence.</h2><p>Identify exceptions, compare related records and preserve the evidence behind each finding rather than returning an unsupported summary.</p></article>
-      <article><span>03 / CREATE</span><h2>Turn findings into working documents.</h2><p>Prepare structured reports, CSV exports and draft proposals. Outputs retain their assumptions, source references and unresolved questions.</p></article>
-    </section>
-    <section className="vidh-modes-section">
-      <div className="vidh-modes-heading"><div><p className="vidh-kicker">ONE WORKSPACE / FOUR MODES</p><h2>From a question to an accountable work record.</h2></div><p>Chat, creation, financial uploads and work tracking share one operational record. The public evaluation supports a defined set of workflows; it is not a general-purpose assistant or an unattended company operator.</p></div>
-      <div className="vidh-modes-grid">
-        <article><span>01 / CHAT</span><h3>Ask about the work.</h3><p>Query recorded responsibilities, activity and saved financial assessments. Answers expose their evidence and limitations.</p></article>
-        <article><span>02 / CREATE</span><h3>Prepare a working draft.</h3><p>Start a client proposal responsibility. Missing business inputs become explicit blockers; the runtime verifies the prepared document.</p></article>
-        <article><span>03 / UPLOAD</span><h3>Examine financial records.</h3><p>Upload synthetic invoice and payment CSV files. Reconcile balances, identify exceptions and produce a saved assessment.</p></article>
-        <article><span>04 / WORK</span><h3>Inspect operational progress.</h3><p>Review responsibilities, status, blockers, execution history and recorded activity in one place.</p></article>
-      </div>
-    </section>
-    <section className="vidh-workspace-shell" aria-label="VIDH working application">
-      <div className="vidh-workspace-bar"><span><i/> VIDH / WORKSPACE</span><span>LIVE PUBLIC EVALUATION</span><a href="https://vidh.pages.dev/">Open separately <Arrow/></a></div>
-      <iframe title="VIDH business operations workspace" src="https://vidh.pages.dev/" loading="eager" allow="clipboard-read; clipboard-write; downloads" referrerPolicy="strict-origin-when-cross-origin"/>
-    </section>
-    <section className="vidh-product-note"><span>SAFETY / PUBLIC EVALUATION</span><p>The public workspace is for evaluation with synthetic records only. It does not provide production tenant isolation, verified company identity controls or an independently completed security review. Do not upload customer or employee records, bank statements, credentials or confidential financial information. Findings are decision support, not accounting, legal or compliance advice. No external business action is taken by this release.</p></section>
-  </div>;
-}
-
-export function ResearchPage() {
-  const researchArt = {
-    capabilities: '/artwork/research-capability-map.svg',
-    state: '/artwork/research-state-dynamics.svg',
-    kernel: '/artwork/research-kernel-loop.svg',
-    intervention: '/artwork/research-intervention-study.svg',
-  };
-  return <div className="research-editorial">
-    <section className="research-index-hero">
-      <div className="research-index-hero-inner">
-        <div className="research-index-copy">
-          <Label>VISHN / RESEARCH</Label>
-          <h1>Understanding the systems that make intelligence dependable.</h1>
-          <p>We investigate how intelligent systems represent the world, learn from evidence, reason under uncertainty and act without losing track of what is true. Our work moves between mathematical questions, executable systems and controlled evaluation.</p>
-          <div className="research-index-links"><a href="#programmes">Explore research <Arrow/></a><a href="#publications">Read our work <Arrow/></a></div>
-        </div>
-        <div className="research-index-art" aria-label="Archival scientific illustrations arranged as an editorial collage">
-          <div className="research-index-art-paper research-index-art-paper-a"></div>
-          <div className="research-index-art-paper research-index-art-paper-b"></div>
-          <img className="research-index-art-chart" src={researchArt.capabilities} alt="" />
-          <img className="research-index-art-botanical" src={researchArt.state} alt="" />
-          <img className="research-index-art-shell" src={researchArt.kernel} alt="" />
-          <div className="research-index-art-grid"></div>
-        </div>
-      </div>
-      <div className="research-index-foot"><span>MATHEMATICAL FOUNDATIONS / ADAPTATION / REASONING / CONTROL</span><span>INDEPENDENT RESEARCH</span></div>
-    </section>
-
-    <section className="research-index-intro">
-      <div className="research-index-intro-inner">
-        <Label>OUR RESEARCH</Label>
-        <div><h2>Intelligence is not one capability.</h2><p>It is a collection of interacting processes: forming representations, retaining useful information, deciding what to investigate, coordinating work and checking whether an action changed the world as expected. We study these processes separately and as parts of a larger system.</p></div>
-      </div>
-    </section>
-
-    <section className="research-index-section" id="programmes">
-      <div className="research-index-section-head">
-        <div><Label>RESEARCH PROGRAMMES</Label><h2>Questions that guide the work.</h2></div>
-        <p>Each programme defines a research direction. Projects and publications below show the current state of the work; a programme description is not a claim that every question has been solved.</p>
-      </div>
-      <div className="research-programme-cards">
-        <article className="research-programme-card">
-          <div className="research-programme-image research-programme-image--math"><img src={researchArt.capabilities} alt="Original diagram of interacting capability domains" loading="lazy"/></div>
-          <div className="research-programme-card-copy"><span>PROGRAMME / VAI-GIR · AGENDA 0.1</span><h3>General intelligence</h3><p>Investigate representation, reasoning, memory, learning, planning, coordination, tool use and scientific research across task families. Progress requires held-out evaluation, competent baselines, comparable budgets and independent review.</p><a href="#directions">Read the programme <Arrow/></a></div>
-        </article>
-        <article className="research-programme-card">
-          <div className="research-programme-image research-programme-image--formal"><img src={researchArt.state} alt="Original state transition and invariant diagram" loading="lazy"/><div className="research-geometric-plate" aria-hidden="true"><i/><i/><i/><b/><b/></div></div>
-          <div className="research-programme-card-copy"><span>FORMAL SYSTEMS / CED-001 · V0.1</span><h3>Computational existence and dynamics</h3><p>A bounded declarative formalism for typed entities, relations, state, guarded transitions and invariants, with a deterministic reference interpreter and conformance tests. Its current scope is finite and executable.</p><a href="#programmes">Inspect specification and runtime <Arrow/></a></div>
-        </article>
-        <article className="research-programme-card">
-          <div className="research-programme-image research-programme-image--kernel"><img src={researchArt.kernel} alt="Research kernel execution and verification cycle" loading="lazy"/></div>
-          <div className="research-programme-card-copy"><span>RESEARCH INFRASTRUCTURE / VSK-001</span><h3>A verifiable research kernel</h3><p>An executable prototype for objective-bearing task graphs, bounded planner proposals, allowlisted capabilities, independent verification and a hash-linked evidence ledger. It does not yet write arbitrary code, deploy itself or improve without external research components.</p><a href="#programmes">Inspect the seed kernel <Arrow/></a></div>
-        </article>
-        <article className="research-programme-card">
-          <div className="research-programme-image research-programme-image--control"><img src={researchArt.intervention} alt="Verified intervention experiment response" loading="lazy"/></div>
-          <div className="research-programme-card-copy"><span>CONTROL STUDY / VISHN-R001 · G1</span><h3>Verified intervention-based correction</h3><p>In a stationary, noiseless synthetic environment, a controller retained symptom-to-intervention associations only after an independently checked postcondition. The registered run covered 30 seeds and 9,000 episodes; it does not establish general causal reasoning.</p><a href="#evaluation">Read protocol, results and limits <Arrow/></a></div>
-        </article>
-      </div>
-    </section>
-
-    <section className="research-featured-study" id="focal-study">
-      <div className="research-featured-study-inner">
-        <div className="research-featured-study-copy">
-          <Label>CURRENT FOCAL STUDY / EXP-005</Label>
-          <p className="research-featured-status"><i/> G0 · Formalisation and simulator development</p>
-          <h2>When does a decision stop being safe to execute?</h2>
-          <p>A decision may be correct when it is made and unsafe by the time it is executed. Evidence may be corrected, authority may be revoked and resources may change between validation and an external effect. We are formalising this interval and asking what a system can guarantee across it.</p>
-          <a href="/research/exp-005">Read the working paper <Arrow/></a>
-        </div>
-        <figure className="research-featured-study-figure"><img src="/artwork/validation-to-effect-gap.svg" alt="Conceptual timeline of a decision, validation, an intervening change, an external effect and a later verification"/><figcaption><span>THE VALIDATION-TO-EFFECT GAP</span><span>CONCEPTUAL MODEL · NOT EXPERIMENTAL DATA</span></figcaption></figure>
-      </div>
-      <div className="research-featured-study-boundary"><strong>What exists today.</strong> A deterministic synthetic development simulator and unit tests exist for an earlier mechanism comparison. The harness does not yet schedule changes between final validation and effect, model target-side atomic commits or test the race described here. The proposed Decision Validity Envelope is not a novelty claim; its prior art includes transaction validation, leases, fencing tokens, capability security and time-of-check/time-of-use mitigation.</div>
-    </section>
-
-    <section className="research-index-section" id="publications">
-      <div className="research-index-section-head">
-        <div><Label>PUBLICATIONS &amp; RESEARCH NOTES</Label><h2>Work in progress, made inspectable.</h2></div>
-        <p>We publish at the stage a project has reached. Proposals, semantic studies, working papers and executed evaluations are labelled distinctly.</p>
-      </div>
-      <div className="research-publication-list">
-        <article className="research-publication research-publication-feature">
-          <div className="research-publication-art research-publication-art--gap"><img src="/artwork/validation-to-effect-gap.svg" alt="" loading="lazy"/></div>
-          <div className="research-publication-meta"><span>29 DEC 2026</span><span>WORKING PAPER / EXP-005</span></div>
-          <div className="research-publication-copy"><h3><a href="/research/exp-005">The validation-to-effect gap in agentic operations</a></h3><p>Formalises the interval between final validation and an external effect. Distinguishes observation, conditional commit, fencing, idempotency and postcondition verification.</p><span>G0 · Formalisation; no confirmatory result</span></div>
-        </article>
-        <article className="research-publication">
-          <div className="research-publication-art research-publication-art--state"><img src={researchArt.state} alt="" loading="lazy"/></div>
-          <div className="research-publication-meta"><span>23 DEC 2026</span><span>RESEARCH PROPOSAL</span></div>
-          <div className="research-publication-copy"><h3><a href="#directions">Operational state integrity: a research programme proposal</a></h3><p>Studies divergence between what a system believes, what it is authorised to do and what has changed in the external environment.</p><span>G0 · Hypotheses and protocol not yet preregistered</span></div>
-        </article>
-        <article className="research-publication">
-          <div className="research-publication-art research-publication-art--memory"><img src={researchArt.kernel} alt="" loading="lazy"/></div>
-          <div className="research-publication-meta"><span>21 DEC 2026</span><span>EXP-003 / SEMANTIC STUDY</span></div>
-          <div className="research-publication-copy"><h3><a href="#programmes">Bitemporal evidence projection: a counterexample study</a></h3><p>Examines whether authority-ranked evidence can select a fact that is no longer valid at the business time being queried.</p><span>Executable semantic test · no novelty claim</span></div>
-        </article>
-        <article className="research-publication">
-          <div className="research-publication-art research-publication-art--prior"><div className="research-publication-prior-art" aria-hidden="true"><i/><i/><i/><i/><i/></div></div>
-          <div className="research-publication-meta"><span>23 DEC 2026</span><span>PRIOR-ART REVIEW</span></div>
-          <div className="research-publication-copy"><h3><a href="#evaluation">Decision validity across time: a targeted prior-art map</a></h3><p>Maps adjacent work in distributed systems, transaction validation, capability security, agent monitoring and runtime assurance.</p><span>Initial targeted review · not systematic</span></div>
-        </article>
-      </div>
-      <div className="research-index-more"><a href="/research#publications">Browse all research records <Arrow/></a></div>
-    </section>
-
-    <section className="research-directions-band" id="directions">
-      <div className="research-directions-inner">
-        <div><Label>RESEARCH DIRECTIONS</Label><h2>From information to accountable action.</h2></div>
-        <div className="research-direction-grid">
-          <article><span>01 / REPRESENTATION</span><h3>State, memory and provenance</h3><p>Represent observations, source lineage, valid time, authority, uncertainty, commitments, decisions and outcomes. Preserve corrections and contradictions rather than flattening them into one value.</p></article>
-          <article><span>02 / DECISION &amp; CONTROL</span><h3>Evidence and information acquisition</h3><p>Determine when evidence is sufficient to act, when more information is needed, when authorisation is required and when the correct decision is to defer.</p></article>
-          <article><span>03 / COORDINATION</span><h3>Decomposition and specialist work</h3><p>Test whether specialist decomposition improves quality, reliability or cost against competent single-worker and deterministic baselines.</p></article>
-          <article><span>04 / EXECUTION</span><h3>Partial effects and recovery</h3><p>Specify behaviour under retries, duplicate delivery, timeouts, process restarts and ambiguous receipts. An acknowledgement is not proof that external state changed.</p></article>
-          <article><span>05 / VERIFICATION</span><h3>Postconditions and accountability</h3><p>Identify what independent evidence establishes that an action achieved its intended result. Preserve unknown outcomes and prevent false completion claims.</p></article>
-          <article><span>06 / ADAPTATION</span><h3>Learning under constraints</h3><p>Measure improvement under changed conditions while preserving safety limits, calibration, rollback and a stable incumbent policy.</p></article>
-        </div>
-      </div>
-    </section>
-
-    <section className="research-index-section research-evaluation" id="evaluation">
-      <div className="research-index-section-head">
-        <div><Label>EVALUATION STANDARDS</Label><h2>Evidence before assertion.</h2></div>
-        <p>Every claim identifies the system version, question, protocol, baseline, measured outcome and known boundary. Evaluation is designed to expose failure, not decorate a successful demonstration.</p>
-      </div>
-      <div className="research-evaluation-grid">
-        {[
-          ['G0','Specification','Define the question, prior art, assumptions, hypotheses and a frozen protocol.'],
-          ['G1','Implementation','Publish executable code, tests, schemas and a reproducible environment.'],
-          ['G2','Controlled evaluation','Use competent baselines, repeated trials, uncertainty estimates and error analysis.'],
-          ['G3','Independent replication','Invite an independent rerun or implementation of the method.'],
-          ['G4','Operational validation','Test under governed use and verify outcomes in the relevant environment.'],
-          ['G5','Public claim','State only what the accumulated evidence supports.']
-        ].map(([n,t,d])=><article key={n}><span>{n}</span><h3>{t}</h3><p>{d}</p></article>)}
-      </div>
-      <p className="research-evaluation-note">A passing unit test is not scientific validation. A synthetic experiment is not customer evidence. A successful demonstration is not proof of autonomy. Safety, correctness, evidence quality, recovery, latency, human burden and cost remain separately visible.</p>
-    </section>
-
-    <section className="research-index-bottom">
-      <div><Label>RESEARCH INTEGRITY</Label><h2>No claim outruns its evidence.</h2></div>
-      <div><p>Novelty requires comparison with the closest prior work, not a new name for a known combination. Comparative claims require competent baselines, comparable tools and budgets, held-out tasks, repeated trials and uncertainty estimates.</p><p>Vishn does not claim parity with leading AI systems, general intelligence or scientific priority. Negative findings and protocol deviations remain part of the record.</p><a href="/research#evaluation">Read the research programme and publication standards <Arrow/></a></div>
-    </section>
-  </div>;
+import { ResearchPublicationIndex } from './ResearchPublicationIndex';
+const Arrow=()=> <span className="arrow" aria-hidden="true">↗</span>;
+const Label=({children}:{children:string})=><p className="eyebrow">{children}</p>;
+export function ResearchPage(){
+ const art={capabilities:'/artwork/research-capability-map.svg',state:'/artwork/research-state-dynamics.svg',kernel:'/artwork/research-kernel-loop.svg',control:'/artwork/verification-lattice.svg'};
+ return <div className="research-editorial">
+  <section className="research-index-hero"><div className="research-index-hero-inner"><div className="research-index-copy"><Label>VISHN / RESEARCH</Label><h1>Researching the foundations of general intelligence.</h1><p>We investigate the mechanisms and principles behind increasingly capable intelligence: representation, reasoning, memory, learning, planning, scientific discovery and reliable action. We move between mathematics, formal models, executable systems and controlled experiments.</p><div className="research-index-links"><a href="/research/general-intelligence">Read the general intelligence programme <Arrow/></a><a href="#publications">Examine the research record <Arrow/></a></div></div><div className="research-index-art" aria-label="Scientific diagrams representing intelligence research"><div className="research-index-art-paper research-index-art-paper-a"></div><div className="research-index-art-paper research-index-art-paper-b"></div><img className="research-index-art-chart" src={art.capabilities} alt=""/><img className="research-index-art-botanical" src={art.state} alt=""/><img className="research-index-art-shell" src={art.kernel} alt=""/><div className="research-index-art-grid"></div></div></div><div className="research-index-foot"><span>GENERAL INTELLIGENCE / MATHEMATICS / LEARNING / CYBERNETICS</span><span>INDEPENDENT RESEARCH</span></div></section>
+  <section className="research-index-intro"><div className="research-index-intro-inner"><Label>THE RESEARCH THESIS</Label><div><h2>Intelligence is a scientific and engineering problem.</h2><p>Broad capability depends on interacting mechanisms: forming useful representations, reasoning over them, retaining and correcting knowledge, learning from experience, planning under constraints and evaluating the consequences of action. The long-horizon ambition is to contribute to the responsible development of superintelligence, but no current system or result is presented as having achieved it. No single benchmark or architecture settles these questions. Vishn studies them as a connected research programme.</p><a href="/research/general-intelligence">Read the programme and its open questions <Arrow/></a></div></div></section>
+  <section className="research-index-section" id="programmes"><div className="research-index-section-head"><div><Label>RESEARCH PROGRAMMES</Label><h2>Six connected areas of inquiry.</h2></div><p>These are active directions, not claims of completed capability. Each requires specific hypotheses, prior-art analysis, competent comparisons and independent evidence.</p></div><div className="research-programme-cards">
+   <article className="research-programme-card"><div className="research-programme-image"><img src="/artwork/research-capability-map.svg" alt="Map of general intelligence capability domains"/></div><div className="research-programme-card-copy"><span>VAI-GIR / GENERAL INTELLIGENCE</span><h3>Foundations of general intelligence</h3><p>Representation, reasoning, memory, learning, planning, coordination, tool use and scientific research across language, mathematics, science and programming.</p><a href="/research/general-intelligence">Read the full programme <Arrow/></a></div></article>
+   <article className="research-programme-card"><div className="research-programme-image"><img src="/artwork/decision-geometry.svg" alt="Mathematical construction of interacting constraints"/></div><div className="research-programme-card-copy"><span>MATHEMATICAL &amp; COMPUTATIONAL FOUNDATIONS</span><h3>Formal systems and computation</h3><p>Formal semantics, computational models, algorithms, information, complexity and the limits of executable representations. CED-001 is one bounded formalism under evaluation.</p><a href="https://github.com/Vishn-AI/research/tree/main/CED-001">Inspect CED-001 <Arrow/></a></div></article>
+   <article className="research-programme-card"><div className="research-programme-image"><img src="/artwork/evolution-gate.svg" alt="Bounded candidate learning and evaluation"/></div><div className="research-programme-card-copy"><span>LEARNING &amp; ADAPTATION</span><h3>How capabilities are acquired</h3><p>Durable skill acquisition, feedback, transfer, delayed retention, regression detection and learning under distribution shift. A stored lesson is not evidence of a learned capability.</p><a href="/research/general-intelligence">Explore learning questions <Arrow/></a></div></article>
+   <article className="research-programme-card"><div className="research-programme-image"><img src="/artwork/research-kernel-loop.svg" alt="Research cycle from hypothesis to verified result"/></div><div className="research-programme-card-copy"><span>AUTONOMOUS SCIENTIFIC DISCOVERY</span><h3>Systems that can investigate</h3><p>Literature review, hypothesis formation, experiment design, implementation, analysis, reproducibility and cumulative knowledge. GENESIS-001 provides bounded research infrastructure.</p><a href="https://github.com/Vishn-AI/research/tree/main/GENESIS-001">Inspect research infrastructure <Arrow/></a></div></article>
+   <article className="research-programme-card"><div className="research-programme-image"><img src="/artwork/research-state-dynamics.svg" alt="Temporal state transitions and feedback"/></div><div className="research-programme-card-copy"><span>CYBERNETICS &amp; CONTROL</span><h3>Intelligence in a changing world</h3><p>Feedback, state estimation, intervention, stability, uncertainty and resource-aware control across changing environments.</p><a href="#directions">Explore the open questions <Arrow/></a></div></article>
+   <article className="research-programme-card"><div className="research-programme-image"><img src="/artwork/verification-lattice.svg" alt="Evidence and postcondition verification structure"/></div><div className="research-programme-card-copy"><span>ALIGNMENT, CONTROL &amp; RELIABLE AGENCY</span><h3>Intelligence that remains governable</h3><p>Objective specification, interpretability, corrigibility, oversight, authority, execution semantics, postconditions, failure containment and accountable recovery.</p><a href="/research/exp-005">Read the focal working paper <Arrow/></a></div></article>
+  </div></section>
+  <section className="research-featured-study" id="focal-study"><div className="research-featured-study-inner"><div className="research-featured-study-copy"><Label>FOUNDATIONAL QUESTION / EXP-005</Label><p className="research-featured-status"><i/> G0 · Formalisation and simulator development</p><h2>When does a justified decision stop being valid?</h2><p>An operation may be valid when checked and invalid when it takes effect. Evidence, authority, policy or resource state can change between validation and an external effect. EXP-005 formalises this interval and separates the guarantees offered by revalidation, conditional commit, fencing, idempotency and independent verification.</p><a href="/research/exp-005">Read the working paper <Arrow/></a></div><figure className="research-featured-study-figure"><img src="/artwork/validation-to-effect-gap.svg" alt="Timeline of validation, an intervening change, external effect and verification"/><figcaption><span>THE VALIDATION-TO-EFFECT GAP</span><span>CONCEPTUAL MODEL · NO CONFIRMATORY RESULT</span></figcaption></figure></div><div className="research-featured-study-boundary"><strong>Evidence boundary.</strong> The paper is at G0. An earlier synthetic mechanism harness exists, but it does not yet model the timing race described in the paper. The Decision Validity Envelope is a candidate contract, not an established novel contribution.</div></section>
+  <section className="research-index-section" id="publications"><div className="research-index-section-head"><div><Label>PUBLICATIONS, EXPERIMENTS &amp; INFRASTRUCTURE</Label><h2>The research record.</h2></div><p>Executed studies, semantic counterexamples, working papers, programmes and research infrastructure are labelled by their actual evidence status. Negative and inconclusive findings remain visible.</p></div><ResearchPublicationIndex/></section>
+  <section className="research-directions-band" id="directions"><div className="research-directions-inner"><div><Label>OPEN RESEARCH QUESTIONS</Label><h2>Problems that connect the programmes.</h2></div><div className="research-direction-grid">
+   <article><span>01 / REPRESENTATION</span><h3>How should intelligence represent the world?</h3><p>Which symbolic, learned or hybrid representations support compositional generalisation, efficient updating, temporal consistency and grounded retrieval?</p></article>
+   <article><span>02 / REASONING</span><h3>How should procedures be selected and composed?</h3><p>Can systems route problems to search, proof, constraint solving, program induction or probabilistic inference while preserving independently checkable traces?</p></article>
+   <article><span>03 / LEARNING</span><h3>What makes a capability persist?</h3><p>Distinguish imitation from durable learning through delayed retention, transfer, distribution shift and regression tests.</p></article>
+   <article><span>04 / SCIENTIFIC DISCOVERY</span><h3>Can systems produce reproducible new knowledge?</h3><p>Test literature review, hypothesis selection, experimental design, analysis and replication under independent scrutiny.</p></article>
+   <article><span>05 / CYBERNETICS</span><h3>How does intelligence remain effective as the world changes?</h3><p>Study feedback, state estimation, intervention, stability, uncertainty and resource-aware control.</p></article>
+   <article><span>06 / ALIGNMENT &amp; CONTROL</span><h3>How can powerful intelligence remain governable?</h3><p>Study objective specification, interpretability, corrigibility, oversight, intervention, control and accountable action as capabilities increase.</p></article>
+  </div></div></section>
+  <section className="research-index-section" id="infrastructure"><div className="research-index-section-head"><div><Label>RESEARCH INSTRUMENTS</Label><h2>Build the means to test ideas.</h2></div><p>These systems support research execution. They are infrastructure and prototypes—not evidence of general intelligence or autonomous discovery.</p></div><div className="research-evaluation-grid"><article><span>GENESIS-001</span><h3>Evidence-gated research runtime</h3><p>Paired baseline/candidate experiments, disjoint seed checks, independent evaluator adapters and a hash-linked local ledger.</p><a href="https://github.com/Vishn-AI/research/tree/main/GENESIS-001">Inspect implementation <Arrow/></a></article><article><span>VSK-001</span><h3>Bounded seed kernel</h3><p>Objective-bearing task graphs, registered capabilities, independent verification, resource limits and durable event records.</p><a href="https://github.com/Vishn-AI/research/tree/main/VSK-001">Inspect implementation <Arrow/></a></article><article><span>CED-001</span><h3>Computational existence and dynamics</h3><p>A finite declarative formalism for typed entities, state, guarded transitions and invariants, with a deterministic reference interpreter.</p><a href="https://github.com/Vishn-AI/research/tree/main/CED-001">Inspect specification <Arrow/></a></article></div></section>
+  <section className="research-index-section research-evaluation" id="evaluation"><div className="research-index-section-head"><div><Label>RESEARCH STANDARD</Label><h2>Evidence before assertion.</h2></div><p>Every public claim must identify what was specified, implemented, measured and independently checked. The evidence gate describes the status of the work, not its importance.</p></div><div className="research-evaluation-grid">{[['G0','Specification','Prior art, assumptions, hypotheses and a frozen protocol.'],['G1','Implementation','Executable code, tests, schemas and reproducible environment.'],['G2','Controlled evaluation','Competent baselines, repeated trials, uncertainty and failure analysis.'],['G3','Independent replication','Independent rerun or separate implementation.'],['G4','Operational validation','Governed use with independently verified outcomes.'],['G5','Public claim','Claims limited to evidence actually established.']].map(([n,t,d])=><article key={n}><span>{n}</span><h3>{t}</h3><p>{d}</p></article>)}</div><p className="research-evaluation-note">A passing unit test is not scientific validation. Synthetic results are not customer evidence. A new name is not novelty. Comparative claims require strong baselines, comparable tools and budgets, held-out tasks, repeated trials and uncertainty estimates.</p></section>
+  <section className="research-index-bottom"><div><Label>RESEARCH INTEGRITY</Label><h2>Ambition without inflated claims.</h2></div><div><p>Vishn's long-term objective is to contribute original work to the development of general intelligence. We do not claim parity with or superiority over any research laboratory. Such claims require broad, fair and independently inspectable comparisons.</p><p>Novelty is earned through a clear distinction from prior work and evidence that a contribution changes what researchers can explain, build or measure. Negative results and unresolved limitations remain part of the record.</p><a href="/research/general-intelligence">Read the general intelligence programme <Arrow/></a></div></section>
+ </div>;
 }
 export function CompanyPage() {
   return <><title>Company / Vishn</title>
-    <section className="subhero wrap"><Label>VISHN / COMPANY</Label><h1>Independent research and engineering.</h1><p className="subhero-deck">Vishn is a research and engineering company focused on intelligent systems. Its work combines formal investigation, implementation and empirical evaluation.</p></section>
+    <section className="subhero wrap"><Label>VISHN / COMPANY</Label><h1>Independent research and engineering.</h1><p className="subhero-deck">Vishn is an independent research and engineering organisation focused on intelligent systems. Its work combines formal investigation, implementation and empirical evaluation.</p></section>
     <section className="wrap section company-grid"><div><Label>POSITION</Label><h2>Build what can be examined.</h2></div><div><p>We study how intelligent systems represent information, form decisions, coordinate work and act under changing conditions. We publish the specifications, implementations and evaluations needed to examine those claims.</p><p>The work is judged by the quality of its questions, the precision of its methods and the strength of independently inspectable evidence.</p></div></section>
     <section className="thesis-band"><div className="wrap thesis-grid"><Label>WORKING PRINCIPLES</Label><div className="principles">{[['Traceable evidence','Every result retains its assumptions, source and limitations.'],['Comparative evaluation','Claims are tested against explicit, competent baselines.'],['Verified execution','A successful call is not completion until the postcondition is checked.'],['Visible uncertainty','Failures, unknown outcomes and inconclusive results remain in the record.']].map(([t,d])=><article key={t}><h3>{t}</h3><p>{d}</p></article>)}</div></div></section>
   </>;

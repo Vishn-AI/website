@@ -12,53 +12,54 @@ test('official brand assets and original editorial artwork exist',()=>{
  for(const p of ['public/vishn-mark.svg','public/artwork/armillary-state.svg','public/artwork/field-memory.svg','public/artwork/decision-geometry.svg','public/artwork/verification-lattice.svg','public/artwork/research-intervention-study.svg','public/artwork/research-kernel-loop.svg','public/artwork/validation-to-effect-gap.svg']) assert.ok(existsSync(join(root,p)),p);
 });
 
-test('all public routes have page implementations and prerender metadata',()=>{
- const app=read('src/App.tsx'),pages=read('src/pages.tsx'),pkg=JSON.parse(read('package.json'));
- for(const name of ['ResearchPage','CompanyPage','ContactPage','NotFoundPage']) assert.ok(pages.includes('function '+name));
- assert.ok(existsSync(join(root,'src/PolicyPage.tsx')));
- for(const route of ['/product','/research','/policy','/company','/contact']) assert.ok(app.includes("clean === '"+route+"'"));
+test('all public routes have implementations and prerender metadata',()=>{
+ const app=read('src/App.tsx'),pkg=JSON.parse(read('package.json')),pre=read('scripts/prerender-routes.mjs');
+ for(const name of ['ResearchPage','CompanyPage','ContactPage','NotFoundPage']) assert.ok(read('src/pages.tsx').includes('function '+name));
+ for(const route of ['/product','/research','/research/general-intelligence','/research/exp-002','/research/exp-003','/research/exp-004','/research/exp-006','/research/vishn-r001','/research/exp-005','/policy','/company','/contact']) assert.ok(app.includes("clean === '"+route+"'"),route);
+ for(const route of ['/research/general-intelligence','/research/exp-002','/research/exp-003','/research/exp-004','/research/exp-006','/research/vishn-r001']) assert.ok(pre.includes(route),route+' prerender');
  assert.ok(pkg.scripts.build.includes('scripts/prerender-routes.mjs'));
- assert.ok(existsSync(join(root,'scripts/prerender-routes.mjs')));
 });
 
-test('research index distinguishes active research, proposals and results',()=>{
- const p=read('src/pages.tsx'),paper=read('src/ResearchPaperPage.tsx');
- for(const phrase of ['RESEARCH PROGRAMMES','PUBLICATIONS &amp; RESEARCH NOTES','G0 · Formalisation and simulator development','does not yet schedule changes between final validation and effect','not a novelty claim']) assert.ok(p.includes(phrase),phrase);
- assert.ok(p.includes('href="/research/exp-005"'));
- assert.ok(paper.includes('No confirmatory results are claimed.'));
- assert.ok(paper.includes('Falsifiable hypotheses'));
- assert.ok(paper.includes('Prior work and novelty boundary'));
- assert.ok(paper.includes('Current status and limitations'));
- assert.ok(paper.includes('Linearizability'));
- assert.ok(!p.includes('href="/research#publications/blob/main/RESEARCH-PROGRAMME.md"'));
+test('research index puts general intelligence first and preserves evidence boundaries',()=>{
+ const p=read('src/pages.tsx'),idx=read('src/ResearchPublicationIndex.tsx'),programme=read('src/GeneralIntelligenceProgrammePage.tsx');
+ for(const phrase of ['Researching the foundations of general intelligence','Six connected areas of inquiry','The research record','Negative results and unresolved limitations']) assert.ok(p.includes(phrase),phrase);
+ for(const id of ['VAI-GIR','EXP-002','EXP-003','EXP-004','EXP-006','VISHN-R001','GENESIS-001','VSK-001']) assert.ok(idx.includes(id),id);
+ assert.ok(programme.includes('No general-capability, superintelligence, frontier parity or superiority claim'));
+ assert.ok(programme.includes('delayed retention'));
 });
 
-test('product page explains implemented workflow, live workspace and data boundaries',()=>{
+test('homepage is research-led and uses actual published evidence',()=>{
+ const h=read('src/AnthropicStyleHome.tsx');
+ for(const phrase of ['The foundations of','general intelligence','EXP-004','97.17%','EXP-006','14.95%','VISHN-R001','9,000','GENESIS-001','VSK-001','CED-001']) assert.ok(h.includes(phrase),phrase);
+ assert.ok(!/world.?s most advanced|we surpass|better than anthropic/i.test(h));
+});
+
+test('publication pages report real studies and their limitations',()=>{
+ const studies=read('src/ResearchStudies.tsx');
+ for(const phrase of ['54.462%','0.000%','5 / 6','6 / 6','97.168%','87.602%','14.95%','100.00%','stationary, noiseless']) assert.ok(studies.includes(phrase),phrase);
+ assert.ok(studies.includes('not statistical estimates'));
+ assert.ok(studies.includes('negative evidence'));
+});
+
+test('navigation and footer foreground research and avoid publishing personal contact details',()=>{
+ const h=read('src/components/SiteHeader.tsx'),f=read('src/components/SiteFooter.tsx');
+ for(const label of ['Research','Systems','About','Contact']) assert.ok(h.includes(label));
+ assert.ok(h.includes('V/SHN')&&h.includes('/vishn-mark.svg')&&h.includes("event.key === 'Escape'"));
+ assert.ok(f.includes('https://github.com/Vishn-AI/research'));
+ assert.ok(!f.includes('mailto:')&&!f.includes('dhairytopia@gmail.com'));
+});
+
+test('product page explains current scope and data boundaries',()=>{
  const p=read('src/ProductExperiencePage.tsx');
  for(const phrase of ['Investigate','Analyse','Produce','Track','https://vidh.pages.dev/','Use synthetic records only','does not connect to private company systems','require human review']) assert.ok(p.includes(phrase),phrase);
  assert.ok(p.includes('title="Live business operations workspace"'));
  assert.ok(p.includes('id="workspace"'));
 });
 
-test('navigation and footer expose the correct destinations',()=>{
- const h=read('src/components/SiteHeader.tsx'),f=read('src/components/SiteFooter.tsx');
- for(const label of ['Research','Policy','Company','Systems']) assert.ok(h.includes(label));
- assert.ok(h.includes('V/SHN')&&h.includes('/vishn-mark.svg')&&h.includes("event.key === 'Escape'"));
- assert.ok(f.includes('https://github.com/Vishn-AI/VishnAI'));
- assert.ok(f.includes('https://discord.gg/g2ZrucgvT'));
- assert.ok(f.includes('mailto:dhairytopia@gmail.com'));
-});
-
-test('homepage uses distinct original artwork and evidence-led language',()=>{
- const h=read('src/AnthropicStyleHome.tsx');
- for(const phrase of ['Intelligence should be understood by what it','VISHN-R001','9,000','EXP-005','/artwork/armillary-state.svg','/artwork/field-memory.svg','/artwork/decision-geometry.svg','/artwork/verification-lattice.svg','Ambitious questions. Measured claims.']) assert.ok(h.includes(phrase),phrase);
- assert.ok(!/frontier|revolutionary|world.?s most advanced/i.test(h));
-});
-
-test('styles include responsive and reduced-motion behaviour',()=>{
- const main=read('src/main.tsx'),css=read('src/styles/finish-pass.css');
- assert.ok(main.includes('./styles/finish-pass.css'));
+test('research-first styles include responsive and reduced-motion behaviour',()=>{
+ const main=read('src/main.tsx'),css=read('src/styles/research-publications.css');
+ assert.ok(main.includes('./styles/research-publications.css'));
+ assert.ok(css.includes('.vhome-hero-grid'));
  assert.ok(css.includes('@media(max-width:680px)'));
  assert.ok(css.includes('prefers-reduced-motion:reduce'));
- assert.ok(css.includes('.fh-hero-plate'));
 });

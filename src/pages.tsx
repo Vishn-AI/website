@@ -1,3 +1,4 @@
+import { ResearchPublicationIndex } from './ResearchPublicationIndex';
 const Arrow = () => <span className="arrow" aria-hidden="true">↗</span>;
 const Label = ({ children }: { children: string }) => <p className="eyebrow">{children}</p>;
 
@@ -144,8 +145,8 @@ export function ResearchPage() {
           <div className="research-programme-card-copy"><span>RESEARCH INFRASTRUCTURE / VSK-001</span><h3>A verifiable research kernel</h3><p>An executable prototype for objective-bearing task graphs, bounded planner proposals, allowlisted capabilities, independent verification and a hash-linked evidence ledger. It does not yet write arbitrary code, deploy itself or improve without external research components.</p><a href="#programmes">Inspect the seed kernel <Arrow/></a></div>
         </article>
         <article className="research-programme-card">
-          <div className="research-programme-image research-programme-image--control"><img src={researchArt.intervention} alt="Verified intervention experiment response" loading="lazy"/></div>
-          <div className="research-programme-card-copy"><span>CONTROL STUDY / VISHN-R001 · G1</span><h3>Verified intervention-based correction</h3><p>In a stationary, noiseless synthetic environment, a controller retained symptom-to-intervention associations only after an independently checked postcondition. The registered run covered 30 seeds and 9,000 episodes; it does not establish general causal reasoning.</p><a href="#evaluation">Read protocol, results and limits <Arrow/></a></div>
+          <div className="research-programme-image research-programme-image--control"><img src={researchArt.state} alt="Evidence obligations arriving over simulated time before a closure decision" loading="lazy"/></div>
+          <div className="research-programme-card-copy"><span>TEMPORAL VERIFICATION / VISHN-R001</span><h3>Outcome verification under incomplete evidence</h3><p>A deterministic benchmark compares five policies for closing an operation when evidence arrives late, conflicts or may be reversed. A separate evaluator recomputes aggregate metrics. The published record makes no claim that one policy wins.</p><a href="/research/r001">Read the benchmark note <Arrow/></a></div>
         </article>
       </div>
     </section>
@@ -169,29 +170,8 @@ export function ResearchPage() {
         <div><Label>PUBLICATIONS &amp; RESEARCH NOTES</Label><h2>Work in progress, made inspectable.</h2></div>
         <p>We publish at the stage a project has reached. Proposals, semantic studies, working papers and executed evaluations are labelled distinctly.</p>
       </div>
-      <div className="research-publication-list">
-        <article className="research-publication research-publication-feature">
-          <div className="research-publication-art research-publication-art--gap"><img src="/artwork/validation-to-effect-gap.svg" alt="" loading="lazy"/></div>
-          <div className="research-publication-meta"><span>29 DEC 2026</span><span>WORKING PAPER / EXP-005</span></div>
-          <div className="research-publication-copy"><h3><a href="/research/exp-005">The validation-to-effect gap in agentic operations</a></h3><p>Formalises the interval between final validation and an external effect. Distinguishes observation, conditional commit, fencing, idempotency and postcondition verification.</p><span>G0 · Formalisation; no confirmatory result</span></div>
-        </article>
-        <article className="research-publication">
-          <div className="research-publication-art research-publication-art--state"><img src={researchArt.state} alt="" loading="lazy"/></div>
-          <div className="research-publication-meta"><span>23 DEC 2026</span><span>RESEARCH PROPOSAL</span></div>
-          <div className="research-publication-copy"><h3><a href="#directions">Operational state integrity: a research programme proposal</a></h3><p>Studies divergence between what a system believes, what it is authorised to do and what has changed in the external environment.</p><span>G0 · Hypotheses and protocol not yet preregistered</span></div>
-        </article>
-        <article className="research-publication">
-          <div className="research-publication-art research-publication-art--memory"><img src={researchArt.kernel} alt="" loading="lazy"/></div>
-          <div className="research-publication-meta"><span>21 DEC 2026</span><span>EXP-003 / SEMANTIC STUDY</span></div>
-          <div className="research-publication-copy"><h3><a href="#programmes">Bitemporal evidence projection: a counterexample study</a></h3><p>Examines whether authority-ranked evidence can select a fact that is no longer valid at the business time being queried.</p><span>Executable semantic test · no novelty claim</span></div>
-        </article>
-        <article className="research-publication">
-          <div className="research-publication-art research-publication-art--prior"><div className="research-publication-prior-art" aria-hidden="true"><i/><i/><i/><i/><i/></div></div>
-          <div className="research-publication-meta"><span>23 DEC 2026</span><span>PRIOR-ART REVIEW</span></div>
-          <div className="research-publication-copy"><h3><a href="#evaluation">Decision validity across time: a targeted prior-art map</a></h3><p>Maps adjacent work in distributed systems, transaction validation, capability security, agent monitoring and runtime assurance.</p><span>Initial targeted review · not systematic</span></div>
-        </article>
-      </div>
-      <div className="research-index-more"><a href="/research#publications">Browse all research records <Arrow/></a></div>
+      <ResearchPublicationIndex />
+      
     </section>
 
     <section className="research-directions-band" id="directions">

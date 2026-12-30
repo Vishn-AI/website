@@ -26,7 +26,7 @@ test('brand title contracts to the supplied mark on scroll',()=>{
 test('public copy distinguishes ambition from achieved capability',()=>{
  const home=read('src/AnthropicStyleHome.tsx'),pages=read('src/pages.tsx'),product=read('src/ProductExperiencePage.tsx');
  assert.ok(home.includes('Claims should not run ahead of evidence.'));
- assert.ok(home.includes('long-term question'));
+ assert.ok(home.includes('conditions under which they work together'));
  assert.ok(pages.includes('We make no claim of parity with or superiority over other organisations.'));
  assert.ok(product.includes('does not connect to private company systems'));
 });

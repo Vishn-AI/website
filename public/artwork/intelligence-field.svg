@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-labelledby="title desc">
 <title id="title">A changing field of representations</title>
 <desc id="desc">An original scientific illustration of a state space. Curved trajectories connect observations, internal representations and possible states. A small number of points move slowly along the paths.</desc>
-<defs>
+<defs><style>@media (prefers-reduced-motion: reduce){.motion{display:none}}</style>
  <radialGradient id="wash" cx="50%" cy="46%" r="65%"><stop offset="0" stop-color="#f7f1e4"/><stop offset="1" stop-color="#e9dfce"/></radialGradient>
  <linearGradient id="path" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b88d61"/><stop offset=".52" stop-color="#8b624c"/><stop offset="1" stop-color="#b9a77e"/></linearGradient>
  <pattern id="grid" width="42" height="42" patternUnits="userSpaceOnUse"><path d="M42 0H0V42" fill="none" stroke="#9c8b73" stroke-opacity=".16" stroke-width="1"/></pattern>
@@ -31,9 +31,9 @@
  <text x="255" y="322" font-size="15">observation</text><text x="860" y="275" font-size="15">inference</text><text x="390" y="720" font-size="15">memory</text><text x="930" y="620" font-size="15">action</text>
 </g>
 <g fill="#a56a43">
- <circle r="5"><animateMotion dur="18s" repeatCount="indefinite" path="M105 660C260 490 300 280 470 250S780 350 1095 130"/></circle>
- <circle r="4"><animateMotion dur="23s" begin="-8s" repeatCount="indefinite" path="M95 250C280 340 360 660 590 690S880 520 1110 620"/></circle>
- <circle r="4"><animateMotion dur="20s" begin="-4s" repeatCount="indefinite" path="M170 810C320 650 415 160 690 115S970 285 1060 380"/></circle>
+ <circle class="motion" cx="105" cy="660" r="5"><animateMotion dur="18s" repeatCount="indefinite" path="M105 660C260 490 300 280 470 250S780 350 1095 130"/></circle>
+ <circle class="motion" cx="95" cy="250" r="4"><animateMotion dur="23s" begin="-8s" repeatCount="indefinite" path="M95 250C280 340 360 660 590 690S880 520 1110 620"/></circle>
+ <circle class="motion" cx="170" cy="810" r="4"><animateMotion dur="20s" begin="-4s" repeatCount="indefinite" path="M170 810C320 650 415 160 690 115S970 285 1060 380"/></circle>
 </g>
 <g fill="#85715a" font-family="Arial,sans-serif" font-size="11" letter-spacing="2">
  <text x="52" y="54">VISHN / RESEARCH FIGURE 01</text><text x="1145" y="54" text-anchor="end">STATE · OBSERVATION · CHANGE</text>

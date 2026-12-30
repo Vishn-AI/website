@@ -25,7 +25,7 @@ test('research index puts general intelligence first and preserves evidence boun
  for(const phrase of ['Researching the foundations of general intelligence','Six connected areas of inquiry','The research record','Negative results and unresolved limitations']) assert.ok(p.includes(phrase),phrase);
  for(const id of ['VAI-GIR','EXP-002','EXP-003','EXP-004','EXP-006','VISHN-R001','GENESIS-001','VSK-001']) assert.ok(idx.includes(id),id);
  assert.ok(programme.includes('No general-capability, frontier parity or superiority claim'));
- assert.ok(programme.includes('held-out transfer'));
+ assert.ok(programme.includes('delayed retention'));
 });
 
 test('homepage is research-led and uses actual published evidence',()=>{
@@ -37,7 +37,7 @@ test('homepage is research-led and uses actual published evidence',()=>{
 test('publication pages report real studies and their limitations',()=>{
  const studies=read('src/ResearchStudies.tsx');
  for(const phrase of ['54.462%','0.000%','5 / 6','6 / 6','97.168%','87.602%','14.95%','100.00%','stationary, noiseless']) assert.ok(studies.includes(phrase),phrase);
- assert.ok(studies.includes('not a statistical benchmark'));
+ assert.ok(studies.includes('not statistical estimates'));
  assert.ok(studies.includes('negative evidence'));
 });
 

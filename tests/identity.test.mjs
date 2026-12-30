@@ -28,7 +28,7 @@ test('public copy distinguishes ambition from achieved capability',()=>{
  assert.ok(home.includes('That is a research ambition, not a claim about present capability.'));
  assert.ok(home.includes('RESULTS INCLUDE LIMITATIONS'));
  assert.ok(home.includes('Synthetic study with known provenance groups'));
- assert.ok(pages.includes('We do not claim parity with or superiority over any research laboratory.'));
+ assert.ok(pages.includes('We do not claim parity with or superiority over other research organisations.'));
  assert.ok(product.includes('does not connect to private company systems'));
 });
 

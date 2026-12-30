@@ -22,7 +22,7 @@ test('all public routes have implementations and prerender metadata',()=>{
 
 test('research index puts general intelligence first and preserves evidence boundaries',()=>{
  const p=read('src/pages.tsx'),idx=read('src/ResearchPublicationIndex.tsx'),programme=read('src/GeneralIntelligenceProgrammePage.tsx');
- for(const phrase of ['Mechanisms of intelligence, studied as science.','Six connected areas of inquiry','The research record','Negative results, unresolved assumptions']) assert.ok(p.includes(phrase),phrase);
+ for(const phrase of ['Research into how intelligent systems work.','Six lines of investigation','The research record','Negative results, unresolved assumptions']) assert.ok(p.includes(phrase),phrase);
  for(const id of ['VAI-GIR','EXP-002','EXP-003','EXP-004','EXP-006','VISHN-R001','GENESIS-001','VSK-001']) assert.ok(idx.includes(id),id);
  assert.ok(programme.includes('No general-capability, superintelligence, frontier parity or superiority claim'));
  assert.ok(programme.includes('delayed retention'));
@@ -30,7 +30,7 @@ test('research index puts general intelligence first and preserves evidence boun
 
 test('homepage is research-led and uses actual published evidence',()=>{
  const h=read('src/AnthropicStyleHome.tsx');
- for(const phrase of ['The foundations of','general intelligence','EXP-004','97.17%','EXP-006','14.95%','VISHN-R001','9,000','GENESIS-001','VSK-001','CED-001']) assert.ok(h.includes(phrase),phrase);
+ for(const phrase of ['How intelligent systems','represent, learn and act.','EXP-004','97.17%','EXP-006','14.95%','VISHN-R001','9,000','GENESIS-001','VSK-001','CED-001']) assert.ok(h.includes(phrase),phrase);
  assert.ok(!/world.?s most advanced|we surpass|better than anthropic/i.test(h));
 });
 
@@ -43,9 +43,9 @@ test('publication pages report real studies and their limitations',()=>{
 
 test('navigation and footer foreground research and avoid publishing personal contact details',()=>{
  const h=read('src/components/SiteHeader.tsx'),f=read('src/components/SiteFooter.tsx');
- for(const label of ['Research','Systems','About','Contact']) assert.ok(h.includes(label));
+ for(const label of ['Research','Systems','Policy','About','Contact']) assert.ok(h.includes(label));
  assert.ok(h.includes('V/SHN')&&h.includes('/vishn-mark.svg')&&h.includes("event.key === 'Escape'"));
- assert.ok(f.includes('https://github.com/Vishn-AI/research'));
+ assert.ok(f.includes('https://github.com/Vishn-AI/research'));\n assert.ok(f.includes('https://discord.gg/g2ZrucgvT'));\n assert.ok(f.includes('/contact#email'));
  assert.ok(!f.includes('mailto:')&&!f.includes('dhairytopia@gmail.com'));
 });
 

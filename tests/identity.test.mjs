@@ -6,7 +6,7 @@ const root=new URL('..',import.meta.url).pathname;
 const read=p=>readFileSync(join(root,p),'utf8');
 
 test('Vishn is presented as a research and engineering identity',()=>{
- const home=read('src/AnthropicStyleHome.tsx'),pages=read('src/pages.tsx');
+ const home=read('src/AnthropicStyleHome.tsx'),pages=read('src/pages.tsx'),product=read('src/ProductExperiencePage.tsx');
  assert.ok(home.includes('VISHN — INDEPENDENT RESEARCH & ENGINEERING'));
  assert.ok(home.includes('We study the foundations of intelligent systems'));
  assert.ok(pages.includes('Vishn is an independent research and engineering organisation'));
@@ -30,7 +30,7 @@ test('public copy avoids unsupported claims and external stock imagery',()=>{
  assert.ok(home.includes('/artwork/armillary-state.svg'));
  assert.ok(!home.includes('iiif.micr.io')&&!home.includes('Rijksmuseum'));
  assert.ok(pages.includes('synthetic records only'));
- assert.ok(pages.includes('does not connect to private company systems'));
+ assert.ok(product.includes('does not connect to private company systems'));
 });
 
 test('research publication page separates hypotheses from findings',()=>{

@@ -35,10 +35,10 @@ export function AnthropicStyleHome(){
   <section className="v3-research" data-reveal>
    <div className="v3-section-heading"><div><p className="v3-kicker">RESEARCH</p><h2>Six connected problems.</h2></div><p>Each line of work has its own questions, methods and standards of evidence. The programme is not a claim that these problems have been solved.</p></div>
    <div className="v3-research-list">
-    <a href="/research/general-intelligence"><span>01</span><div><h3>Representation and reasoning</h3><p>How systems encode a problem, form abstractions and select procedures for inference.</p></div><Arrow/></a>
-    <a href="/research/general-intelligence"><span>02</span><div><h3>Learning and adaptation</h3><p>How capabilities are acquired, retained and transferred to unfamiliar tasks.</p></div><Arrow/></a>
-    <a href="/research/general-intelligence"><span>03</span><div><h3>Memory and state</h3><p>How information is stored with its source, time, context and revision history.</p></div><Arrow/></a>
-    <a href="/research/general-intelligence"><span>04</span><div><h3>Planning and control</h3><p>How a system chooses actions under uncertainty and responds to changing conditions.</p></div><Arrow/></a>
+    <a href="/research/comp-001"><span>01</span><div><h3>Representation and reasoning</h3><p>How systems encode a problem, form abstractions and select procedures for inference.</p></div><Arrow/></a>
+    <a href="/research/vishn-r001"><span>02</span><div><h3>Learning and adaptation</h3><p>How capabilities are acquired, retained and transferred to unfamiliar tasks.</p></div><Arrow/></a>
+    <a href="/research/exp-006"><span>03</span><div><h3>Memory and state</h3><p>How information is stored with its source, time, context and revision history.</p></div><Arrow/></a>
+    <a href="/research/exp-002"><span>04</span><div><h3>Planning and control</h3><p>How a system chooses actions under uncertainty and responds to changing conditions.</p></div><Arrow/></a>
     <a href="/research/genesis-001"><span>05</span><div><h3>Scientific inquiry</h3><p>How hypotheses, experiments and independent checks can produce reproducible knowledge.</p></div><Arrow/></a>
     <a href="/research/exp-005"><span>06</span><div><h3>Reliable agency</h3><p>How authority, evidence and constraints should govern an action at the point it takes effect.</p></div><Arrow/></a>
    </div>

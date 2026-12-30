@@ -6,7 +6,7 @@ const root=new URL('..',import.meta.url).pathname;
 const read=p=>readFileSync(join(root,p),'utf8');
 
 test('Vishn is presented as a research and engineering identity',()=>{
- const home=read('src/AnthropicStyleHome.tsx'),pages=read('src/pages.tsx'),product=read('src/ProductExperiencePage.tsx');
+ const home=read('src/AnthropicStyleHome.tsx'),pages=read('src/pages.tsx');
  assert.ok(home.includes('VISHN — INDEPENDENT RESEARCH & ENGINEERING'));
  assert.ok(home.includes('We study the foundations of intelligent systems'));
  assert.ok(pages.includes('Vishn is an independent research and engineering organisation'));
@@ -22,7 +22,7 @@ test('brand title contracts to the supplied mark on scroll',()=>{
 });
 
 test('public copy avoids unsupported claims and external stock imagery',()=>{
- const home=read('src/AnthropicStyleHome.tsx'),pages=read('src/pages.tsx');
+ const home=read('src/AnthropicStyleHome.tsx'),pages=read('src/pages.tsx'),product=read('src/ProductExperiencePage.tsx');
  assert.ok(!/frontier|revolutionary|world.?s most advanced/i.test(home));
  assert.ok(home.includes('2,500')&&home.includes('five policies'));
  assert.ok(home.includes('No policy winner is claimed'));

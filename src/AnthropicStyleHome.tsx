@@ -1,41 +1,74 @@
-const Arrow=()=> <span aria-hidden="true">↗</span>;
-export function AnthropicStyleHome(){
- return <div className="vhome rv-home">
-  <title>Home / Vishn</title>
-  <section className="rv-home-hero">
-   <div className="rv-home-top"><span>VISHN</span><span>INDEPENDENT RESEARCH &amp; ENGINEERING</span></div>
-   <div className="rv-home-main">
-    <div className="rv-home-copy">
-     <p className="rv-home-kicker">A RESEARCH ORGANISATION</p>
-     <h1>We study how intelligent systems learn, reason and act.</h1>
-     <p>Vishn is an independent research and engineering organisation. We investigate how systems represent information, learn from experience, reason under uncertainty and act in changing environments. The work moves from precise questions to executable methods and controlled experiments—with results and limitations made public.</p>
-     <div className="rv-home-actions"><a href="/research">Explore the research <Arrow/></a><a href="/company">About Vishn <Arrow/></a></div>
-    </div>
-    <figure className="rv-home-art"><img src="/artwork/vishn-geometric-field.svg" alt="An original animated geometric study of intersecting circles, proportional divisions and orbital paths."/><figcaption><span>GEOMETRY / RELATION / CHANGE</span><span>PLATE I · VISHN</span></figcaption></figure>
-   </div>
-   <div className="rv-home-foot"><span>MATHEMATICAL INQUIRY</span><span>COMPUTATIONAL METHODS</span><span>EXPERIMENTAL EVIDENCE</span></div>
-  </section>
-  <section className="rv-home-thesis">
-   <div><p className="rv-home-label">THE QUESTION</p></div>
-   <div><h2>What makes intelligent behaviour generalise?</h2><p>A system can perform well on a task and still fail when its assumptions change. It may rely on a narrow representation, lose the context behind a fact, repeat a procedure that no longer applies or act on evidence that has become stale. Understanding intelligence means studying these mechanisms—and the conditions under which they work together.</p></div>
-  </section>
-  <section className="rv-home-questions">
-   <div className="rv-home-section-head"><div><p className="rv-home-label">THE RESEARCH</p><h2>From internal representation to action in the world.</h2></div><p>Our work spans the mechanisms of intelligent systems and the methods needed to evaluate them.</p></div>
-   <div className="rv-home-question-grid">
-    <article><span>01 / REPRESENT</span><h3>How is information organised?</h3><p>Representations, memory, temporal context and the ability to distinguish what matters.</p></article>
-    <article><span>02 / REASON &amp; LEARN</span><h3>How are new capabilities acquired?</h3><p>Inference, search, abstraction, feedback, transfer and retention beyond familiar examples.</p></article>
-    <article><span>03 / PLAN &amp; ACT</span><h3>How does a system act reliably?</h3><p>Planning, control, authority, verification and recovery when the world changes.</p></article>
-   </div>
-   <a className="rv-home-text-link" href="/research">See the research areas and publications <Arrow/></a>
-  </section>
-  <section className="rv-home-method">
-   <div className="rv-home-method-art"><img src="/artwork/euclidean-construction.svg" alt="A geometric construction of intersecting lines, circles and measured relationships."/></div>
-   <div className="rv-home-method-copy"><p className="rv-home-label">METHOD</p><h2>Make the question precise. Build a test. Publish what happened.</h2><ol><li><span>01</span><div><h3>Define</h3><p>State the problem, assumptions and conditions that would count against the hypothesis.</p></div></li><li><span>02</span><div><h3>Implement</h3><p>Build an executable method with inspectable inputs, explicit limits and reproducible runs.</p></div></li><li><span>03</span><div><h3>Evaluate</h3><p>Compare with relevant baselines. Retain failures. Separate observed results from interpretation.</p></div></li></ol></div>
-  </section>
-  <section className="rv-home-evidence">
-   <div><p className="rv-home-label">A PUBLIC STANDARD</p><h2>Claims should not run ahead of evidence.</h2></div>
-   <div><p>A formal model can establish a conditional result. An implementation can show that a method runs. An experiment can measure performance under specified conditions. None of these, on its own, proves broad capability. Vishn labels the status of its work and states what remains untested.</p><div className="rv-home-links"><a href="/research">Read the research record <Arrow/></a><a href="/policy">Read the research policy <Arrow/></a><a href="/conjectures">Read our open conjectures <Arrow/></a></div></div>
-  </section>
-  <section className="rv-home-close"><p className="rv-home-label">VISHN / RESEARCH &amp; ENGINEERING</p><h2>The work is open to examination.</h2><p>Explore the questions, inspect the methods and decide what the evidence supports.</p><a href="/research">Go to research <Arrow/></a></section>
- </div>;
+import { useEffect } from 'react';
+
+const Arrow = () => <span aria-hidden="true">↗</span>;
+
+export function AnthropicStyleHome() {
+  useEffect(() => {
+    const nodes = document.querySelectorAll<HTMLElement>('[data-reveal]');
+    if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      nodes.forEach(node => node.classList.add('is-visible'));
+      return;
+    }
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.14, rootMargin: '0px 0px -35px 0px' });
+    nodes.forEach(node => observer.observe(node));
+    return () => observer.disconnect();
+  }, []);
+
+  return <div className="vhome vishn-home">
+    <section className="vh-hero">
+      <div className="vh-hero-meta"><span>VISHN</span><span>INDEPENDENT RESEARCH &amp; ENGINEERING</span></div>
+      <div className="vh-hero-grid">
+        <div className="vh-hero-copy">
+          <p className="vh-eyebrow">AN EARLY, INDEPENDENT EFFORT</p>
+          <h1>Building Vishn.</h1>
+          <p className="vh-hero-lede">An attempt to build an intelligent system—and to do the difficult engineering and research needed to make that attempt real.</p>
+          <p className="vh-hero-detail">The work is at an early stage. We are developing foundations, testing bounded ideas and documenting what works, what fails and what remains unfinished. We will not describe an ambition as an achievement.</p>
+          <div className="vh-actions"><a className="vh-link-primary" href="/research">Explore the work <Arrow /></a><a className="vh-link-secondary" href="/company">About Vishn <Arrow /></a></div>
+        </div>
+        <figure className="vh-hero-figure">
+          <img src="/artwork/vishn-field-study.svg" alt="An original geometric study of connected structures, paths and changing states." />
+          <figcaption><span>FIELD STUDY 01</span><span>STRUCTURE / STATE / CHANGE</span></figcaption>
+        </figure>
+      </div>
+      <div className="vh-hero-bottom"><span>RESEARCH</span><span>SOFTWARE</span><span>EXPERIMENTS</span><span>OPEN QUESTIONS</span></div>
+    </section>
+
+    <section className="vh-statement" data-reveal>
+      <p className="vh-eyebrow">THE PURPOSE</p>
+      <div><h2>Not a claim about what exists. A record of what is being built.</h2><p>Vishn is not a finished intelligence, a frontier laboratory or a demonstrated path to superintelligence. It is an independent project working towards more capable computational systems. Its public record should make the distance between the goal and the present system easy to see.</p></div>
+    </section>
+
+    <section className="vh-work" data-reveal>
+      <div className="vh-section-heading"><div><p className="vh-eyebrow">THE WORK</p><h2>Three parts of the effort.</h2></div><p>Research, implementation and evaluation belong together. None should be used as a substitute for the others.</p></div>
+      <div className="vh-work-grid">
+        <article><span>01 / RESEARCH</span><h3>Ask questions that can be tested.</h3><p>Define problems, examine existing ideas and develop hypotheses with clear assumptions. Publish the reasoning and the limits.</p><a href="/research">Read the research record <Arrow /></a></article>
+        <article><span>02 / ENGINEERING</span><h3>Turn foundations into working systems.</h3><p>Build the software, runtime and infrastructure needed to make ideas executable. Distinguish implemented components from plans.</p><a href="/product">Inspect current systems <Arrow /></a></article>
+        <article><span>03 / EVALUATION</span><h3>Find out where they fail.</h3><p>Use bounded tests, explicit baselines and reproducible runs. Preserve negative results; do not generalise beyond the conditions tested.</p><a href="/research#recent-work">Examine the evidence <Arrow /></a></article>
+      </div>
+    </section>
+
+    <section className="vh-current" data-reveal>
+      <div className="vh-current-art"><img src="/artwork/vishn-field-study.svg" alt="" loading="lazy" /></div>
+      <div className="vh-current-copy"><p className="vh-eyebrow">CURRENT POSITION</p><h2>The beginning, not the conclusion.</h2><p>The public work consists of research records, software foundations and bounded experiments. These are useful steps, but they do not establish general intelligence, autonomous self-improvement or performance comparable to established AI laboratories.</p><p>That distinction is not a disclaimer buried in fine print. It is the standard by which the work should be judged.</p><a href="/company">How Vishn describes its work <Arrow /></a></div>
+    </section>
+
+    <section className="vh-principles" data-reveal>
+      <p className="vh-eyebrow">A STANDARD FOR THE WORK</p>
+      <h2>Be exact about what is known.</h2>
+      <div className="vh-principle-list">
+        <article><span>01</span><div><h3>Separate intention from implementation.</h3><p>A roadmap is not a working system. A prototype is not a proven capability.</p></div></article>
+        <article><span>02</span><div><h3>Make evidence inspectable.</h3><p>Methods, assumptions, code and results should be open to scrutiny wherever possible.</p></div></article>
+        <article><span>03</span><div><h3>Let results change the plan.</h3><p>Failed tests and inconvenient findings are part of the research, not material to hide.</p></div></article>
+      </div>
+    </section>
+
+    <section className="vh-close" data-reveal><p className="vh-eyebrow">VISHN / RESEARCH &amp; ENGINEERING</p><h2>Follow the work as it is.</h2><p>Read the records. Inspect the software. Question the claims.</p><a href="/research">Go to research <Arrow /></a></section>
+  </div>;
 }

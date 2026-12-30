@@ -9,6 +9,7 @@ import { ResearchStudyPage } from './ResearchStudies';
 import { GeneralIntelligenceProgrammePage } from './GeneralIntelligenceProgrammePage';
 import { AnthropicStyleHome } from './AnthropicStyleHome';
 import { PolicyPage } from './PolicyPage';
+import { ResearchInfrastructurePage } from './ResearchInfrastructurePages';
 
 function route(path: string) {
   const clean = path.replace(/\/$/, '') || '/';
@@ -23,6 +24,9 @@ function route(path: string) {
   if (clean === '/research/vishn-r001') return <ResearchStudyPage slug="vishn-r001" />;
   if (clean === '/research/exp-005') return <ResearchPaperPage />;
   if (clean === '/research/comp-001') return <ResearchArticlePage slug="comp-001" />;
+  if (clean === '/research/genesis-001') return <ResearchInfrastructurePage slug="genesis-001" />;
+  if (clean === '/research/vsk-001') return <ResearchInfrastructurePage slug="vsk-001" />;
+  if (clean === '/research/ced-001') return <ResearchInfrastructurePage slug="ced-001" />;
   if (clean === '/research/r001') return <ResearchPage />;
   if (clean === '/research/evidence-gated-evolution') return <ResearchArticlePage slug="evidence-gated-evolution" />;
   if (clean === '/policy') return <PolicyPage />;
@@ -43,6 +47,9 @@ const pageMetadata: Record<string, PageMetadata> = {
   '/research/exp-006': { title: 'EXP-006 / Research / Vishn', description: 'A synthetic pilot and negative result for provenance-aware temporal state under operational faults.', image: 'https://vishn.pages.dev/artwork/r001-evidence-timeline.svg', type: 'article', publishedTime: '2026-12-24' },
   '/research/vishn-r001': { title: 'VISHN-R001 / Research / Vishn', description: 'A bounded synthetic evaluation of postcondition-verified intervention learning in a finite control environment.', image: 'https://vishn.pages.dev/artwork/research-kernel-loop.svg', type: 'article', publishedTime: '2026-12-26' },
   '/research/exp-005': { title: 'EXP-005 / Research / Vishn', description: 'A formal working paper on decision validity, conditional commit and the validation-to-effect gap in delegated agent actions.', image: 'https://vishn.pages.dev/artwork/validity-contract.svg', type: 'article', publishedTime: '2026-12-30' },
+  '/research/genesis-001': { title: 'GENESIS-001 / Research / Vishn', description: 'A technical record of the evidence-gated experiment runtime and its current limits.', image: 'https://vishn.pages.dev/artwork/research-kernel-loop.svg', type: 'article', publishedTime: '2026-12-24' },
+  '/research/vsk-001': { title: 'VSK-001 / Research / Vishn', description: 'A technical record of the bounded task-execution kernel and its current limits.', image: 'https://vishn.pages.dev/artwork/research-kernel-loop.svg', type: 'article', publishedTime: '2026-12-24' },
+  '/research/ced-001': { title: 'CED-001 / Research / Vishn', description: 'A technical record of a finite declarative formalism for typed entities, state, guarded transitions and invariants.', image: 'https://vishn.pages.dev/artwork/compositional-operators.svg', type: 'article', publishedTime: '2026-12-24' },
   '/research/comp-001': { title: 'COMP-001 / Research / Vishn', description: 'A bounded experiment on identifying hidden primitive transformations and composing them on held-out programs.', image: 'https://vishn.pages.dev/artwork/comp-001-composition.svg', type: 'article', publishedTime: '2026-12-30' },
   '/research/evidence-gated-evolution': { title: 'Evidence-gated evolution / Research / Vishn', description: 'An engineering research note on bounded candidate search, holdout evaluation and authorised policy promotion.', image: 'https://vishn.pages.dev/artwork/evolution-gate.svg', type: 'article', publishedTime: '2026-12-30' },
   '/policy': { title: 'Policy / Vishn', description: 'The principles governing Vishn research, engineering, evidence, privacy, oversight and controlled execution.', image: 'https://vishn.pages.dev/vishn-logo.webp' },

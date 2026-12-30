@@ -27,7 +27,7 @@ test('public copy distinguishes ambition from achieved capability',()=>{
  const home=read('src/AnthropicStyleHome.tsx'),pages=read('src/pages.tsx'),product=read('src/ProductExperiencePage.tsx');
  assert.ok(home.includes('Ambition sets the direction; evidence determines what can be claimed.'));
  assert.ok(home.includes('Negative results belong in the record.'));
- assert.ok(home.includes('synthetic mechanism study'));
+ assert.ok(home.includes('Synthetic mechanism study'));
  assert.ok(pages.includes('We do not claim parity with or superiority over any research laboratory.'));
  assert.ok(product.includes('does not connect to private company systems'));
 });

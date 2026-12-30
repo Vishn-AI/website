@@ -5,7 +5,7 @@ const viewports=[1440,768,390];
 const routes=[
  {path:'/',name:'home',marker:'We investigate how intelligent systems work',title:'Home / Vishn'},
  {path:'/product',name:'product',marker:'A workspace for business questions grounded in records.',title:'Systems / Vishn'},
- {path:'/research',name:'research',marker:'Research into how intelligent systems work.',title:'Research / Vishn'},
+ {path:'/research',name:'research',marker:'How intelligent systems represent the world, acquire capabilities and act under uncertainty.',title:'Research / Vishn'},
  {path:'/research/general-intelligence',name:'general-intelligence',marker:'What would it take to build general intelligence?',title:'General intelligence / Research / Vishn'},
  {path:'/research/exp-002',name:'exp-002',marker:'Evidence-bound operational decisions under delayed corrections',title:'EXP-002 / Research / Vishn'},
  {path:'/research/exp-003',name:'exp-003',marker:'Bitemporal authority selection: a counterexample study',title:'EXP-003 / Research / Vishn'},

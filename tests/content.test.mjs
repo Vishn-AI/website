@@ -30,7 +30,7 @@ test('research index puts general intelligence first and preserves evidence boun
 
 test('homepage is an institutional front door and does not duplicate the research index',()=>{
  const h=read('src/AnthropicStyleHome.tsx');
- for(const phrase of ['We study how intelligent systems learn, reason and act.','independent research and engineering organisation','Claims should not run ahead of evidence.','controlled experiments']) assert.ok(h.includes(phrase),phrase);
+ for(const phrase of ['We study how intelligent systems learn, reason and act.','independent research and engineering organisation','Be exact about what is known.','controlled experiments']) assert.ok(h.includes(phrase),phrase);
  for(const duplicate of ['vhome-programmes','vhome-feature','ResearchPublicationIndex','EXP-004','EXP-006','VISHN-R001']) assert.ok(!h.includes(duplicate),duplicate);
  assert.ok(h.includes('/research')&&h.includes('/company'));
 });

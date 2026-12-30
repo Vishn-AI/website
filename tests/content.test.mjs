@@ -85,7 +85,7 @@ test('navigation and footer foreground research and avoid publishing personal co
 
 test('product page explains current scope and data boundaries',()=>{
  const p=read('src/ProductExperiencePage.tsx');
- for(const phrase of ['Investigate','Analyse','Produce','Track','https://vidh.pages.dev/','Use synthetic records only','does not connect to private company systems','require human review']) assert.ok(p.includes(phrase),phrase);
+ for(const phrase of ['Bring records together','Trace exceptions','Prepare reviewable outputs','Keep work in view','https://vidh.pages.dev/','Use synthetic records only','does not connect to private company systems','require human review']) assert.ok(p.includes(phrase),phrase);
  assert.ok(p.includes('title="Live business operations workspace"'));
  assert.ok(p.includes('id="workspace"'));
 });

@@ -18,37 +18,37 @@ const routes = {
   },
   "research/general-intelligence": {
     file: "research/general-intelligence/index.html", path: "/research/general-intelligence",
-    title: "General Intelligence Research Programme / Vishn",
+    title: "General intelligence / Research / Vishn",
     description: "A research agenda for representation, reasoning, memory, learning, planning, scientific discovery and broad capability evaluation.",
     image: "/artwork/research-capability-map.svg"
   },
   "research/exp-002": {
     file: "research/exp-002/index.html", path: "/research/exp-002",
-    title: "Evidence-bound operational decisions / Vishn",
+    title: "EXP-002 / Research / Vishn",
     description: "A synthetic experiment on evidence-bound decisions under delayed corrections, with correctness and blocking costs reported separately.",
     image: "/artwork/verification-lattice.svg", type: "article"
   },
   "research/exp-003": {
     file: "research/exp-003/index.html", path: "/research/exp-003",
-    title: "Bitemporal authority selection / Vishn",
+    title: "EXP-003 / Research / Vishn",
     description: "A six-history semantic counterexample study of valid time, transaction time and authority-ranked evidence.",
     image: "/artwork/research-state-dynamics.svg", type: "article", publishedTime: "2026-12-21"
   },
   "research/exp-004": {
     file: "research/exp-004/index.html", path: "/research/exp-004",
-    title: "Correlated evidence and false independence / Vishn",
+    title: "EXP-004 / Research / Vishn",
     description: "A 100-seed synthetic study of evidence aggregation under known source-copying dependence.",
     image: "/artwork/research-intervention-study.svg", type: "article", publishedTime: "2026-12-23"
   },
   "research/exp-006": {
     file: "research/exp-006/index.html", path: "/research/exp-006",
-    title: "Provenance-aware operational state / Vishn",
+    title: "EXP-006 / Research / Vishn",
     description: "A synthetic pilot and negative result for provenance-aware temporal state under operational faults.",
     image: "/artwork/r001-evidence-timeline.svg", type: "article", publishedTime: "2026-12-24"
   },
   "research/vishn-r001": {
     file: "research/vishn-r001/index.html", path: "/research/vishn-r001",
-    title: "Verified intervention-based self-correction / Vishn",
+    title: "VISHN-R001 / Research / Vishn",
     description: "A bounded synthetic evaluation of postcondition-verified intervention learning in a finite control environment.",
     image: "/artwork/research-kernel-loop.svg", type: "article", publishedTime: "2026-12-26"
   },
@@ -69,19 +69,22 @@ const routes = {
   },
   "research/exp-005": {
     file: "research/exp-005/index.html", path: "/research/exp-005",
-    title: "The validation-to-effect gap / Vishn",
+    title: "EXP-005 / Research / Vishn",
     description: "A working paper on the interval between final validation and external effect in agentic operations.",
     image: "/artwork/validation-to-effect-gap.svg", type: "article", publishedTime: "2026-12-28"
   },
+  "research/genesis-001": { file: "research/genesis-001/index.html", path: "/research/genesis-001", title: "GENESIS-001 / Research / Vishn", description: "A technical record of the evidence-gated experiment runtime and its current limits.", image: "/artwork/research-kernel-loop.svg", type: "article", publishedTime: "2026-12-24" },
+  "research/vsk-001": { file: "research/vsk-001/index.html", path: "/research/vsk-001", title: "VSK-001 / Research / Vishn", description: "A technical record of the bounded task-execution kernel and its current limits.", image: "/artwork/research-kernel-loop.svg", type: "article", publishedTime: "2026-12-24" },
+  "research/ced-001": { file: "research/ced-001/index.html", path: "/research/ced-001", title: "CED-001 / Research / Vishn", description: "A technical record of a finite declarative formalism for typed entities, state, guarded transitions and invariants.", image: "/artwork/compositional-operators.svg", type: "article", publishedTime: "2026-12-24" },
   "research/comp-001": {
     file: "research/comp-001/index.html", path: "/research/comp-001",
-    title: "Compositional program induction / Vishn",
+    title: "COMP-001 / Research / Vishn",
     description: "A bounded experiment on identifying hidden primitive transformations and composing them on held-out programs.",
     image: "/artwork/comp-001-composition.svg", type: "article", publishedTime: "2026-12-30"
   },
   "research/evidence-gated-evolution": {
     file: "research/evidence-gated-evolution/index.html", path: "/research/evidence-gated-evolution",
-    title: "Evidence-gated policy evolution / Vishn",
+    title: "Evidence-gated evolution / Research / Vishn",
     description: "An engineering research note on bounded candidate search, holdout evaluation and authorised policy promotion.",
     image: "/artwork/evolution-gate.svg", type: "article", publishedTime: "2026-12-30"
   }

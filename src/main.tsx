@@ -18,5 +18,7 @@ import './styles/product-experience.css';
 import './styles/research-paper.css';
 import './styles/research-publications.css';
 import './styles/finish-pass.css';
+import './styles/editorial-finish.css';
+import './styles/home-institution.css';
 import { App } from './App';
 ReactDOM.createRoot(document.getElementById('root')!).render(<React.StrictMode><App /></React.StrictMode>);

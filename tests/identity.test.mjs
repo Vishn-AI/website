@@ -5,14 +5,14 @@ import {join} from 'node:path';
 const root=new URL('..',import.meta.url).pathname;
 const read=p=>readFileSync(join(root,p),'utf8');
 
-test('Vishn is presented first as a general-intelligence research organisation',()=>{
+test('homepage introduces the institution without duplicating the research catalogue',()=>{
  const home=read('src/AnthropicStyleHome.tsx'),pages=read('src/pages.tsx'),programme=read('src/GeneralIntelligenceProgrammePage.tsx');
- assert.ok(home.includes('VISHN / INDEPENDENT RESEARCH'));
- assert.ok(home.includes('The foundations of'));
- assert.ok(home.includes('general intelligence'));
- assert.ok(pages.includes('Researching the foundations of general intelligence.'));
+ assert.ok(home.includes('INDEPENDENT RESEARCH &amp; ENGINEERING'));
+ assert.ok(home.includes('We investigate how intelligent systems work'));
+ assert.ok(home.includes('mathematical inquiry, software engineering and controlled evaluation'));
+ assert.ok(!home.includes('vhome-programmes')&&!home.includes('EXP-004')&&!home.includes('ResearchPublicationIndex'));
+ assert.ok(pages.includes('How intelligent systems represent the world, acquire capabilities and act under uncertainty.'));
  assert.ok(programme.includes('long-term objective'));
- assert.ok(!/claims parity with or superiority/i.test(home));
 });
 
 test('brand title contracts to the supplied mark on scroll',()=>{
@@ -25,10 +25,9 @@ test('brand title contracts to the supplied mark on scroll',()=>{
 
 test('public copy distinguishes ambition from achieved capability',()=>{
  const home=read('src/AnthropicStyleHome.tsx'),pages=read('src/pages.tsx'),product=read('src/ProductExperiencePage.tsx');
- assert.ok(home.includes('Ambition sets the direction; evidence determines what can be claimed.'));
- assert.ok(home.includes('Negative results belong in the record.'));
- assert.ok(home.includes('Synthetic mechanism study'));
- assert.ok(pages.includes('We do not claim parity with or superiority over any research laboratory.'));
+ assert.ok(home.includes('Ambition belongs in the questions. Evidence belongs in the answers.'));
+ assert.ok(home.includes('not a claim about present capability'));
+ assert.ok(pages.includes('We make no claim of parity with or superiority over other organisations.'));
  assert.ok(product.includes('does not connect to private company systems'));
 });
 
@@ -42,7 +41,7 @@ test('footer contains research links and no personal contact coordinates',()=>{
 test('contact page keeps direct contact coordinates out of page copy',()=>{
  const p=read('src/pages.tsx');
  const contact=p.slice(p.indexOf('export function ContactPage'),p.indexOf('export function NotFoundPage'));
- assert.ok(contact.includes('Research issues are public.'));
+ assert.ok(contact.includes('Public discussions are visible to everyone.'));
  assert.ok(!contact.includes('dhairy'));
  assert.ok(!contact.includes('9133404350'));
 });

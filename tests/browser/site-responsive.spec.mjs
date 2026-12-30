@@ -3,20 +3,23 @@ const baseURL=process.env.BASE_URL||'https://vishn.pages.dev';
 const release=process.env.RELEASE_ID||'local';
 const viewports=[1440,768,390];
 const routes=[
- {path:'/',name:'home',marker:'The foundations of',title:'Vishn — Research into General Intelligence'},
- {path:'/product',name:'product',marker:'An operational workspace for investigating business questions',title:'Systems / Vishn'},
- {path:'/research',name:'research',marker:'Researching the foundations of general intelligence.',title:'Research / Vishn'},
- {path:'/research/general-intelligence',name:'general-intelligence',marker:'Researching the foundations of general intelligence.',title:'General Intelligence Research Programme / Vishn'},
- {path:'/research/exp-002',name:'exp-002',marker:'Evidence-bound operational decisions under delayed corrections',title:'Evidence-bound operational decisions / Vishn'},
- {path:'/research/exp-003',name:'exp-003',marker:'Bitemporal authority selection: a counterexample study',title:'Bitemporal authority selection / Vishn'},
- {path:'/research/exp-004',name:'exp-004',marker:'Correlated evidence and false independence',title:'Correlated evidence and false independence / Vishn'},
- {path:'/research/exp-006',name:'exp-006',marker:'Provenance-aware operational state under temporal and source faults',title:'Provenance-aware operational state / Vishn'},
- {path:'/research/vishn-r001',name:'vishn-r001',marker:'Verified intervention-based self-correction in a finite control environment',title:'Verified intervention-based self-correction / Vishn'},
- {path:'/research/exp-005',name:'exp-005',marker:'The validation-to-effect gap in agentic operations',title:'The validation-to-effect gap / Vishn'},
- {path:'/research/comp-001',name:'comp-001',marker:'Compositional program induction in a finite transformation language',title:'Compositional program induction / Vishn'},
- {path:'/research/evidence-gated-evolution',name:'evidence-gated-evolution',marker:'Evidence-gated evolution of operational decision policies',title:'Evidence-gated policy evolution / Vishn'},
- {path:'/company',name:'company',marker:'Independent research and engineering.',title:'Company / Vishn'},
- {path:'/contact',name:'contact',marker:'Good work begins with a precise question.',title:'Contact / Vishn'}
+ {path:'/',name:'home',marker:'We investigate how intelligent systems work',title:'Home / Vishn'},
+ {path:'/product',name:'product',marker:'A workspace for business questions grounded in records.',title:'Systems / Vishn'},
+ {path:'/research',name:'research',marker:'How intelligent systems represent the world, acquire capabilities and act under uncertainty.',title:'Research / Vishn'},
+ {path:'/research/general-intelligence',name:'general-intelligence',marker:'What would it take to build general intelligence?',title:'General intelligence / Research / Vishn'},
+ {path:'/research/exp-002',name:'exp-002',marker:'Evidence-bound operational decisions under delayed corrections',title:'EXP-002 / Research / Vishn'},
+ {path:'/research/exp-003',name:'exp-003',marker:'Bitemporal authority selection: a counterexample study',title:'EXP-003 / Research / Vishn'},
+ {path:'/research/exp-004',name:'exp-004',marker:'Correlated evidence and false independence',title:'EXP-004 / Research / Vishn'},
+ {path:'/research/exp-006',name:'exp-006',marker:'Provenance-aware operational state under temporal and source faults',title:'EXP-006 / Research / Vishn'},
+ {path:'/research/vishn-r001',name:'vishn-r001',marker:'Evidence status',title:'VISHN-R001 / Research / Vishn'},
+ {path:'/research/exp-005',name:'exp-005',marker:'Decision validity at the boundary of action',title:'EXP-005 / Research / Vishn'},
+ {path:'/research/comp-001',name:'comp-001',marker:'Compositional program induction in a finite transformation language',title:'COMP-001 / Research / Vishn'},
+ {path:'/research/genesis-001',name:'genesis-001',marker:'An evidence-gated runtime for controlled research',title:'GENESIS-001 / Research / Vishn'},
+ {path:'/research/vsk-001',name:'vsk-001',marker:'A bounded kernel for objective-bearing task execution',title:'VSK-001 / Research / Vishn'},
+ {path:'/research/ced-001',name:'ced-001',marker:'A declarative formalism for entities, state and dynamics',title:'CED-001 / Research / Vishn'},
+ {path:'/research/evidence-gated-evolution',name:'evidence-gated-evolution',marker:'Evidence-gated evolution of operational decision policies',title:'Evidence-gated evolution / Research / Vishn'},
+ {path:'/company',name:'company',marker:'An independent research organisation working across mathematical theory and executable systems.',title:'Company / Vishn'},
+ {path:'/contact',name:'contact',marker:'Research questions, technical feedback and corrections.',title:'Contact / Vishn'}
 ];
 for(const route of routes) for(const width of viewports) test(`${route.name} renders at ${width}px without horizontal overflow`,async({page})=>{
  await page.setViewportSize({width,height:1000});
@@ -24,7 +27,8 @@ for(const route of routes) for(const width of viewports) test(`${route.name} ren
  const response=await page.goto(url.toString(),{waitUntil:'domcontentloaded'});
  expect(response?.status()).toBe(200);await expect(page).toHaveTitle(route.title);
  await expect(page.locator('main h1').first()).toBeVisible();await expect(page.locator('main')).toContainText(route.marker);
- if(route.path==='/research'){await expect(page.locator('#focal-study')).toBeVisible();await expect(page.locator('#focal-study')).toContainText('When does a justified decision stop being valid?');await expect(page.locator('.research-publication-list')).toContainText('EXP-005');}
+ if(route.path==='/'){await expect(page.locator('.vhome-programmes')).toHaveCount(0);await expect(page.locator('.vhome-feature')).toHaveCount(0);await expect(page.locator('main')).not.toContainText('EXP-004');}
+ if(route.path==='/research'){await expect(page.locator('#publications')).toBeVisible();await expect(page.locator('.research-publication-list')).toContainText('EXP-005');await expect(page.locator('.research-publication-list')).toContainText('GENESIS-001');}
  if(route.path==='/product'){
   const workspace=page.locator('iframe[title="Live business operations workspace"]');
   await expect(workspace).toBeVisible();await expect(workspace).toHaveAttribute('src','https://vidh.pages.dev/');

@@ -45,7 +45,9 @@ test('navigation and footer foreground research and avoid publishing personal co
  const h=read('src/components/SiteHeader.tsx'),f=read('src/components/SiteFooter.tsx');
  for(const label of ['Research','Systems','Policy','About','Contact']) assert.ok(h.includes(label));
  assert.ok(h.includes('V/SHN')&&h.includes('/vishn-mark.svg')&&h.includes("event.key === 'Escape'"));
- assert.ok(f.includes('https://github.com/Vishn-AI/research'));\n assert.ok(f.includes('https://discord.gg/g2ZrucgvT'));\n assert.ok(f.includes('/contact#email'));
+ assert.ok(f.includes('https://github.com/Vishn-AI/research'));
+ assert.ok(f.includes('https://discord.gg/g2ZrucgvT'));
+ assert.ok(f.includes('/contact#email'));
  assert.ok(!f.includes('mailto:')&&!f.includes('dhairytopia@gmail.com'));
 });
 

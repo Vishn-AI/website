@@ -10,7 +10,7 @@ test('Vishn is presented first as a general-intelligence research organisation',
  assert.ok(home.includes('VISHN / INDEPENDENT RESEARCH'));
  assert.ok(home.includes('How intelligent systems') && home.includes('represent, learn and act.'));
  assert.ok(home.includes('GENERAL INTELLIGENCE'));
- assert.ok(pages.includes('Mechanisms of intelligence, studied as science.'));
+ assert.ok(pages.includes('Research into how intelligent systems work.'));
  assert.ok(programme.includes('long-term objective'));
  assert.ok(!/claims parity with or superiority/i.test(home));
 });

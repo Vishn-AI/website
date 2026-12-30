@@ -8,10 +8,10 @@ const read=p=>readFileSync(join(root,p),'utf8');
 test('homepage introduces the institution without duplicating the research catalogue',()=>{
  const home=read('src/AnthropicStyleHome.tsx'),pages=read('src/pages.tsx'),programme=read('src/GeneralIntelligenceProgrammePage.tsx');
  assert.ok(home.includes('INDEPENDENT RESEARCH &amp; ENGINEERING'));
- assert.ok(home.includes('We study how intelligent systems learn, reason and act.'));
+ assert.ok(home.includes('How does intelligence generalise?'));
  assert.ok(home.includes('independent research and engineering organisation'));
  assert.ok(!home.includes('vhome-programmes')&&!home.includes('EXP-004')&&!home.includes('ResearchPublicationIndex'));
- assert.ok(pages.includes('We study how intelligent systems learn, reason and act.'));
+ assert.ok(pages.includes('Research into the mechanisms of intelligence.'));
  assert.ok(programme.includes('long-term objective'));
 });
 
@@ -25,8 +25,8 @@ test('brand title contracts to the supplied mark on scroll',()=>{
 
 test('public copy distinguishes ambition from achieved capability',()=>{
  const home=read('src/AnthropicStyleHome.tsx'),pages=read('src/pages.tsx'),product=read('src/ProductExperiencePage.tsx');
- assert.ok(home.includes('Be exact about what is known.'));
- assert.ok(home.includes('working together'));
+ assert.ok(home.includes('Claims should be traceable to work.'));
+ assert.ok(home.includes('synthetic result is not evidence of performance in the world'));
  assert.ok(pages.includes('We do not claim parity with or superiority over other research organisations.'));
  assert.ok(product.includes('does not connect to private company systems'));
 });

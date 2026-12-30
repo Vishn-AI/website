@@ -69,7 +69,7 @@ const routes = {
   },
   "research/exp-005": {
     file: "research/exp-005/index.html", path: "/research/exp-005",
-    title: "The validation-to-effect gap / Vishn",
+    title: "EXP-005 / Research / Vishn",
     description: "A working paper on the interval between final validation and external effect in agentic operations.",
     image: "/artwork/validation-to-effect-gap.svg", type: "article", publishedTime: "2026-12-28"
   },

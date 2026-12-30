@@ -7,7 +7,7 @@ const origin = "https://vishn.pages.dev";
 
 const routes = {
   product: {
-    file: "product.html", path: "/product", title: "Product / Vishn",
+    file: "product.html", path: "/product", title: "Systems / Vishn",
     description: "Applied systems and working prototypes developed alongside Vishn research.",
     image: "/artwork/evolution-gate.svg"
   },

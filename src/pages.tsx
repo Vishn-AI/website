@@ -10,7 +10,7 @@ export function ResearchPage(){
    <div className="rv-hero-kicker"><span>VISHN / RESEARCH</span><span>MATHEMATICS · COMPUTATION · INTELLIGENT SYSTEMS</span></div>
    <div className="rv-hero-main">
     <div><h1>We study how intelligent systems learn, reason and act.</h1><p>Our research examines the mechanisms behind intelligent behaviour—and the conditions under which those mechanisms fail. We work across representation, memory, learning, reasoning, planning, scientific discovery and control. Each publication records a specific question, a method, the evidence obtained and the limits of the result.</p><a href="#recent-work">Explore the research record <Arrow/></a></div>
-    <figure><img src="/artwork/vishn-geometric-field.svg" alt="An original geometric construction of intersecting orbits, proportional divisions and a central state space."/><figcaption><span>FIGURE 01 / RELATIONS IN A DYNAMIC SYSTEM</span><span>VISHN / 2026</span></figcaption></figure>
+    <figure><img src="/artwork/vishn-research-plate.svg" alt="A classical geometric plate with a wireframe polyhedron, intersecting orbital ellipses and measured radii."/><figcaption><span>FIGURE 01 / RELATIONS IN A DYNAMIC SYSTEM</span><span>VISHN / 2026</span></figcaption></figure>
    </div>
    <div className="rv-hero-foot"><span>FORMAL QUESTIONS</span><span>EXECUTABLE METHODS</span><span>REPRODUCIBLE EVIDENCE</span></div>
   </section>

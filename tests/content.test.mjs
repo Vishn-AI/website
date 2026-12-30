@@ -93,7 +93,7 @@ test('product page explains current scope and data boundaries',()=>{
 test('research-first styles include responsive and reduced-motion behaviour',()=>{
  const main=read('src/main.tsx'),css=read('src/styles/research-publications.css'),finish=read('src/styles/editorial-finish.css');
  assert.ok(main.includes('./styles/research-publications.css'));
- assert.ok(css.includes('.rv-area-grid'));
+ assert.ok(read('src/styles/home-institution.css').includes('.rv-area-grid'));
  assert.ok(css.includes('@media(max-width:680px)'));
  assert.ok(css.includes('prefers-reduced-motion:reduce'));
  assert.ok(main.includes('./styles/editorial-finish.css'));

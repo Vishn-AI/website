@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 760" role="img" aria-labelledby="t d">
+<title id="t">State, transformation and transfer</title><desc id="d">An original mathematical plate showing a family of state spaces, a transformation between structured states and a transfer projection into a new domain.</desc>
+<defs>
+ <pattern id="grid" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M25 0H0V25" fill="none" stroke="#9d8a70" stroke-width=".55" opacity=".24"/></pattern>
+ <linearGradient id="paper" x2="0" y2="1"><stop stop-color="#f6f0e4"/><stop offset="1" stop-color="#e8ddca"/></linearGradient>
+ <linearGradient id="line" x1="0" x2="1"><stop stop-color="#94714f"/><stop offset="1" stop-color="#493e33"/></linearGradient>
+ <style>
+ .fine{fill:none;stroke:#a18c70;stroke-width:.8;opacity:.55}.main{fill:none;stroke:url(#line);stroke-width:1.7}.accent{fill:none;stroke:#a66d46;stroke-width:2}.dash{fill:none;stroke:#a66d46;stroke-width:1.2;stroke-dasharray:5 6}.txt{font-family:Arial,sans-serif;fill:#6c5b48;font-size:11px;letter-spacing:2px}.greek{font-family:Georgia,serif;fill:#806749;font-size:17px;font-style:italic}.point{fill:#f8f2e7;stroke:#805d40;stroke-width:1.7}
+ @media(prefers-reduced-motion:no-preference){.orbit{transform-origin:500px 370px;animation:turn 80s linear infinite}@keyframes turn{to{transform:rotate(360deg)}}}
+ @media(prefers-reduced-motion:reduce){.orbit{display:none}}
+ </style>
+</defs>
+<rect width="1000" height="760" fill="url(#paper)"/><rect width="1000" height="760" fill="url(#grid)"/>
+<rect x="26" y="26" width="948" height="708" fill="none" stroke="#aa9679" stroke-width="1"/>
+<text x="52" y="58" class="txt">VISHN / MATHEMATICAL STUDIES</text><text x="948" y="58" text-anchor="end" class="txt">PLATE 01 · CONCEPTUAL MODEL</text>
+<g class="fine"><path d="M500 105V655M120 370H880"/><circle cx="500" cy="370" r="255"/><circle cx="500" cy="370" r="205"/><circle cx="500" cy="370" r="150"/><circle cx="500" cy="370" r="95"/><path d="M245 370 755 370M500 115 500 625M320 190 680 550M680 190 320 550"/></g>
+<g class="main">
+ <path d="M320 250 500 155 680 250 680 490 500 585 320 490Z"/>
+ <path d="M320 250 500 370 680 250M320 490 500 370 680 490M500 155V585"/>
+ <path d="M320 250 320 490M680 250 680 490"/>
+ <path d="M500 155 680 490 320 250M500 585 680 250 320 490"/>
+</g>
+<g class="accent"><path d="M320 250Q500 40 680 250"/><path d="M320 490Q500 700 680 490"/><path d="M320 250Q170 370 320 490"/><path d="M680 250Q830 370 680 490"/></g>
+<g class="orbit"><ellipse cx="500" cy="370" rx="340" ry="115" transform="rotate(-26 500 370)" class="dash"/><ellipse cx="500" cy="370" rx="340" ry="115" transform="rotate(26 500 370)" class="fine"/></g>
+<g class="point"><circle cx="500" cy="155" r="7"/><circle cx="680" cy="250" r="7"/><circle cx="680" cy="490" r="7"/><circle cx="500" cy="585" r="7"/><circle cx="320" cy="490" r="7"/><circle cx="320" cy="250" r="7"/><circle cx="500" cy="370" r="11" fill="#a66d46"/></g>
+<g class="greek"><text x="486" y="132">S₀</text><text x="706" y="246">S₁</text><text x="706" y="505">S₂</text><text x="486" y="620">S₃</text><text x="285" y="505">S₄</text><text x="285" y="246">S₅</text><text x="520" y="376">T</text></g>
+<g class="txt"><text x="500" y="95" text-anchor="middle">STATE SPACE</text><text x="500" y="678" text-anchor="middle">STRUCTURE → TRANSFORMATION → TRANSFER</text><text x="70" y="710">SCHEMATIC CONSTRUCTION · NOT MEASURED DATA</text><text x="930" y="710" text-anchor="end">RESEARCH FIGURE 01</text></g>
+</svg>

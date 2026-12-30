@@ -1,127 +1,31 @@
 import { ResearchPublicationIndex } from './ResearchPublicationIndex';
-const Arrow = () => <span className="arrow" aria-hidden="true">↗</span>;
-const Label = ({ children }: { children: string }) => <p className="eyebrow">{children}</p>;
-
-export function ResearchPage() {
-  const researchArt = {
-    capabilities: '/artwork/research-capability-map.svg',
-    state: '/artwork/research-state-dynamics.svg',
-    kernel: '/artwork/research-kernel-loop.svg',
-    intervention: '/artwork/research-intervention-study.svg',
-  };
-  return <div className="research-editorial">
-    <section className="research-index-hero">
-      <div className="research-index-hero-inner">
-        <div className="research-index-copy">
-          <Label>VISHN / RESEARCH</Label>
-          <h1>Understanding the systems that make intelligence dependable.</h1>
-          <p>We investigate how intelligent systems represent the world, learn from evidence, reason under uncertainty and act without losing track of what is true. Our work moves between mathematical questions, executable systems and controlled evaluation.</p>
-          <div className="research-index-links"><a href="#programmes">Explore research <Arrow/></a><a href="#publications">Read our work <Arrow/></a></div>
-        </div>
-        <div className="research-index-art" aria-label="Archival scientific illustrations arranged as an editorial collage">
-          <div className="research-index-art-paper research-index-art-paper-a"></div>
-          <div className="research-index-art-paper research-index-art-paper-b"></div>
-          <img className="research-index-art-chart" src={researchArt.capabilities} alt="" />
-          <img className="research-index-art-botanical" src={researchArt.state} alt="" />
-          <img className="research-index-art-shell" src={researchArt.kernel} alt="" />
-          <div className="research-index-art-grid"></div>
-        </div>
-      </div>
-      <div className="research-index-foot"><span>MATHEMATICAL FOUNDATIONS / ADAPTATION / REASONING / CONTROL</span><span>INDEPENDENT RESEARCH</span></div>
-    </section>
-
-    <section className="research-index-intro">
-      <div className="research-index-intro-inner">
-        <Label>OUR RESEARCH</Label>
-        <div><h2>Intelligence is not one capability.</h2><p>It is a collection of interacting processes: forming representations, retaining useful information, deciding what to investigate, coordinating work and checking whether an action changed the world as expected. We study these processes separately and as parts of a larger system.</p></div>
-      </div>
-    </section>
-
-    <section className="research-index-section" id="programmes">
-      <div className="research-index-section-head">
-        <div><Label>RESEARCH PROGRAMMES</Label><h2>Questions that guide the work.</h2></div>
-        <p>Each programme defines a research direction. Projects and publications below show the current state of the work; a programme description is not a claim that every question has been solved.</p>
-      </div>
-      <div className="research-programme-cards">
-        <article className="research-programme-card">
-          <div className="research-programme-image research-programme-image--math"><img src={researchArt.capabilities} alt="Original diagram of interacting capability domains" loading="lazy"/></div>
-          <div className="research-programme-card-copy"><span>PROGRAMME / VAI-GIR · AGENDA 0.1</span><h3>General intelligence</h3><p>Investigate representation, reasoning, memory, learning, planning, coordination, tool use and scientific research across task families. Progress requires held-out evaluation, competent baselines, comparable budgets and independent review.</p><a href="#directions">Read the programme <Arrow/></a></div>
-        </article>
-        <article className="research-programme-card">
-          <div className="research-programme-image research-programme-image--formal"><img src={researchArt.state} alt="Original state transition and invariant diagram" loading="lazy"/><div className="research-geometric-plate" aria-hidden="true"><i/><i/><i/><b/><b/></div></div>
-          <div className="research-programme-card-copy"><span>FORMAL SYSTEMS / CED-001 · V0.1</span><h3>Computational existence and dynamics</h3><p>A bounded declarative formalism for typed entities, relations, state, guarded transitions and invariants, with a deterministic reference interpreter and conformance tests. Its current scope is finite and executable.</p><a href="#programmes">Inspect specification and runtime <Arrow/></a></div>
-        </article>
-        <article className="research-programme-card">
-          <div className="research-programme-image research-programme-image--kernel"><img src={researchArt.kernel} alt="Research kernel execution and verification cycle" loading="lazy"/></div>
-          <div className="research-programme-card-copy"><span>RESEARCH INFRASTRUCTURE / VSK-001</span><h3>A verifiable research kernel</h3><p>An executable prototype for objective-bearing task graphs, bounded planner proposals, allowlisted capabilities, independent verification and a hash-linked evidence ledger. It does not yet write arbitrary code, deploy itself or improve without external research components.</p><a href="#programmes">Inspect the seed kernel <Arrow/></a></div>
-        </article>
-        <article className="research-programme-card">
-          <div className="research-programme-image research-programme-image--control"><img src={researchArt.state} alt="Evidence obligations arriving over simulated time before a closure decision" loading="lazy"/></div>
-          <div className="research-programme-card-copy"><span>TEMPORAL VERIFICATION / VISHN-R001</span><h3>Outcome verification under incomplete evidence</h3><p>A deterministic benchmark compares five policies for closing an operation when evidence arrives late, conflicts or may be reversed. A separate evaluator recomputes aggregate metrics. The published record makes no claim that one policy wins.</p><a href="/research/r001">Read the benchmark note <Arrow/></a></div>
-        </article>
-      </div>
-    </section>
-
-    <section className="research-featured-study" id="focal-study">
-      <div className="research-featured-study-inner">
-        <div className="research-featured-study-copy">
-          <Label>CURRENT FOCAL STUDY / EXP-005</Label>
-          <p className="research-featured-status"><i/> G0 · Formalisation and simulator development</p>
-          <h2>When does a decision stop being safe to execute?</h2>
-          <p>A decision may be correct when it is made and unsafe by the time it is executed. Evidence may be corrected, authority may be revoked and resources may change between validation and an external effect. We are formalising this interval and asking what a system can guarantee across it.</p>
-          <a href="/research/exp-005">Read the working paper <Arrow/></a>
-        </div>
-        <figure className="research-featured-study-figure"><img src="/artwork/validation-to-effect-gap.svg" alt="Conceptual timeline of a decision, validation, an intervening change, an external effect and a later verification"/><figcaption><span>THE VALIDATION-TO-EFFECT GAP</span><span>CONCEPTUAL MODEL · NOT EXPERIMENTAL DATA</span></figcaption></figure>
-      </div>
-      <div className="research-featured-study-boundary"><strong>What exists today.</strong> A deterministic synthetic development simulator and unit tests exist for an earlier mechanism comparison. The harness does not yet schedule changes between final validation and effect, model target-side atomic commits or test the race described here. The proposed Decision Validity Envelope is not a novelty claim; its prior art includes transaction validation, leases, fencing tokens, capability security and time-of-check/time-of-use mitigation.</div>
-    </section>
-
-    <section className="research-index-section" id="publications">
-      <div className="research-index-section-head">
-        <div><Label>PUBLICATIONS &amp; RESEARCH NOTES</Label><h2>Work in progress, made inspectable.</h2></div>
-        <p>We publish at the stage a project has reached. Proposals, semantic studies, working papers and executed evaluations are labelled distinctly.</p>
-      </div>
-      <ResearchPublicationIndex />
-      
-    </section>
-
-    <section className="research-directions-band" id="directions">
-      <div className="research-directions-inner">
-        <div><Label>RESEARCH DIRECTIONS</Label><h2>From information to accountable action.</h2></div>
-        <div className="research-direction-grid">
-          <article><span>01 / REPRESENTATION</span><h3>State, memory and provenance</h3><p>Represent observations, source lineage, valid time, authority, uncertainty, commitments, decisions and outcomes. Preserve corrections and contradictions rather than flattening them into one value.</p></article>
-          <article><span>02 / DECISION &amp; CONTROL</span><h3>Evidence and information acquisition</h3><p>Determine when evidence is sufficient to act, when more information is needed, when authorisation is required and when the correct decision is to defer.</p></article>
-          <article><span>03 / COORDINATION</span><h3>Decomposition and specialist work</h3><p>Test whether specialist decomposition improves quality, reliability or cost against competent single-worker and deterministic baselines.</p></article>
-          <article><span>04 / EXECUTION</span><h3>Partial effects and recovery</h3><p>Specify behaviour under retries, duplicate delivery, timeouts, process restarts and ambiguous receipts. An acknowledgement is not proof that external state changed.</p></article>
-          <article><span>05 / VERIFICATION</span><h3>Postconditions and accountability</h3><p>Identify what independent evidence establishes that an action achieved its intended result. Preserve unknown outcomes and prevent false completion claims.</p></article>
-          <article><span>06 / ADAPTATION</span><h3>Learning under constraints</h3><p>Measure improvement under changed conditions while preserving safety limits, calibration, rollback and a stable incumbent policy.</p></article>
-        </div>
-      </div>
-    </section>
-
-    <section className="research-index-section research-evaluation" id="evaluation">
-      <div className="research-index-section-head">
-        <div><Label>EVALUATION STANDARDS</Label><h2>Evidence before assertion.</h2></div>
-        <p>Every claim identifies the system version, question, protocol, baseline, measured outcome and known boundary. Evaluation is designed to expose failure, not decorate a successful demonstration.</p>
-      </div>
-      <div className="research-evaluation-grid">
-        {[
-          ['G0','Specification','Define the question, prior art, assumptions, hypotheses and a frozen protocol.'],
-          ['G1','Implementation','Publish executable code, tests, schemas and a reproducible environment.'],
-          ['G2','Controlled evaluation','Use competent baselines, repeated trials, uncertainty estimates and error analysis.'],
-          ['G3','Independent replication','Invite an independent rerun or implementation of the method.'],
-          ['G4','Operational validation','Test under governed use and verify outcomes in the relevant environment.'],
-          ['G5','Public claim','State only what the accumulated evidence supports.']
-        ].map(([n,t,d])=><article key={n}><span>{n}</span><h3>{t}</h3><p>{d}</p></article>)}
-      </div>
-      <p className="research-evaluation-note">A passing unit test is not scientific validation. A synthetic experiment is not customer evidence. A successful demonstration is not proof of autonomy. Safety, correctness, evidence quality, recovery, latency, human burden and cost remain separately visible.</p>
-    </section>
-
-    <section className="research-index-bottom">
-      <div><Label>RESEARCH INTEGRITY</Label><h2>No claim outruns its evidence.</h2></div>
-      <div><p>Novelty requires comparison with the closest prior work, not a new name for a known combination. Comparative claims require competent baselines, comparable tools and budgets, held-out tasks, repeated trials and uncertainty estimates.</p><p>Vishn does not claim parity with leading AI systems, general intelligence or scientific priority. Negative findings and protocol deviations remain part of the record.</p><a href="/research#evaluation">Read the research programme and publication standards <Arrow/></a></div>
-    </section>
-  </div>;
+const Arrow=()=> <span className="arrow" aria-hidden="true">↗</span>;
+const Label=({children}:{children:string})=><p className="eyebrow">{children}</p>;
+export function ResearchPage(){
+ const art={capabilities:'/artwork/research-capability-map.svg',state:'/artwork/research-state-dynamics.svg',kernel:'/artwork/research-kernel-loop.svg',control:'/artwork/verification-lattice.svg'};
+ return <div className="research-editorial">
+  <section className="research-index-hero"><div className="research-index-hero-inner"><div className="research-index-copy"><Label>VISHN / RESEARCH</Label><h1>Researching the foundations of general intelligence.</h1><p>We investigate the mechanisms and principles behind increasingly capable intelligence: representation, reasoning, memory, learning, planning, scientific discovery and reliable action. We move between mathematics, formal models, executable systems and controlled experiments.</p><div className="research-index-links"><a href="/research/general-intelligence">Read the general intelligence programme <Arrow/></a><a href="#publications">Examine the research record <Arrow/></a></div></div><div className="research-index-art" aria-label="Scientific diagrams representing intelligence research"><div className="research-index-art-paper research-index-art-paper-a"></div><div className="research-index-art-paper research-index-art-paper-b"></div><img className="research-index-art-chart" src={art.capabilities} alt=""/><img className="research-index-art-botanical" src={art.state} alt=""/><img className="research-index-art-shell" src={art.kernel} alt=""/><div className="research-index-art-grid"></div></div></div><div className="research-index-foot"><span>GENERAL INTELLIGENCE / MATHEMATICS / LEARNING / CYBERNETICS</span><span>INDEPENDENT RESEARCH</span></div></section>
+  <section className="research-index-intro"><div className="research-index-intro-inner"><Label>THE RESEARCH THESIS</Label><div><h2>Intelligence is a scientific and engineering problem.</h2><p>Broad capability depends on interacting mechanisms: forming useful representations, reasoning over them, retaining and correcting knowledge, learning from experience, planning under constraints and evaluating the consequences of action. No single benchmark or architecture settles these questions. Vishn studies them as a connected research programme.</p><a href="/research/general-intelligence">Read the programme and its open questions <Arrow/></a></div></div></section>
+  <section className="research-index-section" id="programmes"><div className="research-index-section-head"><div><Label>RESEARCH PROGRAMMES</Label><h2>Six connected areas of inquiry.</h2></div><p>These are active directions, not claims of completed capability. Each requires specific hypotheses, prior-art analysis, competent comparisons and independent evidence.</p></div><div className="research-programme-cards">
+   <article className="research-programme-card"><div className="research-programme-image"><img src={art.capabilities} alt="Capability map"/></div><div className="research-programme-card-copy"><span>VAI-GIR / GENERAL INTELLIGENCE</span><h3>Foundations of general intelligence</h3><p>Representation, reasoning, memory, learning, planning, coordination, tool use and scientific research across language, mathematics, science and programming.</p><a href="/research/general-intelligence">Read the full programme <Arrow/></a></div></article>
+   <article className="research-programme-card"><div className="research-programme-image"><img src={art.state} alt="State and temporal representation"/></div><div className="research-programme-card-copy"><span>MATHEMATICAL &amp; COMPUTATIONAL FOUNDATIONS</span><h3>Formal systems and computation</h3><p>Formal semantics, computational models, algorithms, information, complexity and the limits of executable representations. CED-001 is one bounded formalism under evaluation.</p><a href="https://github.com/Vishn-AI/research/tree/main/CED-001">Inspect CED-001 <Arrow/></a></div></article>
+   <article className="research-programme-card"><div className="research-programme-image"><img src={art.kernel} alt="Research execution and verification loop"/></div><div className="research-programme-card-copy"><span>LEARNING &amp; SCIENTIFIC DISCOVERY</span><h3>Systems that learn and investigate</h3><p>Durable skill acquisition, transfer, hypothesis formation, experimental design, reproducibility and cumulative research records. GENESIS-001 and VSK-001 provide bounded infrastructure.</p><a href="https://github.com/Vishn-AI/research/tree/main/GENESIS-001">Inspect research infrastructure <Arrow/></a></div></article>
+   <article className="research-programme-card"><div className="research-programme-image"><img src={art.control} alt="Evidence and control verification"/></div><div className="research-programme-card-copy"><span>CYBERNETICS &amp; RELIABLE AGENCY</span><h3>Intelligence in a changing world</h3><p>State estimation, evidence provenance, decision-making, authority, control, execution semantics, postcondition verification and recovery.</p><a href="#directions">Explore the applied questions <Arrow/></a></div></article>
+  </div></section>
+  <section className="research-featured-study" id="focal-study"><div className="research-featured-study-inner"><div className="research-featured-study-copy"><Label>FOUNDATIONAL QUESTION / EXP-005</Label><p className="research-featured-status"><i/> G0 · Formalisation and simulator development</p><h2>When does a justified decision stop being valid?</h2><p>An operation may be valid when checked and invalid when it takes effect. Evidence, authority, policy or resource state can change between validation and an external effect. EXP-005 formalises this interval and separates the guarantees offered by revalidation, conditional commit, fencing, idempotency and independent verification.</p><a href="/research/exp-005">Read the working paper <Arrow/></a></div><figure className="research-featured-study-figure"><img src="/artwork/validation-to-effect-gap.svg" alt="Timeline of validation, an intervening change, external effect and verification"/><figcaption><span>THE VALIDATION-TO-EFFECT GAP</span><span>CONCEPTUAL MODEL · NO CONFIRMATORY RESULT</span></figcaption></figure></div><div className="research-featured-study-boundary"><strong>Evidence boundary.</strong> The paper is at G0. An earlier synthetic mechanism harness exists, but it does not yet model the timing race described in the paper. The Decision Validity Envelope is a candidate contract, not an established novel contribution.</div></section>
+  <section className="research-index-section" id="publications"><div className="research-index-section-head"><div><Label>PUBLICATIONS, EXPERIMENTS &amp; INFRASTRUCTURE</Label><h2>The research record.</h2></div><p>Executed studies, semantic counterexamples, working papers, programmes and research infrastructure are labelled by their actual evidence status. Negative and inconclusive findings remain visible.</p></div><ResearchPublicationIndex/></section>
+  <section className="research-directions-band" id="directions"><div className="research-directions-inner"><div><Label>OPEN RESEARCH QUESTIONS</Label><h2>Problems that connect the programmes.</h2></div><div className="research-direction-grid">
+   <article><span>01 / REPRESENTATION</span><h3>How should intelligence represent the world?</h3><p>Which symbolic, learned or hybrid representations support compositional generalisation, efficient updating, temporal consistency and grounded retrieval?</p></article>
+   <article><span>02 / REASONING</span><h3>How should procedures be selected and composed?</h3><p>Can systems route problems to search, proof, constraint solving, program induction or probabilistic inference while preserving independently checkable traces?</p></article>
+   <article><span>03 / LEARNING</span><h3>What makes a capability persist?</h3><p>Distinguish imitation from durable learning through delayed retention, transfer, distribution shift and regression tests.</p></article>
+   <article><span>04 / SCIENTIFIC DISCOVERY</span><h3>Can systems produce reproducible new knowledge?</h3><p>Test literature review, hypothesis selection, experimental design, analysis and replication under independent scrutiny.</p></article>
+   <article><span>05 / CYBERNETICS</span><h3>How does intelligence remain effective as the world changes?</h3><p>Study feedback, state estimation, intervention, stability, uncertainty and resource-aware control.</p></article>
+   <article><span>06 / RELIABLE AGENCY</span><h3>How can action remain justified?</h3><p>Study evidence, authority, temporal validity, partial effects, execution semantics, postconditions and recovery.</p></article>
+  </div></div></section>
+  <section className="research-index-section" id="infrastructure"><div className="research-index-section-head"><div><Label>RESEARCH INSTRUMENTS</Label><h2>Build the means to test ideas.</h2></div><p>These systems support research execution. They are infrastructure and prototypes—not evidence of general intelligence or autonomous discovery.</p></div><div className="research-evaluation-grid"><article><span>GENESIS-001</span><h3>Evidence-gated research runtime</h3><p>Paired baseline/candidate experiments, disjoint seed checks, independent evaluator adapters and a hash-linked local ledger.</p><a href="https://github.com/Vishn-AI/research/tree/main/GENESIS-001">Inspect implementation <Arrow/></a></article><article><span>VSK-001</span><h3>Bounded seed kernel</h3><p>Objective-bearing task graphs, registered capabilities, independent verification, resource limits and durable event records.</p><a href="https://github.com/Vishn-AI/research/tree/main/VSK-001">Inspect implementation <Arrow/></a></article><article><span>CED-001</span><h3>Computational existence and dynamics</h3><p>A finite declarative formalism for typed entities, state, guarded transitions and invariants, with a deterministic reference interpreter.</p><a href="https://github.com/Vishn-AI/research/tree/main/CED-001">Inspect specification <Arrow/></a></article></div></section>
+  <section className="research-index-section research-evaluation" id="evaluation"><div className="research-index-section-head"><div><Label>RESEARCH STANDARD</Label><h2>Evidence before assertion.</h2></div><p>Every public claim must identify what was specified, implemented, measured and independently checked. The evidence gate describes the status of the work, not its importance.</p></div><div className="research-evaluation-grid">{[['G0','Specification','Prior art, assumptions, hypotheses and a frozen protocol.'],['G1','Implementation','Executable code, tests, schemas and reproducible environment.'],['G2','Controlled evaluation','Competent baselines, repeated trials, uncertainty and failure analysis.'],['G3','Independent replication','Independent rerun or separate implementation.'],['G4','Operational validation','Governed use with independently verified outcomes.'],['G5','Public claim','Claims limited to evidence actually established.']].map(([n,t,d])=><article key={n}><span>{n}</span><h3>{t}</h3><p>{d}</p></article>)}</div><p className="research-evaluation-note">A passing unit test is not scientific validation. Synthetic results are not customer evidence. A new name is not novelty. Comparative claims require strong baselines, comparable tools and budgets, held-out tasks, repeated trials and uncertainty estimates.</p></section>
+  <section className="research-index-bottom"><div><Label>RESEARCH INTEGRITY</Label><h2>Ambition without inflated claims.</h2></div><div><p>Vishn's long-term objective is to contribute original work to the development of general intelligence. We do not claim parity with or superiority over any research laboratory. Such claims require broad, fair and independently inspectable comparisons.</p><p>Novelty is earned through a clear distinction from prior work and evidence that a contribution changes what researchers can explain, build or measure. Negative results and unresolved limitations remain part of the record.</p><a href="/research/general-intelligence">Read the general intelligence programme <Arrow/></a></div></section>
+ </div>;
 }
 export function CompanyPage() {
   return <><title>Company / Vishn</title>

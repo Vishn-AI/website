@@ -4,8 +4,8 @@ type Props = { menuOpen: boolean; setMenuOpen: (open: boolean) => void };
 
 const navigation = [
   { href: '/research', label: 'Research' },
-  { href: '/product', label: 'Product' },
-  { href: '/company', label: 'Company' },
+  { href: '/product', label: 'Systems' },
+  { href: '/company', label: 'About' },
   { href: '/contact', label: 'Contact' },
 ];
 

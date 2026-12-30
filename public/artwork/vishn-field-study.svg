@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 760" fill="none">
+<defs>
+ <linearGradient id="paper" x1="90" y1="40" x2="810" y2="730" gradientUnits="userSpaceOnUse"><stop stop-color="#F3EBDD"/><stop offset="1" stop-color="#E4D5BE"/></linearGradient>
+ <linearGradient id="line" x1="150" y1="120" x2="760" y2="650" gradientUnits="userSpaceOnUse"><stop stop-color="#B18A5E"/><stop offset=".52" stop-color="#735B43"/><stop offset="1" stop-color="#B18A5E"/></linearGradient>
+ <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" stroke="#8F7B61" stroke-opacity=".13" stroke-width="1"/></pattern>
+</defs>
+<rect width="900" height="760" fill="url(#paper)"/><rect width="900" height="760" fill="url(#grid)"/>
+<g stroke="#8C7558" stroke-opacity=".35" stroke-width="1"><path d="M72 380H828M450 52V708"/><circle cx="450" cy="380" r="276"/><circle cx="450" cy="380" r="190"/><circle cx="450" cy="380" r="102"/></g>
+<g stroke="url(#line)" stroke-width="2" stroke-linecap="round">
+ <path d="M180 198 450 92 720 198 720 562 450 668 180 562Z"/>
+ <path d="M180 198 450 380 720 198M180 562 450 380 720 562M450 92V668"/>
+ <path d="M180 198 720 562M720 198 180 562" stroke-opacity=".55"/>
+ <path d="M450 92 612 380 450 668 288 380Z" stroke-width="1.5"/>
+ <path d="M288 380H612M450 92 450 668" stroke-dasharray="5 8" stroke-opacity=".65"/>
+</g>
+<g fill="#A7784E"><circle cx="450" cy="92" r="6"/><circle cx="720" cy="198" r="6"/><circle cx="720" cy="562" r="6"/><circle cx="450" cy="668" r="6"/><circle cx="180" cy="562" r="6"/><circle cx="180" cy="198" r="6"/><circle cx="450" cy="380" r="8"/></g>
+<g fill="#F5EEDF" stroke="#A7784E" stroke-width="2"><circle cx="288" cy="380" r="5"/><circle cx="612" cy="380" r="5"/><circle cx="450" cy="190" r="5"/><circle cx="450" cy="570" r="5"/></g>
+<g stroke="#9C805D" stroke-width="1" stroke-opacity=".7"><path d="M450 380 612 380M450 380 450 190M450 380 288 380M450 380 450 570"/></g>
+<g fill="#79664D" font-family="monospace" font-size="11" letter-spacing="2"><text x="72" y="66">VISHN / FIELD STUDY 01</text><text x="828" y="66" text-anchor="end">STRUCTURE</text><text x="72" y="710">RELATION</text><text x="828" y="710" text-anchor="end">CHANGE</text></g>
+<circle cx="450" cy="380" r="276" stroke="#A7784E" stroke-width="1" stroke-dasharray="2 10" opacity=".55">
+ <animateTransform attributeName="transform" type="rotate" from="0 450 380" to="360 450 380" dur="120s" repeatCount="indefinite"/>
+</circle>
+</svg>

@@ -1,5 +1,5 @@
 const groups=[
- {title:'Research',links:[{label:'Research overview',href:'/research'},{label:'General intelligence programme',href:'/research/general-intelligence'},{label:'Papers and experiments',href:'/research#publications'}]},
+ {title:'Research',links:[{label:'Research overview',href:'/research'},{label:'General intelligence programme',href:'/research/general-intelligence'},{label:'Papers and experiments',href:'/research#recent-work'},{label:'Research conjectures',href:'/conjectures'}]},
  {title:'Systems',links:[{label:'Applied systems',href:'/product'},{label:'Research infrastructure',href:'/research#infrastructure'}]},
  {title:'Organisation',links:[{label:'About Vishn',href:'/company'},{label:'Research policy',href:'/policy'},{label:'Contact',href:'/contact'}]},
  {title:'Open work',links:[{label:'Research repository',href:'https://github.com/Vishn-AI/research'},{label:'Core engineering',href:'https://github.com/Vishn-AI/VishnAI'}]},

@@ -29,3 +29,39 @@ export function ResearchPage(){
   <section className="research-index-bottom"><div><Label>RESEARCH INTEGRITY</Label><h2>Ambition does not relax the standard of proof.</h2></div><div><p>Vishn's long-term objective is to contribute original work to the development of general intelligence. We do not claim parity with or superiority over other research organisations. Such claims require broad, fair and independently inspectable comparisons.</p><p>A contribution is not novel because it has a new name or combines familiar components. Novelty requires a review of the relevant literature and a clear account of what the work adds. Negative results, unresolved assumptions and failed replications remain part of the public record.</p><a href="/research/general-intelligence">Read the general intelligence programme <Arrow/></a></div></section>
  </div>;
 }
+
+
+export function CompanyPage() {
+  return <><title>Company / Vishn</title>
+    <section className="subhero wrap"><Label>VISHN / COMPANY</Label><h1>Independent research and engineering.</h1><p className="subhero-deck">Vishn is an independent research and engineering organisation focused on intelligent systems. Its work combines formal investigation, implementation and empirical evaluation.</p></section>
+    <section className="wrap section company-grid"><div><Label>POSITION</Label><h2>Build what can be examined.</h2></div><div><p>We study how intelligent systems represent information, form decisions, coordinate work and act under changing conditions. We publish the specifications, implementations and evaluations needed to examine those claims.</p><p>The work is judged by the quality of its questions, the precision of its methods and the strength of independently inspectable evidence.</p></div></section>
+    <section className="thesis-band"><div className="wrap thesis-grid"><Label>WORKING PRINCIPLES</Label><div className="principles">{[['Traceable evidence','Every result retains its assumptions, source and limitations.'],['Comparative evaluation','Claims are tested against explicit, competent baselines.'],['Verified execution','A successful call is not completion until the postcondition is checked.'],['Visible uncertainty','Failures, unknown outcomes and inconclusive results remain in the record.']].map(([t,d])=><article key={t}><h3>{t}</h3><p>{d}</p></article>)}</div></div></section>
+  </>;
+}
+
+export function ContactPage() {
+  return <><title>Contact / Vishn</title>
+    <section className="subhero wrap contact-hero">
+      <Label>CONTACT / VISHN</Label>
+      <h1>Good work begins with a precise question.</h1>
+      <p className="subhero-deck">We welcome technical scrutiny, reproducibility reports and thoughtful collaboration. Start with the relevant research question, system or public record. Please do not send confidential material through public channels.</p>
+    </section>
+    <section className="wrap contact-editorial">
+      <article className="contact-feature">
+        <Label>RESEARCH / COLLABORATION</Label>
+        <h2>Examine a claim. Reproduce a result. Challenge an assumption.</h2>
+        <p>For a research discussion, identify the programme or experiment, cite the relevant version and describe the result or assumption you want to examine. Reproducibility reports, technical criticism and well-defined extensions are welcome.</p>
+        <a className="contact-primary-link" href="/research#publications/issues">Discuss the research in public <Arrow/></a>
+        <p className="contact-channel-note">Research issues are public. Do not include private contact details, credentials, customer records or unpublished material.</p>
+      </article>
+      <div className="contact-pathways">
+        <article><Label>01 / ENGINEERING</Label><h2>Report a reproducible issue.</h2><p>For implementation defects, include the affected component, version, expected behaviour and a minimal reproducible example.</p><a href="https://github.com/Vishn-AI/VishnAI/issues">Vishn engineering issues <Arrow/></a></article>
+        <article><Label>02 / SYSTEMS</Label><h2>Evaluate an operational workflow.</h2><p>Explore the public evaluation with synthetic records only. It is not approved for confidential company data and does not provide live business integrations or external execution.</p><a href="https://vidh.pages.dev/">Open the public workspace <Arrow/></a><a href="https://discord.gg/g2ZrucgvT">Report a product issue <Arrow/></a></article>
+        <article><Label>03 / PUBLIC WORK</Label><h2>Inspect the research record.</h2><p>Read the research programme, inspect the implementation and compare the published claims with the available evidence.</p><a href="/research#publications">Research repository <Arrow/></a></article>
+      </div>
+    </section>
+    <section className="contact-boundary"><div className="wrap boundary-grid"><div><Label>SAFE COMMUNICATION</Label><h2>Keep sensitive information out of public channels.</h2></div><div><p>GitHub issues and discussions are public. Do not submit customer records, financial data, credentials, access tokens, private correspondence or confidential commercial information. A public repository is not a secure support channel.</p><p>Commercial enquiries, agreements and customer-data arrangements must be handled by an authorised adult through an appropriate private channel. No private customer-data intake is provided here.</p></div></div></section>
+  </>;
+}
+
+export function NotFoundPage() { return <><title>Not found / Vishn</title><section className="subhero wrap"><Label>404 / NOT FOUND</Label><h1>This page does not exist.</h1><a className="button button-dark" href="/">Return home <Arrow /></a></section></>; }

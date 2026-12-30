@@ -9,7 +9,7 @@ test('homepage introduces the institution without duplicating the research catal
  const home=read('src/AnthropicStyleHome.tsx'),pages=read('src/pages.tsx'),programme=read('src/GeneralIntelligenceProgrammePage.tsx');
  assert.ok(home.includes('INDEPENDENT RESEARCH &amp; ENGINEERING'));
  assert.ok(home.includes('How does intelligence generalise?'));
- assert.ok(home.includes('independent research and engineering project'));
+ assert.ok(home.includes('Vishn studies the mechanisms'));
  assert.ok(!home.includes('vhome-programmes')&&!home.includes('EXP-004')&&!home.includes('ResearchPublicationIndex'));
  assert.ok(pages.includes('Research into the mechanisms of intelligence.'));
  assert.ok(programme.includes('long-term objective'));

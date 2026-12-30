@@ -4,6 +4,7 @@ type Props = { menuOpen: boolean; setMenuOpen: (open: boolean) => void };
 
 const navigation = [
   { href: '/research', label: 'Research' },
+  { href: '/conjectures', label: 'Conjectures' },
   { href: '/product', label: 'Systems' },
   { href: '/policy', label: 'Policy' },
   { href: '/company', label: 'About' },
@@ -35,14 +36,14 @@ export function SiteHeader({ menuOpen, setMenuOpen }: Props) {
   return <header ref={headerRef} className={`site-header vh-header ${compact ? 'is-compact' : ''} ${menuOpen ? 'menu-open' : ''}`}>
     <div className="vh-header-inner">
       <nav className="vh-nav vh-nav-left" aria-label="Primary navigation">
-        {navigation.slice(0, 2).map(link => <a key={link.label} href={link.href}>{link.label}</a>)}
+        {navigation.slice(0, 3).map(link => <a key={link.label} href={link.href}>{link.label}</a>)}
       </nav>
       <a className="vh-brand" href="/" aria-label="Vishn home">
         <span className="vh-brand-word">V/SHN</span>
         <img className="vh-brand-logo" src="/vishn-mark.svg" alt="" width="34" height="34" />
       </a>
       <nav className="vh-nav vh-nav-right" aria-label="Company navigation">
-        {navigation.slice(2).map(link => <a key={link.label} href={link.href}>{link.label}</a>)}
+        {navigation.slice(3).map(link => <a key={link.label} href={link.href}>{link.label}</a>)}
       </nav>
       <button className="vh-menu-toggle" type="button" aria-expanded={menuOpen} aria-controls="mobile-primary-navigation" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? 'Close' : 'Menu'}</button>
     </div>

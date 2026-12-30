@@ -9,7 +9,7 @@ test('official brand assets and original editorial artwork exist',()=>{
  const logo=readFileSync(join(root,'public/vishn-logo.webp'));
  assert.equal(logo.subarray(0,4).toString('ascii'),'RIFF');
  assert.equal(logo.subarray(8,12).toString('ascii'),'WEBP');
- for(const p of ['public/vishn-mark.svg','public/artwork/armillary-state.svg','public/artwork/field-memory.svg','public/artwork/decision-geometry.svg','public/artwork/verification-lattice.svg','public/artwork/research-intervention-study.svg','public/artwork/research-kernel-loop.svg','public/artwork/validation-to-effect-gap.svg','public/artwork/intelligence-state-space.svg','public/artwork/validity-contract.svg','public/artwork/compositional-operators.svg','public/artwork/learning-transfer.svg','public/artwork/scientific-method.svg']) assert.ok(existsSync(join(root,p)),p);
+ for(const p of ['public/vishn-mark.svg','public/artwork/armillary-state.svg','public/artwork/field-memory.svg','public/artwork/decision-geometry.svg','public/artwork/verification-lattice.svg','public/artwork/research-intervention-study.svg','public/artwork/research-kernel-loop.svg','public/artwork/validation-to-effect-gap.svg','public/artwork/intelligence-state-space.svg','public/artwork/intelligence-field.svg','public/artwork/validity-contract.svg','public/artwork/compositional-operators.svg','public/artwork/learning-transfer.svg','public/artwork/scientific-method.svg']) assert.ok(existsSync(join(root,p)),p);
 });
 
 test('all public routes have implementations and prerender metadata',()=>{
@@ -57,9 +57,12 @@ test('product page explains current scope and data boundaries',()=>{
 });
 
 test('research-first styles include responsive and reduced-motion behaviour',()=>{
- const main=read('src/main.tsx'),css=read('src/styles/research-publications.css');
+ const main=read('src/main.tsx'),css=read('src/styles/research-publications.css'),finish=read('src/styles/editorial-finish.css');
  assert.ok(main.includes('./styles/research-publications.css'));
  assert.ok(css.includes('.vhome-hero-grid'));
  assert.ok(css.includes('@media(max-width:680px)'));
  assert.ok(css.includes('prefers-reduced-motion:reduce'));
+ assert.ok(main.includes('./styles/editorial-finish.css'));
+ assert.ok(finish.includes('.research-brief-dialog'));
+ assert.ok(read('src/ResearchPublicationIndex.tsx').includes('Brief overview'));
 });

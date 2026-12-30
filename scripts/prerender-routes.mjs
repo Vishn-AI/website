@@ -73,6 +73,9 @@ const routes = {
     description: "A working paper on the interval between final validation and external effect in agentic operations.",
     image: "/artwork/validation-to-effect-gap.svg", type: "article", publishedTime: "2026-12-28"
   },
+  "research/genesis-001": { file: "research/genesis-001/index.html", path: "/research/genesis-001", title: "GENESIS-001 / Research / Vishn", description: "A technical record of the evidence-gated experiment runtime and its current limits.", image: "/artwork/research-kernel-loop.svg", type: "article", publishedTime: "2026-12-24" },
+  "research/vsk-001": { file: "research/vsk-001/index.html", path: "/research/vsk-001", title: "VSK-001 / Research / Vishn", description: "A technical record of the bounded task-execution kernel and its current limits.", image: "/artwork/research-kernel-loop.svg", type: "article", publishedTime: "2026-12-24" },
+  "research/ced-001": { file: "research/ced-001/index.html", path: "/research/ced-001", title: "CED-001 / Research / Vishn", description: "A technical record of a finite declarative formalism for typed entities, state, guarded transitions and invariants.", image: "/artwork/compositional-operators.svg", type: "article", publishedTime: "2026-12-24" },
   "research/comp-001": {
     file: "research/comp-001/index.html", path: "/research/comp-001",
     title: "COMP-001 / Research / Vishn",

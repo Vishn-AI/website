@@ -39,7 +39,7 @@ export function AnthropicStyleHome(){
      <p className="fh-kicker">A REPRODUCIBLE STUDY</p>
      <h2>When is there enough evidence to call work complete?</h2>
      <p>VISHN-R001 compares five policies for closing an operation when evidence arrives late, conflicts or may be reversed. A separate evaluator reconstructs the scenarios and independently recomputes the aggregate metrics.</p>
-     <div className="fh-result-row"><div><strong>5</strong><span>POLICIES IMPLEMENTED</span></div><div><strong>2,500</strong><span>DEFAULT SYNTHETIC SCENARIOS</span></div><div><strong>2</strong><span>SEPARATE EVALUATIONS</span></div></div>
+     <div className="fh-result-row"><div><strong>5</strong><span>POLICIES IMPLEMENTED</span></div><div><strong>2,500</strong><span>DEFAULT SYNTHETIC SCENARIOS</span></div><div><strong>2</strong><span>INDEPENDENT IMPLEMENTATIONS</span></div></div>
      <p className="fh-caveat">These figures describe the benchmark configuration and its two implementations, not a performance result. No policy winner is claimed; the public record still needs a versioned run artifact and independent replication.</p>
      <a className="fh-text-link" href="/research/r001">Read the benchmark, protocol and limitations <Arrow/></a>
     </div>

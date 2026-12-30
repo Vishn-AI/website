@@ -95,7 +95,7 @@ function renderMetadata(html, metadata) {
       "publisher": { "@type": "Organization", "name": "Vishn" }
     };
     const structuredData = '<script type="application/ld+json">' + JSON.stringify(articleData).replace(/</g, "\\u003c") + '</script>';
-    html = html.replace(/<\\/head>/i, structuredData + "\\n</head>");
+    html = html.replace(/<\/head>/i, structuredData + "\n</head>");
   }
   return html;
 }

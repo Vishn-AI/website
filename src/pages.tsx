@@ -9,7 +9,7 @@ export function ResearchPage(){
   <section className="rv-hero">
    <div className="rv-hero-kicker"><span>VISHN / RESEARCH</span><span>MATHEMATICS · COMPUTATION · INTELLIGENT SYSTEMS</span></div>
    <div className="rv-hero-main">
-    <div><h1>Building the foundations of an intelligent system.</h1><p>Vishn is an early, independent effort to build an intelligent system. The research record documents the questions being pursued, the methods being implemented and the results that can currently be supported. It also records failures, open assumptions and work that has not yet been done.</p><a href="#recent-work">Explore the research record <Arrow/></a></div>
+    <div><h1>We study how intelligent systems learn, reason and act.</h1><p>Vishn is an independent research and engineering organisation. We investigate the mechanisms behind intelligent behaviour, build bounded implementations and evaluate them under explicit conditions. Each record states the question, method, evidence and limits. Work that remains untested is labelled as such.</p><a href="#recent-work">Explore the research record <Arrow/></a></div>
     <figure><img src="/artwork/vishn-research-plate.svg" alt="A classical geometric plate with a wireframe polyhedron, intersecting orbital ellipses and measured radii."/><figcaption><span>FIGURE 01 / RELATIONS IN A DYNAMIC SYSTEM</span><span>VISHN / 2026</span></figcaption></figure>
    </div>
    <div className="rv-hero-foot"><span>FORMAL QUESTIONS</span><span>EXECUTABLE METHODS</span><span>REPRODUCIBLE EVIDENCE</span></div>

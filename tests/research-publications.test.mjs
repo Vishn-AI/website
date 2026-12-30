@@ -32,7 +32,7 @@ test('R001 public copy does not present unsupported benchmark results', () => {
   assert.ok(!home.includes('9,000'));
   assert.ok(!home.includes('100%'));
   assert.ok(articles.includes('No policy winner or confirmatory performance result is claimed'));
-  assert.ok(articles.includes('Computational cost units are an ordinal accounting convention'));
+  assert.ok(articles.includes('computational cost units are an ordinal accounting convention'));
 });
 
 test('each publication has a dated, distinct page metadata record and static output route', () => {

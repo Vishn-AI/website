@@ -18,7 +18,7 @@ export function AnthropicStyleHome(){
      <p className="v3-kicker">RESEARCH INTO INTELLIGENT SYSTEMS</p>
      <h1>How does intelligence generalise?</h1>
      <p className="v3-lede">Vishn studies the mechanisms that let intelligent systems learn, reason, remember and act beyond familiar conditions.</p>
-     <p className="v3-body">We develop mathematical descriptions, build computational systems and test specific claims. The work is early. This site records what has been proposed, implemented and measured—along with what remains unresolved.</p>
+     <p className="v3-body">We develop mathematical descriptions, build computational systems and test specific claims through controlled experiments. The work is early. This site records what has been proposed, implemented and measured—along with what remains unresolved.</p>
      <div className="v3-links"><a href="/research" className="v3-primary">Explore the research <Arrow/></a><a href="/company">About Vishn <Arrow/></a></div>
     </div>
     <figure className="v3-hero-art">

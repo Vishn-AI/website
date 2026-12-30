@@ -21,5 +21,6 @@ import './styles/finish-pass.css';
 import './styles/editorial-finish.css';
 import './styles/home-institution.css';
 import './styles/vishn-rebuild.css';
+import './styles/vishn-quality-pass.css';
 import { App } from './App';
 ReactDOM.createRoot(document.getElementById('root')!).render(<React.StrictMode><App /></React.StrictMode>);

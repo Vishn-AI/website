@@ -4,7 +4,7 @@ const Section = ({n,title,children}:{n:string;title:string;children:React.ReactN
 const Ref = ({href,children}:{href:string;children:React.ReactNode}) => <a href={href} target="_blank" rel="noreferrer">{children}</a>;
 
 export function ResearchPaperPage(){
- return <article className="research-paper-page"><title>EXP-005 / Research / Vishn</title>
+ return <article className="research-paper-page"><title>EXP-005 / Vishn</title>
   <header className="rp-header">
    <a className="rp-back" href="/research">← Research index</a>
    <p className="rp-kicker">VISHN RESEARCH / WORKING PAPER 01 / EXP-005</p>

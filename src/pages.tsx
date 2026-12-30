@@ -2,54 +2,44 @@ import { ResearchPublicationIndex } from './ResearchPublicationIndex';
 const Arrow=()=> <span className="arrow" aria-hidden="true">↗</span>;
 const Label=({children}:{children:string})=><p className="eyebrow">{children}</p>;
 export function ResearchPage(){
- const Arrow=()=> <span className="arrow" aria-hidden="true">↗</span>;
- const Label=({children}:{children:string})=><p className="eyebrow">{children}</p>;
- return <div className="research-editorial rv-page">
+ return <div className="research-editorial rv-page rv-research-v3">
   <title>Research / Vishn</title>
-  <section className="rv-hero">
-   <div className="rv-hero-kicker"><span>VISHN / RESEARCH</span><span>MATHEMATICS · COMPUTATION · INTELLIGENT SYSTEMS</span></div>
-   <div className="rv-hero-main">
-    <div><h1>We study how intelligent systems learn, reason and act.</h1><p>Vishn is an independent research and engineering organisation. We investigate the mechanisms behind intelligent behaviour, build bounded implementations and evaluate them under explicit conditions. Each record states the question, method, evidence and limits. Work that remains untested is labelled as such.</p><a href="#recent-work">Explore the research record <Arrow/></a></div>
-    <figure><img src="/artwork/vishn-research-plate.svg" alt="A classical geometric plate with a wireframe polyhedron, intersecting orbital ellipses and measured radii."/><figcaption><span>FIGURE 01 / RELATIONS IN A DYNAMIC SYSTEM</span><span>VISHN / 2026</span></figcaption></figure>
-   </div>
-   <div className="rv-hero-foot"><span>FORMAL QUESTIONS</span><span>EXECUTABLE METHODS</span><span>REPRODUCIBLE EVIDENCE</span></div>
-  </section>
-  <section className="rv-intro">
-   <div><Label>THE SCOPE</Label><h2>Intelligence is not one mechanism.</h2></div>
-   <p>It depends on processes that must work together. A system must form useful representations, retain what matters, learn procedures, select how to reason, plan under uncertainty and respond to the world. We study these capabilities individually and at their interfaces. The long-term question is how they can combine into systems that generalise beyond the conditions in which they were built.</p>
-  </section>
-  <section className="rv-areas">
-   <div className="rv-section-head"><div><Label>RESEARCH AREAS</Label><h2>Six connected lines of inquiry.</h2></div><p>Each area has its own questions and evaluation methods. The links lead to the current programme or the most relevant public record.</p></div>
-   <div className="rv-area-grid">
-    <a href="/research/general-intelligence" className="rv-area"><img src="/artwork/research-capability-map.svg" alt=""/><span>01 / REPRESENTATION &amp; REASONING</span><h3>How does a system make sense of a problem?</h3><p>Representations, inference, search, abstraction and the selection of reasoning procedures.</p><b>Research programme <Arrow/></b></a>
-    <a href="/research/general-intelligence" className="rv-area"><img src="/artwork/learning-transfer.svg" alt=""/><span>02 / LEARNING &amp; ADAPTATION</span><h3>What makes a capability reusable?</h3><p>Acquisition, transfer, retention, feedback and performance under changing conditions.</p><b>Research questions <Arrow/></b></a>
-    <a href="/research/general-intelligence" className="rv-area"><img src="/artwork/field-memory.svg" alt=""/><span>03 / MEMORY &amp; STATE</span><h3>What should a system remember?</h3><p>Provenance, temporal state, retrieval, revision and the persistence of useful information.</p><b>Research questions <Arrow/></b></a>
-    <a href="/research/general-intelligence" className="rv-area"><img src="/artwork/research-state-dynamics.svg" alt=""/><span>04 / PLANNING &amp; CONTROL</span><h3>How should action respond to change?</h3><p>State estimation, planning, feedback, intervention and control under uncertainty.</p><b>Research questions <Arrow/></b></a>
-    <a href="/research/genesis-001" className="rv-area"><img src="/artwork/scientific-method.svg" alt=""/><span>05 / SCIENTIFIC INQUIRY</span><h3>Can a system produce checkable knowledge?</h3><p>Literature synthesis, hypothesis formation, experiment design, analysis and replication.</p><b>Research infrastructure <Arrow/></b></a>
-    <a href="/research/exp-005" className="rv-area"><img src="/artwork/validity-contract.svg" alt=""/><span>06 / RELIABLE AGENCY</span><h3>When is an action justified?</h3><p>Authority, specification, execution, verification, oversight and recovery from failure.</p><b>Read EXP-005 <Arrow/></b></a>
+  <section className="r3-hero">
+   <div className="r3-kicker"><span>VISHN / RESEARCH</span><span>MATHEMATICS · COMPUTATION · INTELLIGENT SYSTEMS</span></div>
+   <div className="r3-hero-main">
+    <div><h1>Research into the mechanisms of intelligence.</h1><p>We investigate how intelligent systems represent problems, acquire and retain capabilities, reason under uncertainty and act in changing environments. The work ranges from formal questions to software and controlled experiments.</p><a href="#recent-work">Browse papers and technical records <Arrow/></a></div>
+    <figure><img src="/artwork/vishn-state-space-plate.svg" alt="A conceptual mathematical construction of state spaces and transformations."/><figcaption><span>RESEARCH PLATE 01</span><span>CONCEPTUAL MODEL · NOT DATA</span></figcaption></figure>
    </div>
   </section>
-  <section className="rv-feature">
-   <div className="rv-feature-copy"><Label>FEATURED WORKING PAPER / EXP-005</Label><p className="rv-feature-status">G0 · FORMAL MODEL · EMPIRICAL EVALUATION PENDING</p><h2>When the facts change after the final check.</h2><p>An agent may verify evidence and authority, then call an external system. If the supporting state changes before the operation takes effect, the action may no longer be justified. EXP-005 formalises this interval, states the assumptions needed for conditional enforcement and gives a testable counterexample to a separate read followed by an unconditional write.</p><a href="/research/exp-005">Read the working paper <Arrow/></a></div>
-   <figure><img src="/artwork/validity-contract.svg" alt="A geometric action-validity contract showing validation, conditional commit and independent outcome verification."/><figcaption><span>THE VALIDATION–EFFECT BOUNDARY</span><span>FORMAL MODEL / NOT EXPERIMENTAL DATA</span></figcaption></figure>
+  <section className="r3-teams">
+   <div className="r3-section-head"><div><p className="eyebrow">RESEARCH AREAS</p><h2>Questions across six connected fields.</h2></div><p>These are active lines of inquiry, not claims of completed capability. Each needs its own definitions, methods and evaluation.</p></div>
+   <div className="r3-area-list">
+    <a href="/research/general-intelligence"><span>01</span><div><h3>Representation and reasoning</h3><p>How are problems encoded, abstractions formed and inference procedures selected?</p></div><b>Programme <Arrow/></b></a>
+    <a href="/research/general-intelligence"><span>02</span><div><h3>Learning and adaptation</h3><p>How are capabilities acquired, retained and transferred to unfamiliar tasks?</p></div><b>Programme <Arrow/></b></a>
+    <a href="/research/general-intelligence"><span>03</span><div><h3>Memory and state</h3><p>How should a system preserve source, time, context and revisions when information changes?</p></div><b>Programme <Arrow/></b></a>
+    <a href="/research/general-intelligence"><span>04</span><div><h3>Planning and control</h3><p>How can a system choose actions, observe their effects and adapt under uncertainty?</p></div><b>Programme <Arrow/></b></a>
+    <a href="/research/genesis-001"><span>05</span><div><h3>Scientific inquiry</h3><p>How can hypotheses, experiments and independent checks produce reproducible knowledge?</p></div><b>Research infrastructure <Arrow/></b></a>
+    <a href="/research/exp-005"><span>06</span><div><h3>Reliable agency</h3><p>When do evidence, authority and constraints justify an action—and how is that validity preserved?</p></div><b>Working paper <Arrow/></b></a>
+   </div>
   </section>
-  <section className="rv-publications" id="recent-work">
-   <div className="rv-section-head"><div><Label>PUBLICATIONS &amp; TECHNICAL RECORDS</Label><h2>What has been studied, built and tested.</h2></div><p>Browse the individual records. Select an overview for the question, approach, result and limitations; open the full record for methods and technical detail.</p></div>
+  <section className="r3-feature">
+   <div className="r3-feature-image"><img src="/artwork/validity-contract.svg" alt="A formal action lifecycle showing validation, conditional commit and postcondition verification."/></div>
+   <div><p className="eyebrow">FEATURED WORKING PAPER · EXP-005</p><p className="r3-status">G0 · FORMAL MODEL · EXPERIMENT NOT YET RUN</p><h2>When a decision outlives the facts that justified it.</h2><p>An agent can check evidence and authority, then act after either has changed. This paper defines the validation-to-effect gap, states the assumptions required for conditional enforcement and proposes an experiment comparing target-side checks with a separate read followed by an unconditional write.</p><a href="/research/exp-005">Read the paper <Arrow/></a></div>
+  </section>
+  <section className="r3-records" id="recent-work">
+   <div className="r3-section-head"><div><p className="eyebrow">PUBLICATIONS &amp; TECHNICAL RECORDS</p><h2>Published work and work in progress.</h2></div><p>Each record identifies its question, approach, evidence and limits. Open the overview for a concise account or the full record for technical detail.</p></div>
    <ResearchPublicationIndex/>
   </section>
-  <section className="rv-standard">
-   <div><Label>HOW WE REPORT RESEARCH</Label><h2>A result should say exactly what it establishes.</h2></div>
-   <div className="rv-standard-grid">
-    <article><span>G0 / SPECIFICATION</span><p>Definitions, assumptions, related work, hypotheses and a testable protocol.</p></article>
-    <article><span>G1 / IMPLEMENTATION</span><p>Executable code, tests, schemas and a reproducible environment.</p></article>
-    <article><span>G2 / EVALUATION</span><p>Relevant baselines, repeated trials, uncertainty and failure analysis.</p></article>
-    <article><span>G3 / REPLICATION</span><p>An independent rerun or a separate implementation.</p></article>
-    <article><span>G4 / OPERATION</span><p>Governed use with independently checked outcomes.</p></article>
-    <article><span>G5 / PUBLIC CLAIM</span><p>Language limited to what the evidence actually supports.</p></article>
+  <section className="r3-method">
+   <div><p className="eyebrow">EVIDENCE STANDARD</p><h2>Different stages require different evidence.</h2></div>
+   <div className="r3-method-grid">
+    <article><span>G0</span><h3>Specification</h3><p>Definitions, assumptions, related work and a falsifiable protocol.</p></article>
+    <article><span>G1</span><h3>Implementation</h3><p>Executable code, tests and a reproducible environment.</p></article>
+    <article><span>G2</span><h3>Evaluation</h3><p>Baselines, repeated trials, uncertainty and failure analysis.</p></article>
+    <article><span>G3</span><h3>Replication</h3><p>An independent rerun or separate implementation.</p></article>
    </div>
-   <p className="rv-standard-note">A passing test is not a scientific finding. A synthetic result is not evidence of performance in the world. A working implementation is not proof of effectiveness. These distinctions determine how each record is described.</p>
+   <p className="r3-note">A passing software test is not a scientific finding. A synthetic result does not establish performance in the world. Each publication states the level of evidence it has reached.</p>
   </section>
-  <section className="rv-close"><div><Label>OPEN QUESTIONS</Label><h2>The important questions remain open.</h2></div><div><p>How do capabilities transfer to tasks that were not anticipated? Which forms of memory preserve useful context without preserving error? How should an agent act when evidence, authority or the environment changes? What would count as convincing evidence of generality?</p><a href="/conjectures">Read the current research conjectures <Arrow/></a><a href="/policy">Read the research and engineering policy <Arrow/></a></div></section>
  </div>;
 }
 

@@ -15,7 +15,7 @@ test('official brand assets and original editorial artwork exist',()=>{
 test('all public routes have implementations and prerender metadata',()=>{
  const app=read('src/App.tsx'),pkg=JSON.parse(read('package.json')),pre=read('scripts/prerender-routes.mjs');
  for(const name of ['ResearchPage','CompanyPage','ContactPage','NotFoundPage']) assert.ok(read('src/pages.tsx').includes('function '+name));
- for(const route of ['/product','/research','/research/general-intelligence','/research/exp-002','/research/exp-003','/research/exp-004','/research/exp-006','/research/vishn-r001','/research/exp-005','/policy','/company','/contact']) assert.ok(app.includes("clean === '"+route+"'"),route);
+ for(const route of ['/product','/research','/research/general-intelligence','/research/exp-002','/research/exp-003','/research/exp-004','/research/exp-006','/research/vishn-r001','/research/exp-005','/research/genesis-001','/research/vsk-001','/research/ced-001','/policy','/company','/contact']) assert.ok(app.includes("clean === '"+route+"'"),route);
  for(const route of ['/research/general-intelligence','/research/exp-002','/research/exp-003','/research/exp-004','/research/exp-006','/research/vishn-r001']) assert.ok(pre.includes(route),route+' prerender');
  assert.ok(pkg.scripts.build.includes('scripts/prerender-routes.mjs'));
 });

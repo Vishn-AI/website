@@ -16,7 +16,7 @@ test('all published research records have dedicated routes and full-text pages',
   for (const phrase of [
     'Research question', 'Task definition', 'Baseline and metrics', 'Reproduction',
     'Temporal outcome verification under incomplete evidence',
-    'Incorrect closure rate', 'False non-closure rate', 'independent evaluator',
+    'Incorrect closure rate', 'False non-closure rate', 'independently implemented evaluator',
     'Falsifiable hypothesis', 'Evaluation protocol', 'Limitations and safeguards'
   ]) assert.ok(articles.includes(phrase), phrase);
   for (const slug of ['/research/comp-001', '/research/r001', '/research/evidence-gated-evolution', '/research/exp-005']) {

@@ -9,7 +9,7 @@ test('official brand assets and original editorial artwork exist',()=>{
  const logo=readFileSync(join(root,'public/vishn-logo.webp'));
  assert.equal(logo.subarray(0,4).toString('ascii'),'RIFF');
  assert.equal(logo.subarray(8,12).toString('ascii'),'WEBP');
- for(const p of ['public/vishn-mark.svg','public/artwork/armillary-state.svg','public/artwork/field-memory.svg','public/artwork/decision-geometry.svg','public/artwork/verification-lattice.svg','public/artwork/research-intervention-study.svg','public/artwork/research-kernel-loop.svg','public/artwork/validation-to-effect-gap.svg']) assert.ok(existsSync(join(root,p)),p);
+ for(const p of ['public/vishn-mark.svg','public/artwork/armillary-state.svg','public/artwork/field-memory.svg','public/artwork/decision-geometry.svg','public/artwork/verification-lattice.svg','public/artwork/research-intervention-study.svg','public/artwork/research-kernel-loop.svg','public/artwork/validation-to-effect-gap.svg','public/artwork/intelligence-state-space.svg','public/artwork/validity-contract.svg','public/artwork/compositional-operators.svg','public/artwork/learning-transfer.svg','public/artwork/scientific-method.svg']) assert.ok(existsSync(join(root,p)),p);
 });
 
 test('all public routes have implementations and prerender metadata',()=>{
@@ -22,7 +22,7 @@ test('all public routes have implementations and prerender metadata',()=>{
 
 test('research index puts general intelligence first and preserves evidence boundaries',()=>{
  const p=read('src/pages.tsx'),idx=read('src/ResearchPublicationIndex.tsx'),programme=read('src/GeneralIntelligenceProgrammePage.tsx');
- for(const phrase of ['Researching the foundations of general intelligence','Six connected areas of inquiry','The research record','Negative results and unresolved limitations']) assert.ok(p.includes(phrase),phrase);
+ for(const phrase of ['Mechanisms of intelligence, studied as science.','Six connected areas of inquiry','The research record','Negative results, unresolved assumptions']) assert.ok(p.includes(phrase),phrase);
  for(const id of ['VAI-GIR','EXP-002','EXP-003','EXP-004','EXP-006','VISHN-R001','GENESIS-001','VSK-001']) assert.ok(idx.includes(id),id);
  assert.ok(programme.includes('No general-capability, superintelligence, frontier parity or superiority claim'));
  assert.ok(programme.includes('delayed retention'));

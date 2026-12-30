@@ -23,18 +23,19 @@ export function ResearchPublicationIndex(){
  useEffect(()=>{
   if(!selected)return;
   const previous=document.body.style.overflow;
+  const previousFocus=document.activeElement as HTMLElement|null;
   document.body.style.overflow='hidden';
-  dialogRef.current?.focus();
+  dialogRef.current?.querySelector('button')?.focus();
   const close=(event:KeyboardEvent)=>{if(event.key==='Escape')setSelected(null);};
   document.addEventListener('keydown',close);
-  return ()=>{document.removeEventListener('keydown',close);document.body.style.overflow=previous;};
+  return ()=>{document.removeEventListener('keydown',close);document.body.style.overflow=previous;previousFocus?.focus();};
  },[selected]);
  return <div className="research-publication-browser">
   <div className="research-publication-controls"><div className="research-publication-filters" role="group" aria-label="Filter research records">{filters.map(f=><button key={f} type="button" aria-pressed={filter===f} className={filter===f?'is-active':''} onClick={()=>setFilter(f)}>{f==='All'?'All work':f==='Programme'?'Programmes':f==='Experiment'?'Experiments':f==='Working paper'?'Working papers':'Infrastructure'}</button>)}</div><label className="research-publication-search"><span>Search papers and experiments</span><input type="search" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search by topic, identifier or method"/></label></div>
   <p className="research-publication-count" aria-live="polite">{visible.length} {visible.length===1?'record':'records'} · newest first</p>
   {visible.length?<div className="research-publication-list">{visible.map(p=><article className="research-publication" key={p.id}><a className="research-publication-art" href={p.href}><img src={p.image} alt={p.alt} loading="lazy"/></a><div className="research-publication-meta"><time dateTime={p.date}>{p.dateLabel}</time><span>{p.type.toUpperCase()}</span><span>{p.id}</span></div><div className="research-publication-copy"><h3><a href={p.href}>{p.title}</a></h3><p>{p.summary}</p><span>{p.status}</span><div className="research-publication-actions"><button type="button" onClick={()=>setSelected(p)}>Brief overview <span aria-hidden="true">＋</span></button><a className="research-publication-read" href={p.href}>Read full record <span aria-hidden="true">↗</span></a></div></div></article>)}</div>:<p className="research-publication-empty">No records match that search. Try another term or select “All work”.</p>}
   {selected&&<div className="research-brief-backdrop" role="presentation" onMouseDown={e=>{if(e.target===e.currentTarget)setSelected(null);}}>
-   <div className="research-brief-dialog" role="dialog" aria-modal="true" aria-labelledby="research-brief-title" aria-describedby="research-brief-summary" tabIndex={-1} ref={dialogRef}>
+   <div className="research-brief-dialog" role="dialog" aria-modal="true" aria-labelledby="research-brief-title" aria-describedby="research-brief-summary" tabIndex={-1} ref={dialogRef} onKeyDown={event=>{if(event.key!=='Tab')return;const nodes=Array.from(event.currentTarget.querySelectorAll<HTMLElement>('a[href],button:not([disabled])'));if(!nodes.length)return;const first=nodes[0],last=nodes[nodes.length-1];if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus();}else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}}}>
     <div className="research-brief-top"><span>{selected.id} / {selected.type.toUpperCase()}</span><button type="button" onClick={()=>setSelected(null)} aria-label="Close overview">Close <span aria-hidden="true">×</span></button></div>
     <p className="research-brief-date">{selected.dateLabel}</p>
     <h2 id="research-brief-title">{selected.title}</h2>

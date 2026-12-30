@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useState } from 'react';
 import { SiteHeader } from './components/SiteHeader';
 import { SiteFooter } from './components/SiteFooter';
-import { ResearchPage, CompanyPage, ContactPage, NotFoundPage } from './pages';
+import { ResearchPage, CompanyPage, NotFoundPage } from './pages';
 import { ProductExperiencePage } from './ProductExperiencePage';
 import { ResearchPaperPage } from './ResearchPaperPage';
 import { ResearchArticlePage } from './ResearchArticles';
@@ -38,7 +38,7 @@ function route(path: string) {
 
 type PageMetadata = { title: string; description: string; image: string; type?: string; publishedTime?: string };
 const pageMetadata: Record<string, PageMetadata> = {
-  '/': { title: 'Home / Vishn', description: 'Vishn is an independent research and engineering organisation connecting mathematical inquiry, executable systems and controlled evaluation.', image: 'https://vishn.pages.dev/artwork/intelligence-state-space.svg' },
+  '/': { title: 'Home / Vishn', description: 'Vishn is an independent effort to build an intelligent system. The work is early; its methods, software and evidence are documented openly.', image: 'https://vishn.pages.dev/artwork/vishn-field-study.svg' },
   '/product': { title: 'Systems / Vishn', description: 'Applied systems and working prototypes developed alongside Vishn research.', image: 'https://vishn.pages.dev/artwork/evolution-gate.svg' },
   '/research': { title: 'Research / Vishn', description: 'Research into representation, reasoning, memory, learning, planning, control and the evaluation of intelligent systems.', image: 'https://vishn.pages.dev/artwork/vishn-research-plate.svg' },
   '/research/general-intelligence': { title: 'General intelligence / Vishn', description: 'A research agenda for representation, reasoning, memory, learning, planning, scientific discovery and broad capability evaluation.', image: 'https://vishn.pages.dev/artwork/research-capability-map.svg' },

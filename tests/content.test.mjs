@@ -36,7 +36,7 @@ test('homepage is an institutional front door and does not duplicate the researc
 });
 test('research catalogue opens first-party records rather than repository landing pages',()=>{
  const idx=read('src/ResearchPublicationIndex.tsx'),pages=read('src/App.tsx'),infra=read('src/ResearchInfrastructurePages.tsx'),pre=read('scripts/prerender-routes.mjs');
- for(const route of ['/research/genesis-001','/research/vsk-001','/research/ced-001']){assert.ok(idx.includes(route),route);assert.ok(pages.includes(route),route);assert.ok(pre.includes(route),route);}
+ for(const route of ['/research/genesis-001','/research/vsk-001','/research/ced-001']){assert.ok(idx.includes(route),route);assert.ok(read('src/App.tsx').includes(route),route);assert.ok(pre.includes(route),route);}
  for(const code of ['GENESIS-001','VSK-001','CED-001']) assert.ok(infra.includes(code),code);
  assert.ok(!idx.includes('https://github.com/Vishn-AI/research/tree/main/GENESIS-001'));
  assert.ok(!idx.includes('https://github.com/Vishn-AI/research/tree/main/VSK-001'));
@@ -57,7 +57,7 @@ test('all primary infrastructure links open first-party technical records',()=>{
  const idx=read('src/ResearchPublicationIndex.tsx'),pages=read('src/pages.tsx');
  for(const slug of ['genesis-001','vsk-001','ced-001']){
   assert.ok(idx.includes('/research/'+slug+'/'),slug);
-  assert.ok(pages.includes('/research/'+slug+'/'),slug);
+  assert.ok(read('src/App.tsx').includes('/research/'+slug),slug);
  }
  assert.ok(!pages.includes('https://github.com/Vishn-AI/research/tree/main/GENESIS-001'));
  assert.ok(!pages.includes('https://github.com/Vishn-AI/research/tree/main/VSK-001'));

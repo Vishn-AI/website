@@ -10,7 +10,7 @@ test('Vishn is presented first as a general-intelligence research organisation',
  assert.ok(home.includes('VISHN / INDEPENDENT RESEARCH'));
  assert.ok(home.includes('The foundations of'));
  assert.ok(home.includes('general intelligence'));
- assert.ok(pages.includes('Researching the foundations of general intelligence.'));
+ assert.ok(pages.includes('Mechanisms of intelligence, studied as science.'));
  assert.ok(programme.includes('long-term objective'));
  assert.ok(!/claims parity with or superiority/i.test(home));
 });
@@ -25,9 +25,9 @@ test('brand title contracts to the supplied mark on scroll',()=>{
 
 test('public copy distinguishes ambition from achieved capability',()=>{
  const home=read('src/AnthropicStyleHome.tsx'),pages=read('src/pages.tsx'),product=read('src/ProductExperiencePage.tsx');
- assert.ok(home.includes('Ambition sets the direction; evidence determines what can be claimed.'));
- assert.ok(home.includes('Negative results belong in the record.'));
- assert.ok(home.includes('Synthetic mechanism study'));
+ assert.ok(home.includes('That is a research ambition, not a claim about present capability.'));
+ assert.ok(home.includes('RESULTS INCLUDE LIMITATIONS'));
+ assert.ok(home.includes('Synthetic study with known provenance groups'));
  assert.ok(pages.includes('We do not claim parity with or superiority over any research laboratory.'));
  assert.ok(product.includes('does not connect to private company systems'));
 });

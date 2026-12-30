@@ -39,9 +39,9 @@ function route(path: string) {
 
 type PageMetadata = { title: string; description: string; image: string; type?: string; publishedTime?: string };
 const pageMetadata: Record<string, PageMetadata> = {
-  '/': { title: 'Home / Vishn', description: 'Vishn is an independent effort to build an intelligent system. The work is early; its methods, software and evidence are documented openly.', image: 'https://vishn.pages.dev/artwork/vishn-field-study.svg' },
-  '/product': { title: 'Systems / Vishn', description: 'Applied systems and working prototypes developed alongside Vishn research.', image: 'https://vishn.pages.dev/artwork/evolution-gate.svg' },
-  '/research': { title: 'Research / Vishn', description: 'Research into representation, reasoning, memory, learning, planning, control and the evaluation of intelligent systems.', image: 'https://vishn.pages.dev/artwork/vishn-research-plate.svg' },
+  '/': { title: 'Home / Vishn', description: 'Vishn is an independent research and engineering organisation studying how intelligent systems represent information, learn, reason and act.', image: 'https://vishn.pages.dev/artwork/vishn-geometric-field.svg' },
+  '/product': { title: 'Systems / Vishn', description: 'A bounded public evaluation environment for analysing supplied business records and preparing reviewable outputs.', image: 'https://vishn.pages.dev/artwork/evolution-gate.svg' },
+  '/research': { title: 'Research / Vishn', description: 'Research into how intelligent systems represent information, learn, reason, plan and act, with methods and limitations documented.', image: 'https://vishn.pages.dev/artwork/vishn-research-plate.svg' },
   '/research/general-intelligence': { title: 'General intelligence / Vishn', description: 'A research agenda for representation, reasoning, memory, learning, planning, scientific discovery and broad capability evaluation.', image: 'https://vishn.pages.dev/artwork/research-capability-map.svg' },
   '/research/r001': { title: 'Research / Vishn', description: 'Research into representation, reasoning, memory, learning, planning, control and the evaluation of intelligent systems.', image: 'https://vishn.pages.dev/artwork/vishn-research-plate.svg' },
   '/research/exp-002': { title: 'EXP-002 / Vishn', description: 'A synthetic experiment on evidence-bound decisions under delayed corrections, with correctness and blocking costs reported separately.', image: 'https://vishn.pages.dev/artwork/verification-lattice.svg', type: 'article' },
@@ -57,7 +57,7 @@ const pageMetadata: Record<string, PageMetadata> = {
   '/research/evidence-gated-evolution': { title: 'Evidence-gated evolution / Vishn', description: 'An engineering research note on bounded candidate search, holdout evaluation and authorised policy promotion.', image: 'https://vishn.pages.dev/artwork/evolution-gate.svg', type: 'article', publishedTime: '2026-12-30' },
   '/policy': { title: 'Policy / Vishn', description: 'The standards Vishn intends its research, engineering, public claims, data practices and controlled execution to meet.', image: 'https://vishn.pages.dev/vishn-logo.webp' },
   '/conjectures': { title: 'Conjectures / Vishn', description: 'Open research propositions from Vishn, each stated with a test that could revise or reject it.', image: 'https://vishn.pages.dev/artwork/vishn-geometric-field.svg' },
-  '/company': { title: 'About / Vishn', description: 'Vishn is an independent research and engineering organisation focused on the foundations of intelligent systems.', image: 'https://vishn.pages.dev/vishn-logo.webp' },
+  '/company': { title: 'About / Vishn', description: 'About Vishn: the research questions, software systems and experiments under development.', image: 'https://vishn.pages.dev/vishn-logo.webp' },
   '/contact': { title: 'Contact / Vishn', description: 'How to discuss research, report reproducibility issues and contact Vishn through public project channels.', image: 'https://vishn.pages.dev/vishn-logo.webp' },
 };
 

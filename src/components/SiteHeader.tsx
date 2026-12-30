@@ -4,9 +4,9 @@ type Props = { menuOpen: boolean; setMenuOpen: (open: boolean) => void };
 
 const navigation = [
   { href: '/research', label: 'Research' },
-  { href: '/policy', label: 'Policy' },
+  { href: '/product', label: 'Product' },
   { href: '/company', label: 'Company' },
-  { href: '/product', label: 'Systems' },
+  { href: '/contact', label: 'Contact' },
 ];
 
 export function SiteHeader({ menuOpen, setMenuOpen }: Props) {
@@ -33,7 +33,7 @@ export function SiteHeader({ menuOpen, setMenuOpen }: Props) {
 
   return <header ref={headerRef} className={`site-header vh-header ${compact ? 'is-compact' : ''} ${menuOpen ? 'menu-open' : ''}`}>
     <div className="vh-header-inner">
-      <nav className="vh-nav vh-nav-left" aria-label="Research navigation">
+      <nav className="vh-nav vh-nav-left" aria-label="Primary navigation">
         {navigation.slice(0, 2).map(link => <a key={link.label} href={link.href}>{link.label}</a>)}
       </nav>
       <a className="vh-brand" href="/" aria-label="Vishn home">

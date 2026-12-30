@@ -22,7 +22,7 @@ test('all public routes have implementations and prerender metadata',()=>{
 
 test('research index puts general intelligence first and preserves evidence boundaries',()=>{
  const p=read('src/pages.tsx'),idx=read('src/ResearchPublicationIndex.tsx'),programme=read('src/GeneralIntelligenceProgrammePage.tsx');
- for(const phrase of ['We study how intelligent systems learn, reason and act.','Six connected lines of inquiry.','What has been studied, built and tested.','A result should say exactly what it establishes.']) assert.ok(p.includes(phrase),phrase);
+ for(const phrase of ['Research into the mechanisms of intelligence.','Questions across six connected fields.','Published work and work in progress.','Different stages require different evidence.']) assert.ok(p.includes(phrase),phrase);
  for(const id of ['VAI-GIR','EXP-002','EXP-003','EXP-004','EXP-006','VISHN-R001','GENESIS-001','VSK-001']) assert.ok(idx.includes(id),id);
  assert.ok(programme.includes('No general-capability, superintelligence, frontier parity or superiority claim'));
  assert.ok(programme.includes('delayed retention'));
@@ -30,7 +30,7 @@ test('research index puts general intelligence first and preserves evidence boun
 
 test('homepage is an institutional front door and does not duplicate the research index',()=>{
  const h=read('src/AnthropicStyleHome.tsx');
- for(const phrase of ['We study how intelligent systems learn, reason and act.','independent research and engineering organisation','Be exact about what is known.','controlled experiments']) assert.ok(h.includes(phrase),phrase);
+ for(const phrase of ['How does intelligence generalise?','independent research and engineering project','Claims should be traceable to work.','controlled experiments']) assert.ok(h.includes(phrase),phrase);
  for(const duplicate of ['vhome-programmes','vhome-feature','ResearchPublicationIndex','EXP-004','EXP-006','VISHN-R001']) assert.ok(!h.includes(duplicate),duplicate);
  assert.ok(h.includes('/research')&&h.includes('/company'));
 });

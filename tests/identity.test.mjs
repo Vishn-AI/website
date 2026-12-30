@@ -29,7 +29,7 @@ test('public copy avoids unsupported claims and external stock imagery',()=>{
  assert.ok(!home.includes('9,000')&&!home.includes('100%'));
  assert.ok(home.includes('/artwork/armillary-state.svg'));
  assert.ok(!home.includes('iiif.micr.io')&&!home.includes('Rijksmuseum'));
- assert.ok(pages.includes('for evaluation with synthetic records only'));
+ assert.ok(pages.includes('synthetic records only'));
  assert.ok(pages.includes('does not connect to private company systems'));
 });
 

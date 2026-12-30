@@ -24,7 +24,7 @@ test('research index puts general intelligence first and preserves evidence boun
  const p=read('src/pages.tsx'),idx=read('src/ResearchPublicationIndex.tsx'),programme=read('src/GeneralIntelligenceProgrammePage.tsx');
  for(const phrase of ['Researching the foundations of general intelligence','Six connected areas of inquiry','The research record','Negative results and unresolved limitations']) assert.ok(p.includes(phrase),phrase);
  for(const id of ['VAI-GIR','EXP-002','EXP-003','EXP-004','EXP-006','VISHN-R001','GENESIS-001','VSK-001']) assert.ok(idx.includes(id),id);
- assert.ok(programme.includes('No general-capability, frontier parity or superiority claim'));
+ assert.ok(programme.includes('No general-capability, superintelligence, frontier parity or superiority claim'));
  assert.ok(programme.includes('delayed retention'));
 });
 

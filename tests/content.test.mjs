@@ -9,20 +9,20 @@ test('official brand assets and original editorial artwork exist',()=>{
  const logo=readFileSync(join(root,'public/vishn-logo.webp'));
  assert.equal(logo.subarray(0,4).toString('ascii'),'RIFF');
  assert.equal(logo.subarray(8,12).toString('ascii'),'WEBP');
- for(const p of ['public/vishn-mark.svg','public/artwork/armillary-state.svg','public/artwork/field-memory.svg','public/artwork/decision-geometry.svg','public/artwork/verification-lattice.svg','public/artwork/research-intervention-study.svg','public/artwork/research-kernel-loop.svg','public/artwork/validation-to-effect-gap.svg','public/artwork/intelligence-state-space.svg','public/artwork/intelligence-field.svg','public/artwork/validity-contract.svg','public/artwork/compositional-operators.svg','public/artwork/learning-transfer.svg','public/artwork/scientific-method.svg']) assert.ok(existsSync(join(root,p)),p);
+ for(const p of ['public/vishn-mark.svg','public/artwork/armillary-state.svg','public/artwork/field-memory.svg','public/artwork/decision-geometry.svg','public/artwork/verification-lattice.svg','public/artwork/research-intervention-study.svg','public/artwork/research-kernel-loop.svg','public/artwork/validation-to-effect-gap.svg','public/artwork/intelligence-state-space.svg','public/artwork/intelligence-field.svg','public/artwork/validity-contract.svg','public/artwork/compositional-operators.svg','public/artwork/learning-transfer.svg','public/artwork/scientific-method.svg','public/artwork/vishn-geometric-field.svg']) assert.ok(existsSync(join(root,p)),p);
 });
 
 test('all public routes have implementations and prerender metadata',()=>{
  const app=read('src/App.tsx'),pkg=JSON.parse(read('package.json')),pre=read('scripts/prerender-routes.mjs');
  for(const name of ['ResearchPage','CompanyPage','ContactPage','NotFoundPage']) assert.ok(read('src/pages.tsx').includes('function '+name));
- for(const route of ['/product','/research','/research/general-intelligence','/research/exp-002','/research/exp-003','/research/exp-004','/research/exp-006','/research/vishn-r001','/research/exp-005','/research/genesis-001','/research/vsk-001','/research/ced-001','/policy','/company','/contact']) assert.ok(app.includes("clean === '"+route+"'"),route);
+ for(const route of ['/product','/research','/research/general-intelligence','/research/exp-002','/research/exp-003','/research/exp-004','/research/exp-006','/research/vishn-r001','/research/exp-005','/research/genesis-001','/research/vsk-001','/research/ced-001','/policy','/conjectures','/company','/contact']) assert.ok(app.includes("clean === '"+route+"'"),route);
  for(const route of ['/research/general-intelligence','/research/exp-002','/research/exp-003','/research/exp-004','/research/exp-006','/research/vishn-r001']) assert.ok(pre.includes(route),route+' prerender');
  assert.ok(pkg.scripts.build.includes('scripts/prerender-routes.mjs'));
 });
 
 test('research index puts general intelligence first and preserves evidence boundaries',()=>{
  const p=read('src/pages.tsx'),idx=read('src/ResearchPublicationIndex.tsx'),programme=read('src/GeneralIntelligenceProgrammePage.tsx');
- for(const phrase of ['How intelligent systems represent the world, acquire capabilities and act under uncertainty.','Six connected areas, each with distinct technical questions.','Published papers, experiments and technical records','Negative results, unresolved assumptions']) assert.ok(p.includes(phrase),phrase);
+ for(const phrase of ['We study how intelligent systems learn, reason and act.','Six connected lines of inquiry.','What has been studied, built and tested.','A result should say exactly what it establishes.']) assert.ok(p.includes(phrase),phrase);
  for(const id of ['VAI-GIR','EXP-002','EXP-003','EXP-004','EXP-006','VISHN-R001','GENESIS-001','VSK-001']) assert.ok(idx.includes(id),id);
  assert.ok(programme.includes('No general-capability, superintelligence, frontier parity or superiority claim'));
  assert.ok(programme.includes('delayed retention'));
@@ -30,7 +30,7 @@ test('research index puts general intelligence first and preserves evidence boun
 
 test('homepage is an institutional front door and does not duplicate the research index',()=>{
  const h=read('src/AnthropicStyleHome.tsx');
- for(const phrase of ['We investigate how intelligent systems work','mathematical inquiry, software engineering and controlled evaluation','Precision is not a style','Ambition belongs in the questions']) assert.ok(h.includes(phrase),phrase);
+ for(const phrase of ['We study how intelligent systems learn, reason and act.','independent research and engineering organisation','Claims should not run ahead of evidence.','controlled experiments']) assert.ok(h.includes(phrase),phrase);
  for(const duplicate of ['vhome-programmes','vhome-feature','ResearchPublicationIndex','EXP-004','EXP-006','VISHN-R001']) assert.ok(!h.includes(duplicate),duplicate);
  assert.ok(h.includes('/research')&&h.includes('/company'));
 });
@@ -74,10 +74,12 @@ test('publication pages report real studies and their limitations',()=>{
 test('navigation and footer foreground research and avoid publishing personal contact details',()=>{
  const h=read('src/components/SiteHeader.tsx'),f=read('src/components/SiteFooter.tsx');
  for(const label of ['Research','Systems','Policy','About','Contact']) assert.ok(h.includes(label));
+ assert.ok(h.includes('/conjectures'));
  assert.ok(h.includes('V/SHN')&&h.includes('/vishn-mark.svg')&&h.includes("event.key === 'Escape'"));
  assert.ok(f.includes('https://github.com/Vishn-AI/research'));
  assert.ok(f.includes('https://discord.gg/g2ZrucgvT'));
  assert.ok(f.includes('/contact#email'));
+ assert.ok(f.includes('Research conjectures')&&f.includes('/conjectures'));
  assert.ok(!f.includes('mailto:')&&!f.includes('dhairytopia@gmail.com'));
 });
 
@@ -91,10 +93,11 @@ test('product page explains current scope and data boundaries',()=>{
 test('research-first styles include responsive and reduced-motion behaviour',()=>{
  const main=read('src/main.tsx'),css=read('src/styles/research-publications.css'),finish=read('src/styles/editorial-finish.css');
  assert.ok(main.includes('./styles/research-publications.css'));
- assert.ok(css.includes('.vhome-hero-grid'));
+ assert.ok(css.includes('.rv-area-grid'));
  assert.ok(css.includes('@media(max-width:680px)'));
  assert.ok(css.includes('prefers-reduced-motion:reduce'));
  assert.ok(main.includes('./styles/editorial-finish.css'));
  assert.ok(finish.includes('.research-brief-dialog'));
- assert.ok(read('src/ResearchPublicationIndex.tsx').includes('Brief overview'));
+ assert.ok(read('src/styles/home-institution.css').includes('.rv-brief-grid'));
+ assert.ok(read('src/ResearchPublicationIndex.tsx').includes('Read the overview'));
 });

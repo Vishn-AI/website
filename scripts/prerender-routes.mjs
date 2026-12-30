@@ -13,7 +13,7 @@ const routes = {
   },
   research: {
     file: "research.html", path: "/research", title: "Research / Vishn",
-    description: "Research into representation, reasoning, memory, learning, planning, control and the evaluation of intelligent systems.",
+    description: "Research into how intelligent systems represent information, learn, reason, plan and act, with methods and limitations documented.",
     image: "/artwork/vishn-research-plate.svg"
   },
   "research/general-intelligence": {
@@ -64,7 +64,7 @@ const routes = {
   },
   company: {
     file: "company.html", path: "/company", title: "About / Vishn",
-    description: "Vishn is an independent research and engineering organisation focused on the foundations of intelligent systems.",
+    description: "About Vishn: the research questions, software systems and experiments under development.",
     image: "/vishn-logo.webp"
   },
   contact: {

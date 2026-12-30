@@ -6,6 +6,10 @@ const routes=[
  {path:'/',name:'home',marker:'Intelligence should be understood by what it',title:'Home / Vishn'},
  {path:'/product',name:'product',marker:'An operational workspace for investigating business questions',title:'Product / Vishn'},
  {path:'/research',name:'research',marker:'When does a decision stop being safe to execute?',title:'Research / Vishn'},
+ {path:'/research/exp-005',name:'exp-005',marker:'The validation-to-effect gap in agentic operations',title:'The validation-to-effect gap / Vishn'},
+ {path:'/research/comp-001',name:'comp-001',marker:'Compositional program induction in a finite transformation language',title:'Compositional program induction / Vishn'},
+ {path:'/research/r001',name:'r001',marker:'Temporal outcome verification under incomplete evidence',title:'Temporal outcome verification / Vishn'},
+ {path:'/research/evidence-gated-evolution',name:'evidence-gated-evolution',marker:'Evidence-gated evolution of operational decision policies',title:'Evidence-gated policy evolution / Vishn'},
  {path:'/company',name:'company',marker:'Independent research and engineering.',title:'Company / Vishn'},
  {path:'/contact',name:'contact',marker:'Good work begins with a precise question.',title:'Contact / Vishn'}
 ];
@@ -37,5 +41,5 @@ for(const route of routes) for(const width of viewports) test(`${route.name} ren
  await expect(brand.locator('.vh-brand-logo')).toBeVisible();
  await page.evaluate(()=>scrollTo(0,0));
  await page.screenshot({path:`artifacts/${route.name}-${width}.png`,fullPage:true,animations:'disabled'});
- if(width<=390){const menu=page.getByRole('button',{name:'Menu'});await expect(menu).toBeVisible();await menu.click();const nav=page.getByRole('navigation',{name:'Mobile navigation'});await expect(nav).toBeVisible();await expect(nav.getByRole('link',{name:/Research/})).toBeVisible();await expect(nav.getByRole('link',{name:/Systems/})).toBeVisible();await page.getByRole('button',{name:'Close'}).click();await expect(nav).toHaveCount(0);}
+ if(width<=390){const menu=page.getByRole('button',{name:'Menu'});await expect(menu).toBeVisible();await menu.click();const nav=page.getByRole('navigation',{name:'Mobile navigation'});await expect(nav).toBeVisible();await expect(nav.getByRole('link',{name:/Research/})).toBeVisible();await expect(nav.getByRole('link',{name:/Product/})).toBeVisible();await page.getByRole('button',{name:'Close'}).click();await expect(nav).toHaveCount(0);}
 });

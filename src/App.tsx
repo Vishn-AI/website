@@ -23,7 +23,7 @@ function route(path: string) {
   if (clean === '/research/vishn-r001') return <ResearchStudyPage slug="vishn-r001" />;
   if (clean === '/research/exp-005') return <ResearchPaperPage />;
   if (clean === '/research/comp-001') return <ResearchArticlePage slug="comp-001" />;
-  if (clean === '/research/r001') return <ResearchArticlePage slug="r001" />;
+  if (clean === '/research/r001') return <ResearchPage />;
   if (clean === '/research/evidence-gated-evolution') return <ResearchArticlePage slug="evidence-gated-evolution" />;
   if (clean === '/policy') return <PolicyPage />;
   if (clean === '/company') return <CompanyPage />;
@@ -44,7 +44,6 @@ const pageMetadata: Record<string, PageMetadata> = {
   '/research/vishn-r001': { title: 'Verified intervention-based self-correction / Vishn', description: 'A bounded synthetic evaluation of postcondition-verified intervention learning in a finite control environment.', image: 'https://vishn.pages.dev/artwork/research-kernel-loop.svg', type: 'article', publishedTime: '2026-12-26' },
   '/research/exp-005': { title: 'The validation-to-effect gap / Vishn', description: 'A working paper on the interval between final validation and external effect in agentic operations.', image: 'https://vishn.pages.dev/artwork/validation-to-effect-gap.svg', type: 'article', publishedTime: '2026-12-28' },
   '/research/comp-001': { title: 'Compositional program induction / Vishn', description: 'A bounded experiment on identifying hidden primitive transformations and composing them on held-out programs.', image: 'https://vishn.pages.dev/artwork/comp-001-composition.svg', type: 'article', publishedTime: '2026-12-30' },
-  '/research/r001': { title: 'Temporal outcome verification / Vishn', description: 'A synthetic benchmark comparing five policies for closing operations under incomplete and changing evidence.', image: 'https://vishn.pages.dev/artwork/r001-evidence-timeline.svg', type: 'article', publishedTime: '2026-12-30' },
   '/research/evidence-gated-evolution': { title: 'Evidence-gated policy evolution / Vishn', description: 'An engineering research note on bounded candidate search, holdout evaluation and authorised policy promotion.', image: 'https://vishn.pages.dev/artwork/evolution-gate.svg', type: 'article', publishedTime: '2026-12-30' },
   '/policy': { title: 'Policy / Vishn', description: 'The principles governing Vishn research, engineering, evidence, privacy, oversight and controlled execution.', image: 'https://vishn.pages.dev/vishn-logo.webp' },
   '/company': { title: 'Company / Vishn', description: 'Vishn is an independent research and engineering organisation focused on the foundations of intelligent systems.', image: 'https://vishn.pages.dev/vishn-logo.webp' },

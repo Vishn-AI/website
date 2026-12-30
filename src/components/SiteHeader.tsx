@@ -8,7 +8,7 @@ const navigation = [
   { href: '/product', label: 'Systems' },
   { href: '/policy', label: 'Policy' },
   { href: '/company', label: 'About' },
-  { href: '/contact', label: 'Contact' },
+  { href: 'mailto:dhairytopia@gmail.com', label: 'Email' },
 ];
 
 export function SiteHeader({ menuOpen, setMenuOpen }: Props) {

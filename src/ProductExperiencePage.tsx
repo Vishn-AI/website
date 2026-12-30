@@ -8,7 +8,7 @@ const capabilities=[
 ];
 
 export function ProductExperiencePage(){
- return <div className="finish-product">
+ return <div className="finish-product"><title>Systems / Vishn</title>
   <section className="fp-hero">
    <div className="fp-hero-copy"><p className="fh-kicker">A WORKING SYSTEM BY VISHN</p><h1>Move important work from question to <em>verified result.</em></h1><p className="fp-deck">An operational workspace for investigating business questions, working with records and producing reviewable outputs.</p><p className="fp-description">The product brings context, analysis and responsibility into one place. It is designed around work that must be understood and checked—not a stream of plausible answers.</p><div className="fp-actions"><a className="fp-primary" href="#workspace">Open the workspace <Arrow/></a><a className="fp-secondary" href="#method">How it works <Arrow/></a></div></div>
    <div className="fp-visual" aria-label="Illustration of a structured operational record"><div className="fp-visual-top"><span>WORK RECORD / 0248</span><span>EXAMPLE</span></div><div className="fp-visual-title">Receivables<br/>exception review</div><div className="fp-visual-data"><div><span>Source records</span><b>03</b></div><div><span>Open questions</span><b>02</b></div><div><span>Review status</span><b>Pending</b></div></div><div className="fp-visual-track"><i/><i/><i/><i/></div><div className="fp-visual-bottom"><span>CONTEXT</span><span>ANALYSIS</span><span>REVIEW</span><span>OUTPUT</span></div></div>

@@ -62,12 +62,12 @@ function escapeAttribute(value) {
 }
 function upsertMeta(html, kind, key, value) {
   const escaped = escapeAttribute(value);
-  const pattern = new RegExp('<meta\\s+' + kind + '=["\\']' + key.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\\\$&') + '["\\'][^>]*>', 'i');
+  const pattern = new RegExp('<meta\\s+' + kind + '="' + key + '"[^>]*>', 'i');
   const tag = '<meta ' + kind + '="' + key + '" content="' + escaped + '">';
-  return pattern.test(html) ? html.replace(pattern, tag) : html.replace(/<\\/head>/i, tag + "\\n</head>");
+  return pattern.test(html) ? html.replace(pattern, tag) : html.replace(/<\/head>/i, tag + "\n</head>");
 }
 function renderMetadata(html, metadata) {
-  html = html.replace(/<title>[\\s\\S]*?<\\/title>/i, "<title>" + escapeAttribute(metadata.title) + "</title>");
+  html = html.replace(/<title>[\s\S]*?<\/title>/i, "<title>" + escapeAttribute(metadata.title) + "</title>");
   html = upsertMeta(html, "name", "description", metadata.description);
   html = upsertMeta(html, "property", "og:site_name", "Vishn");
   html = upsertMeta(html, "property", "og:type", metadata.type || "website");
@@ -79,8 +79,8 @@ function renderMetadata(html, metadata) {
   html = upsertMeta(html, "name", "twitter:description", metadata.description);
   html = upsertMeta(html, "name", "twitter:image", origin + metadata.image);
   const canonical = '<link rel="canonical" href="' + origin + metadata.path + '">';
-  if (/<link\\s+rel=["']canonical["'][^>]*>/i.test(html)) html = html.replace(/<link\\s+rel=["']canonical["'][^>]*>/i, canonical);
-  else html = html.replace(/<\\/head>/i, canonical + "\\n</head>");
+  if (/<link\s+rel=["']canonical["'][^>]*>/i.test(html)) html = html.replace(/<link\s+rel=["']canonical["'][^>]*>/i, canonical);
+  else html = html.replace(/<\/head>/i, canonical + "\n</head>");
   if (metadata.publishedTime) html = upsertMeta(html, "property", "article:published_time", metadata.publishedTime);
   return html;
 }

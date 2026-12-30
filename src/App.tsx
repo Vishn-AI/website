@@ -33,8 +33,8 @@ function route(path: string) {
 
 type PageMetadata = { title: string; description: string; image: string; type?: string; publishedTime?: string };
 const pageMetadata: Record<string, PageMetadata> = {
-  '/': { title: 'Home / Vishn', description: 'Vishn is an independent research and engineering organisation studying the foundations of intelligent systems through formal questions, working systems and reproducible evaluation.', image: 'https://vishn.pages.dev/vishn-logo.webp' },
-  '/product': { title: 'Product / Vishn', description: 'Explore the public evaluation workspace for investigating operational questions, analysing supplied records and producing reviewable work.', image: 'https://vishn.pages.dev/artwork/evolution-gate.svg' },
+  '/': { title: 'Vishn — Research into General Intelligence', description: 'Independent research into the foundations of general intelligence: representation, reasoning, learning, mathematics, cybernetics and scientific discovery.', image: 'https://vishn.pages.dev/vishn-logo.webp' },
+  '/product': { title: 'Systems / Vishn', description: 'Applied systems and working prototypes developed alongside Vishn research.', image: 'https://vishn.pages.dev/artwork/evolution-gate.svg' },
   '/research': { title: 'Research / Vishn', description: 'Foundational research into general intelligence, learning, reasoning, mathematics, cybernetics and reliable agency.', image: 'https://vishn.pages.dev/artwork/research-capability-map.svg' },
   '/research/general-intelligence': { title: 'General Intelligence Research Programme / Vishn', description: 'A research agenda for representation, reasoning, memory, learning, planning, scientific discovery and broad capability evaluation.', image: 'https://vishn.pages.dev/artwork/research-capability-map.svg' },
   '/research/exp-002': { title: 'Evidence-bound operational decisions / Vishn', description: 'A synthetic experiment on evidence-bound decisions under delayed corrections, with correctness and blocking costs reported separately.', image: 'https://vishn.pages.dev/artwork/verification-lattice.svg', type: 'article' },

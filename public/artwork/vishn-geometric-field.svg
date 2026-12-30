@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-labelledby="title desc">
+<title id="title">Geometric field study</title>
+<desc id="desc">An original classical geometry plate showing a golden-ratio rectangle, concentric circles, conic sections, measured lines and slow-moving points on orbital paths.</desc>
+<defs>
+ <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f7f1e5"/><stop offset="1" stop-color="#e6dac6"/></linearGradient>
+ <linearGradient id="copper" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b98b5c"/><stop offset=".55" stop-color="#865e45"/><stop offset="1" stop-color="#b6a078"/></linearGradient>
+ <pattern id="fine" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#a28f73" stroke-opacity=".16" stroke-width=".8"/></pattern>
+ <filter id="haze"><feGaussianBlur stdDeviation="26"/></filter>
+ <clipPath id="plate"><rect x="42" y="42" width="1116" height="816"/></clipPath>
+ <style>
+  .engrave{fill:none;stroke:#80694f;stroke-width:1.15;opacity:.64}
+  .fine-line{fill:none;stroke:#9a8467;stroke-width:.8;opacity:.45}
+  .accent{fill:none;stroke:url(#copper);stroke-width:2}
+  .point{fill:#a56a43;stroke:#f8f3e8;stroke-width:3}
+  @media(prefers-reduced-motion:reduce){.motion{display:none}}
+ </style>
+</defs>
+<rect width="1200" height="900" fill="url(#paper)"/>
+<rect width="1200" height="900" fill="url(#fine)"/>
+<ellipse cx="610" cy="446" rx="370" ry="270" fill="#cbb99c" opacity=".24" filter="url(#haze)"/>
+<g clip-path="url(#plate)">
+ <rect x="42" y="42" width="1116" height="816" fill="none" stroke="#aa987d" stroke-width="1"/>
+ <g class="fine-line">
+  <path d="M600 82V818M92 450H1108"/>
+  <path d="M180 120 1020 780M1020 120 180 780"/>
+  <path d="M300 90V810M900 90V810M80 250H1120M80 650H1120"/>
+  <circle cx="600" cy="450" r="320"/><circle cx="600" cy="450" r="250"/><circle cx="600" cy="450" r="180"/><circle cx="600" cy="450" r="110"/>
+ </g>
+ <g class="engrave">
+  <rect x="255" y="210" width="690" height="480"/>
+  <rect x="255" y="210" width="427" height="480"/>
+  <path d="M682 210V690M255 450H945M468 210V690M255 570H945"/>
+  <path d="M255 690 945 210M255 210 945 690"/>
+  <path d="M255 210A427 427 0 0 1 682 637"/>
+  <path d="M682 210A263 263 0 0 1 945 473"/>
+  <path d="M255 690A427 427 0 0 0 682 263"/>
+  <ellipse cx="600" cy="450" rx="350" ry="155" transform="rotate(-28 600 450)"/>
+  <ellipse cx="600" cy="450" rx="350" ry="155" transform="rotate(28 600 450)"/>
+  <ellipse cx="600" cy="450" rx="185" ry="345" transform="rotate(28 600 450)"/>
+ </g>
+ <g class="accent">
+  <path d="M140 740C300 640 360 280 590 210S920 340 1060 160"/>
+  <path d="M130 220C330 330 380 690 650 690S900 510 1080 620"/>
+  <path d="M150 470C340 360 420 360 600 450S880 560 1050 420" opacity=".72"/>
+  <path d="M600 450 945 210M600 450 255 690M600 450 255 210M600 450 945 690" stroke-dasharray="3 8" opacity=".55"/>
+ </g>
+ <g fill="#f8f3e8" stroke="#8c684d" stroke-width="1.7">
+  <circle cx="600" cy="450" r="25"/><circle cx="600" cy="450" r="5" fill="#a56a43"/>
+  <circle cx="255" cy="210" r="7"/><circle cx="945" cy="210" r="7"/><circle cx="255" cy="690" r="7"/><circle cx="945" cy="690" r="7"/>
+  <circle cx="682" cy="450" r="5"/><circle cx="468" cy="450" r="5"/><circle cx="600" cy="210" r="5"/><circle cx="600" cy="690" r="5"/>
+ </g>
+ <g class="point">
+  <circle class="motion" cx="140" cy="740" r="6"><animateMotion dur="19s" repeatCount="indefinite" path="M140 740C300 640 360 280 590 210S920 340 1060 160"/></circle>
+  <circle class="motion" cx="130" cy="220" r="5"><animateMotion dur="23s" begin="-9s" repeatCount="indefinite" path="M130 220C330 330 380 690 650 690S900 510 1080 620"/></circle>
+  <circle class="motion" cx="150" cy="470" r="4"><animateMotion dur="17s" begin="-5s" repeatCount="indefinite" path="M150 470C340 360 420 360 600 450S880 560 1050 420"/></circle>
+ </g>
+ <g fill="#80684e" font-family="Georgia,serif" font-size="17">
+  <text x="600" y="413" text-anchor="middle" letter-spacing="3">ΛΟΓΟΣ</text>
+  <text x="600" y="478" text-anchor="middle" font-size="12" letter-spacing="2">FORM · RELATION · CHANGE</text>
+  <text x="270" y="194" font-size="12">A</text><text x="955" y="194" font-size="12">B</text><text x="270" y="713" font-size="12">C</text><text x="955" y="713" font-size="12">D</text>
+ </g>
+</g>
+<g fill="#80684e" font-family="Arial,sans-serif" font-size="10" letter-spacing="2">
+ <text x="56" y="29">VISHN / GEOMETRIC STUDIES</text><text x="1144" y="29" text-anchor="end">PLATE I · 2026</text>
+ <text x="56" y="883">CONSTRUCTION / PROPORTION / DYNAMICS</text><text x="1144" y="883" text-anchor="end">ORIGINAL SVG STUDY</text>
+</g>
+</svg>

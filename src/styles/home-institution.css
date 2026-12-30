@@ -247,3 +247,26 @@
  .rv-conjecture-list article{grid-template-columns:1fr;gap:14px;padding:25px 0}
 }
 @media(prefers-reduced-motion:reduce){.rv-home *,.rv-page *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+
+/* About page */
+.rv-about-hero{padding:clamp(70px,9vw,120px) clamp(22px,12vw,175px) 65px;background:#f7f2e8}
+.rv-about-hero h1{max-width:1000px;margin:16px 0 22px;font:400 clamp(43px,5.2vw,76px)/1 'Cormorant Garamond',serif;letter-spacing:-.035em}
+.rv-about-hero>p:last-child{max-width:880px;color:#625748;font:17px/1.8 'Source Serif 4',serif}
+.rv-about-position,.rv-about-boundary{display:grid;grid-template-columns:.9fr 1.1fr;gap:55px;padding:clamp(65px,8vw,105px) clamp(22px,10vw,145px);background:#eee5d6}
+.rv-about-position h2,.rv-about-work h2,.rv-about-boundary h2{margin:12px 0 0;font:400 clamp(32px,3.8vw,50px)/1.05 'Cormorant Garamond',serif}
+.rv-about-position>div:last-child p,.rv-about-boundary>div:last-child p{margin:0 0 14px;color:#625748;font:14px/1.8 'Source Serif 4',serif}
+.rv-about-work{padding:clamp(65px,8vw,105px) clamp(22px,8vw,116px);background:#f8f3e9}
+.rv-about-work>div:first-child{display:grid;grid-template-columns:.7fr 1.3fr;gap:35px;margin-bottom:30px}
+.rv-about-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:#d5c8b5;border:1px solid #d5c8b5}
+.rv-about-links>a{display:flex;flex-direction:column;min-height:260px;padding:25px;background:#f4ecdf}
+.rv-about-links>a>span{color:#956d49;font:9px 'DM Mono',monospace;letter-spacing:.1em}
+.rv-about-links h3{margin:22px 0 9px;font:400 26px/1.1 'Cormorant Garamond',serif}
+.rv-about-links p{flex:1;margin:0 0 18px;color:#655a4d;font:13px/1.75 'Source Serif 4',serif}
+.rv-about-links b{display:flex;justify-content:space-between;gap:10px;padding-top:10px;border-top:1px solid #d5c8b5;color:#684b32;font:10px 'DM Mono',monospace}
+.rv-about-boundary{background:#28221c;color:#f3ebdd}
+.rv-about-boundary .eyebrow{color:#c39b72}
+.rv-about-boundary h2{color:#f3ebdd}
+.rv-about-boundary>div:last-child p{color:#d1c4b2}
+@media(max-width:900px){.rv-about-position,.rv-about-boundary{grid-template-columns:1fr;gap:24px}.rv-about-links{grid-template-columns:1fr}}
+@media(max-width:680px){.rv-about-hero{padding:58px 20px 42px}.rv-about-hero h1{font-size:44px}.rv-about-position,.rv-about-work,.rv-about-boundary{padding:54px 20px}.rv-about-work>div:first-child{grid-template-columns:1fr;gap:15px}.rv-about-links>a{min-height:0;padding:23px}}

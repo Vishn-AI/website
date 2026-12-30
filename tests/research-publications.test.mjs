@@ -24,7 +24,7 @@ test('reported results retain their exact synthetic boundaries',()=>{
  assert.ok(studies.includes('97.168%')&&studies.includes('87.602%')&&studies.includes('77.912%'));
  assert.ok(studies.includes('14.95%')&&studies.includes('11.63%'));
  assert.ok(studies.includes('100.00%')&&studies.includes('14.31%')&&studies.includes('33.74%'));
- assert.ok(studies.includes('no held-out generalisation'));
+ assert.ok(studies.includes('No held-out generalisation'));
  assert.ok(studies.includes('not preregistered confirmatory evidence'));
 });
 

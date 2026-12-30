@@ -33,20 +33,19 @@ export function AnthropicStyleHome(){
   </section>
 
   <section className="fh-feature">
-   <div className="fh-feature-meta"><span>VISHN-R001 / CONTROL STUDY</span><span>EXECUTED SYNTHETIC EVALUATION</span></div>
+   <div className="fh-feature-meta"><span>VISHN-R001 / TEMPORAL VERIFICATION</span><span>IMPLEMENTED SYNTHETIC BENCHMARK</span></div>
    <div className="fh-feature-body">
     <div className="fh-feature-copy">
      <p className="fh-kicker">A REPRODUCIBLE STUDY</p>
-     <h2>Can a system learn which intervention works—and verify that it did?</h2>
-     <p>VISHN-R001 examines a bounded control mechanism: apply a candidate intervention, inspect the resulting state independently and retain a correction only when its postcondition is observed.</p>
-     <div className="fh-result-row"><div><strong>9,000</strong><span>SIMULATED EPISODES</span></div><div><strong>30</strong><span>RANDOM SEEDS</span></div><div><strong>100%</strong><span>RECOVERY IN THIS SETUP</span></div></div>
-     <p className="fh-caveat">The environment is stationary, noiseless and deliberately small. These results do not establish general causal reasoning or performance outside the simulator.</p>
-     <a className="fh-text-link" href="/research#programmes">Read the protocol and limitations <Arrow/></a>
+     <h2>When is there enough evidence to call work complete?</h2>
+     <p>VISHN-R001 compares five policies for closing an operation when evidence arrives late, conflicts or may be reversed. A separate evaluator reconstructs the scenarios and independently recomputes the aggregate metrics.</p>
+     <div className="fh-result-row"><div><strong>5</strong><span>POLICIES IMPLEMENTED</span></div><div><strong>2,500</strong><span>DEFAULT SYNTHETIC SCENARIOS</span></div><div><strong>2</strong><span>SEPARATE EVALUATIONS</span></div></div>
+     <p className="fh-caveat">These figures describe the benchmark configuration and its two implementations, not a performance result. No policy winner is claimed; the public record still needs a versioned run artifact and independent replication.</p>
+     <a className="fh-text-link" href="/research/r001">Read the benchmark, protocol and limitations <Arrow/></a>
     </div>
-    <figure className="fh-feature-art"><img src="/artwork/research-intervention-study.svg" alt="A controlled intervention path and independently observed state transition."/></figure>
+    <figure className="fh-feature-art"><img src="/artwork/r001-evidence-timeline.svg" alt="Evidence obligations arriving over simulated time before a closure decision, with possible reversal and conflict events."/></figure>
    </div>
   </section>
-
   <section className="fh-current">
    <div className="fh-current-copy">
     <p className="fh-kicker">CURRENT FOCAL STUDY / EXP-005 · G0</p>
@@ -55,6 +54,16 @@ export function AnthropicStyleHome(){
     <a className="fh-text-link" href="/research/exp-005">Read the working paper <Arrow/></a>
    </div>
    <figure className="fh-current-art"><img src="/artwork/validation-to-effect-gap.svg" alt="Conceptual timeline showing validation, an intervening change and an external effect."/><figcaption>EXP-005 / CONCEPTUAL MODEL — NOT EXPERIMENTAL DATA</figcaption></figure>
+  </section>
+
+  <section className="fh-publications">
+   <div className="fh-section-head"><div><p className="fh-kicker">RECENT PUBLICATIONS / DECEMBER 2026</p><h2>Research with a record behind it.</h2></div><a href="/research#publications">All research <Arrow/></a></div>
+   <div className="fh-publication-list">
+    <a href="/research/comp-001"><span>30 DEC 2026 / EXPERIMENT REPORT</span><strong>Compositional program induction in a finite transformation language</strong><i>Read report ↗</i></a>
+    <a href="/research/r001"><span>30 DEC 2026 / BENCHMARK NOTE</span><strong>Temporal outcome verification under incomplete evidence</strong><i>Read report ↗</i></a>
+    <a href="/research/evidence-gated-evolution"><span>30 DEC 2026 / ENGINEERING NOTE</span><strong>Evidence-gated evolution of operational decision policies</strong><i>Read report ↗</i></a>
+    <a href="/research/exp-005"><span>28 DEC 2026 / WORKING PAPER</span><strong>The validation-to-effect gap in agentic operations</strong><i>Read paper ↗</i></a>
+   </div>
   </section>
 
   <section className="fh-directions">

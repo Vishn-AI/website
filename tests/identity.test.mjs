@@ -24,7 +24,9 @@ test('brand title contracts to the supplied mark on scroll',()=>{
 test('public copy avoids unsupported claims and external stock imagery',()=>{
  const home=read('src/AnthropicStyleHome.tsx'),pages=read('src/pages.tsx');
  assert.ok(!/frontier|revolutionary|world.?s most advanced/i.test(home));
- assert.ok(home.includes('9,000')&&home.includes('stationary, noiseless'));
+ assert.ok(home.includes('2,500')&&home.includes('five policies'));
+ assert.ok(home.includes('No policy winner is claimed'));
+ assert.ok(!home.includes('9,000')&&!home.includes('100%'));
  assert.ok(home.includes('/artwork/armillary-state.svg'));
  assert.ok(!home.includes('iiif.micr.io')&&!home.includes('Rijksmuseum'));
  assert.ok(pages.includes('for evaluation with synthetic records only'));

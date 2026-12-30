@@ -28,10 +28,18 @@ test('research index puts general intelligence first and preserves evidence boun
  assert.ok(programme.includes('delayed retention'));
 });
 
-test('homepage is research-led and uses actual published evidence',()=>{
+test('homepage is an institutional front door and does not duplicate the research index',()=>{
  const h=read('src/AnthropicStyleHome.tsx');
- for(const phrase of ['How intelligent systems','represent, learn and act.','EXP-004','97.17%','EXP-006','14.95%','VISHN-R001','9,000','GENESIS-001','VSK-001','CED-001']) assert.ok(h.includes(phrase),phrase);
- assert.ok(!/world.?s most advanced|we surpass|better than anthropic/i.test(h));
+ for(const phrase of ['We investigate how intelligent systems work','mathematical inquiry, software engineering and controlled evaluation','Precision is not a style','Ambition belongs in the questions']) assert.ok(h.includes(phrase),phrase);
+ for(const duplicate of ['vhome-programmes','vhome-feature','ResearchPublicationIndex','EXP-004','EXP-006','VISHN-R001']) assert.ok(!h.includes(duplicate),duplicate);
+ assert.ok(h.includes('/research')&&h.includes('/company'));
+});
+test('research catalogue opens first-party records rather than repository landing pages',()=>{
+ const idx=read('src/ResearchPublicationIndex.tsx'),pages=read('src/App.tsx'),infra=read('src/ResearchInfrastructurePages.tsx'),pre=read('scripts/prerender-routes.mjs');
+ for(const route of ['/research/genesis-001','/research/vsk-001','/research/ced-001']){assert.ok(idx.includes(route),route);assert.ok(pages.includes(route),route);assert.ok(pre.includes(route),route);}
+ for(const code of ['GENESIS-001','VSK-001','CED-001']) assert.ok(infra.includes(code),code);
+ assert.ok(!idx.includes('https://github.com/Vishn-AI/research/tree/main/GENESIS-001'));
+ assert.ok(!idx.includes('https://github.com/Vishn-AI/research/tree/main/VSK-001'));
 });
 
 test('publication pages report real studies and their limitations',()=>{

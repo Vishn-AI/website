@@ -14,7 +14,7 @@ const routes = {
   research: {
     file: "research.html", path: "/research", title: "Research / Vishn",
     description: "Research into representation, reasoning, memory, learning, planning, control and the evaluation of intelligent systems.",
-    image: "/artwork/research-capability-map.svg"
+    image: "/artwork/vishn-research-plate.svg"
   },
   "research/general-intelligence": {
     file: "research/general-intelligence/index.html", path: "/research/general-intelligence",

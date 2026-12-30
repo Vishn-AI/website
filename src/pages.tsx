@@ -56,11 +56,30 @@ export function ResearchPage(){
 
 export function CompanyPage() {
   return <><title>About / Vishn</title>
-    <section className="subhero wrap"><Label>VISHN / COMPANY</Label><h1>An independent research organisation working across mathematical theory and executable systems.</h1><p className="subhero-deck">Vishn brings mathematical investigation, software engineering and controlled experimentation into one research programme. The work is early, the questions are broad and the public record is intended to make progress—and its limits—visible.</p></section>
-    <section className="wrap section company-grid"><div><Label>POSITION</Label><h2>Models, implementations and evidence belong in the same public record.</h2></div><div><p>The research concerns how systems represent information, reason from evidence, acquire and retain skills, coordinate specialised processes and act under changing conditions. It is pursued through formal models, working implementations and experiments with explicit baselines.</p><p>Vishn is not presented as a frontier laboratory, and its current prototypes are not presented as general intelligence. The standard is narrower and more useful: state the question, show the method, publish the result and make the limitations clear enough for another person to challenge.</p></div></section>
-    <section className="thesis-band"><div className="wrap thesis-grid"><Label>WORKING PRINCIPLES</Label><div className="principles">{[['Traceable evidence','Every result retains its assumptions, source and limitations.'],['Comparative evaluation','Claims are tested against explicit, competent baselines.'],['Verified execution','A successful call is not completion until the postcondition is checked.'],['Visible uncertainty','Failures, unknown outcomes and inconclusive results remain in the record.']].map(([t,d])=><article key={t}><h3>{t}</h3><p>{d}</p></article>)}</div></div></section>
+    <section className="rv-about-hero">
+      <p className="eyebrow">VISHN / ABOUT</p>
+      <h1>An independent research and engineering organisation studying intelligent systems.</h1>
+      <p>Vishn works on the mathematical, computational and engineering questions behind intelligent behaviour. We define problems, build executable methods and evaluate them under stated conditions. The public record distinguishes research agendas, working implementations, measured results and unresolved questions.</p>
+    </section>
+    <section className="rv-about-position">
+      <div><p className="eyebrow">WHAT WE STUDY</p><h2>How systems represent information, acquire capabilities and act under changing conditions.</h2></div>
+      <div><p>The research spans representation, reasoning, memory, learning, planning, scientific inquiry, cybernetics and reliable agency. These are connected problems, but they are not interchangeable: each needs its own definitions, methods and evidence.</p><p>We work from formal questions to software and experiments. Where a claim can be tested, the relevant task, baseline and limitation should be visible. Where the evidence is incomplete, the claim remains provisional.</p></div>
+    </section>
+    <section className="rv-about-work">
+      <div><p className="eyebrow">HOW TO READ THIS SITE</p><h2>Three kinds of public record.</h2></div>
+      <div className="rv-about-links">
+        <a href="/research"><span>01 / RESEARCH</span><h3>Questions, papers and experiments.</h3><p>Research programmes define the questions. Individual records describe the method, result and boundary of each investigation.</p><b>Browse research <Arrow/></b></a>
+        <a href="/product"><span>02 / SYSTEMS</span><h3>Working software and prototypes.</h3><p>Systems pages describe what is currently implemented, what the public environment can do and what remains outside its scope.</p><b>Inspect systems <Arrow/></b></a>
+        <a href="/policy"><span>03 / POLICY</span><h3>Standards for research and engineering.</h3><p>Policy describes the commitments governing evidence, authority, privacy, execution, evaluation and correction.</p><b>Read the policy <Arrow/></b></a>
+      </div>
+    </section>
+    <section className="rv-about-boundary">
+      <div><p className="eyebrow">CURRENT POSITION</p><h2>Early work. Explicit limits.</h2></div>
+      <div><p>Vishn's long-term ambition is to contribute to the development of increasingly capable intelligent systems. The current public work consists of research programmes, formal working papers, bounded experiments and engineering prototypes. It is not evidence that general intelligence or superintelligence has been achieved.</p><p>We do not claim parity with or superiority over other research organisations. Such a comparison would require comparable systems, tasks, resources, held-out evaluations and independent scrutiny.</p></div>
+    </section>
   </>;
 }
+
 
 export function ContactPage() {
   return <><title>Contact / Vishn</title>

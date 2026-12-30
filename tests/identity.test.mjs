@@ -5,14 +5,14 @@ import {join} from 'node:path';
 const root=new URL('..',import.meta.url).pathname;
 const read=p=>readFileSync(join(root,p),'utf8');
 
-test('Vishn is presented first as a general-intelligence research organisation',()=>{
+test('homepage introduces the institution without duplicating the research catalogue',()=>{
  const home=read('src/AnthropicStyleHome.tsx'),pages=read('src/pages.tsx'),programme=read('src/GeneralIntelligenceProgrammePage.tsx');
- assert.ok(home.includes('VISHN / INDEPENDENT RESEARCH'));
- assert.ok(home.includes('How intelligent systems') && home.includes('represent, learn and act.'));
- assert.ok(home.includes('GENERAL INTELLIGENCE'));
- assert.ok(pages.includes('Research into how intelligent systems work.'));
+ assert.ok(home.includes('INDEPENDENT RESEARCH &amp; ENGINEERING'));
+ assert.ok(home.includes('We investigate how intelligent systems work'));
+ assert.ok(home.includes('mathematical inquiry, software engineering and controlled evaluation'));
+ assert.ok(!home.includes('vhome-programmes')&&!home.includes('EXP-004')&&!home.includes('ResearchPublicationIndex'));
+ assert.ok(pages.includes('How intelligent systems represent the world, acquire capabilities and act under uncertainty.'));
  assert.ok(programme.includes('long-term objective'));
- assert.ok(!/claims parity with or superiority/i.test(home));
 });
 
 test('brand title contracts to the supplied mark on scroll',()=>{
@@ -25,10 +25,9 @@ test('brand title contracts to the supplied mark on scroll',()=>{
 
 test('public copy distinguishes ambition from achieved capability',()=>{
  const home=read('src/AnthropicStyleHome.tsx'),pages=read('src/pages.tsx'),product=read('src/ProductExperiencePage.tsx');
- assert.ok(home.includes('The aim is not to make capability sound inevitable'));
- assert.ok(home.includes('RESULTS INCLUDE LIMITATIONS'));
- assert.ok(home.includes('Synthetic study with known provenance groups'));
- assert.ok(pages.includes('We do not claim parity with or superiority over other research organisations.'));
+ assert.ok(home.includes('Ambition belongs in the questions. Evidence belongs in the answers.'));
+ assert.ok(home.includes('not a claim about present capability'));
+ assert.ok(pages.includes('We make no claim of parity with or superiority over other organisations.'));
  assert.ok(product.includes('does not connect to private company systems'));
 });
 

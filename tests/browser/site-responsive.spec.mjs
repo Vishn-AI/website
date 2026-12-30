@@ -3,10 +3,10 @@ const baseURL=process.env.BASE_URL||'https://vishn.pages.dev';
 const release=process.env.RELEASE_ID||'local';
 const viewports=[1440,768,390];
 const routes=[
- {path:'/',name:'home',marker:'Intelligence should be understood by what it',title:'Home / Vishn'},
- {path:'/product',name:'product',marker:'An operational workspace for investigating business questions',title:'Product / Vishn'},
- {path:'/research',name:'research',marker:'When does a decision stop being safe to execute?',title:'Research / Vishn'},
- {path:'/research/exp-005',name:'exp-005',marker:'The validation-to-effect gap in agentic operations',title:'The validation-to-effect gap / Vishn'},
+ {path:'/',name:'home',marker:'The foundations of',title:'Vishn — Research into General Intelligence'},
+ {path:'/product',name:'product',marker:'An operational workspace for investigating business questions',title:'Systems / Vishn'},
+ {path:'/research',name:'research',marker:'Researching the foundations of general intelligence.',title:'Research / Vishn'},
+ {path:'/research/general-intelligence',name:'general-intelligence',marker:'Researching the foundations of general intelligence.',title:'General Intelligence Research Programme / Vishn'},\n {path:'/research/exp-002',name:'exp-002',marker:'Evidence-bound operational decisions under delayed corrections',title:'Evidence-bound operational decisions / Vishn'},\n {path:'/research/exp-003',name:'exp-003',marker:'Bitemporal authority selection: a counterexample study',title:'Bitemporal authority selection / Vishn'},\n {path:'/research/exp-004',name:'exp-004',marker:'Correlated evidence and false independence',title:'Correlated evidence and false independence / Vishn'},\n {path:'/research/exp-006',name:'exp-006',marker:'Provenance-aware operational state under temporal and source faults',title:'Provenance-aware operational state / Vishn'},\n {path:'/research/vishn-r001',name:'vishn-r001',marker:'Verified intervention-based self-correction in a finite control environment',title:'Verified intervention-based self-correction / Vishn'},\n {path:'/research/exp-005',name:'exp-005',marker:'The validation-to-effect gap in agentic operations',title:'The validation-to-effect gap / Vishn'},
  {path:'/research/comp-001',name:'comp-001',marker:'Compositional program induction in a finite transformation language',title:'Compositional program induction / Vishn'},
  {path:'/research/r001',name:'r001',marker:'Temporal outcome verification under incomplete evidence',title:'Temporal outcome verification / Vishn'},
  {path:'/research/evidence-gated-evolution',name:'evidence-gated-evolution',marker:'Evidence-gated evolution of operational decision policies',title:'Evidence-gated policy evolution / Vishn'},
@@ -19,7 +19,7 @@ for(const route of routes) for(const width of viewports) test(`${route.name} ren
  const response=await page.goto(url.toString(),{waitUntil:'domcontentloaded'});
  expect(response?.status()).toBe(200);await expect(page).toHaveTitle(route.title);
  await expect(page.locator('main h1').first()).toBeVisible();await expect(page.locator('main')).toContainText(route.marker);
- if(route.path==='/research'){await expect(page.locator('#focal-study')).toBeVisible();await expect(page.locator('#focal-study')).toContainText('When does a decision stop being safe to execute?');await expect(page.locator('.research-publication-list')).toContainText('EXP-005');}
+ if(route.path==='/research'){await expect(page.locator('#focal-study')).toBeVisible();await expect(page.locator('#focal-study')).toContainText('When does a justified decision stop being valid?');await expect(page.locator('.research-publication-list')).toContainText('EXP-005');}
  if(route.path==='/product'){
   const workspace=page.locator('iframe[title="Live business operations workspace"]');
   await expect(workspace).toBeVisible();await expect(workspace).toHaveAttribute('src','https://vidh.pages.dev/');
@@ -41,5 +41,5 @@ for(const route of routes) for(const width of viewports) test(`${route.name} ren
  await expect(brand.locator('.vh-brand-logo')).toBeVisible();
  await page.evaluate(()=>scrollTo(0,0));
  await page.screenshot({path:`artifacts/${route.name}-${width}.png`,fullPage:true,animations:'disabled'});
- if(width<=390){const menu=page.getByRole('button',{name:'Menu'});await expect(menu).toBeVisible();await menu.click();const nav=page.getByRole('navigation',{name:'Mobile navigation'});await expect(nav).toBeVisible();await expect(nav.getByRole('link',{name:/Research/})).toBeVisible();await expect(nav.getByRole('link',{name:/Product/})).toBeVisible();await page.getByRole('button',{name:'Close'}).click();await expect(nav).toHaveCount(0);}
+ if(width<=390){const menu=page.getByRole('button',{name:'Menu'});await expect(menu).toBeVisible();await menu.click();const nav=page.getByRole('navigation',{name:'Mobile navigation'});await expect(nav).toBeVisible();await expect(nav.getByRole('link',{name:/Research/})).toBeVisible();await expect(nav.getByRole('link',{name:/Systems/})).toBeVisible();await page.getByRole('button',{name:'Close'}).click();await expect(nav).toHaveCount(0);}
 });

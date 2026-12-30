@@ -9,7 +9,7 @@ test('Vishn is presented as a research and engineering identity',()=>{
  const home=read('src/AnthropicStyleHome.tsx'),pages=read('src/pages.tsx');
  assert.ok(home.includes('VISHN — INDEPENDENT RESEARCH & ENGINEERING'));
  assert.ok(home.includes('We study the foundations of intelligent systems'));
- assert.ok(pages.includes('Vishn is an independent research and engineering company'));
+ assert.ok(pages.includes('Vishn is an independent research and engineering organisation'));
  assert.ok(!/Vishn researches and builds systems that hold operational state/i.test(pages));
 });
 

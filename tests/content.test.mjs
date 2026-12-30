@@ -42,6 +42,28 @@ test('research catalogue opens first-party records rather than repository landin
  assert.ok(!idx.includes('https://github.com/Vishn-AI/research/tree/main/VSK-001'));
 });
 
+test('static research pages have canonical slash redirects and canonical metadata',()=>{
+ const redirects=read('public/_redirects'),app=read('src/App.tsx'),prerender=read('scripts/prerender-routes.mjs'),html=read('index.html');
+ for(const slug of ['general-intelligence','exp-002','exp-003','exp-004','exp-005','exp-006','vishn-r001','comp-001','evidence-gated-evolution','genesis-001','vsk-001','ced-001']){
+  assert.ok(redirects.includes('/research/'+slug+' /research/'+slug+'/ 301'),slug);
+ }
+ assert.ok(app.includes("clean.startsWith('/research/') ? clean + '/' : clean"));
+ assert.ok(prerender.includes("metadata.path.startsWith('/research/') ? metadata.path + '/' : metadata.path"));
+ assert.ok(prerender.includes('"mainEntityOfPage": origin + canonicalPath'));
+ assert.ok(html.includes('Vishn is an independent research and engineering organisation'));
+ assert.ok(!html.includes('The foundations of general intelligence'));
+});
+test('all primary infrastructure links open first-party technical records',()=>{
+ const idx=read('src/ResearchPublicationIndex.tsx'),pages=read('src/pages.tsx');
+ for(const slug of ['genesis-001','vsk-001','ced-001']){
+  assert.ok(idx.includes('/research/'+slug+'/'),slug);
+  assert.ok(pages.includes('/research/'+slug+'/'),slug);
+ }
+ assert.ok(!pages.includes('https://github.com/Vishn-AI/research/tree/main/GENESIS-001'));
+ assert.ok(!pages.includes('https://github.com/Vishn-AI/research/tree/main/VSK-001'));
+ assert.ok(!pages.includes('https://github.com/Vishn-AI/research/tree/main/CED-001'));
+});
+
 test('publication pages report real studies and their limitations',()=>{
  const studies=read('src/ResearchStudies.tsx');
  for(const phrase of ['54.462%','0.000%','5 / 6','6 / 6','97.168%','87.602%','14.95%','100.00%','stationary, noiseless']) assert.ok(studies.includes(phrase),phrase);

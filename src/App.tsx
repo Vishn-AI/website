@@ -33,7 +33,7 @@ function route(path: string) {
 
 type PageMetadata = { title: string; description: string; image: string; type?: string; publishedTime?: string };
 const pageMetadata: Record<string, PageMetadata> = {
-  '/': { title: 'Vishn — Research into General Intelligence', description: 'Independent research into the foundations of general intelligence: representation, reasoning, learning, mathematics, cybernetics and scientific discovery.', image: 'https://vishn.pages.dev/vishn-logo.webp' },
+  '/': { title: 'Vishn — Research into General Intelligence', description: 'Independent research into the foundations of general intelligence: representation, reasoning, learning, mathematics, cybernetics and scientific discovery.', image: 'https://vishn.pages.dev/artwork/intelligence-state-space.svg' },
   '/product': { title: 'Systems / Vishn', description: 'Applied systems and working prototypes developed alongside Vishn research.', image: 'https://vishn.pages.dev/artwork/evolution-gate.svg' },
   '/research': { title: 'Research / Vishn', description: 'Foundational research into general intelligence, learning, reasoning, mathematics, cybernetics and reliable agency.', image: 'https://vishn.pages.dev/artwork/research-capability-map.svg' },
   '/research/general-intelligence': { title: 'General Intelligence Research Programme / Vishn', description: 'A research agenda for representation, reasoning, memory, learning, planning, scientific discovery and broad capability evaluation.', image: 'https://vishn.pages.dev/artwork/research-capability-map.svg' },

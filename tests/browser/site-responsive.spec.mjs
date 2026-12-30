@@ -14,9 +14,9 @@ const routes=[
  {path:'/research/vishn-r001',name:'vishn-r001',marker:'Evidence status',title:'VISHN-R001 / Research / Vishn'},
  {path:'/research/exp-005',name:'exp-005',marker:'Decision validity at the boundary of action',title:'EXP-005 / Research / Vishn'},
  {path:'/research/comp-001',name:'comp-001',marker:'Compositional program induction in a finite transformation language',title:'COMP-001 / Research / Vishn'},
- {path:'/research/genesis-001',name:'genesis-001',marker:'An evidence-gated runtime for controlled research',title:'GENESIS-001 / Research / Vishn'},
- {path:'/research/vsk-001',name:'vsk-001',marker:'A bounded kernel for objective-bearing task execution',title:'VSK-001 / Research / Vishn'},
- {path:'/research/ced-001',name:'ced-001',marker:'A declarative formalism for entities, state and dynamics',title:'CED-001 / Research / Vishn'},
+ {path:'/research/genesis-001/',name:'genesis-001',marker:'An evidence-gated runtime for controlled research',title:'GENESIS-001 / Research / Vishn'},
+ {path:'/research/vsk-001/',name:'vsk-001',marker:'A bounded kernel for objective-bearing task execution',title:'VSK-001 / Research / Vishn'},
+ {path:'/research/ced-001/',name:'ced-001',marker:'A declarative formalism for entities, state and dynamics',title:'CED-001 / Research / Vishn'},
  {path:'/research/evidence-gated-evolution',name:'evidence-gated-evolution',marker:'Evidence-gated evolution of operational decision policies',title:'Evidence-gated evolution / Research / Vishn'},
  {path:'/company',name:'company',marker:'An independent research organisation working across mathematical theory and executable systems.',title:'Company / Vishn'},
  {path:'/contact',name:'contact',marker:'Research questions, technical feedback and corrections.',title:'Contact / Vishn'}

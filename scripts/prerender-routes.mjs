@@ -13,7 +13,7 @@ const routes = {
   },
   research: {
     file: "research.html", path: "/research", title: "Research / Vishn",
-    description: "Foundational research into general intelligence, learning, reasoning, mathematics, cybernetics and reliable agency.",
+    description: "Research into representation, reasoning, memory, learning, planning, control and the evaluation of intelligent systems.",
     image: "/artwork/research-capability-map.svg"
   },
   "research/general-intelligence": {
@@ -111,7 +111,8 @@ function renderMetadata(html, metadata) {
   html = upsertMeta(html, "name", "twitter:title", metadata.title);
   html = upsertMeta(html, "name", "twitter:description", metadata.description);
   html = upsertMeta(html, "name", "twitter:image", origin + metadata.image);
-  const canonical = '<link rel="canonical" href="' + origin + metadata.path + '">';
+  const canonicalPath = metadata.path.startsWith('/research/') ? metadata.path + '/' : metadata.path;
+  const canonical = '<link rel="canonical" href="' + origin + canonicalPath + '">';
   if (/<link\s+rel=["']canonical["'][^>]*>/i.test(html)) html = html.replace(/<link\s+rel=["']canonical["'][^>]*>/i, canonical);
   else html = html.replace(/<\/head>/i, canonical + "\n</head>");
   if (metadata.publishedTime) {
@@ -123,7 +124,7 @@ function renderMetadata(html, metadata) {
       "description": metadata.description,
       "datePublished": metadata.publishedTime,
       "dateModified": metadata.publishedTime,
-      "mainEntityOfPage": origin + metadata.path,
+      "mainEntityOfPage": origin + canonicalPath,
       "image": origin + metadata.image,
       "publisher": { "@type": "Organization", "name": "Vishn" }
     };

@@ -37,9 +37,9 @@ function route(path: string) {
 
 type PageMetadata = { title: string; description: string; image: string; type?: string; publishedTime?: string };
 const pageMetadata: Record<string, PageMetadata> = {
-  '/': { title: 'Home / Vishn', description: 'Independent research into the foundations of general intelligence: representation, reasoning, learning, mathematics, cybernetics and scientific discovery.', image: 'https://vishn.pages.dev/artwork/intelligence-state-space.svg' },
+  '/': { title: 'Home / Vishn', description: 'Vishn is an independent research and engineering organisation connecting mathematical inquiry, executable systems and controlled evaluation.', image: 'https://vishn.pages.dev/artwork/intelligence-state-space.svg' },
   '/product': { title: 'Systems / Vishn', description: 'Applied systems and working prototypes developed alongside Vishn research.', image: 'https://vishn.pages.dev/artwork/evolution-gate.svg' },
-  '/research': { title: 'Research / Vishn', description: 'Foundational research into general intelligence, learning, reasoning, mathematics, cybernetics and reliable agency.', image: 'https://vishn.pages.dev/artwork/research-capability-map.svg' },
+  '/research': { title: 'Research / Vishn', description: 'Research into representation, reasoning, memory, learning, planning, control and the evaluation of intelligent systems.', image: 'https://vishn.pages.dev/artwork/research-capability-map.svg' },
   '/research/general-intelligence': { title: 'General intelligence / Research / Vishn', description: 'A research agenda for representation, reasoning, memory, learning, planning, scientific discovery and broad capability evaluation.', image: 'https://vishn.pages.dev/artwork/research-capability-map.svg' },
   '/research/exp-002': { title: 'EXP-002 / Research / Vishn', description: 'A synthetic experiment on evidence-bound decisions under delayed corrections, with correctness and blocking costs reported separately.', image: 'https://vishn.pages.dev/artwork/verification-lattice.svg', type: 'article' },
   '/research/exp-003': { title: 'EXP-003 / Research / Vishn', description: 'A six-history semantic counterexample study of valid time, transaction time and authority-ranked evidence.', image: 'https://vishn.pages.dev/artwork/research-state-dynamics.svg', type: 'article', publishedTime: '2026-12-21' },
@@ -94,7 +94,8 @@ export function App() {
     setMeta('name', 'twitter:description', page.description);
     setMeta('name', 'twitter:image', page.image);
 
-    const canonicalUrl = 'https://vishn.pages.dev' + (clean === '/' ? '' : clean);
+    const canonicalPath = clean.startsWith('/research/') ? clean + '/' : clean;
+    const canonicalUrl = 'https://vishn.pages.dev' + (canonicalPath === '/' ? '' : canonicalPath);
     let canonical = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
     if (!canonical) {
       canonical = document.createElement('link');

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-labelledby="title desc">
+<title id="title">Armillary geometry and relations</title>
+<desc id="desc">A classical geometric plate with a wireframe polyhedron, intersecting orbital ellipses, measured radii and a fine coordinate lattice.</desc>
+<defs>
+ <linearGradient id="paper2" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f8f3e9"/><stop offset="1" stop-color="#e6dac7"/></linearGradient>
+ <linearGradient id="bronze" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b88a5c"/><stop offset=".5" stop-color="#815c43"/><stop offset="1" stop-color="#b49c75"/></linearGradient>
+ <pattern id="mesh" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#9e8c73" stroke-opacity=".15"/></pattern>
+ <filter id="glow"><feGaussianBlur stdDeviation="22"/></filter>
+ <style>
+ .line{fill:none;stroke:#8d765c;stroke-width:1;opacity:.62}
+ .thin{fill:none;stroke:#a18b6c;stroke-width:.7;opacity:.43}
+ .bronze{fill:none;stroke:url(#bronze);stroke-width:1.7}
+ .moving{transform-box:fill-box;transform-origin:center}
+ @media(prefers-reduced-motion:reduce){.moving{display:none}}
+ </style>
+</defs>
+<rect width="1200" height="900" fill="url(#paper2)"/><rect width="1200" height="900" fill="url(#mesh)"/>
+<ellipse cx="600" cy="445" rx="340" ry="280" fill="#cdbb9e" opacity=".22" filter="url(#glow)"/>
+<g class="thin">
+ <path d="M600 90V810M100 450H1100"/>
+ <circle cx="600" cy="450" r="355"/><circle cx="600" cy="450" r="285"/><circle cx="600" cy="450" r="215"/>
+ <path d="M245 450 955 450M600 95 600 805M348 198 852 702M852 198 348 702"/>
+ <path d="M245 450A355 355 0 0 1 600 95M600 95A355 355 0 0 1 955 450M955 450A355 355 0 0 1 600 805M600 805A355 355 0 0 1 245 450"/>
+</g>
+<g class="line">
+ <ellipse cx="600" cy="450" rx="390" ry="150" transform="rotate(-32 600 450)"/>
+ <ellipse cx="600" cy="450" rx="390" ry="150" transform="rotate(32 600 450)"/>
+ <ellipse cx="600" cy="450" rx="175" ry="355" transform="rotate(32 600 450)"/>
+ <path d="M270 215 930 685 270 685 930 215Z"/>
+ <path d="M270 215 600 450 930 215M270 685 600 450 930 685"/>
+</g>
+<g class="bronze">
+ <path d="M600 225 785 340 740 565 460 565 415 340Z"/>
+ <path d="M600 225 600 675M415 340 785 340M460 565 740 565"/>
+ <path d="M600 225 740 565 415 340 785 340 460 565 600 225"/>
+ <path d="M600 225 460 565M600 225 740 565M415 340 740 565M785 340 460 565"/>
+ <path d="M600 225 600 675 415 340M600 675 785 340"/>
+</g>
+<g fill="#f8f3e9" stroke="#8e684a" stroke-width="1.8">
+ <circle cx="600" cy="225" r="7"/><circle cx="785" cy="340" r="7"/><circle cx="740" cy="565" r="7"/><circle cx="460" cy="565" r="7"/><circle cx="415" cy="340" r="7"/><circle cx="600" cy="675" r="7"/>
+ <circle cx="600" cy="450" r="24"/><circle cx="600" cy="450" r="5" fill="#a56a43"/>
+</g>
+<g class="bronze moving"><path d="M160 450C300 140 900 140 1040 450C900 760 300 760 160 450Z" stroke-dasharray="5 8"><animateTransform attributeName="transform" type="rotate" from="0 600 450" to="360 600 450" dur="90s" repeatCount="indefinite"/></path></g>
+<g fill="#80694f" font-family="Georgia,serif">
+ <text x="600" y="420" text-anchor="middle" font-size="18" letter-spacing="4">ΚΟΣΜΟΣ</text>
+ <text x="600" y="477" text-anchor="middle" font-size="12" letter-spacing="2">RELATION / STRUCTURE / DYNAMICS</text>
+ <text x="600" y="188" text-anchor="middle" font-size="12">A₁</text><text x="815" y="330" font-size="12">A₂</text><text x="755" y="590" font-size="12">A₃</text><text x="445" y="590" font-size="12">A₄</text><text x="390" y="330" font-size="12">A₅</text>
+</g>
+<g fill="#80694f" font-family="Arial,sans-serif" font-size="10" letter-spacing="2">
+ <text x="55" y="40">VISHN / RESEARCH PLATES</text><text x="1145" y="40" text-anchor="end">PLATE II · 2026</text>
+ <text x="55" y="865">POLYHEDRAL CONSTRUCTION / ORBITAL PROJECTION</text><text x="1145" y="865" text-anchor="end">SCHEMATIC FIGURE</text>
+</g>
+<rect x="42" y="58" width="1116" height="784" fill="none" stroke="#aa987d" stroke-width="1"/>
+</svg>

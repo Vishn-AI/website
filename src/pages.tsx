@@ -58,15 +58,15 @@ export function CompanyPage() {
   return <><title>About / Vishn</title>
     <section className="rv-about-hero">
       <p className="eyebrow">VISHN / ABOUT</p>
-      <h1>An independent effort to build Vishn.</h1>
-      <p>Vishn is an attempt to build an intelligent system through independent research and engineering. The project is at an early stage. Its public work includes software foundations, technical records and bounded experiments—not a finished general intelligence system.</p>
+      <h1>An independent research and engineering organisation studying intelligent systems.</h1>
+      <p>Vishn works on the mathematical, computational and engineering questions behind intelligent behaviour. We define problems, build executable methods and evaluate them under stated conditions. The public record distinguishes research agendas, working implementations, measured results and unresolved questions.</p>
     </section>
     <section className="rv-about-position">
-      <div><p className="eyebrow">WHAT WE STUDY</p><h2>What would a capable system need to do—and how could we test it?</h2></div>
-      <div><p>The long-term aim raises questions about representation, memory, learning, reasoning, planning, adaptation and reliable action. Listing these questions does not mean Vishn has solved them. Each needs precise definitions, working implementations and evidence.</p><p>We work from formal questions to software and experiments. Where a claim can be tested, the relevant task, baseline and limitation should be visible. Where the evidence is incomplete, the claim remains provisional.</p></div>
+      <div><p className="eyebrow">WHAT WE STUDY</p><h2>How systems represent information, acquire capabilities and act under changing conditions.</h2></div>
+      <div><p>The research spans representation, reasoning, memory, learning, planning, scientific inquiry, cybernetics and reliable agency. These are connected problems, but they are not interchangeable: each needs its own definitions, methods and evidence.</p><p>We work from formal questions to software and experiments. Where a claim can be tested, the relevant task, baseline and limitation should be visible. Where the evidence is incomplete, the claim remains provisional.</p></div>
     </section>
     <section className="rv-about-work">
-      <div><p className="eyebrow">HOW TO READ THE WORK</p><h2>Three kinds of public record.</h2></div>
+      <div><p className="eyebrow">HOW TO READ THIS SITE</p><h2>Three kinds of public record.</h2></div>
       <div className="rv-about-links">
         <a href="/research"><span>01 / RESEARCH</span><h3>Questions, papers and experiments.</h3><p>Research programmes define the questions. Individual records describe the method, result and boundary of each investigation.</p><b>Browse research <Arrow/></b></a>
         <a href="/product"><span>02 / SYSTEMS</span><h3>Working software and prototypes.</h3><p>Systems pages describe what is currently implemented, what the public environment can do and what remains outside its scope.</p><b>Inspect systems <Arrow/></b></a>
@@ -74,7 +74,7 @@ export function CompanyPage() {
       </div>
     </section>
     <section className="rv-about-boundary">
-      <div><p className="eyebrow">CURRENT POSITION</p><h2>An early project. Explicit limits.</h2></div>
+      <div><p className="eyebrow">CURRENT POSITION</p><h2>Early work. Explicit limits.</h2></div>
       <div><p>Vishn's long-term ambition is to contribute to the development of increasingly capable intelligent systems. The current public work consists of research programmes, formal working papers, bounded experiments and engineering prototypes. It is not evidence that general intelligence or superintelligence has been achieved.</p><p>We do not claim parity with or superiority over other research organisations. Such a comparison would require comparable systems, tasks, resources, held-out evaluations and independent scrutiny.</p></div>
     </section>
   </>;

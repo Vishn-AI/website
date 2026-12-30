@@ -79,12 +79,6 @@ const routes = {
     description: "A bounded experiment on identifying hidden primitive transformations and composing them on held-out programs.",
     image: "/artwork/comp-001-composition.svg", type: "article", publishedTime: "2026-12-30"
   },
-  "research/r001": {
-    file: "research/r001/index.html", path: "/research/r001",
-    title: "Temporal outcome verification / Vishn",
-    description: "A synthetic benchmark comparing five policies for closing operations under incomplete and changing evidence.",
-    image: "/artwork/r001-evidence-timeline.svg", type: "article", publishedTime: "2026-12-30"
-  },
   "research/evidence-gated-evolution": {
     file: "research/evidence-gated-evolution/index.html", path: "/research/evidence-gated-evolution",
     title: "Evidence-gated policy evolution / Vishn",

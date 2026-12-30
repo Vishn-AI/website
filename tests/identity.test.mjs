@@ -8,8 +8,8 @@ const read=p=>readFileSync(join(root,p),'utf8');
 test('Vishn is presented first as a general-intelligence research organisation',()=>{
  const home=read('src/AnthropicStyleHome.tsx'),pages=read('src/pages.tsx'),programme=read('src/GeneralIntelligenceProgrammePage.tsx');
  assert.ok(home.includes('VISHN / INDEPENDENT RESEARCH'));
- assert.ok(home.includes('The foundations of'));
- assert.ok(home.includes('general intelligence'));
+ assert.ok(home.includes('How intelligent systems') && home.includes('represent, learn and act.'));
+ assert.ok(home.includes('GENERAL INTELLIGENCE'));
  assert.ok(pages.includes('Mechanisms of intelligence, studied as science.'));
  assert.ok(programme.includes('long-term objective'));
  assert.ok(!/claims parity with or superiority/i.test(home));
@@ -25,7 +25,7 @@ test('brand title contracts to the supplied mark on scroll',()=>{
 
 test('public copy distinguishes ambition from achieved capability',()=>{
  const home=read('src/AnthropicStyleHome.tsx'),pages=read('src/pages.tsx'),product=read('src/ProductExperiencePage.tsx');
- assert.ok(home.includes('That is a research ambition, not a claim about present capability.'));
+ assert.ok(home.includes('The aim is not to make capability sound inevitable'));
  assert.ok(home.includes('RESULTS INCLUDE LIMITATIONS'));
  assert.ok(home.includes('Synthetic study with known provenance groups'));
  assert.ok(pages.includes('We do not claim parity with or superiority over other research organisations.'));
@@ -42,7 +42,7 @@ test('footer contains research links and no personal contact coordinates',()=>{
 test('contact page keeps direct contact coordinates out of page copy',()=>{
  const p=read('src/pages.tsx');
  const contact=p.slice(p.indexOf('export function ContactPage'),p.indexOf('export function NotFoundPage'));
- assert.ok(contact.includes('Research issues are public.'));
+ assert.ok(contact.includes('Public discussions are visible to everyone.'));
  assert.ok(!contact.includes('dhairy'));
  assert.ok(!contact.includes('9133404350'));
 });

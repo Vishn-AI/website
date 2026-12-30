@@ -14,10 +14,10 @@ export function ResearchPage(){
   <section className="r3-teams">
    <div className="r3-section-head"><div><p className="eyebrow">RESEARCH AREAS</p><h2>Questions across six connected fields.</h2></div><p>These are active lines of inquiry, not claims of completed capability. Each needs its own definitions, methods and evaluation.</p></div>
    <div className="r3-area-list">
-    <a href="/research/general-intelligence"><span>01</span><div><h3>Representation and reasoning</h3><p>How are problems encoded, abstractions formed and inference procedures selected?</p></div><b>Programme <Arrow/></b></a>
-    <a href="/research/general-intelligence"><span>02</span><div><h3>Learning and adaptation</h3><p>How are capabilities acquired, retained and transferred to unfamiliar tasks?</p></div><b>Programme <Arrow/></b></a>
-    <a href="/research/general-intelligence"><span>03</span><div><h3>Memory and state</h3><p>How should a system preserve source, time, context and revisions when information changes?</p></div><b>Programme <Arrow/></b></a>
-    <a href="/research/general-intelligence"><span>04</span><div><h3>Planning and control</h3><p>How can a system choose actions, observe their effects and adapt under uncertainty?</p></div><b>Programme <Arrow/></b></a>
+    <a href="/research/comp-001"><span>01</span><div><h3>Representation and reasoning</h3><p>How are problems encoded, abstractions formed and inference procedures selected?</p></div><b>Programme <Arrow/></b></a>
+    <a href="/research/vishn-r001"><span>02</span><div><h3>Learning and adaptation</h3><p>How are capabilities acquired, retained and transferred to unfamiliar tasks?</p></div><b>Programme <Arrow/></b></a>
+    <a href="/research/exp-006"><span>03</span><div><h3>Memory and state</h3><p>How should a system preserve source, time, context and revisions when information changes?</p></div><b>Programme <Arrow/></b></a>
+    <a href="/research/exp-002"><span>04</span><div><h3>Planning and control</h3><p>How can a system choose actions, observe their effects and adapt under uncertainty?</p></div><b>Programme <Arrow/></b></a>
     <a href="/research/genesis-001"><span>05</span><div><h3>Scientific inquiry</h3><p>How can hypotheses, experiments and independent checks produce reproducible knowledge?</p></div><b>Research infrastructure <Arrow/></b></a>
     <a href="/research/exp-005"><span>06</span><div><h3>Reliable agency</h3><p>When do evidence, authority and constraints justify an action—and how is that validity preserved?</p></div><b>Working paper <Arrow/></b></a>
    </div>

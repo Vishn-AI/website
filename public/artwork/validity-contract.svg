@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc">
+<title id="title">Decision validity contract</title><desc id="desc">A formal action lifecycle. An envelope captures evidence, authority, resource and policy versions. A target-side condition is checked at the commit boundary. The outcome is then independently verified.</desc>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f5efe3"/><stop offset="1" stop-color="#e9dfcf"/></linearGradient><pattern id="g" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#b7a78f" stroke-opacity=".22"/></pattern></defs>
+<rect width="1200" height="720" fill="url(#bg)"/><rect width="1200" height="720" fill="url(#g)"/>
+<text x="62" y="66" font-family="Arial,sans-serif" font-size="13" letter-spacing="3" fill="#896b50">EXP-005 / FORMAL ACTION MODEL</text>
+<text x="62" y="104" font-family="Georgia,serif" font-size="31" fill="#2b241d">Validity must be enforced where the effect occurs.</text>
+<g transform="translate(64 168)">
+ <rect width="260" height="330" fill="#f8f3e8" stroke="#bca98e"/>
+ <text x="24" y="38" font-family="Arial,sans-serif" font-size="12" letter-spacing="2" fill="#9b6c49">01 / PROPOSAL</text>
+ <text x="24" y="83" font-family="Georgia,serif" font-size="25" fill="#30271f">Decision</text>
+ <g font-family="Arial,sans-serif" font-size="14" fill="#5d5143">
+  <text x="24" y="132">Evidence version</text><text x="24" y="172">Authority epoch</text><text x="24" y="212">Resource version</text><text x="24" y="252">Policy + precondition</text><text x="24" y="292">Expiry + idempotency key</text>
+ </g>
+ <g stroke="#c7b9a4"><path d="M24 145H232M24 185H232M24 225H232M24 265H232M24 305H232"/></g>
+</g>
+<path d="M340 333H420" stroke="#8c6b4f" stroke-width="2"/><path d="m410 323 12 10-12 10" fill="none" stroke="#8c6b4f" stroke-width="2"/>
+<g transform="translate(438 168)">
+ <rect width="310" height="330" fill="#e8dfd1" stroke="#a88c6b" stroke-width="1.5"/>
+ <text x="24" y="38" font-family="Arial,sans-serif" font-size="12" letter-spacing="2" fill="#9b6c49">02 / EFFECT BOUNDARY</text>
+ <text x="24" y="83" font-family="Georgia,serif" font-size="25" fill="#30271f">Conditional commit</text>
+ <rect x="24" y="112" width="262" height="92" fill="#f8f3e8" stroke="#bca98e"/>
+ <text x="42" y="148" font-family="Georgia,serif" font-size="21" fill="#4b4034">V(o, Sₜ, t) = true?</text>
+ <text x="42" y="178" font-family="Arial,sans-serif" font-size="12" fill="#786958">Check at target linearization point</text>
+ <path d="M155 204V235M155 235H80V265M155 235H230V265" fill="none" stroke="#9a7959" stroke-width="1.5"/>
+ <rect x="24" y="265" width="112" height="42" fill="#d9e0d1" stroke="#8b9a7b"/><rect x="174" y="265" width="112" height="42" fill="#ead6ca" stroke="#b68c75"/>
+ <text x="80" y="291" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#40503c">Apply</text><text x="230" y="291" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#80513c">Reject</text>
+</g>
+<path d="M764 333H844" stroke="#8c6b4f" stroke-width="2"/><path d="m834 323 12 10-12 10" fill="none" stroke="#8c6b4f" stroke-width="2"/>
+<g transform="translate(862 168)">
+ <rect width="274" height="330" fill="#f8f3e8" stroke="#bca98e"/>
+ <text x="24" y="38" font-family="Arial,sans-serif" font-size="12" letter-spacing="2" fill="#9b6c49">03 / OUTCOME</text>
+ <text x="24" y="83" font-family="Georgia,serif" font-size="25" fill="#30271f">Independent check</text>
+ <circle cx="137" cy="178" r="66" fill="none" stroke="#b99c7a" stroke-width="2"/>
+ <circle cx="137" cy="178" r="48" fill="none" stroke="#b99c7a" stroke-width="1" stroke-dasharray="3 6"/>
+ <path d="m110 180 18 18 38-42" fill="none" stroke="#8a795e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+ <text x="137" y="282" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#625445">Confirmed / failed / unknown</text>
+</g>
+<g fill="#6c5a47" font-family="Arial,sans-serif" font-size="13"><text x="64" y="565">A pre-read narrows the race; it does not close it.</text><text x="64" y="594">The target must enforce the condition atomically with the effect.</text></g>
+<path d="M64 642H1136" stroke="#a99880"/><text x="1136" y="674" text-anchor="end" font-family="Arial,sans-serif" font-size="11" letter-spacing="2" fill="#8c765d">VISHN RESEARCH / CONCEPTUAL FIGURE</text>
+</svg>

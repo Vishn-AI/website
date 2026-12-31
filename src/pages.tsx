@@ -59,7 +59,7 @@ export function ResearchPage() {
 }
 
 export function ContactPage() {
-  return <section className="vh-reference-page-hero"><Label>CONTACT</Label><h1>Contact Vishn</h1><p className="vh-reference-deck">For research correspondence and general enquiries.</p><a className="vh-reference-text-link" href="mailto:dhairytopia@gmail.com">Send an email <Arrow /></a></section>;
+  return <div className="vh-reference-page"><header className="vh-reference-page-hero"><div className="vh-reference-kicker"><span>VISHN / CONTACT</span><span>RESEARCH CORRESPONDENCE</span></div><div className="vh-reference-page-grid"><div><Label>CONTACT</Label><h1>Contact Vishn.</h1><p className="vh-reference-deck">For research correspondence and general enquiries.</p><a className="vh-reference-text-link" href="mailto:dhairytopia@gmail.com">Send an email <Arrow /></a></div><ReferenceArtwork variant="instrument" className="vh-reference-page-art"/></div></header></div>;
 }
 
 export function NotFoundPage() {

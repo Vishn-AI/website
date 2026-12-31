@@ -1,5 +1,3 @@
-import { ResearchPublicationIndex } from './ResearchPublicationIndex';
-
 const Arrow = () => <span aria-hidden="true">↗</span>;
 const Eyebrow = ({ children }: { children: string }) => <p className="editorial-eyebrow">{children}</p>;
 
@@ -57,6 +55,6 @@ export function CompanyPage() {
   return <div className="vsite-page">
     <section className="vsite-hero vsite-wrap vsite-single-hero"><div className="vsite-kicker"><span>VISHN / COMPANY</span><span>PRIVATE RESEARCH INTELLIGENCE</span></div><Eyebrow>ABOUT VISHN</Eyebrow><h1>A research effort built around difficult questions.</h1><p className="vsite-deck">Vishn is a private research intelligence focused on the foundations of intelligent systems: representation, learning, memory, reasoning, control and safety.</p><p className="vsite-copy">The work combines mathematical inquiry, computational methods, systems engineering and controlled evaluation. Its public record is intended to distinguish proposals from implementations, results and unresolved limitations.</p></section>
     <section className="vsite-band"><div className="vsite-wrap vsite-two-col"><div><Eyebrow>RESEARCH CULTURE</Eyebrow><h2>Precision before proclamation.</h2></div><div className="vsite-prose"><p>Vishn does not claim achieved AGI or SI. The long-term questions are ambitious; the evidence must remain specific. Research is described in terms of its actual methods, assumptions, scope and limitations.</p><p>Commercial products are separate from the research intelligence. For correspondence, use the contact address below.</p><a className="vsite-link" href="mailto:dhairytopia@gmail.com">Contact Vishn <Arrow /></a></div></div></section>
-    <section className="vsite-wrap vsite-section"><div className="vsite-section-head"><div><Eyebrow>PUBLIC RECORD</Eyebrow><h2>Research, methods and limitations.</h2></div><p>Published work should make its evidence status clear and remain open to correction.</p></div><ResearchPublicationIndex /></section>
+    <section className="vsite-wrap vsite-section"><div className="vsite-section-head"><div><Eyebrow>PUBLIC RECORD</Eyebrow><h2>Research, methods and limitations.</h2></div><p>Published work should make its evidence status clear and remain open to correction.</p></div><p className="vsite-company-research-link"><a className="vsite-link" href="/research">Explore publications and technical records <Arrow /></a></p></section>
   </div>;
 }

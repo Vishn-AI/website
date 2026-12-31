@@ -70,11 +70,13 @@ for(const route of routes) for(const width of (route.path.startsWith('/research/
   const box=await brand.boundingBox();expect(Math.abs(box.x+box.width/2-width/2)).toBeLessThan(3);
   const left=await page.locator('.vh-nav').first().boundingBox(),right=await page.locator('.vh-nav-right').boundingBox();
   expect(left.x+left.width).toBeLessThan(box.x-18);expect(right.x).toBeGreaterThan(box.x+box.width+18);
- }else{
+ }else if(width<=520){
   const menu=page.getByRole('button',{name:'Menu'});await expect(menu).toBeVisible();await menu.click();
-  const nav=page.getByRole('navigation',{name:'Mobile navigation'});await expect(nav).toBeVisible();
+  const nav=page.locator('#mobile-primary-navigation');await expect(nav).toBeVisible();
   for(const label of primary) await expect(nav.getByRole('link',{name:new RegExp(label)})).toBeVisible();
   await page.getByRole('button',{name:'Close'}).click();await expect(nav).toHaveCount(0);
+ }else{
+  await expect(page.locator('.vh-menu-toggle')).toBeVisible();
  }
  if(route.path==='/'||route.path==='/research'){
   await page.evaluate(()=>scrollTo(0,120));

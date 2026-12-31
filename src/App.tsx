@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useState } from 'react';
 import { SiteHeader } from './components/SiteHeader';
 import { SiteFooter } from './components/SiteFooter';
-import { ResearchPage, ContactPage, NotFoundPage } from './pages';
+import { ResearchPage, NotFoundPage } from './pages';
 import { CompanyPage } from './CompanyPage';
 import { SystemsPage } from './SystemsPage';
 import { ResearchPaperPage } from './ResearchPaperPage';
@@ -34,7 +34,6 @@ function route(path: string) {
   if (clean === '/policy') return <PolicyPage />;
   if (clean === '/conjectures') return <ConjecturesPage />;
   if (clean === '/company') return <CompanyPage />;
-  if (clean === '/contact') return <ContactPage />;
   return <NotFoundPage />;
 }
 
@@ -60,7 +59,6 @@ const pageMetadata: Record<string, PageMetadata> = {
   '/policy': { title: 'Policy / Vishn', description: 'The standards Vishn intends its research, engineering, public claims, data practices and controlled execution to meet.', image: 'https://vishn.pages.dev/vishn-logo.webp' },
   '/conjectures': { title: 'Conjectures / Vishn', description: 'Open research propositions from Vishn, each stated with a test that could revise or reject it.', image: 'https://vishn.pages.dev/artwork/vishn-geometric-field.svg' },
   '/company': { title: 'Company / Vishn', description: 'Vishn is an independent research and engineering effort focused on the foundations of intelligent systems.', image: 'https://vishn.pages.dev/artwork/vishn-institution-field.svg' },
-  '/contact': { title: 'Contact / Vishn', description: 'Contact Vishn about research, reproducibility and engineering.', image: 'https://vishn.pages.dev/vishn-logo.webp' },
 };
 
 function setMeta(attribute: 'name' | 'property', key: string, value: string) {

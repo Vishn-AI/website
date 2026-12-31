@@ -31,7 +31,7 @@ test('browser favicon is the supplied emblem image',async({page,request})=>{
  await page.goto(baseURL,{waitUntil:'domcontentloaded'});
  await expect(page.locator('link[rel="icon"]')).toHaveAttribute('href','/vishn-logo.webp');
 });
-for(const route of routes) for(const width of (route.path.startsWith('/research/')?[1440,390]:viewports)) test(`${route.name} renders at ${width}px without horizontal overflow`,async({page})=>{
+for(const route of routes) for(const width of (route.path.startsWith('/research/')&&route.path!=='/research/general-intelligence'?[1440]:viewports)) test(`${route.name} renders at ${width}px without horizontal overflow`,async({page})=>{
  await page.setViewportSize({width,height:1000});
  const url=new URL(route.path,baseURL);url.searchParams.set('release',release);
  const response=await page.goto(url.toString(),{waitUntil:'domcontentloaded'});

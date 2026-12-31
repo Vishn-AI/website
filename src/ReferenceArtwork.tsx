@@ -1,46 +1,63 @@
-type ArtworkVariant = 'observatory' | 'evidence' | 'correlation' | 'instrument';
-
-const images = {
-  observatory: {
-    primary: 'https://upload.wikimedia.org/wikipedia/commons/f/f4/Istambul_observatory_in_1577.jpg',
-    primaryAlt: 'A 1577 Ottoman miniature depicting astronomers working with observational instruments at an observatory.',
-    secondary: 'https://upload.wikimedia.org/wikipedia/commons/f/fe/RobertHookeMicrographia1665.jpg',
-    secondaryAlt: 'Robert Hooke’s 1665 Micrographia drawing of cork cells and a plant specimen.',
-    credit: 'Ottoman observatory, 1577 · Robert Hooke, 1665'
-  },
-  evidence: {
-    primary: 'https://upload.wikimedia.org/wikipedia/commons/f/fe/RobertHookeMicrographia1665.jpg',
-    primaryAlt: 'Robert Hooke’s 1665 drawing of cork cells, made through a microscope.',
-    secondary: 'https://upload.wikimedia.org/wikipedia/commons/f/f4/Istambul_observatory_in_1577.jpg',
-    secondaryAlt: 'A 1577 Ottoman observatory miniature showing instruments and written observations.',
-    credit: 'Hooke, Micrographia, 1665 · Ottoman observatory, 1577'
-  },
-  correlation: {
-    primary: 'https://upload.wikimedia.org/wikipedia/commons/0/0d/Micrographia_Schem_11.jpg',
-    primaryAlt: 'A plate from Robert Hooke’s Micrographia showing the texture and cellular structure of cork.',
-    secondary: 'https://upload.wikimedia.org/wikipedia/commons/f/fe/RobertHookeMicrographia1665.jpg',
-    secondaryAlt: 'A second historical microscopic drawing from Micrographia.',
-    credit: 'Robert Hooke, Micrographia, 1665'
-  },
-  instrument: {
-    primary: 'https://upload.wikimedia.org/wikipedia/commons/f/f4/Istambul_observatory_in_1577.jpg',
-    primaryAlt: 'Astronomers using instruments in a historical Ottoman observatory illustration.',
-    secondary: 'https://upload.wikimedia.org/wikipedia/commons/0/0d/Micrographia_Schem_11.jpg',
-    secondaryAlt: 'A historical scientific plate from Micrographia.',
-    credit: 'Historical scientific illustrations · public domain'
-  }
-} as const;
+type ArtworkVariant = 'observatory' | 'evidence' | 'correlation' | 'instrument' | 'cosmos';
 
 const sources = {
   observatory: 'https://commons.wikimedia.org/wiki/File:Istambul_observatory_in_1577.jpg',
   hooke: 'https://commons.wikimedia.org/wiki/File:RobertHookeMicrographia1665.jpg',
-  micrographia: 'https://commons.wikimedia.org/wiki/File:Micrographia_Schem_11.jpg'
+  micrographia: 'https://commons.wikimedia.org/wiki/File:Micrographia_Schem_11.jpg',
+  microscope: 'https://commons.wikimedia.org/wiki/File:Microscope_by_John_Marshall_circa_1700_Wellcome_M0010946.jpg',
+  nasa: 'https://science.nasa.gov/image-detail/hubble_ultra_deep_field_stsci-prc04-07a/'
 };
+
+const images = {
+  observatory: {
+    primary: 'https://upload.wikimedia.org/wikipedia/commons/f/f4/Istambul_observatory_in_1577.jpg',
+    primaryAlt: 'A 1577 Ottoman miniature depicting astronomers working with observational instruments.',
+    primarySource: sources.observatory,
+    secondary: 'https://science.nasa.gov/wp-content/uploads/2023/04/hubble_ultra_deep_field_stsci-prc04-07a-jpg.webp',
+    secondaryAlt: 'The Hubble Ultra Deep Field: a dense field of distant galaxies in different shapes and colours.',
+    secondarySource: sources.nasa,
+    credit: 'Ottoman observatory, 1577 · NASA/ESA Hubble Ultra Deep Field'
+  },
+  evidence: {
+    primary: 'https://upload.wikimedia.org/wikipedia/commons/f/fe/RobertHookeMicrographia1665.jpg',
+    primaryAlt: 'Robert Hooke’s 1665 microscopic drawing of cork cells.',
+    primarySource: sources.hooke,
+    secondary: 'https://upload.wikimedia.org/wikipedia/commons/9/90/Microscope_by_John_Marshall_circa_1700_Wellcome_M0010946.jpg',
+    secondaryAlt: 'An early compound microscope made by John Marshall around 1700.',
+    secondarySource: sources.microscope,
+    credit: 'Robert Hooke, Micrographia, 1665 · John Marshall microscope, c.1700'
+  },
+  correlation: {
+    primary: 'https://upload.wikimedia.org/wikipedia/commons/0/0d/Micrographia_Schem_11.jpg',
+    primaryAlt: 'A plate from Robert Hooke’s Micrographia showing the structure and texture of cork.',
+    primarySource: sources.micrographia,
+    secondary: 'https://upload.wikimedia.org/wikipedia/commons/9/90/Microscope_by_John_Marshall_circa_1700_Wellcome_M0010946.jpg',
+    secondaryAlt: 'An early compound microscope made by John Marshall around 1700.',
+    secondarySource: sources.microscope,
+    credit: 'Robert Hooke, Micrographia, 1665 · John Marshall microscope, c.1700'
+  },
+  instrument: {
+    primary: 'https://upload.wikimedia.org/wikipedia/commons/9/90/Microscope_by_John_Marshall_circa_1700_Wellcome_M0010946.jpg',
+    primaryAlt: 'An early compound microscope made by John Marshall around 1700.',
+    primarySource: sources.microscope,
+    secondary: 'https://upload.wikimedia.org/wikipedia/commons/f/f4/Istambul_observatory_in_1577.jpg',
+    secondaryAlt: 'A 1577 Ottoman miniature showing astronomers using scientific instruments.',
+    secondarySource: sources.observatory,
+    credit: 'John Marshall microscope, c.1700 · Ottoman observatory, 1577'
+  },
+  cosmos: {
+    primary: 'https://science.nasa.gov/wp-content/uploads/2023/04/hubble_ultra_deep_field_stsci-prc04-07a-jpg.webp',
+    primaryAlt: 'The Hubble Ultra Deep Field: a dense field of distant galaxies in different shapes and colours.',
+    primarySource: sources.nasa,
+    secondary: 'https://upload.wikimedia.org/wikipedia/commons/f/f4/Istambul_observatory_in_1577.jpg',
+    secondaryAlt: 'A 1577 Ottoman miniature depicting astronomers working with observational instruments.',
+    secondarySource: sources.observatory,
+    credit: 'NASA/ESA Hubble Ultra Deep Field · Ottoman observatory, 1577'
+  }
+} as const;
 
 export function ReferenceArtwork({ variant = 'observatory', className = '', showSources = true }: { variant?: ArtworkVariant; className?: string; showSources?: boolean }) {
   const art = images[variant];
-  const primarySource = variant === 'correlation' ? sources.micrographia : variant === 'evidence' ? sources.hooke : sources.observatory;
-  const secondarySource = variant === 'evidence' ? sources.observatory : sources.hooke;
   return (
     <figure className={`vh-reference-artwork vh-reference-artwork--${variant} ${className}`}>
       <div className="vh-artwork-primary">
@@ -54,7 +71,7 @@ export function ReferenceArtwork({ variant = 'observatory', className = '', show
       <div className="vh-artwork-mark" aria-hidden="true"><span /><span /><span /></div>
       <figcaption>
         <span>{art.credit}</span>
-        {showSources ? <span><a href={primarySource} target="_blank" rel="noreferrer">Source</a> · <a href={secondarySource} target="_blank" rel="noreferrer">Archive</a></span> : null}
+        {showSources ? <span><a href={art.primarySource} target="_blank" rel="noreferrer">Source</a> · <a href={art.secondarySource} target="_blank" rel="noreferrer">Archive</a></span> : null}
       </figcaption>
     </figure>
   );

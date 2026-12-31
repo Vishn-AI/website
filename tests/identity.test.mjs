@@ -5,7 +5,7 @@ import {join} from 'node:path';
 const root=new URL('..',import.meta.url).pathname;
 const read=p=>readFileSync(join(root,p),'utf8');
 test('V/SHN title resolves to the supplied mark on scroll',()=>{
- const header=read('src/components/SiteHeader.tsx'),css=read('src/styles/anthropic-finish.css');
+ const header=read('src/components/SiteHeader.tsx'),css=read('src/styles/vishn-editorial-2027.css');
  assert.ok(header.includes('V/SHN')&&header.includes('vh-brand-word')&&header.includes('vh-brand-logo'));
  assert.ok(header.includes('/vishn-mark.svg')&&header.includes('is-compact'));
  assert.ok(css.includes('.vh-header.is-compact .vh-brand-word'));
@@ -14,7 +14,7 @@ test('V/SHN title resolves to the supplied mark on scroll',()=>{
 });
 test('primary navigation contains only the four requested sections',()=>{
  const header=read('src/components/SiteHeader.tsx');const nav=header.slice(header.indexOf('const navigation'),header.indexOf('];'));
- assert.deepEqual([...nav.matchAll(/label: '([^']+)'/g)].map(x=>x[1]),['Research','Policy','Company','Systems']);
+ assert.deepEqual([...nav.matchAll(/label: '([^']+)'/g)].map(x=>x[1]),['Research','Intelligence','Safety','Company','Product']);
 });
 test('systems page does not present a disconnected product as an autonomous operator',()=>{
  const systems=read('src/SystemsPage.tsx');

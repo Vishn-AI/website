@@ -1,0 +1,18 @@
+/* Final navigation and typography pass */
+.vh-header.site-header{background:rgba(247,244,237,.82)!important;backdrop-filter:blur(18px) saturate(105%)!important;border-color:rgba(65,54,41,.12)!important;box-shadow:0 2px 14px rgba(32,25,16,.035)!important}
+.vh-brand-logo{filter:none!important;opacity:1!important}
+.vh-brand-word{letter-spacing:.11em!important}
+.v3-hero{padding-top:18px!important}
+.v3-hero-grid{margin-top:34px!important;margin-bottom:30px!important}
+.v3-hero-copy h1{font-size:clamp(39px,4.15vw,55px)!important;line-height:1.07!important;letter-spacing:-.032em!important}
+.v3-lede{font-size:17px!important;line-height:1.58!important}
+.v3-body{font-size:13px!important;line-height:1.72!important}
+.v3-feature,.v3-research,.v3-position{padding-top:43px!important;padding-bottom:43px!important}
+.v3-section-heading h2,.v3-position h2{font-size:clamp(29px,3vw,39px)!important}
+.v3-feature-copy h2{font-size:clamp(29px,3vw,40px)!important}
+.v3-research-list h3{font-size:18px!important}
+.v3-research-list p{font-size:12px!important}
+.vh-footer-email{display:inline-block;margin-top:10px;color:#6c5039;font:12px 'DM Mono',monospace;border-bottom:1px solid #b8a58e;padding-bottom:4px}
+.vh-footer-main{gap:34px!important}
+@media(max-width:900px){.v3-hero-copy h1{font-size:clamp(38px,6vw,52px)!important}}
+@media(max-width:640px){.v3-hero-grid{margin-top:25px!important}.v3-hero-copy h1{font-size:38px!important}.v3-feature,.v3-research,.v3-position{padding-top:34px!important;padding-bottom:34px!important}}

@@ -40,8 +40,8 @@ test('the three research records state their evidence boundaries',()=>{
  assert.ok(studies.includes('300,000 generated cases'));
  assert.ok(studies.includes('Group labels are supplied perfectly'));
  assert.ok(formal.includes('no confirmatory empirical result'));
- assert.ok(formal.includes('Observation-only revalidation is insufficient'));
- assert.ok(formal.includes('The central interleaving experiment has not been implemented'));
+ assert.ok(formal.includes('proves the limits of observation-only revalidation'));
+ assert.ok(formal.includes('does not yet implement the interleaving schedule required to test the central validation-to-effect race'));
 });
 
 test('homepage presents the three research questions, not a product catalogue',()=>{

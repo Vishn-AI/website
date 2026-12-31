@@ -1,0 +1,67 @@
+/* Editorial finish: one visual language across the public site. */
+:root {
+  --vr-paper: #faf9f5;
+  --vr-ink: #171715;
+  --vr-muted: #5f5d56;
+  --vr-secondary: #77756e;
+  --vr-line: #dedbd2;
+  --vr-panel: #f1efe8;
+  --vr-serif: 'Source Serif 4 Variable', Georgia, serif;
+  --vr-sans: 'Inter Variable', Arial, sans-serif;
+}
+html, body { background: var(--vr-paper); color: var(--vr-ink); }
+body { font-family: var(--vr-sans); -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { text-wrap: pretty; }
+a { text-underline-offset: 3px; }
+.vh-reference-hero { padding-top: 42px; padding-bottom: 54px; }
+.vh-reference-hero-grid { grid-template-columns: minmax(0, 1.05fr) minmax(340px, .95fr); gap: clamp(38px, 6vw, 82px); }
+.vh-reference-hero h1 { font-size: clamp(44px, 5.1vw, 66px); line-height: 1.04; letter-spacing: -.038em; }
+.vh-reference-deck { font-size: clamp(19px, 1.8vw, 23px); line-height: 1.42; }
+.vh-reference-body { font-size: 14px; line-height: 1.72; }
+.vh-reference-artwork { width: 100%; aspect-ratio: 1.42; overflow: visible; }
+.vh-artwork-primary { position: relative; inset: auto; width: 100%; height: 100%; overflow: hidden; background: #e9e7df; }
+.vh-artwork-primary img { display: block; width: 100%; height: 100%; object-fit: cover; filter: none; }
+.vh-artwork-secondary, .vh-artwork-colour, .vh-artwork-mark { display: none !important; }
+.vh-reference-artwork figcaption { position: static; display: flex; justify-content: space-between; gap: 14px; margin-top: 9px; color: var(--vr-secondary); font: 9px/1.45 var(--vr-sans); letter-spacing: 0; }
+.vh-reference-artwork figcaption a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.vh-reference-feature { padding-top: 44px; padding-bottom: 52px; }
+.vh-reference-feature-grid { gap: clamp(34px, 5vw, 68px); }
+.vh-reference-feature-copy h2 { font-size: clamp(34px, 3.8vw, 48px); line-height: 1.1; }
+.vh-reference-programme { padding-top: 68px; padding-bottom: 76px; }
+.vh-reference-paper-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px; }
+.vh-reference-paper { padding-top: 17px; }
+.vh-reference-paper .vh-card-artwork { aspect-ratio: 1.58; margin-bottom: 14px; }
+.vh-card-artwork .vh-artwork-primary { position: relative; inset: auto; width: 100%; height: 100%; }
+.vh-card-artwork figcaption { display: none; }
+.vh-reference-paper h3 { font-size: clamp(21px, 2vw, 25px); line-height: 1.18; }
+.vh-reference-paper > p { font-size: 13px; line-height: 1.62; }
+.vh-reference-method, .vh-reference-closing { padding-top: 54px; padding-bottom: 54px; }
+.vh-reference-method h2, .vh-reference-closing h2 { font-size: clamp(32px, 3.7vw, 46px); line-height: 1.1; }
+.vh-reference-method-copy p, .vh-reference-closing > div:last-child p { font-size: 14px; line-height: 1.72; }
+.vh-header { border-color: rgba(23,23,21,.12); background: rgba(250,249,245,.78); backdrop-filter: blur(20px) saturate(105%); -webkit-backdrop-filter: blur(20px) saturate(105%); box-shadow: 0 4px 22px rgba(23,23,21,.045); }
+.vh-header.is-compact { background: rgba(250,249,245,.94); }
+.vh-nav a { font-size: 12px; }
+.vh-footer-main, .vh-footer-purpose, .vh-footer-bottom { width: min(1200px, calc(100% - 88px)); }
+.vh-footer-main { padding-top: 54px; padding-bottom: 44px; }
+.vh-footer-group a { font-size: 12px; }
+.vh-footer-bottom { font-size: 9px; }
+@media (max-width: 900px) {
+  .vh-reference-hero-grid { grid-template-columns: 1fr 1fr; gap: 30px; }
+  .vh-reference-paper-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .vh-footer-main, .vh-footer-purpose, .vh-footer-bottom { width: calc(100% - 56px); }
+}
+@media (max-width: 680px) {
+  .vh-reference-hero { padding-top: 32px; padding-bottom: 42px; }
+  .vh-reference-hero-grid { grid-template-columns: 1fr; gap: 24px; }
+  .vh-reference-hero h1 { font-size: clamp(40px, 10.5vw, 52px); }
+  .vh-reference-artwork { aspect-ratio: 1.5; }
+  .vh-reference-feature { padding: 32px 20px 40px; }
+  .vh-reference-feature-grid { grid-template-columns: 1fr; gap: 24px; }
+  .vh-reference-paper-grid { grid-template-columns: 1fr; gap: 28px; }
+  .vh-reference-paper .vh-card-artwork { aspect-ratio: 1.7; }
+  .vh-reference-method, .vh-reference-closing { padding: 38px 20px; }
+  .vh-footer-main, .vh-footer-purpose, .vh-footer-bottom { width: calc(100% - 40px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}

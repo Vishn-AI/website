@@ -47,12 +47,12 @@ test('the three research records state their evidence boundaries',()=>{
 test('homepage presents the three research questions, not a product catalogue',()=>{
  const home=read('src/AnthropicStyleHome.tsx');
  for(const phrase of [
-  'Intelligence is more than what a system knows.',
-  'SELECTED RESEARCH',
-  'Decision validity at the boundary of action',
+  'We study what makes intelligent systems reliable.',
+  'FEATURED RESEARCH',
+  'A decision can expire before it takes effect.',
   'Evidence-bound decisions under delayed corrections',
   'Correlated evidence and false independence',
-  '/artwork/research-hero-collage.svg'
+  'ReferenceArtwork'
  ]) assert.ok(home.includes(phrase),phrase);
  assert.ok(!home.includes('GENESIS-001'));
  assert.ok(!home.includes('VISHN-R001'));
@@ -60,10 +60,10 @@ test('homepage presents the three research questions, not a product catalogue',(
 
 test('systems and company pages distinguish current engineering from aspiration',()=>{
  const pages=read('src/PublicPages.tsx');
- assert.ok(pages.includes('developing engineering system'));
- assert.ok(pages.includes('not yet an independently capable or self-improving general intelligence'));
- assert.ok(pages.includes('Vishn is an independent research effort investigating'));
- assert.ok(pages.includes('No external provider or model is represented as a capability owned by Vishn'));
+ assert.ok(pages.includes('engineering foundation is under active development'));
+ assert.ok(pages.includes('it is not a finished autonomous general intelligence'));
+ assert.ok(pages.includes('Vishn investigates how intelligent systems learn, reason, remember and act.'));
+ assert.ok(pages.includes('No external model or provider is represented as a capability owned by Vishn.'));
  assert.ok(!pages.includes('VIDH'));
 });
 
@@ -79,9 +79,9 @@ test('navigation and footer retain the requested institutional structure',()=>{
  const header=read('src/components/SiteHeader.tsx'),footer=read('src/components/SiteFooter.tsx');
  for(const label of ['Research','Policy','Company','Systems']) assert.ok(header.includes("label: '"+label+"'"));
  assert.equal((header.match(/label: '(?:Research|Policy|Company|Systems)'/g)||[]).length,4);
- assert.ok(footer.includes('Decision validity · EXP-005'));
- assert.ok(footer.includes('Delayed corrections · EXP-002'));
- assert.ok(footer.includes('Correlated evidence · EXP-004'));
+ assert.ok(footer.includes('Decision validity'));
+ assert.ok(footer.includes('Delayed corrections'));
+ assert.ok(footer.includes('Correlated evidence'));
  assert.ok(footer.includes('https://github.com/Vishn-AI/VishnAI'));
  assert.ok(footer.includes('https://discord.gg/g2ZrucgvT'));
  assert.ok(footer.includes('mailto:dhairytopia@gmail.com'));

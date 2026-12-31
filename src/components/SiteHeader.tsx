@@ -7,48 +7,30 @@ const navigation = [
   { href: '/conjectures', label: 'Conjectures' },
   { href: '/product', label: 'Systems' },
   { href: '/policy', label: 'Policy' },
-  { href: '/company', label: 'About' },
-  { href: '/contact', label: 'Contact' },
 ];
 
 export function SiteHeader({ menuOpen, setMenuOpen }: Props) {
   const [compact, setCompact] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
-
   useEffect(() => {
     const update = () => setCompact(window.scrollY > 42);
-    update();
-    window.addEventListener('scroll', update, { passive: true });
+    update(); window.addEventListener('scroll', update, { passive: true });
     return () => window.removeEventListener('scroll', update);
   }, []);
-
   useEffect(() => {
     if (!menuOpen) return;
     const onKeyDown = (event: KeyboardEvent) => { if (event.key === 'Escape') setMenuOpen(false); };
-    const onPointerDown = (event: PointerEvent) => {
-      if (event.target instanceof Node && !headerRef.current?.contains(event.target)) setMenuOpen(false);
-    };
-    document.addEventListener('keydown', onKeyDown);
-    document.addEventListener('pointerdown', onPointerDown);
+    const onPointerDown = (event: PointerEvent) => { if (event.target instanceof Node && !headerRef.current?.contains(event.target)) setMenuOpen(false); };
+    document.addEventListener('keydown', onKeyDown); document.addEventListener('pointerdown', onPointerDown);
     return () => { document.removeEventListener('keydown', onKeyDown); document.removeEventListener('pointerdown', onPointerDown); };
   }, [menuOpen, setMenuOpen]);
-
   return <header ref={headerRef} className={`site-header vh-header ${compact ? 'is-compact' : ''} ${menuOpen ? 'menu-open' : ''}`}>
     <div className="vh-header-inner">
-      <nav className="vh-nav vh-nav-left" aria-label="Primary navigation">
-        {navigation.slice(0, 3).map(link => <a key={link.label} href={link.href}>{link.label}</a>)}
-      </nav>
-      <a className="vh-brand" href="/" aria-label="Vishn home">
-        <span className="vh-brand-word">V/SHN</span>
-        <img className="vh-brand-logo" src="/vishn-mark.svg" alt="" width="34" height="34" />
-      </a>
-      <nav className="vh-nav vh-nav-right" aria-label="Company navigation">
-        {navigation.slice(3).map(link => <a key={link.label} href={link.href}>{link.label}</a>)}
-      </nav>
-      <button className="vh-menu-toggle" type="button" aria-expanded={menuOpen} aria-controls="mobile-primary-navigation" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? 'Close' : 'Menu'}</button>
+      <nav className="vh-nav vh-nav-left" aria-label="Primary navigation">{navigation.slice(0,2).map(link=><a key={link.label} href={link.href}>{link.label}</a>)}</nav>
+      <a className="vh-brand" href="/" aria-label="Vishn home"><span className="vh-brand-word">V/SHN</span><img className="vh-brand-logo" src="/vishn-mark.svg" alt="" width="34" height="34"/></a>
+      <nav className="vh-nav vh-nav-right" aria-label="Systems and policy navigation">{navigation.slice(2).map(link=><a key={link.label} href={link.href}>{link.label}</a>)}</nav>
+      <button className="vh-menu-toggle" type="button" aria-expanded={menuOpen} aria-controls="mobile-primary-navigation" onClick={()=>setMenuOpen(!menuOpen)}>{menuOpen?'Close':'Menu'}</button>
     </div>
-    {menuOpen && <nav className="vh-mobile-nav" id="mobile-primary-navigation" aria-label="Mobile navigation">
-      {navigation.map(link => <a key={link.label} href={link.href} onClick={() => setMenuOpen(false)}>{link.label}</a>)}
-    </nav>}
+    {menuOpen&&<nav className="vh-mobile-nav" id="mobile-primary-navigation" aria-label="Mobile navigation">{navigation.map(link=><a key={link.label} href={link.href} onClick={()=>setMenuOpen(false)}>{link.label}</a>)}</nav>}
   </header>;
 }

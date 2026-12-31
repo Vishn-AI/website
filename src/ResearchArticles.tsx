@@ -17,7 +17,7 @@ function ArticleFrame({ code, title, abstract, date, status, image, imageAlt, fi
   code: string; title: string; abstract: string; date: string; status: string; image: string; imageAlt: string; figureCaption: string; children: React.ReactNode
 }) {
   const artworkVariant = code.includes('COMP') ? 'correlation' : code.includes('R001') ? 'evidence' : 'instrument';
-  return <article className="research-paper-page"><title>{code} / Vishn</title>
+  return <article className="research-paper-page"><title>{code === 'RESEARCH NOTE / 002' ? 'Evidence-gated evolution / Vishn' : `${code} / Vishn`}</title>
     <header className="rp-header">
       <a className="rp-back" href="/research">← Research index</a>
       <p className="rp-kicker">VISHN RESEARCH / {code}</p>

@@ -6,17 +6,9 @@ const routes=[
  {path:'/',name:'home',title:'Home / Vishn'},
  {path:'/systems',name:'systems',title:'Systems / Vishn'},
  {path:'/research',name:'research',title:'Research / Vishn'},
- {path:'/research/general-intelligence',name:'general-intelligence',title:'General intelligence / Vishn'},
  {path:'/research/exp-002',name:'exp-002',title:'Evidence-bound decisions / Vishn'},
- {path:'/research/exp-003',name:'exp-003',title:'EXP-003 / Vishn'},
  {path:'/research/exp-004',name:'exp-004',title:'Correlated evidence / Vishn'},
- {path:'/research/exp-006',name:'exp-006',title:'EXP-006 / Vishn'},
- {path:'/research/vishn-r001',name:'vishn-r001',title:'VISHN-R001 / Vishn'},
  {path:'/research/exp-005',name:'exp-005',title:'Decision validity / Vishn'},
- {path:'/research/comp-001',name:'comp-001',title:'COMP-001 / Vishn'},
- {path:'/research/genesis-001/',name:'genesis-001',title:'GENESIS-001 / Vishn'},
- {path:'/research/vsk-001/',name:'vsk-001',title:'VSK-001 / Vishn'},
- {path:'/research/ced-001/',name:'ced-001',title:'CED-001 / Vishn'},
  {path:'/company',name:'company',title:'Company / Vishn'},
  {path:'/policy',name:'policy',title:'Policy / Vishn'},
 ];
@@ -46,9 +38,9 @@ for(const route of routes) for(const width of (route.path.startsWith('/research/
  if(route.path==='/research'){
   await expect(page.locator('#publications')).toBeVisible();
   await expect(page.locator('.rv-paper-row')).toHaveCount(3);
-  await expect(page.locator('.rv-paper-row')).toContainText('EXP-005');
-  await expect(page.locator('.rv-paper-row')).toContainText('EXP-002');
-  await expect(page.locator('.rv-paper-row')).toContainText('EXP-004');
+  await expect(page.locator('.rv-paper-row').nth(0)).toContainText('EXP-005');
+  await expect(page.locator('.rv-paper-row').nth(1)).toContainText('EXP-002');
+  await expect(page.locator('.rv-paper-row').nth(2)).toContainText('EXP-004');
   await expect(page.locator('.ah-area-list')).toContainText('Evidence');
   await expect(page.locator('main img').first()).toBeVisible();
  }

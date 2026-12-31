@@ -277,3 +277,5 @@ html{scroll-behavior:smooth;scroll-padding-top:100px}body{background:var(--v-pap
  .policy-v4 .ip-hero h1{font-size:36px!important}
  .policy-v4 .ip-section-head{grid-template-columns:1fr!important;gap:10px!important}
 }
+
+.vh-nav{width:max-content}.vh-nav-right{justify-self:end}

@@ -28,11 +28,11 @@ test('primary navigation contains only the four requested sections',()=>{
 
 test('systems page does not present an unbuilt general intelligence as complete',()=>{
  const systems=read('src/PublicPages.tsx');
- assert.ok(systems.includes('Persistent execution'));
- assert.ok(systems.includes('Research infrastructure'));
+ assert.ok(systems.includes('Persistent state'));
+ assert.ok(systems.includes('Research execution'));
  assert.ok(systems.includes('Evidence and memory'));
  assert.ok(systems.includes('Verification and control'));
- assert.ok(systems.includes('not yet an independently capable or self-improving general intelligence'));
+ assert.ok(systems.includes('not a finished autonomous general intelligence'));
 });
 
 test('footer contact marks point to GitHub, Discord and email',()=>{

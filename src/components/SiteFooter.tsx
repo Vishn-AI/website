@@ -12,5 +12,5 @@ export function SiteFooter(){return <footer className="site-footer ah-footer">
   {groups.map(group=><nav className="ah-footer-group" key={group.title} aria-label={group.title}><h2>{group.title}</h2>{group.links.map(([label,href])=><a key={href} href={href}>{label}</a>)}</nav>)}
   <div className="ah-footer-mission"><h2>Our purpose</h2><p>To understand how intelligent systems work, and to build them with evidence, care and clear limits.</p><a href="/research">Read the research record <span aria-hidden="true">↗</span></a></div>
  </div>
- <div className="ah-footer-bottom"><span>© {new Date().getFullYear()} Vishn</span><span>Research · Mathematics · Computation</span><div>{contacts.map(({label,href})=><a key={label} href={href} aria-label={label}>{label}</a>)}</div></div>
+ <div className="ah-footer-bottom"><span>© {new Date().getFullYear()} Vishn</span><span>Research · Mathematics · Computation</span></div>
 </footer>}

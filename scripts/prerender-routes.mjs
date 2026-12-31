@@ -107,17 +107,18 @@ function upsertMeta(html, kind, key, value) {
   return pattern.test(html) ? html.replace(pattern, tag) : html.replace(/<\/head>/i, tag + "\n</head>");
 }
 function renderMetadata(html, metadata) {
+  const imageUrl = metadata.image.startsWith("http") ? metadata.image : origin + metadata.image;
   html = html.replace(/<title>[\s\S]*?<\/title>/i, "<title>" + escapeAttribute(metadata.title) + "</title>");
   html = upsertMeta(html, "name", "description", metadata.description);
   html = upsertMeta(html, "property", "og:site_name", "Vishn");
   html = upsertMeta(html, "property", "og:type", metadata.type || "website");
   html = upsertMeta(html, "property", "og:title", metadata.title);
   html = upsertMeta(html, "property", "og:description", metadata.description);
-  html = upsertMeta(html, "property", "og:image", origin + metadata.image);
+  html = upsertMeta(html, "property", "og:image", imageUrl);
   html = upsertMeta(html, "name", "twitter:card", "summary_large_image");
   html = upsertMeta(html, "name", "twitter:title", metadata.title);
   html = upsertMeta(html, "name", "twitter:description", metadata.description);
-  html = upsertMeta(html, "name", "twitter:image", origin + metadata.image);
+  html = upsertMeta(html, "name", "twitter:image", imageUrl);
   const canonicalPath = metadata.path.startsWith('/research/') ? metadata.path + '/' : metadata.path;
   const canonical = '<link rel="canonical" href="' + origin + canonicalPath + '">';
   if (/<link\s+rel=["']canonical["'][^>]*>/i.test(html)) html = html.replace(/<link\s+rel=["']canonical["'][^>]*>/i, canonical);
@@ -132,7 +133,7 @@ function renderMetadata(html, metadata) {
       "datePublished": metadata.publishedTime,
       "dateModified": metadata.publishedTime,
       "mainEntityOfPage": origin + canonicalPath,
-      "image": origin + metadata.image,
+      "image": imageUrl,
       "publisher": { "@type": "Organization", "name": "Vishn" }
     };
     const structuredData = '<script type="application/ld+json">' + JSON.stringify(articleData).replace(/</g, "\\u003c") + '</script>';

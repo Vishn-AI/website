@@ -65,7 +65,7 @@ const routes = {
   conjectures: {
     file: "conjectures.html", path: "/conjectures", title: "Conjectures / Vishn",
     description: "Open research propositions from Vishn, each stated with a test that could revise or reject it.",
-    image: "/artwork/vishn-state-space-plate.svg"
+    image: "/artwork/classical-study.svg"
   },
   company: {
     file: "company.html", path: "/company", title: "Company / Vishn",

@@ -61,7 +61,7 @@ function PaperRow({ paper, featured = false }: { paper: Publication; featured?: 
         <h3><a href={paper.href}>{paper.title}</a></h3>
         <p className="rv-paper-summary">{paper.summary}</p>
         <p className="rv-paper-contribution">{paper.contribution}</p>
-        <div className="rv-paper-bottom"><span>{paper.status}</span><a href={paper.href}>Read the paper <span aria-hidden="true">↗</span></a></div>
+        <div className="rv-paper-bottom"><span>{paper.status}</span><a href={paper.href}>{paper.id === 'EXP-005' ? 'Read the paper' : 'Read the study'} <span aria-hidden="true">↗</span></a></div>
       </div>
     </article>
   );

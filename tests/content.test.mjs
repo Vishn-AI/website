@@ -27,7 +27,7 @@ test('Research is a distinct publication front door with areas and a searchable 
 test('homepage is an institutional front door, not a duplicate research catalogue',()=>{
  const home=read('src/AnthropicStyleHome.tsx'),company=read('src/PublicPages.tsx');
  assert.ok(home.includes('Vishn investigates how intelligent systems represent information'));
- assert.ok(home.includes('private research intelligence'));
+ assert.ok(home.includes('PRIVATE RESEARCH INTELLIGENCE'));
  assert.ok(home.includes('Evidence before assertion.'));
  assert.ok(home.includes('Research into the foundations of intelligence.'));
  assert.ok(!home.includes('<img'));

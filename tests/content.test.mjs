@@ -67,7 +67,7 @@ test('footer has exactly the three requested contact logos and working destinati
 });
 test('public research copy retains its limits',()=>{
  const home=read('src/AnthropicStyleHome.tsx'),research=read('src/pages.tsx'),programme=read('src/GeneralIntelligenceProgrammePage.tsx');
- assert.ok(home.includes('not a claim of achieved artificial general intelligence or superintelligence'));
+ assert.ok(home.includes('does not claim to have achieved artificial general intelligence or superintelligence'));
  assert.ok(research.includes('not claims that the underlying problems have been solved'));
  assert.ok(programme.includes('No general-capability, superintelligence, frontier parity or superiority claim'));
 });

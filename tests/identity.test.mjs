@@ -23,8 +23,8 @@ test('primary navigation contains only the four requested sections',()=>{
 });
 test('systems page does not present a disconnected product as an autonomous operator',()=>{
  const systems=read('src/PublicPages.tsx');
- assert.ok(systems.includes('Persistent runtime'));assert.ok(systems.includes('Research execution'));
- assert.ok(systems.includes('Learning integrity'));assert.ok(systems.includes('Independent verification'));
+ assert.ok(systems.includes('Persistent operation'));assert.ok(systems.includes('Research execution'));
+ assert.ok(systems.includes('Memory and learning'));assert.ok(systems.includes('Verification and control'));
  assert.ok(systems.includes('does not claim achieved artificial general intelligence or superintelligence'));
 });
 test('footer contact marks point to GitHub, Discord and email',()=>{

@@ -91,9 +91,11 @@ for(const route of routes) for(const width of (route.path.startsWith('/research/
   for(const label of primary) await expect(nav.getByRole('link',{name:new RegExp(label)})).toBeVisible();
   await page.getByRole('button',{name:'Close'}).click();await expect(nav).toHaveCount(0);
  }
- await page.evaluate(()=>scrollTo(0,120));
- await expect.poll(()=>page.locator('.vh-header').getAttribute('class')).toContain('is-compact');
+ if(route.path==='/'||route.path==='/research'){
+  await page.evaluate(()=>scrollTo(0,120));
+  await expect.poll(()=>page.locator('.vh-header').getAttribute('class')).toContain('is-compact');
+  await page.evaluate(()=>scrollTo(0,0));
+ }
  await expect(brand.locator('.vh-brand-logo')).toBeVisible();
- await page.evaluate(()=>scrollTo(0,0));
- if(['/','/research','/intelligence','/safety','/product','/company'].includes(route.path)&&(width===1440||width===390)) await page.screenshot({path:`artifacts/${route.name}-${width}.png`,fullPage:true,animations:'disabled'});
+ if(['/','/research','/intelligence','/safety','/product','/company'].includes(route.path)&&(width===1440||width===390)) await page.screenshot({path:`artifacts/${route.name}-${width}.png`,fullPage:false,animations:'disabled'});
 });

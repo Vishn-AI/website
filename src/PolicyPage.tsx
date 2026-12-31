@@ -1,6 +1,5 @@
 const A=()=> <span aria-hidden="true">↗</span>;
 const Eyebrow=({children}:{children:string})=><p className="v2-eyebrow">{children}</p>;
-const Eyebrow=({children}:{children:string})=><p className="v2-eyebrow">{children}</p>;
 const standards=[
 ['Research integrity','Research claims must identify the object studied, the question asked, the method used and the evidence obtained. Methods, data provenance, code and evaluation conditions should be made available where lawful and safe. Results must not be strengthened beyond the scope of the test.'],
 ['Evidence and uncertainty','Separate conjecture, specification, implementation, evaluation and independent replication. Report negative and inconclusive results when they materially affect interpretation. Preserve uncertainty, missingness and conflicting evidence rather than silently resolving them.'],

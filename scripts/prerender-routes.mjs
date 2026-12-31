@@ -9,12 +9,12 @@ const routes = {
   systems: {
     file: "systems.html", path: "/systems", title: "Systems / Vishn",
     description: "The current engineering foundation and its documented capability boundaries.",
-    image: "/vishn-mark.svg"
+    image: "/artwork/vishn-research-plate.svg"
   },
   research: {
     file: "research.html", path: "/research", title: "Research / Vishn",
     description: "Research into representation, reasoning, memory, learning, planning, control and evaluation.",
-    image: "/vishn-mark.svg"
+    image: "/artwork/vishn-research-plate.svg"
   },
   "research/general-intelligence": {
     file: "research/general-intelligence/index.html", path: "/research/general-intelligence",
@@ -65,7 +65,7 @@ const routes = {
   company: {
     file: "company.html", path: "/company", title: "Company / Vishn",
     description: "Vishn is an independent research and engineering effort focused on the foundations of intelligent systems.",
-    image: "/vishn-mark.svg"
+    image: "/artwork/vishn-research-plate.svg"
   },
   "research/exp-005": {
     file: "research/exp-005/index.html", path: "/research/exp-005",

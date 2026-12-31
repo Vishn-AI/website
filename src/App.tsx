@@ -32,8 +32,8 @@ function route(path: string) {
   if (clean === '/research/evidence-gated-evolution') return <ResearchArticlePage slug="evidence-gated-evolution" />;
   if (clean === '/policy') return <PolicyPage />;
   if (clean === '/conjectures') return <ConjecturesPage />;
-  if (clean === '/company') return <CompanyPage />;
-  if (clean === '/contact') return <ContactPage />;
+  if (clean === '/company') return <AnthropicStyleHome />;
+  if (clean === '/contact') return <AnthropicStyleHome />;
   return <NotFoundPage />;
 }
 

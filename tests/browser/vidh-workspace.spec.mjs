@@ -1,11 +1,16 @@
 import {test,expect} from '@playwright/test';
 const baseURL=process.env.BASE_URL||'https://vishn.pages.dev';
-test('product route presents a distinct commercial product boundary',async({page})=>{
- await page.goto(new URL('/product',baseURL).toString(),{waitUntil:'domcontentloaded'});
- await expect(page).toHaveTitle('Product / Vishn');
- await expect(page.locator('main h1')).toContainText('Research and commercial products have different jobs.');
- await expect(page.locator('main')).toContainText('Commercial products are distinct from Vishn');
- await expect(page.locator('main')).toContainText('Research asks what is possible');
- await expect(page.locator('iframe')).toHaveCount(0);
- await expect(page.getByRole('link',{name:/Product enquiries/})).toHaveAttribute('href','mailto:dhairytopia@gmail.com?subject=Vishn%20product%20enquiry');
+test('primary navigation contains only the four institutional sections',async({page})=>{
+ await page.goto(baseURL,{waitUntil:'domcontentloaded'});
+ const left=page.locator('.vh-nav a'),right=page.locator('.vh-nav-right a');
+ await expect(left).toHaveText(['Research','Policy']);
+ await expect(right).toHaveText(['Company','Systems']);
+ await expect(page.locator('.v2-footer-contact a')).toHaveCount(3);
+ await expect(page.locator('.v2-footer-description')).not.toContainText('dhairytopia@gmail.com');
+});
+test('legacy commercial and safety routes are no longer primary pages',async({page})=>{
+ for(const path of ['/product','/safety','/intelligence']){
+  await page.goto(new URL(path,baseURL).toString(),{waitUntil:'domcontentloaded'});
+  await expect(page.locator('main h1')).toContainText('This page is not here.');
+ }
 });

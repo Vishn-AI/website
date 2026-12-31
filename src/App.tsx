@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useState } from 'react';
 import { SiteHeader } from './components/SiteHeader';
 import { SiteFooter } from './components/SiteFooter';
 import { ResearchPage, NotFoundPage } from './pages';
-import { CompanyPage, IntelligencePage, SafetyPage, ProductPage } from './PublicPages';
+import { CompanyPage, IntelligencePage } from './PublicPages';
 import { ResearchPaperPage } from './ResearchPaperPage';
 import { ResearchArticlePage } from './ResearchArticles';
 import { ResearchStudyPage } from './ResearchStudies';
@@ -15,9 +15,7 @@ import { ResearchInfrastructurePage } from './ResearchInfrastructurePages';
 function route(path: string) {
   const clean = path.replace(/\/$/, '') || '/';
   if (clean === '/') return <AnthropicStyleHome />;
-  if (clean === '/product') return <ProductPage />;
-  if (clean === '/systems' || clean === '/intelligence') return <IntelligencePage />;
-  if (clean === '/safety') return <SafetyPage />;
+  if (clean === '/systems') return <IntelligencePage />;
   if (clean === '/research') return <ResearchPage />;
   if (clean === '/research/general-intelligence') return <GeneralIntelligenceProgrammePage />;
   if (clean === '/research/exp-002') return <ResearchStudyPage slug="exp-002" />;
@@ -39,14 +37,11 @@ function route(path: string) {
 }
 type PageMetadata = { title: string; description: string; image: string; type?: string; publishedTime?: string };
 const pageMetadata: Record<string, PageMetadata> = {
-  '/': { title: 'Home / Vishn', description: 'Vishn is a private research intelligence investigating the foundations of intelligent systems.', image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Sphaera_Mundi_MET_DP108936.jpg/1280px-Sphaera_Mundi_MET_DP108936.jpg' },
-  '/product': { title: 'Product / Vishn', description: 'Commercial products are distinct from Vishn’s private research intelligence.', image: 'https://vishn.pages.dev/artwork/research-kernel-loop.svg' },
-  '/systems': { title: 'Intelligence / Vishn', description: 'The current engineering foundation and its documented capability boundaries.', image: 'https://vishn.pages.dev/artwork/research-kernel-loop.svg' },
-  '/intelligence': { title: 'Intelligence / Vishn', description: 'The current engineering foundation and its documented capability boundaries.', image: 'https://vishn.pages.dev/artwork/research-kernel-loop.svg' },
-  '/safety': { title: 'Safety / Vishn', description: 'Intrinsic safety as an open research direction and foundational engineering commitment.', image: 'https://vishn.pages.dev/artwork/verification-lattice.svg' },
-  '/research': { title: 'Research / Vishn', description: 'Research into representation, reasoning, memory, learning, planning, control and evaluation.', image: 'https://digital.sciencehistory.org/downloads/deriv/jc0ejbh/download_medium' },
-  '/company': { title: 'Company / Vishn', description: 'Vishn is a private research intelligence focused on the foundations of intelligent systems.', image: 'https://vishn.pages.dev/artwork/vishn-institution-field.svg' },
-  '/policy': { title: 'Policy / Vishn', description: 'Research integrity, safety, privacy, evaluation and controlled execution standards.', image: 'https://vishn.pages.dev/vishn-logo.webp' },
+  '/': { title: 'Home / Vishn', description: 'Vishn is a private research intelligence investigating the foundations of intelligent systems.', image: 'https://vishn.pages.dev/artwork/vishn-research-plate.svg' },
+  '/systems': { title: 'Systems / Vishn', description: 'The current engineering foundation and its documented capability boundaries.', image: 'https://vishn.pages.dev/artwork/vishn-research-plate.svg' },
+  '/research': { title: 'Research / Vishn', description: 'Research into representation, reasoning, memory, learning, planning, control and evaluation.', image: 'https://vishn.pages.dev/artwork/vishn-research-plate.svg' },
+  '/company': { title: 'Company / Vishn', description: 'Vishn is a private research intelligence focused on the foundations of intelligent systems.', image: 'https://vishn.pages.dev/artwork/vishn-research-plate.svg' },
+  '/policy': { title: 'Policy / Vishn', description: 'Research integrity, safety, privacy, evaluation and controlled execution standards.', image: 'https://vishn.pages.dev/artwork/vishn-research-plate.svg' },
 };
 function setMeta(attribute: 'name' | 'property', key: string, value: string) {
   const selector = 'meta[' + attribute + '="' + key + '"]';

@@ -6,22 +6,15 @@ const source = await readFile(join(output, "index.html"), "utf8");
 const origin = "https://vishn.pages.dev";
 
 const routes = {
-  product: {
-    file: "product.html", path: "/product", title: "Product / Vishn",
-    description: "Commercial products are distinct from Vishn’s private research intelligence.",
-    image: "/artwork/research-kernel-loop.svg"
-  },
   systems: {
     file: "systems.html", path: "/systems", title: "Systems / Vishn",
-    description: "The current intelligence foundation: persistent runtime, bounded research execution, evidence records and a learning system under repair.",
-    image: "/artwork/research-kernel-loop.svg"
+    description: "The current engineering foundation and its documented capability boundaries.",
+    image: "/artwork/vishn-research-plate.svg"
   },
-  intelligence: { file: "intelligence.html", path: "/intelligence", title: "Intelligence / Vishn", description: "The current engineering foundation and its documented capability boundaries.", image: "/artwork/research-kernel-loop.svg" },
-  safety: { file: "safety.html", path: "/safety", title: "Safety / Vishn", description: "Intrinsic safety as an open research direction and foundational engineering commitment.", image: "/artwork/verification-lattice.svg" },
   research: {
     file: "research.html", path: "/research", title: "Research / Vishn",
-    description: "Research into how intelligent systems represent information, learn, reason, plan and act, with methods and limitations documented.",
-    image: "https://digital.sciencehistory.org/downloads/deriv/jc0ejbh/download_medium"
+    description: "Research into representation, reasoning, memory, learning, planning, control and evaluation.",
+    image: "/artwork/vishn-research-plate.svg"
   },
   "research/general-intelligence": {
     file: "research/general-intelligence/index.html", path: "/research/general-intelligence",
@@ -72,7 +65,7 @@ const routes = {
   company: {
     file: "company.html", path: "/company", title: "Company / Vishn",
     description: "Vishn is an independent research and engineering effort focused on the foundations of intelligent systems.",
-    image: "/artwork/vishn-institution-field.svg"
+    image: "/artwork/vishn-research-plate.svg"
   },
   "research/exp-005": {
     file: "research/exp-005/index.html", path: "/research/exp-005",

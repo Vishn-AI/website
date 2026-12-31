@@ -1,43 +1,18 @@
 const Arrow=()=> <span aria-hidden="true">↗</span>;
-
+const Eyebrow=({children}:{children:string})=><p className="v2-eyebrow">{children}</p>;
 export function AnthropicStyleHome(){
- return <div className="vh-home-2027">
-  <section className="vh-home-2027-hero">
-   <div className="vh-home-2027-kicker"><span>VISHN / PRIVATE RESEARCH INTELLIGENCE</span><span>MATHEMATICS · COMPUTATION · SYSTEMS</span></div>
-   <div className="vh-home-2027-grid">
-    <div className="vh-home-2027-copy">
-     <p className="vh-home-2027-eyebrow">AN INDEPENDENT RESEARCH INTELLIGENCE</p>
-     <h1>Understanding intelligence is a scientific and engineering problem.</h1>
-     <p className="vh-home-2027-deck">Vishn investigates how artificial systems represent the world, acquire reusable capabilities, reason under uncertainty and act reliably.</p>
-     <p className="vh-home-2027-body">The work is pursued through mathematical inquiry, computational methods and inspectable engineering. Vishn is a private research intelligence—not a commercial product. Its public claims remain bounded by what has actually been specified, implemented and tested.</p>
-     <div className="vh-home-2027-actions"><a href="/research">Explore the research <Arrow/></a><a href="/company">About Vishn <Arrow/></a></div>
-    </div>
-    <figure className="vh-home-2027-collage">
-     <div className="vh-home-2027-main-image"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Sphaera_Mundi_MET_DP108936.jpg/1280px-Sphaera_Mundi_MET_DP108936.jpg" alt="A 1485 woodcut of a celestial sphere in an early printed edition of Sphaera Mundi."/></div>
-     <div className="vh-home-2027-inset"><img src="https://digital.sciencehistory.org/downloads/deriv/jc0ejbh/download_medium" alt="An eighteenth-century scientific plate showing astronomical instruments and celestial diagrams."/></div>
-     <figcaption><span>ARCHIVAL SCIENTIFIC ILLUSTRATION</span><span><a href="https://commons.wikimedia.org/wiki/File:Sphaera_Mundi_MET_DP108936.jpg" target="_blank" rel="noreferrer">Sphaera Mundi · CC0</a> · <a href="https://digital.sciencehistory.org/works/a444cea" target="_blank" rel="noreferrer">Astronomie · Public Domain</a></span></figcaption>
-    </figure>
-   </div>
-   <div className="vh-home-2027-meta"><span>MATHEMATICAL INQUIRY</span><span>EXECUTABLE SYSTEMS</span><span>INSPECTABLE EVIDENCE</span></div>
+ return <div className="anth-home">
+  <section className="editorial-hero editorial-home-hero">
+   <div className="editorial-hero-copy"><div className="anth-overline"><span>VISHN / INDEPENDENT RESEARCH</span><span>MATHEMATICS · COMPUTATION · SYSTEMS</span></div><Eyebrow>THE FOUNDATIONS OF INTELLIGENCE</Eyebrow><h1>Understanding intelligence is a scientific endeavour.</h1><p className="anth-lede">Vishn is an independent research effort investigating how intelligent systems learn, reason, remember and act.</p><p className="anth-intro">We work across mathematical inquiry, computational research and systems engineering. Our aim is to turn difficult questions into precise models, experiments and systems whose limits can be examined.</p><div className="editorial-hero-links"><a href="/research">Explore our research <Arrow/></a><a href="/company">About Vishn <Arrow/></a></div></div>
+   <figure className="editorial-hero-art"><img src="/artwork/vishn-research-plate.svg" alt="An original geometric plate exploring intersecting relations and spatial structure."/><figcaption><span>VISHN / FIG. 01</span><span>STRUCTURE, RELATION, FORM</span></figcaption></figure>
   </section>
-
-  <section className="vh-home-2027-position">
-   <div className="vh-home-2027-section-label">A STANDARD OF WORK</div>
-   <div className="vh-home-2027-position-copy"><h2>Precision is not a style. It is a condition of making progress.</h2><p>A technical claim must identify what is being claimed, the assumptions it depends on, the alternatives it was tested against and the evidence that supports it. A working implementation is not yet a result. A result in a controlled environment is not yet a general capability.</p></div>
-  </section>
-
-  <section className="vh-home-2027-method">
-   <div className="vh-home-2027-method-head"><p className="vh-home-2027-section-label">HOW THE WORK PROCEEDS</p><p>From a precise question to a record that others can examine.</p></div>
-   <div className="vh-home-2027-method-grid">
-    <article><span>01 / FORMALISE</span><h3>Make the question precise.</h3><p>Define the objects, variables, assumptions and conditions that would count against the proposed explanation.</p></article>
-    <article><span>02 / IMPLEMENT</span><h3>Build what can be inspected.</h3><p>Translate the model into an executable method with explicit interfaces, limits and reproducible inputs.</p></article>
-    <article><span>03 / EVALUATE</span><h3>Let evidence set the boundary.</h3><p>Compare relevant alternatives, preserve negative findings and state what the work cannot establish.</p></article>
-   </div>
-  </section>
-
-  <section className="vh-home-2027-longview">
-   <div><p className="vh-home-2027-section-label">LONG-TERM DIRECTION</p><h2>Ambition belongs in the questions. Evidence belongs in the answers.</h2></div>
-   <div><p>Vishn works toward a deeper scientific and engineering account of increasingly capable intelligent systems. This is a long-horizon objective, not a claim of achieved artificial general intelligence or superintelligence.</p><p>Research, safety commitments, engineering status and commercial products have separate pages because they answer different questions.</p><a href="/research">Read the research record <Arrow/></a></div>
-  </section>
+  <section className="editorial-home-intro"><div><Eyebrow>OUR APPROACH</Eyebrow><h2>Research should be inspectable.</h2></div><div><p>We begin with a defined question. We state the assumptions. We build a method that can be examined, compare it with relevant alternatives and preserve the result—including when it is negative or inconclusive.</p><p>We distinguish long-term research objectives from demonstrated capabilities. Vishn does not claim to have achieved artificial general intelligence or superintelligence.</p><a className="anth-text-link" href="/policy">Read our research and engineering policy <Arrow/></a></div></section>
+  <section className="editorial-home-work"><div className="editorial-section-head"><div><Eyebrow>THE WORK</Eyebrow><h2>Four connected responsibilities.</h2></div><p>Research, policy, company and systems describe different parts of the same effort.</p></div><div className="editorial-home-links-grid">
+   <a href="/research"><span>01 / RESEARCH</span><h3>Ask better questions.</h3><p>Investigate representation, learning, memory, reasoning and evaluation.</p><b>Explore research <Arrow/></b></a>
+   <a href="/policy"><span>02 / POLICY</span><h3>Make standards concrete.</h3><p>Set expectations for evidence, authority, safety, privacy and accountability.</p><b>Read the policy <Arrow/></b></a>
+   <a href="/company"><span>03 / COMPANY</span><h3>Explain the work.</h3><p>Understand the purpose, approach and principles behind Vishn.</p><b>About Vishn <Arrow/></b></a>
+   <a href="/systems"><span>04 / SYSTEMS</span><h3>Build what can be tested.</h3><p>Follow the engineering foundations and their documented limits.</p><b>Explore systems <Arrow/></b></a>
+  </div></section>
+  <section className="editorial-home-quote"><img src="/artwork/scientific-method.svg" alt="A scientific method diagram linking hypothesis, protocol, execution, analysis and replication."/><div><Eyebrow>THE STANDARD</Eyebrow><h2>Ambition belongs in the questions. Evidence belongs in the answers.</h2><p>We publish what has been done, what remains uncertain and what would change our view.</p><a className="anth-text-link" href="/research">Read the research record <Arrow/></a></div></section>
  </div>;
 }

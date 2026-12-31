@@ -1,33 +1,29 @@
 import { ResearchPublicationIndex } from './ResearchPublicationIndex';
 const Arrow=()=> <span aria-hidden="true">↗</span>;
 const Label=({children}:{children:string})=><p className="v2-eyebrow">{children}</p>;
-export function ResearchPage(){return <div className="v2-page v2-research-page">
- <header className="v2-research-hero v2-wrap">
-  <div className="v2-kicker"><span>VISHN / RESEARCH</span><span>MATHEMATICS · COMPUTATION · INTELLIGENT SYSTEMS</span></div>
-  <div className="v2-research-hero-grid">
-   <div><Label>RESEARCH AT VISHN</Label><h1>The foundations of intelligence remain open questions.</h1><p className="v2-deck">We investigate how artificial systems represent the world, acquire and revise knowledge, reason under uncertainty and act within constraints.</p><p className="v2-research-intro-copy">The programme is early. Its purpose is to turn difficult questions into formal models, executable methods and evaluations whose assumptions and limitations can be examined.</p></div>
-   <figure className="v2-research-hero-art"><img src="https://digital.sciencehistory.org/downloads/deriv/jc0ejbh/download_medium" alt="An eighteenth-century astronomical plate showing an armillary sphere, lunar craters and celestial diagrams."/><figcaption><span>ASTRONOMIE · 1767</span><a href="https://digital.sciencehistory.org/works/a444cea" target="_blank" rel="noreferrer">Science History Institute · Public Domain</a></figcaption></figure>
-  </div>
+const areas=[
+ ['01','Representation and abstraction','How can a system identify structure that remains useful across different tasks?','/artwork/representation-transfer.svg','A diagram of shared structure across different task families.'],
+ ['02','Learning and adaptation','When does improvement persist, and when does it transfer beyond the examples that produced it?','/artwork/learning-transfer.svg','A diagram separating acquisition, delayed retention and transfer.'],
+ ['03','Memory and temporal state','How should a system preserve provenance, validity and correction as information changes?','/artwork/field-memory.svg','A visual model of linked observations and temporal paths.'],
+ ['04','Reasoning and planning','How can a system select actions under constraints and changing evidence?','/artwork/decision-geometry.svg','A geometric illustration of constraints and admissible decisions.'],
+ ['05','Safety and governability','How can authority, verification and safe stopping be built into the system itself?','/artwork/verification-lattice.svg','A diagram of independent checks and verified outcomes.'],
+ ['06','Scientific method and evaluation','What evidence supports a claim, and can another person reproduce the result?','/artwork/scientific-method.svg','A diagram of a reproducible experimental cycle.']
+];
+export function ResearchPage(){return <div className="anth-page anth-research v2-research-page">
+ <header className="editorial-hero editorial-hero-split">
+  <div className="editorial-hero-copy"><div className="anth-overline"><span>VISHN / RESEARCH</span><span>MATHEMATICS · COMPUTATION · INTELLIGENCE</span></div><Label>RESEARCH</Label><h1>Understanding the foundations of intelligence.</h1><p className="anth-lede">We study how intelligent systems represent information, learn from evidence, reason, remember and act.</p><p className="anth-intro">Our work moves between mathematical questions, computational experiments and systems engineering. We publish the question, the method, the result and the limits of each piece of work.</p></div>
+  <figure className="editorial-hero-art"><img src="/artwork/vishn-research-plate.svg" alt="An original geometric study of intersecting relations, coordinate lines and spatial structure."/><figcaption><span>VISHN RESEARCH</span><span>FIG. 01 / STRUCTURE AND RELATION</span></figcaption></figure>
  </header>
- <section className="v2-wrap v2-research-areas">
-  <div className="v2-section-heading"><div><Label>AREAS OF INQUIRY</Label><h2>Connected problems. Distinct questions.</h2></div><p>These are research areas, not claims of completed capability or separate organisational teams.</p></div>
-  <div className="v2-research-area-grid">
-   {[
-    ['01','Representation and abstraction','How can internal representations preserve the structure needed for inference, composition and transfer?'],
-    ['02','Learning and adaptation','When does a system acquire a reusable method rather than repeat a successful response?'],
-    ['03','Memory and temporal state','How should knowledge retain provenance, validity, correction and uncertainty as the world changes?'],
-    ['04','Reasoning, planning and control','How can decisions remain justified by current evidence, constraints and observed outcomes?'],
-    ['05','Safety and governability','How can authority, corrigibility and safe stopping be built into the system rather than added at the boundary?'],
-    ['06','Scientific method and evaluation','What makes an experiment reproducible, a comparison meaningful and a claim independently checkable?']
-   ].map(([n,title,description])=><article key={n}><span>{n}</span><div><h3>{title}</h3><p>{description}</p></div></article>)}
-  </div>
+ <section className="editorial-section editorial-areas">
+  <div className="editorial-section-head"><div><Label>RESEARCH AREAS</Label><h2>Questions across connected fields.</h2></div><p>These areas define the programme of inquiry. They are not claims that the underlying problems have been solved.</p></div>
+  <div className="editorial-area-grid">{areas.map(([n,title,description,image,alt])=><article className="editorial-area-card" key={n}><div className="editorial-area-image"><img src={image} alt={alt}/></div><div className="editorial-area-copy"><span>{n} / AREA</span><h3>{title}</h3><p>{description}</p></div></article>)}</div>
  </section>
- <section className="v2-wrap v2-publications" id="publications">
-  <div className="v2-section-heading"><div><Label>PUBLICATIONS &amp; TECHNICAL RECORDS</Label><h2>The research record.</h2></div><p>Programmes, working papers, experiments and engineering notes. Each record identifies its method, evidence status and limitations.</p></div>
+ <section className="editorial-feature-band"><div className="editorial-feature-image"><img src="/artwork/scientific-method.svg" alt="Research cycle from hypothesis and frozen protocol to execution, independent analysis and replication."/></div><div><Label>HOW WE WORK</Label><h2>Make the question testable.</h2><p>A research record begins with a question that could be answered differently. It defines the method before the result is known, preserves the conditions of the test and records what the evidence does not establish.</p><a className="anth-text-link" href="#publications">Explore the research record <Arrow/></a></div></section>
+ <section className="editorial-section anth-record" id="publications">
+  <div className="editorial-section-head"><div><Label>PUBLICATIONS &amp; TECHNICAL RECORDS</Label><h2>Research, in the open.</h2></div><p>Working papers, experiments and engineering records. Browse by type or search by subject. Each record includes its evidence status and limitations.</p></div>
   <ResearchPublicationIndex/>
  </section>
- <section className="v2-thesis v2-evidence-band" id="evaluation"><div className="v2-wrap v2-two-col"><div><Label>EVIDENCE STANDARD</Label><h2>What each stage can establish.</h2></div><div className="v2-prose"><p><strong>Specification.</strong> A defined question, explicit assumptions and a falsifiable protocol.</p><p><strong>Implementation.</strong> Executable code, tests and instructions sufficient to inspect the method.</p><p><strong>Evaluation.</strong> Relevant baselines, repeated trials, uncertainty and analysis of failure.</p><p><strong>Replication.</strong> An independent rerun or implementation, with discrepancies reported.</p><p>A software test can establish that code follows a specified path. It cannot, by itself, establish that the specification captures intelligence or that the method generalises beyond the tested conditions.</p></div></div></section>
- </div>}
-export function CompanyPage(){return <ResearchPage/>}
-export function ContactPage(){return <section className="v2-wrap v2-subhero"><h1>Contact Vishn</h1><p className="v2-deck">For research correspondence and general enquiries.</p><a href="mailto:dhairytopia@gmail.com">dhairytopia@gmail.com <Arrow/></a></section>}
-export function NotFoundPage(){return <section className="v2-wrap v2-subhero"><Label>404 / NOT FOUND</Label><h1>This page is not here.</h1><p className="v2-deck">The address may have changed. Return to the homepage.</p><a href="/">Vishn home <Arrow/></a></section>}
+ <section className="editorial-closing"><div><Label>OUR EVIDENCE STANDARD</Label><h2>Results are bounded by their methods.</h2></div><div><p>Specifications describe what should be tested. Implementations make a method inspectable. Evaluations compare it with relevant alternatives. Replication asks whether the result holds beyond the original run.</p><p>We distinguish a research question from a result, and a result from a general capability.</p></div></section>
+</div>}
+export function ContactPage(){return <section className="anth-page-hero"><Label>CONTACT</Label><h1>Contact Vishn</h1><p className="anth-lede">For research correspondence and general enquiries.</p><a className="anth-text-link" href="mailto:dhairytopia@gmail.com">Send an email <Arrow/></a></section>}
+export function NotFoundPage(){return <section className="anth-page-hero"><Label>404 / NOT FOUND</Label><h1>This page is not here.</h1><p className="anth-lede">The address may have changed. Return to the homepage.</p><a className="anth-text-link" href="/">Vishn home <Arrow/></a></section>}

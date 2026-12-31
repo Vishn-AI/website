@@ -49,6 +49,7 @@ for(const route of routes) for(const width of (route.path.startsWith('/research/
   await expect(page.locator('.research-publication-list')).toContainText('EXP-005');
   await expect(page.locator('.research-publication-list')).toContainText('GENESIS-001');
   await expect(page.locator('.anth-research-list')).toContainText('Representation and abstraction');
+  await expect(page.locator('main img')).toHaveCount(0);
  }
  if(route.path==='/systems'){
   await expect(page.locator('main')).toContainText('The foundation remains under development.');

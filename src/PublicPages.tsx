@@ -3,28 +3,15 @@ const Eyebrow = ({ children }: { children: string }) => <p className="editorial-
 
 export function IntelligencePage() {
   const systems = [
-    ['01', 'Runtime and persistence', 'A service boundary and durable state are necessary for work that survives a single interaction.'],
+    ['01', 'Persistent runtime', 'A service boundary and durable state allow work to continue beyond a single interaction.'],
     ['02', 'Research execution', 'Experiments need declared objectives, bounded execution, recorded inputs and inspectable outputs.'],
-    ['03', 'Learning integrity', 'A candidate correction should not become retained knowledge until its evidence and integrity checks pass.'],
-    ['04', 'Independent verification', 'Execution, persistence and claimed outcomes require checks that are separate from the process that produced them.'],
+    ['03', 'Learning integrity', 'A correction should not become retained knowledge until its evidence and integrity checks pass.'],
+    ['04', 'Independent verification', 'Execution, persistence and claimed outcomes require checks separate from the process that produced them.'],
   ];
-  return <div className="vsite-page">
-    <section className="vsite-hero vsite-wrap">
-      <div className="vsite-kicker"><span>VISHN / INTELLIGENCE</span><span>ENGINEERING STATUS · 01 JANUARY 2027</span></div>
-      <div className="vsite-hero-grid">
-        <div><Eyebrow>THE INTELLIGENCE FOUNDATION</Eyebrow><h1>Build a system that can continue its work.</h1>
-          <p className="vsite-deck">Vishn is being developed as a persistent research intelligence: a system intended to observe, investigate, execute bounded work, verify outcomes and preserve what survives scrutiny.</p>
-          <p className="vsite-copy">The foundation is under active construction. Its intended operating cycle is not yet complete. A scheduler is not independent research; a stored event is not proof of learning; a passing test is not proof of intelligence.</p>
-          <a className="vsite-link" href="https://github.com/Vishn-AI/VishnAI" target="_blank" rel="noreferrer">Core engineering repository <Arrow /></a>
-        </div>
-        <figure className="vsite-figure"><img src="/artwork/research-kernel-loop.svg" alt="A conceptual diagram of a research cycle linking observation, execution, verification and retained evidence."/><figcaption><span>OPERATING MODEL</span><span>CONCEPTUAL · NOT A LIVE SYSTEM TRACE</span></figcaption></figure>
-      </div>
-    </section>
-    <section className="vsite-band"><div className="vsite-wrap vsite-two-col"><div><Eyebrow>OPERATING PRINCIPLE</Eyebrow><h2>Autonomy without evidence is only unattended activity.</h2></div><div className="vsite-prose"><p>The engineering objective is a bounded loop: observe a state, identify a question, form a testable hypothesis, run an authorised experiment, verify the outcome, preserve the evidence and decide whether the result justifies a change.</p><p>Each stage needs explicit state and failure handling. The system must be able to stop, report uncertainty and leave a change unapplied when its evidence is insufficient.</p></div></div></section>
-    <section className="vsite-wrap vsite-section"><div className="vsite-section-head"><div><Eyebrow>FOUNDATION COMPONENTS</Eyebrow><h2>Separate responsibilities. Inspectable boundaries.</h2></div><p>These are engineering requirements and implementation areas, not a declaration that every component is complete.</p></div>
-      <div className="vsite-list">{systems.map(([n,t,d])=><article key={n}><span>{n}</span><div><h3>{t}</h3><p>{d}</p></div></article>)}</div>
-    </section>
-    <section className="vsite-dark"><div className="vsite-wrap vsite-two-col"><div><Eyebrow>CAPABILITY BOUNDARY</Eyebrow><h2>Not yet a self-improving general intelligence.</h2></div><div className="vsite-prose"><p>Vishn does not claim achieved artificial general intelligence or superintelligence. The present work is an early engineering foundation with documented gaps in learning integrity, repeatable research execution and independent verification.</p><p>Progress will be reported through versioned implementations, testable methods and evidence records—not through capability labels.</p><a className="vsite-link vsite-link-light" href="/research">Examine the research record <Arrow /></a></div></div></section>
+  return <div className="anth-page">
+    <header className="anth-page-hero"><div className="anth-overline"><span>VISHN / SYSTEMS</span><span>ENGINEERING STATUS</span></div><p className="v2-eyebrow">SYSTEMS</p><h1>Building intelligence as a system.</h1><p className="anth-lede">The engineering work is focused on persistent operation, research execution, evidence-preserving learning and independent verification.</p><p className="anth-intro">The foundation remains under development. A scheduler is not independent research; a stored event is not proof of learning; a passing test is not proof of intelligence.</p></header>
+    <section className="anth-section"><div className="anth-section-heading"><div><p className="v2-eyebrow">FOUNDATION</p><h2>Separate responsibilities. Inspectable boundaries.</h2></div><p>These are implementation requirements, not a declaration that every component is complete.</p></div><div className="anth-research-list">{systems.map(([n,t,d])=><article key={n}><span>{n}</span><div><h3>{t}</h3><p>{d}</p></div></article>)}</div></section>
+    <section className="anth-closing"><div><p className="v2-eyebrow">CAPABILITY BOUNDARY</p><h2>What is not yet established.</h2></div><div><p>Vishn does not claim achieved artificial general intelligence or superintelligence. The current work is an early engineering foundation with unresolved gaps in learning integrity, repeatable research execution and independent verification.</p><a className="anth-text-link" href="https://github.com/Vishn-AI/VishnAI" target="_blank" rel="noreferrer">Core engineering repository ↗</a></div></section>
   </div>;
 }
 
@@ -52,9 +39,8 @@ export function ProductPage() {
 }
 
 export function CompanyPage() {
-  return <div className="vsite-page">
-    <section className="vsite-hero vsite-wrap vsite-single-hero"><div className="vsite-kicker"><span>VISHN / COMPANY</span><span>PRIVATE RESEARCH INTELLIGENCE</span></div><Eyebrow>ABOUT VISHN</Eyebrow><h1>A research effort built around difficult questions.</h1><p className="vsite-deck">Vishn is a private research intelligence focused on the foundations of intelligent systems: representation, learning, memory, reasoning, control and safety.</p><p className="vsite-copy">The work combines mathematical inquiry, computational methods, systems engineering and controlled evaluation. Its public record is intended to distinguish proposals from implementations, results and unresolved limitations.</p></section>
-    <section className="vsite-band"><div className="vsite-wrap vsite-two-col"><div><Eyebrow>RESEARCH CULTURE</Eyebrow><h2>Precision before proclamation.</h2></div><div className="vsite-prose"><p>Vishn does not claim achieved AGI or SI. The long-term questions are ambitious; the evidence must remain specific. Research is described in terms of its actual methods, assumptions, scope and limitations.</p><p>Commercial products are separate from the research intelligence. For correspondence, use the contact address below.</p><a className="vsite-link" href="mailto:dhairytopia@gmail.com">Contact Vishn <Arrow /></a></div></div></section>
-    <section className="vsite-wrap vsite-section"><div className="vsite-section-head"><div><Eyebrow>PUBLIC RECORD</Eyebrow><h2>Research, methods and limitations.</h2></div><p>Published work should make its evidence status clear and remain open to correction.</p></div><p className="vsite-company-research-link"><a className="vsite-link" href="/research">Explore publications and technical records <Arrow /></a></p></section>
+  return <div className="anth-page">
+    <header className="anth-page-hero"><div className="anth-overline"><span>VISHN / COMPANY</span><span>PRIVATE RESEARCH INTELLIGENCE</span></div><p className="v2-eyebrow">COMPANY</p><h1>An independent research effort.</h1><p className="anth-lede">Vishn is a private research intelligence focused on the foundations of intelligent systems.</p><p className="anth-intro">The work combines mathematical inquiry, computational methods and systems engineering. Its public record is intended to distinguish proposals from implementations, results and unresolved limitations.</p></header>
+    <section className="anth-closing"><div><p className="v2-eyebrow">RESEARCH CULTURE</p><h2>Precision before proclamation.</h2></div><div><p>The long-term questions are ambitious; the evidence must remain specific. Research is described in terms of actual methods, assumptions, scope and limitations. Vishn does not claim achieved AGI or SI.</p><p>Commercial products are separate from the research intelligence. The four sections of this site describe the research, policy, company and systems work.</p></div></section>
   </div>;
 }

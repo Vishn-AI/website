@@ -26,7 +26,7 @@ test('primary routes resolve to dedicated pages and are prerendered',()=>{
 test('research page states the programme as open work, not completed capability',()=>{
  const page=read('src/pages.tsx'),programme=read('src/GeneralIntelligenceProgrammePage.tsx'),index=read('src/ResearchPublicationIndex.tsx');
  assert.ok(page.includes('The work asks how intelligent systems might represent the world'));
- assert.ok(page.includes('The programme is preliminary')===false);
+ assert.ok(page.includes('The programme is preliminary'));
  assert.ok(page.includes('The areas describe questions under investigation'));
  for(const id of ['VAI-GIR','EXP-002','EXP-003','EXP-004','EXP-006','VISHN-R001','GENESIS-001','VSK-001']) assert.ok(index.includes(id),id);
  assert.ok(programme.includes('No general-capability, superintelligence, frontier parity or superiority claim'));
@@ -86,7 +86,7 @@ test('systems page reports the documented state and does not impersonate a produ
  for(const phrase of ['ENGINEERING STATUS · 30 DEC 2026 HANDOFF','event 1418','event 1419','zero persisted results','zero independently verified execution records','not yet a production intelligence service','not a claim of superintelligence']) assert.ok(systems.toLowerCase().includes(phrase.toLowerCase()),phrase);
  assert.ok(!systems.includes('vidh.pages.dev'));
  assert.ok(!systems.includes('<iframe'));
- assert.ok(!systems.includes('customer integrations'));
+ assert.ok(systems.includes('does not offer a commercial product, customer integrations'));
 });
 
 test('policy states that documented controls and aspirations are distinct',()=>{

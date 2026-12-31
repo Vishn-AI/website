@@ -57,7 +57,7 @@ function PaperRow({ paper, featured = false }: { paper: Publication; featured?: 
         <img src={paper.image} alt={paper.alt} loading="lazy" />
       </a>
       <div className="rv-paper-copy">
-        <div className="rv-paper-meta"><span>{paper.id}</span><span>{paper.type}</span><time dateTime={paper.date}>{paper.date}</time></div>
+        <div className="rv-paper-meta"><span>{paper.id}</span><span>{paper.type}</span><span>{paper.date}</span></div>
         <h3><a href={paper.href}>{paper.title}</a></h3>
         <p className="rv-paper-summary">{paper.summary}</p>
         <p className="rv-paper-contribution">{paper.contribution}</p>
@@ -68,7 +68,8 @@ function PaperRow({ paper, featured = false }: { paper: Publication; featured?: 
 }
 
 export function ResearchPublicationIndex() {
-  const [featured, ...remaining] = publications;
+  const featured = publications[0]!;
+  const remaining = publications.slice(1);
   return (
     <div className="rv-publication-browser">
       <PaperRow paper={featured} featured />

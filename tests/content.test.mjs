@@ -11,8 +11,8 @@ test('official identity assets and original research artwork exist',()=>{
 });
 test('primary routes have page implementations and prerender metadata',()=>{
  const app=read('src/App.tsx'),pre=read('scripts/prerender-routes.mjs');
- assert.ok(app.includes("clean === '/product' || clean === '/systems'"));assert.ok(app.includes('return <CompanyPage />'));assert.ok(app.includes('return <SystemsPage />'));
- assert.ok(pre.includes('file: "systems.html", path: "/systems"'));assert.ok(pre.includes('file: "company.html", path: "/company"'));
+ assert.ok(app.includes("clean === '/product'"));assert.ok(app.includes("clean === '/safety'"));assert.ok(app.includes("clean === '/intelligence'"));assert.ok(app.includes('return <CompanyPage />'));
+ assert.ok(pre.includes('file: "intelligence.html", path: "/intelligence"'));assert.ok(pre.includes('file: "safety.html", path: "/safety"'));assert.ok(pre.includes('file: "company.html", path: "/company"'));
 });
 test('research index distinguishes programmes, experiments and technical records',()=>{
  const pages=read('src/pages.tsx'),idx=read('src/ResearchPublicationIndex.tsx');
@@ -21,8 +21,8 @@ test('research index distinguishes programmes, experiments and technical records
 });
 test('homepage is a restrained research front door, not a duplicate catalogue',()=>{
  const home=read('src/AnthropicStyleHome.tsx');
- assert.ok(home.includes('How does a system learn, reason and act beyond familiar examples?'));
- assert.ok(home.includes('early-stage, independent research and engineering effort'));
+ assert.ok(home.includes('Intelligence is a scientific question before it is a product claim.'));
+ assert.ok(home.includes('early-stage private research intelligence'));
  assert.ok(home.includes('Claims should not outrun the record.'));
  assert.ok(home.includes('A synthetic result is evidence about its synthetic setting.'));
  assert.ok(!home.includes('ResearchPublicationIndex'));
@@ -33,16 +33,15 @@ test('systems page states the real capability boundary and current blockers',()=
  assert.ok(!systems.includes('VIDH'));assert.ok(!systems.includes('iframe'));
 });
 test('company and policy copy distinguish commitments from implemented controls',()=>{
- const company=read('src/CompanyPage.tsx'),policy=read('src/PolicyPage.tsx');
- assert.ok(company.includes('The work is early.'));assert.ok(company.includes('does not claim a completed general intelligence system'));
+ const company=read('src/PublicPages.tsx'),policy=read('src/PolicyPage.tsx');
+ assert.ok(company.includes('Vishn is a private research intelligence'));assert.ok(company.includes('does not claim achieved AGI or SI'));
  assert.ok(policy.includes('It is not a certification'));
 });
-test('navigation has exactly four destinations and contracts to the mark',()=>{
- const h=read('src/components/SiteHeader.tsx'),css=read('src/styles/site-release.css');
- for(const label of ['Research','Policy','Company','Systems']) assert.ok(h.includes("label: '"+label+"'"));
- assert.ok(!h.includes('Conjectures')&&!h.includes('Contact')&&!h.includes('Methods'));
+test('navigation exposes the five requested destinations and contracts to the mark',()=>{
+ const h=read('src/components/SiteHeader.tsx'),css=read('src/styles/vishn-editorial-2027.css');
+ for(const label of ['Research','Intelligence','Safety','Company','Product']) assert.ok(h.includes("label: '"+label+"'"));
  assert.ok(h.includes('/vishn-mark.svg')&&h.includes('vh-brand-word')&&h.includes('is-compact'));
- assert.ok(css.includes('rgba(245,242,235,.25)'));assert.ok(css.includes('backdrop-filter:blur(24px)'));
+ assert.ok(css.includes('backdrop-filter:blur(20px)'));
  assert.ok(css.includes('.vh-header.is-compact .vh-brand-word'));assert.ok(css.includes('.vh-header.is-compact .vh-brand-logo'));
 });
 test('footer provides direct email contact and repository links',()=>{

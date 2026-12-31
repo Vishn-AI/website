@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useState } from 'react';
 import { SiteHeader } from './components/SiteHeader';
 import { SiteFooter } from './components/SiteFooter';
 import { ResearchPage, NotFoundPage } from './pages';
-import { CompanyPage, IntelligencePage, SafetyPage, ProductPage } from './PublicPages';
+import { CompanyPage, IntelligencePage } from './PublicPages';
 import { ResearchPaperPage } from './ResearchPaperPage';
 import { ResearchArticlePage } from './ResearchArticles';
 import { ResearchStudyPage } from './ResearchStudies';
@@ -15,9 +15,7 @@ import { ResearchInfrastructurePage } from './ResearchInfrastructurePages';
 function route(path: string) {
   const clean = path.replace(/\/$/, '') || '/';
   if (clean === '/') return <AnthropicStyleHome />;
-  if (clean === '/product') return <ProductPage />;
   if (clean === '/systems' || clean === '/intelligence') return <IntelligencePage />;
-  if (clean === '/safety') return <SafetyPage />;
   if (clean === '/research') return <ResearchPage />;
   if (clean === '/research/general-intelligence') return <GeneralIntelligenceProgrammePage />;
   if (clean === '/research/exp-002') return <ResearchStudyPage slug="exp-002" />;

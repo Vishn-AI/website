@@ -69,7 +69,7 @@ export function CompanyPage() {
             <p className="vh-reference-deck">Vishn investigates how intelligent systems learn, reason, remember and act.</p>
             <p className="vh-reference-body">The work brings mathematical inquiry, computational experiments and systems engineering into one research programme. The aim is to develop mechanisms that can be inspected, tested and improved—not to present ambition as an achieved capability.</p>
           </div>
-          <ReferenceArtwork variant="observatory" className="vh-reference-page-art" />
+          <ReferenceArtwork variant="cosmos" className="vh-reference-page-art" />
         </div>
       </header>
 

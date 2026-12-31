@@ -56,7 +56,6 @@ for(const route of routes) for(const width of (route.path.startsWith('/research/
  }
  if(route.path==='/company'){
   await expect(page.locator('main')).toContainText('Precision before proclamation.');
-  await expect(page.locator('main')).toContainText('Precision before proclamation.');
   await expect(page.locator('main .research-publication-list')).toHaveCount(0);
  }
  const dims=await page.evaluate(()=>({viewport:innerWidth,document:document.documentElement.scrollWidth,body:document.body.scrollWidth}));

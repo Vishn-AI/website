@@ -1,37 +1,43 @@
-const Arrow = () => <span aria-hidden="true">↗</span>;
-const topics = [
-  ['01 / REPRESENTATION', 'What structure should a system retain?', 'How can internal representations preserve relations needed for inference, composition and transfer?', '/research/comp-001', 'COMP-001 · BOUNDED STUDY'],
-  ['02 / LEARNING', 'When does a correction become knowledge?', 'Can a system retain a procedure only after an independently checked outcome supports it?', '/research/vishn-r001', 'VISHN-R001 · SYNTHETIC EVALUATION'],
-  ['03 / MEMORY', 'How should knowledge change over time?', 'How should provenance, validity, correction and uncertainty be represented?', '/research/exp-006', 'EXP-006 · SYNTHETIC PILOT'],
-  ['04 / REASONING & CONTROL', 'When is an action still justified?', 'How can a decision remain valid when evidence or external state changes before execution?', '/research/exp-005', 'EXP-005 · FORMAL WORKING PAPER'],
-  ['05 / GENERAL INTELLIGENCE', 'What would broad capability require?', 'Which forms of transfer and reliability should be demonstrated across unfamiliar domains?', '/research/general-intelligence', 'RESEARCH AGENDA'],
-  ['06 / SCIENTIFIC METHOD', 'How can explanations be tested?', 'How should hypotheses, evaluation, replication and revision be separated and recorded?', '/research/genesis-001', 'GENESIS-001 · TECHNICAL RECORD'],
-];
-export function AnthropicStyleHome() {
- return <div className="vsite-page">
-  <section className="vsite-hero vsite-wrap">
-   <div className="vsite-kicker"><span>VISHN / PRIVATE RESEARCH INTELLIGENCE</span><span>MATHEMATICS · COMPUTATION · SYSTEMS</span></div>
-   <div className="vsite-hero-grid">
-    <div><p className="editorial-eyebrow">THE FOUNDATIONS OF INTELLIGENT SYSTEMS</p><h1>Intelligence is a scientific question before it is a product claim.</h1>
-     <p className="vsite-deck">Vishn investigates how artificial systems might represent the world, acquire reusable capabilities, reason under uncertainty and act reliably.</p>
-     <p className="vsite-copy">We publish research questions, implementations, experiments and limitations. Vishn is an early-stage private research intelligence. It does not claim achieved AGI or SI.</p>
-     <a className="vsite-link" href="/research">Explore the research <Arrow /></a>
+const Arrow=()=> <span aria-hidden="true">↗</span>;
+
+export function AnthropicStyleHome(){
+ return <div className="vh-home-2027">
+  <section className="vh-home-2027-hero">
+   <div className="vh-home-2027-kicker"><span>VISHN / PRIVATE RESEARCH INTELLIGENCE</span><span>MATHEMATICS · COMPUTATION · SYSTEMS</span></div>
+   <div className="vh-home-2027-grid">
+    <div className="vh-home-2027-copy">
+     <p className="vh-home-2027-eyebrow">AN INDEPENDENT RESEARCH INTELLIGENCE</p>
+     <h1>Understanding intelligence is a scientific and engineering problem.</h1>
+     <p className="vh-home-2027-deck">Vishn investigates how artificial systems represent the world, acquire reusable capabilities, reason under uncertainty and act reliably.</p>
+     <p className="vh-home-2027-body">The work is pursued through mathematical inquiry, computational methods and inspectable engineering. Vishn is private research intelligence—not a commercial product. Its public claims remain bounded by what has actually been specified, implemented and tested.</p>
+     <div className="vh-home-2027-actions"><a href="/research">Explore the research <Arrow/></a><a href="/company">About Vishn <Arrow/></a></div>
     </div>
-    <figure className="vsite-figure"><img src="/artwork/classical-study.svg" alt="An original geometric study of a classical figure, drawn as a conceptual research plate."/><figcaption><span>RESEARCH PLATE 01</span><span>FORM · OBSERVATION · REASON</span></figcaption></figure>
+    <figure className="vh-home-2027-collage">
+     <div className="vh-home-2027-main-image"><img src="https://upload.wikimedia.org/wikipedia/commons/8/8a/Sphaera_Mundi_MET_DP108936.jpg" alt="A 1485 woodcut of a celestial sphere in an early printed edition of Sphaera Mundi."/></div>
+     <div className="vh-home-2027-inset"><img src="https://digital.sciencehistory.org/downloads/deriv/jc0ejbh/download_large" alt="An eighteenth-century scientific plate showing astronomical instruments and celestial diagrams."/></div>
+     <figcaption><span>HISTORICAL SCIENTIFIC ILLUSTRATION</span><span><a href="https://commons.wikimedia.org/wiki/File:Sphaera_Mundi_MET_DP108936.jpg" target="_blank" rel="noreferrer">Sphaera Mundi, 1485 · CC0</a></span></figcaption>
+    </figure>
+   </div>
+   <div className="vh-home-2027-meta"><span>MATHEMATICAL INQUIRY</span><span>EXECUTABLE SYSTEMS</span><span>INSPECTABLE EVIDENCE</span></div>
+  </section>
+
+  <section className="vh-home-2027-position">
+   <div className="vh-home-2027-section-label">A STANDARD OF WORK</div>
+   <div className="vh-home-2027-position-copy"><h2>Precision is not a style. It is a condition of making progress.</h2><p>A technical claim must identify what is being claimed, the assumptions it depends on, the alternatives it was tested against and the evidence that supports it. A working implementation is not yet a result. A result in a controlled environment is not yet a general capability.</p></div>
+  </section>
+
+  <section className="vh-home-2027-method">
+   <div className="vh-home-2027-method-head"><p className="vh-home-2027-section-label">HOW THE WORK PROCEEDS</p><p>From a precise question to a record that others can examine.</p></div>
+   <div className="vh-home-2027-method-grid">
+    <article><span>01 / FORMALISE</span><h3>Make the question precise.</h3><p>Define the objects, variables, assumptions and conditions that would count against the proposed explanation.</p></article>
+    <article><span>02 / IMPLEMENT</span><h3>Build what can be inspected.</h3><p>Translate the model into an executable method with explicit interfaces, limits and reproducible inputs.</p></article>
+    <article><span>03 / EVALUATE</span><h3>Let evidence set the boundary.</h3><p>Compare relevant alternatives, preserve negative findings and state what the work cannot establish.</p></article>
    </div>
   </section>
-  <section className="vsite-band"><div className="vsite-wrap vsite-two-col"><div><p className="editorial-eyebrow">THE CENTRAL QUESTION</p><h2>Can a system acquire knowledge that survives beyond the conditions in which it learned?</h2></div><div className="vsite-prose"><p>Performance on a familiar task does not, by itself, establish transferable understanding. A stronger account must explain how a system represents relevant structure, acquires and composes procedures, revises beliefs when evidence changes and recognises when a method no longer applies.</p><p>We approach these questions through mathematical analysis, executable models and controlled experiments. Failure and uncertainty belong in the record alongside positive results.</p></div></div></section>
-  <section className="vsite-wrap vsite-section"><div className="vsite-section-head"><div><p className="editorial-eyebrow">RESEARCH PROGRAMME</p><h2>Connected questions. Separate evidence.</h2></div><p>Each area has its own methods and limits. A research direction is not a result, and a prototype is not a validated capability.</p></div>
-   <div className="vsite-research-grid">{topics.map(([tag,title,desc,href,status])=><a href={href} key={tag}><span>{tag}</span><h3>{title}</h3><p>{desc}</p><b>{status} <Arrow /></b></a>)}</div>
-   <div className="vsite-end-link"><a className="vsite-link" href="/research">Browse the research record <Arrow /></a></div>
+
+  <section className="vh-home-2027-longview">
+   <div><p className="vh-home-2027-section-label">LONG-TERM DIRECTION</p><h2>Ambition belongs in the questions. Evidence belongs in the answers.</h2></div>
+   <div><p>Vishn works toward a deeper scientific and engineering account of increasingly capable intelligent systems. This is a long-horizon objective, not a claim of achieved artificial general intelligence or superintelligence.</p><p>Research, safety commitments, engineering status and commercial products have separate pages because they answer different questions.</p><a href="/research">Read the research record <Arrow/></a></div>
   </section>
-  <section className="vsite-feature"><div className="vsite-wrap vsite-feature-grid"><figure className="vsite-figure"><img src="/artwork/validation-to-effect-gap.svg" alt="Conceptual diagram of the interval between validating a decision and executing its effect."/><figcaption><span>FORMAL WORKING PAPER</span><span>EXP-005</span></figcaption></figure><div><p className="editorial-eyebrow">FEATURED RESEARCH</p><h2>Validity between decision and execution.</h2><p>A system may validate evidence and authority, then act after the underlying state has changed. EXP-005 defines this validation-to-effect gap and analyses conditional execution as a possible control. Its empirical test remains pending.</p><p className="vsite-status">FORMAL MODEL · NO EXPERIMENTAL RESULT CLAIMED</p><a className="vsite-link" href="/research/exp-005">Read the working paper <Arrow /></a></div></div></section>
-  <section className="vsite-wrap vsite-section"><div className="vsite-section-head"><div><p className="editorial-eyebrow">EVIDENCE STANDARD</p><h2>Claims should not outrun the record.</h2></div><p>Research records distinguish what has been proposed, specified, implemented, evaluated and independently replicated.</p></div><div className="vsite-evidence-grid">
-   <article><span>01</span><h3>Conjecture</h3><p>A proposition with explicit assumptions and a test that could count against it.</p></article>
-   <article><span>02</span><h3>Specification</h3><p>A defined model or protocol. Not yet an implemented or validated system.</p></article>
-   <article><span>03</span><h3>Evaluation</h3><p>A method, baseline, result and limitation tied to a particular setting.</p></article>
-   <article><span>04</span><h3>Replication</h3><p>Independent evidence that a result can be reproduced beyond its original run.</p></article>
-  </div><p className="vsite-note">A synthetic result is evidence about its synthetic setting. A passing software test is evidence about the tested code path. Neither establishes general intelligence.</p></section>
-  <section className="vsite-dark"><div className="vsite-wrap vsite-two-col"><div><p className="editorial-eyebrow">ABOUT VISHN</p><h2>A long-term inquiry pursued through inspectable work.</h2></div><div className="vsite-prose"><p>Vishn is a private research intelligence. Commercial products are separate systems with their own users, responsibilities and evidence standards.</p><p>Our aim is to make the distinction between aspiration and achievement visible in every public claim.</p><a className="vsite-link vsite-link-light" href="/company">About Vishn <Arrow /></a></div></div></section>
  </div>;
 }

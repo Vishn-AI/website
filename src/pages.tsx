@@ -22,7 +22,7 @@ export function ResearchPage() {
             <p className="vh-reference-deck">We investigate how intelligent systems represent evidence, make decisions and verify their effects.</p>
             <p className="vh-reference-body">The current programme examines three connected problems: evidence dependence, delayed corrections and the validity of actions at the point of effect. The public record is deliberately small. Each paper identifies its method, assumptions and unresolved work.</p>
           </div>
-          <ReferenceArtwork variant="evidence" className="vh-reference-page-art" />
+          <ReferenceArtwork variant="study" className="vh-reference-page-art" />
         </div>
       </header>
 

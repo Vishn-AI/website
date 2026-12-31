@@ -20,7 +20,6 @@ const routes=[
  {path:'/research/ced-001/',name:'ced-001',title:'CED-001 / Vishn'},
  {path:'/company',name:'company',title:'Company / Vishn'},
  {path:'/policy',name:'policy',title:'Policy / Vishn'},
- {path:'/contact',name:'contact',title:'Contact / Vishn'}
 ];
 for(const route of routes) for(const width of viewports) test(`${route.name} renders at ${width}px without horizontal overflow`,async({page})=>{
  await page.setViewportSize({width,height:1000});

@@ -6,7 +6,7 @@ export function ResearchPage(){return <div className="v2-page v2-research-page">
   <div className="v2-kicker"><span>VISHN / RESEARCH</span><span>MATHEMATICS · COMPUTATION · INTELLIGENT SYSTEMS</span></div>
   <div className="v2-research-hero-grid">
    <div><Label>RESEARCH AT VISHN</Label><h1>The foundations of intelligence remain open questions.</h1><p className="v2-deck">We investigate how artificial systems represent the world, acquire and revise knowledge, reason under uncertainty and act within constraints.</p><p className="v2-research-intro-copy">The programme is early. Its purpose is to turn difficult questions into formal models, executable methods and evaluations whose assumptions and limitations can be examined.</p></div>
-   <figure className="v2-research-hero-art"><img src="https://digital.sciencehistory.org/downloads/deriv/jc0ejbh/download_large" alt="An eighteenth-century astronomical plate showing an armillary sphere, lunar craters and celestial diagrams."/><figcaption><span>ASTRONOMIE · 1767</span><a href="https://digital.sciencehistory.org/works/a444cea" target="_blank" rel="noreferrer">Science History Institute · Public Domain</a></figcaption></figure>
+   <figure className="v2-research-hero-art"><img src="https://digital.sciencehistory.org/downloads/deriv/jc0ejbh/download_medium" alt="An eighteenth-century astronomical plate showing an armillary sphere, lunar craters and celestial diagrams."/><figcaption><span>ASTRONOMIE · 1767</span><a href="https://digital.sciencehistory.org/works/a444cea" target="_blank" rel="noreferrer">Science History Institute · Public Domain</a></figcaption></figure>
   </div>
  </header>
  <section className="v2-wrap v2-research-areas">

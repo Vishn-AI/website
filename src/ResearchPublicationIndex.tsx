@@ -1,5 +1,3 @@
-import type React from 'react';
-
 type Publication = {
   id: string;
   date: string;
@@ -59,7 +57,7 @@ function PaperRow({ paper, featured = false }: { paper: Publication; featured?: 
         <img src={paper.image} alt={paper.alt} loading="lazy" />
       </a>
       <div className="rv-paper-copy">
-        <div className="rv-paper-meta"><span>{paper.id}</span><span>{paper.type}</span><time>{paper.date}</time></div>
+        <div className="rv-paper-meta"><span>{paper.id}</span><span>{paper.type}</span><time dateTime={paper.date}>{paper.date}</time></div>
         <h3><a href={paper.href}>{paper.title}</a></h3>
         <p className="rv-paper-summary">{paper.summary}</p>
         <p className="rv-paper-contribution">{paper.contribution}</p>

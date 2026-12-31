@@ -176,3 +176,37 @@ html{background:var(--ah-paper);scroll-padding-top:100px}body{margin:0;backgroun
  .rv-paper-editorial-note{font-size:12px}
  .ah-research-page .ah-page-art{max-width:100%!important}
 }
+
+
+/* Long-form papers are treated as reading experiences, not oversized blog posts. */
+.rp-reading-layout{width:min(1320px,calc(100% - 72px));margin:0 auto;display:grid;grid-template-columns:170px minmax(0,760px) 190px;gap:34px;align-items:start}
+.rp-reading-layout .rp-body{width:100%;max-width:none!important;margin:0!important}
+.rp-toc,.rp-context{position:sticky;top:108px;align-self:start;padding-top:28px}
+.rp-toc>p,.rp-context>p:first-child{margin:0 0 13px;color:#8a7661;font:8px 'DM Mono',monospace;letter-spacing:.13em}
+.rp-toc a{display:grid;grid-template-columns:22px 1fr;gap:7px;padding:7px 0;border-top:1px solid #e1ddd4;color:#5b564d;text-decoration:none;font:10px/1.45 var(--ah-sans)}
+.rp-toc a span{color:#a16a4d;font:8px 'DM Mono',monospace}
+.rp-toc a:hover{color:#171715;text-decoration:underline;text-underline-offset:3px}
+.rp-context{padding:17px 15px;background:#f0eee7;border-top:2px solid #9a6247}
+.rp-context h3{margin:0 0 9px;font:500 19px/1.2 var(--ah-serif);color:#24221e}
+.rp-context p:not(:first-child){margin:0 0 10px;color:#625c52;font:11px/1.6 var(--ah-serif)}
+.rp-context a{color:#39342d;font:9px var(--ah-sans);text-decoration:underline;text-underline-offset:3px}
+.rp-header,.rp-status,.rp-hero-figure,.rp-footer{width:min(820px,calc(100% - 48px))!important;margin-left:auto!important;margin-right:auto!important}
+.rp-header{padding-top:22px!important}
+.rp-status{max-width:820px!important}
+.rp-hero-figure{max-width:820px!important}
+.rp-hero-figure img{height:220px!important;max-height:220px!important;object-fit:cover!important}
+.rp-footer{max-width:820px!important}
+@media(max-width:1120px){
+ .rp-reading-layout{grid-template-columns:145px minmax(0,1fr);gap:28px;width:min(940px,calc(100% - 56px))}
+ .rp-context{display:none}
+}
+@media(max-width:650px){
+ .rp-reading-layout{display:block;width:calc(100% - 36px)}
+ .rp-toc{position:relative;top:auto;display:flex;overflow-x:auto;gap:7px;padding:13px 0 14px;border-bottom:1px solid var(--ah-line);white-space:nowrap}
+ .rp-toc>p{display:none}
+ .rp-toc a{display:block;flex:0 0 auto;padding:7px 9px;border:1px solid #ddd6c9;background:#f4f0e8;font:9px var(--ah-sans)}
+ .rp-toc a span{margin-right:5px}
+ .rp-context{display:none}
+ .rp-header,.rp-status,.rp-hero-figure,.rp-footer{width:calc(100% - 36px)!important}
+ .rp-hero-figure img{height:150px!important;max-height:150px!important}
+}

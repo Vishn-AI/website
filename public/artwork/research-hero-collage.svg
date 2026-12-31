@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" role="img" aria-labelledby="t d">
+<title id="t">Vishn research: time, evidence and structure</title><desc id="d">A carefully composed research collage combining an architectural engraving, a source tree, mathematical arcs and a field of annotated records.</desc>
+<defs>
+ <pattern id="paper" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M0 7H24M0 19H24" stroke="#7d6e5b" stroke-opacity=".08"/><circle cx="5" cy="12" r=".7" fill="#786a57" opacity=".16"/></pattern>
+ <pattern id="etch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0V7" stroke="#3d352c" stroke-opacity=".32"/></pattern>
+</defs>
+<rect width="1200" height="760" fill="#f2eadb"/><rect width="1200" height="760" fill="url(#paper)"/>
+<rect x="50" y="50" width="340" height="650" fill="#d8cbb6" opacity=".55"/>
+<path d="M85 655V315Q85 95 220 95Q355 95 355 315V655" fill="#e7dfd1" stroke="#51473b" stroke-width="1.5"/>
+<path d="M110 655V316Q110 122 220 122Q330 122 330 316V655" fill="url(#etch)" stroke="#645746"/>
+<path d="M142 655V320Q142 158 220 158Q298 158 298 320V655" fill="none" stroke="#51473b"/>
+<path d="M176 655V325Q176 206 220 206Q264 206 264 325V655" fill="none" stroke="#51473b"/>
+<path d="M85 400H355M85 440H355M85 480H355M85 520H355M85 560H355M85 600H355" stroke="#6b5d4c" stroke-opacity=".3"/>
+<rect x="418" y="78" width="725" height="285" fill="#e4d9c7" stroke="#51473b"/>
+<path d="M450 322L590 195L728 268L884 130L1097 250" fill="none" stroke="#28384a" stroke-width="2"/>
+<path d="M450 322L590 195L728 268L884 130L1097 250" fill="none" stroke="#28384a" stroke-width="1" stroke-dasharray="3 8"/>
+<g fill="#a45f3c"><circle cx="450" cy="322" r="7"/><circle cx="590" cy="195" r="7"/><circle cx="728" cy="268" r="7"/><circle cx="884" cy="130" r="7"/><circle cx="1097" cy="250" r="7"/></g>
+<g fill="#f3ecdf" stroke="#51473b"><rect x="500" y="112" width="124" height="66"/><rect x="670" y="300" width="124" height="48"/><rect x="930" y="90" width="142" height="62"/></g>
+<g fill="#40372e" font-family="Georgia,serif" font-size="14"><text x="516" y="138">source</text><text x="516" y="158">record</text><text x="688" y="329">state</text><text x="948" y="116">decision</text><text x="948" y="136">boundary</text></g>
+<path d="M418 390H1143" stroke="#51473b"/>
+<g transform="translate(440 430)">
+ <circle cx="170" cy="112" r="100" fill="none" stroke="#a45f3c" stroke-width="2"/>
+ <circle cx="170" cy="112" r="70" fill="none" stroke="#28384a" stroke-width="1.5"/>
+ <circle cx="170" cy="112" r="40" fill="none" stroke="#51473b" stroke-width="1"/>
+ <path d="M70 112H270M170 12V212M99 41L241 183M241 41L99 183" stroke="#51473b" stroke-opacity=".55"/>
+ <circle cx="170" cy="112" r="8" fill="#a45f3c"/>
+ <path d="M370 10V214M370 10H650M370 214H650" stroke="#51473b"/>
+ <g fill="#e8dfd0" stroke="#51473b"><rect x="398" y="36" width="210" height="46"/><rect x="398" y="96" width="210" height="46"/><rect x="398" y="156" width="210" height="46"/></g>
+ <g stroke="#746754" stroke-width="2"><path d="M418 54H584M418 114H564M418 174H584"/></g>
+ <g fill="#a45f3c"><circle cx="398" cy="59" r="4"/><circle cx="398" cy="119" r="4"/><circle cx="398" cy="179" r="4"/></g>
+</g>
+<path d="M50 700H1143" stroke="#a45f3c" stroke-width="2"/>
+<text x="50" y="730" fill="#62574a" font-family="Arial,sans-serif" font-size="11" letter-spacing="2">MATHEMATICS · COMPUTATION · INTELLIGENCE</text>
+</svg>

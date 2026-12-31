@@ -2,7 +2,7 @@ import {test,expect} from '@playwright/test';
 const baseURL=process.env.BASE_URL||'https://vishn.pages.dev';
 test('primary navigation contains only the four institutional sections',async({page})=>{
  await page.goto(baseURL,{waitUntil:'domcontentloaded'});
- const left=page.locator('.vh-nav a'),right=page.locator('.vh-nav-right a');
+ const left=page.locator('.vh-nav:not(.vh-nav-right) a'),right=page.locator('.vh-nav-right a');
  await expect(left).toHaveText(['Research','Policy']);
  await expect(right).toHaveText(['Company','Systems']);
  await expect(page.locator('.ah-footer-social a')).toHaveCount(3);

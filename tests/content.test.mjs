@@ -45,7 +45,7 @@ test('company and policy copy distinguish commitments from implemented controls'
  assert.ok(company.includes('Vishn is a private research intelligence'));assert.ok(company.includes('does not claim achieved AGI or SI'));
  assert.ok(policy.includes('It is not a certification'));
 });
-test('navigation exposes the five requested destinations and contracts to the mark',()=>{
+test('navigation exposes the four requested destinations and contracts to the mark',()=>{
  const h=read('src/components/SiteHeader.tsx'),css=read('src/styles/vishn-editorial-2027.css');
  for(const label of ['Research','Policy','Company','Systems']) assert.ok(h.includes("label: '"+label+"'"));
  for(const label of ['Intelligence','Safety','Product']) assert.ok(!h.includes("label: '"+label+"'"));

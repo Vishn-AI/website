@@ -2,7 +2,7 @@ import { ResearchPublicationIndex } from './ResearchPublicationIndex';
 const Arrow=()=> <span aria-hidden="true">↗</span>;
 const Label=({children}:{children:string})=><p className="v2-eyebrow">{children}</p>;
 
-export function ResearchPage(){return <div className="anth-page anth-research">
+export function ResearchPage(){return <div className="anth-page anth-research v2-research-page">
   <header className="anth-page-hero">
     <div className="anth-overline"><span>VISHN / RESEARCH</span><span>MATHEMATICS · COMPUTATION · INTELLIGENCE</span></div>
     <Label>RESEARCH</Label>

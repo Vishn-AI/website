@@ -32,7 +32,7 @@ test('systems page does not present an unbuilt general intelligence as complete'
  assert.ok(systems.includes('Research execution'));
  assert.ok(systems.includes('Evidence and memory'));
  assert.ok(systems.includes('Verification and control'));
- assert.ok(systems.includes('not a finished autonomous general intelligence'));
+ assert.ok(systems.includes('it is not a finished autonomous general intelligence'));
 });
 
 test('footer contact marks point to GitHub, Discord and email',()=>{

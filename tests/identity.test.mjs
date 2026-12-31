@@ -10,7 +10,7 @@ test('V/SHN title resolves to the supplied mark on scroll',()=>{
  assert.ok(header.includes('/vishn-mark.svg')&&header.includes('is-compact'));
  assert.ok(css.includes('.vh-header.is-compact .vh-brand-word'));
  assert.ok(css.includes('.vh-header.is-compact .vh-brand-logo'));
- assert.ok(css.includes('rgba(250,249,245,.25)')&&css.includes('blur(24px)'));
+ assert.ok(css.includes('backdrop-filter:blur(20px)'));
 });
 test('primary navigation contains only the four requested sections',()=>{
  const header=read('src/components/SiteHeader.tsx');const nav=header.slice(header.indexOf('const navigation'),header.indexOf('];'));

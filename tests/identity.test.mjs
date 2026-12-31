@@ -17,19 +17,23 @@ test('browser tab uses the supplied dark emblem on ivory',()=>{
  assert.ok(html.includes('<link rel="icon" type="image/webp" href="/vishn-logo.webp" />'));
  assert.ok(html.includes('<link rel="apple-touch-icon" href="/vishn-logo.webp" />'));
 });
-test('primary navigation contains the five requested sections',()=>{
+test('primary navigation contains only the four requested sections',()=>{
  const header=read('src/components/SiteHeader.tsx');const nav=header.slice(header.indexOf('const navigation'),header.indexOf('];'));
- assert.deepEqual([...nav.matchAll(/label: '([^']+)'/g)].map(x=>x[1]),['Research','Intelligence','Safety','Company','Product']);
+ assert.deepEqual([...nav.matchAll(/label: '([^']+)'/g)].map(x=>x[1]),['Research','Policy','Company','Systems']);
 });
 test('systems page does not present a disconnected product as an autonomous operator',()=>{
- const systems=read('src/SystemsPage.tsx');
- assert.ok(systems.includes('not a general-purpose autonomous researcher'));assert.ok(systems.includes('not yet a self-improving neural intelligence'));
- assert.ok(systems.includes('an autonomous company operator'));assert.ok(systems.includes('Those are longer-term objectives, not current capabilities.'));
+ const systems=read('src/PublicPages.tsx');
+ assert.ok(systems.includes('Persistent runtime'));assert.ok(systems.includes('Research execution'));
+ assert.ok(systems.includes('Learning integrity'));assert.ok(systems.includes('Independent verification'));
+ assert.ok(systems.includes('does not claim achieved artificial general intelligence or superintelligence'));
 });
 test('footer contact marks point to GitHub, Discord and email',()=>{
  const footer=read('src/components/SiteFooter.tsx');
  assert.ok(footer.includes('https://github.com/Vishn-AI/VishnAI'));
  assert.ok(footer.includes('https://discord.gg/g2ZrucgvT'));
  assert.ok(footer.includes('mailto:dhairytopia@gmail.com'));
- assert.equal((footer.match(/<svg viewBox="0 0 24 24"/g)||[]).length,3);
+ assert.equal((footer.match(/<svg viewBox="0 0 24 24"/g)||[]).length,1);
+ assert.equal((footer.match(/label: '(?:GitHub|Discord|Email)'/g)||[]).length,3);
+ assert.ok(footer.includes('src="/vishn-mark.svg"'));
+ assert.ok(!footer.includes('dhairytopia@gmail.com</a>'));
 });

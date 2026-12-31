@@ -12,7 +12,12 @@ test('V/SHN title resolves to the supplied mark on scroll',()=>{
  assert.ok(css.includes('.vh-header.is-compact .vh-brand-logo'));
  assert.ok(css.includes('backdrop-filter:blur(20px)'));
 });
-test('primary navigation contains only the four requested sections',()=>{
+test('browser tab uses the supplied dark emblem on ivory',()=>{
+ const html=read('index.html');
+ assert.ok(html.includes('<link rel="icon" type="image/webp" href="/vishn-logo.webp" />'));
+ assert.ok(html.includes('<link rel="apple-touch-icon" href="/vishn-logo.webp" />'));
+});
+test('primary navigation contains the five requested sections',()=>{
  const header=read('src/components/SiteHeader.tsx');const nav=header.slice(header.indexOf('const navigation'),header.indexOf('];'));
  assert.deepEqual([...nav.matchAll(/label: '([^']+)'/g)].map(x=>x[1]),['Research','Intelligence','Safety','Company','Product']);
 });
@@ -21,6 +26,10 @@ test('systems page does not present a disconnected product as an autonomous oper
  assert.ok(systems.includes('not a general-purpose autonomous researcher'));assert.ok(systems.includes('not yet a self-improving neural intelligence'));
  assert.ok(systems.includes('an autonomous company operator'));assert.ok(systems.includes('Those are longer-term objectives, not current capabilities.'));
 });
-test('footer email is a direct contact link',()=>{
- const footer=read('src/components/SiteFooter.tsx');assert.ok(footer.includes('mailto:dhairytopia@gmail.com'));assert.ok(!footer.includes('/contact#email'));
+test('footer contact marks point to GitHub, Discord and email',()=>{
+ const footer=read('src/components/SiteFooter.tsx');
+ assert.ok(footer.includes('https://github.com/Vishn-AI/VishnAI'));
+ assert.ok(footer.includes('https://discord.gg/g2ZrucgvT'));
+ assert.ok(footer.includes('mailto:dhairytopia@gmail.com'));
+ assert.equal((footer.match(/<svg viewBox="0 0 24 24"/g)||[]).length,3);
 });

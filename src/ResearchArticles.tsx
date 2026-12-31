@@ -217,5 +217,4 @@ export function ResearchArticlePage({ slug }: { slug: string }) {
   if (slug === 'r001') return <R001/>;
   if (slug === 'evidence-gated-evolution') return <EvidenceGatedEvolution/>;
   return null;
-}  const artworkVariant = code.includes('COMP') ? 'correlation' : code.includes('R001') ? 'evidence' : 'instrument';
-
+}

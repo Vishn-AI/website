@@ -3,10 +3,9 @@ import { useEffect, useRef, useState } from 'react';
 type Props = { menuOpen: boolean; setMenuOpen: (open: boolean) => void };
 const navigation = [
   { href: '/research', label: 'Research' },
-  { href: '/intelligence', label: 'Intelligence' },
-  { href: '/safety', label: 'Safety' },
+  { href: '/policy', label: 'Policy' },
   { href: '/company', label: 'Company' },
-  { href: '/product', label: 'Product' },
+  { href: '/systems', label: 'Systems' },
 ];
 
 export function SiteHeader({ menuOpen, setMenuOpen }: Props) {
@@ -28,11 +27,10 @@ export function SiteHeader({ menuOpen, setMenuOpen }: Props) {
     <div className="vh-header-inner">
       <nav className="vh-nav" aria-label="Primary navigation">{navigation.slice(0, 2).map(link => <a key={link.href} href={link.href}>{link.label}</a>)}</nav>
       <a className="vh-brand" href="/" aria-label="Vishn home"><span className="vh-brand-word">V/SHN</span><img className="vh-brand-logo" src="/vishn-mark.svg" alt="" width="28" height="28" /></a>
-      <nav className="vh-nav vh-nav-right" aria-label="More navigation">{navigation.slice(2).map(link => <a key={link.href} href={link.href}>{link.label}</a>)}</nav>
+      <nav className="vh-nav vh-nav-right" aria-label="Primary navigation">{navigation.slice(2).map(link => <a key={link.href} href={link.href}>{link.label}</a>)}</nav>
       <button className="vh-menu-toggle" type="button" aria-expanded={menuOpen} aria-controls="mobile-primary-navigation" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? 'Close' : 'Menu'}</button>
     </div>
     {menuOpen && <nav className="vh-mobile-nav" id="mobile-primary-navigation" aria-label="Mobile navigation">
-      <a href="/" onClick={() => setMenuOpen(false)}>Home <span aria-hidden="true">↗</span></a>
       {navigation.map(link => <a key={link.href} href={link.href} onClick={() => setMenuOpen(false)}>{link.label}<span aria-hidden="true">↗</span></a>)}
     </nav>}
   </header>;

@@ -4,8 +4,10 @@ const release=process.env.RELEASE_ID||'local';
 const viewports=[1440,768,390];
 const routes=[
  {path:'/',name:'home',title:'Home / Vishn'},
- {path:'/systems',name:'systems',title:'Systems / Vishn'},
- {path:'/product',name:'product-alias',title:'Systems / Vishn'},
+ {path:'/intelligence',name:'intelligence',title:'Intelligence / Vishn'},
+ {path:'/systems',name:'systems-alias',title:'Intelligence / Vishn'},
+ {path:'/safety',name:'safety',title:'Safety / Vishn'},
+ {path:'/product',name:'product',title:'Product / Vishn'},
  {path:'/research',name:'research',title:'Research / Vishn'},
  {path:'/research/general-intelligence',name:'general-intelligence',title:'General intelligence / Vishn'},
  {path:'/research/exp-002',name:'exp-002',title:'EXP-002 / Vishn'},
@@ -21,6 +23,7 @@ const routes=[
  {path:'/company',name:'company',title:'Company / Vishn'},
  {path:'/policy',name:'policy',title:'Policy / Vishn'},
 ];
+const primary=['Research','Intelligence','Safety','Company','Product'];
 for(const route of routes) for(const width of viewports) test(`${route.name} renders at ${width}px without horizontal overflow`,async({page})=>{
  await page.setViewportSize({width,height:1000});
  const url=new URL(route.path,baseURL);url.searchParams.set('release',release);
@@ -35,27 +38,37 @@ for(const route of routes) for(const width of viewports) test(`${route.name} ren
   await expect(page.locator('.research-publication-list')).toContainText('EXP-005');
   await expect(page.locator('.research-publication-list')).toContainText('GENESIS-001');
  }
- if(route.path==='/systems'||route.path==='/product'){
-  await expect(page.locator('main')).toContainText('INTEGRITY RECOVERY REQUIRED');
-  await expect(page.locator('main')).toContainText('Not yet an autonomous researcher.');
-  await expect(page.locator('iframe')).toHaveCount(0);
+ if(route.path==='/intelligence'||route.path==='/systems'){
+  await expect(page.locator('main')).toContainText('The foundation is under active construction.');
+  await expect(page.locator('main')).toContainText('does not claim achieved artificial general intelligence or superintelligence');
  }
- if(route.path==='/company') await expect(page.locator('main')).toContainText('A long question. Work that can be examined.');
+ if(route.path==='/safety'){
+  await expect(page.locator('main')).toContainText('This is a commitment and a programme of work');
+  await expect(page.locator('main')).toContainText('Authority is explicit');
+ }
+ if(route.path==='/product'){
+  await expect(page.locator('main')).toContainText('Commercial products are distinct from Vishn');
+  await expect(page.locator('main')).toContainText('Research and commercial products have different jobs.');
+ }
+ if(route.path==='/company'){
+  await expect(page.locator('main')).toContainText('Precision before proclamation.');
+  await expect(page.locator('main')).toContainText('Research, methods and limitations.');
+ }
  const dims=await page.evaluate(()=>({viewport:innerWidth,document:document.documentElement.scrollWidth,body:document.body.scrollWidth}));
  expect(dims.document).toBeLessThanOrEqual(width);expect(dims.body).toBeLessThanOrEqual(width);
  const brand=page.locator('.vh-brand');await expect(brand).toBeVisible();
  await expect(brand.locator('.vh-brand-word')).toHaveText('V/SHN');
  await expect(brand.locator('.vh-brand-logo')).toHaveAttribute('src','/vishn-mark.svg');
- const navLabels=await page.locator('.vh-nav a').allTextContents();
- if(width>680){
-  expect(navLabels).toEqual(['Research','Policy','Company','Systems']);
+ if(width>800){
+  const navLabels=await page.locator('.vh-nav a').allTextContents();
+  expect(navLabels).toEqual(primary);
   const box=await brand.boundingBox();expect(Math.abs(box.x+box.width/2-width/2)).toBeLessThan(3);
-  const left=await page.locator('.vh-nav-left').boundingBox(),right=await page.locator('.vh-nav-right').boundingBox();
+  const left=await page.locator('.vh-nav').first().boundingBox(),right=await page.locator('.vh-nav-right').boundingBox();
   expect(left.x+left.width).toBeLessThan(box.x-18);expect(right.x).toBeGreaterThan(box.x+box.width+18);
  }else{
   const menu=page.getByRole('button',{name:'Menu'});await expect(menu).toBeVisible();await menu.click();
   const nav=page.getByRole('navigation',{name:'Mobile navigation'});await expect(nav).toBeVisible();
-  for(const label of ['Research','Policy','Company','Systems']) await expect(nav.getByRole('link',{name:new RegExp(label)})).toBeVisible();
+  for(const label of primary) await expect(nav.getByRole('link',{name:new RegExp(label)})).toBeVisible();
   await page.getByRole('button',{name:'Close'}).click();await expect(nav).toHaveCount(0);
  }
  await page.evaluate(()=>scrollTo(0,120));

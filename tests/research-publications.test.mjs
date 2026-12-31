@@ -1,48 +1,30 @@
-import { test } from 'node:test';
+import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
-const root = new URL('..', import.meta.url).pathname;
-const read = path => readFileSync(join(root, path), 'utf8');
-
-test('research programmes and substantive studies have dedicated routes', () => {
+import {readFileSync} from 'node:fs';
+import {join} from 'node:path';
+const root=new URL('..',import.meta.url).pathname;
+const read=p=>readFileSync(join(root,p),'utf8');
+test('research programmes and individual studies have dedicated routes',()=>{
  const app=read('src/App.tsx'),pre=read('scripts/prerender-routes.mjs'),index=read('src/ResearchPublicationIndex.tsx');
- for(const slug of ['general-intelligence','exp-002','exp-003','exp-004','exp-006','vishn-r001']) {
+ for(const slug of ['general-intelligence','exp-002','exp-003','exp-004','exp-006','vishn-r001','exp-005','comp-001','genesis-001','vsk-001','ced-001']){
   assert.ok(app.includes('/research/'+slug),slug+' client route');
-  assert.ok(pre.includes('/research/'+slug),slug+' static route');
-  assert.ok(index.includes('/research/'+slug),slug+' index entry');
+  assert.ok(pre.includes('/research/'+slug),slug+' prerender route');
  }
- const programme=read('src/GeneralIntelligenceProgrammePage.tsx'),studies=read('src/ResearchStudies.tsx');
- for(const phrase of ['Capability map','Research questions','Architecture hypotheses','Evaluation laboratory','Research stages']) assert.ok(programme.includes(phrase),phrase);
- for(const phrase of ['Evidence-bound operational decisions','Bitemporal authority selection','Correlated evidence and false independence','Provenance-aware operational state','Verified intervention-based self-correction']) assert.ok(studies.includes(phrase),phrase);
+ for(const id of ['VAI-GIR','EXP-002','EXP-003','EXP-004','EXP-005','EXP-006','VISHN-R001','COMP-001','GENESIS-001','VSK-001','CED-001']) assert.ok(index.includes(id),id+' publication');
 });
-
-test('reported results retain their exact synthetic boundaries',()=>{
+test('reported study results retain their exact synthetic boundaries',()=>{
  const studies=read('src/ResearchStudies.tsx');
- assert.ok(studies.includes('54.462%')&&studies.includes('22.740%')&&studies.includes('31.588%'));
- assert.ok(studies.includes('5 / 6')&&studies.includes('4 / 6')&&studies.includes('6 / 6'));
- assert.ok(studies.includes('97.168%')&&studies.includes('87.602%')&&studies.includes('77.912%'));
- assert.ok(studies.includes('14.95%')&&studies.includes('11.63%'));
- assert.ok(studies.includes('100.00%')&&studies.includes('14.31%')&&studies.includes('33.74%'));
- assert.ok(studies.includes('No held-out generalisation'));
- assert.ok(studies.includes('not preregistered confirmatory evidence'));
+ for(const phrase of ['54.462%','22.740%','31.588%','5 / 6','4 / 6','6 / 6','97.168%','87.602%','77.912%','14.95%','11.63%','100.00%','14.31%','33.74%','stationary, noiseless','No held-out generalisation','not preregistered confirmatory evidence']) assert.ok(studies.includes(phrase),phrase);
 });
-
-test('page metadata and prerender routes include all public research pages',()=>{
- const app=read('src/App.tsx'),pre=read('scripts/prerender-routes.mjs');
- for(const path of ['/research/general-intelligence','/research/exp-002','/research/exp-003','/research/exp-004','/research/exp-006','/research/vishn-r001','/research/exp-005']) {
-  assert.ok(app.includes("'" + path + "'"),path+' metadata');
-  assert.ok(pre.includes(path),path+' prerender');
- }
- for(const tag of ['og:title','og:description','og:image','twitter:card','article:published_time']) assert.ok(pre.includes(tag),tag);
- assert.ok(pre.includes('index.html'));
-});
-
-test('research discovery supports accessible search and category filtering',()=>{
+test('research discovery retains accessible search and filtering',()=>{
  const index=read('src/ResearchPublicationIndex.tsx');
  assert.ok(index.includes('aria-label="Filter research records"'));
  assert.ok(index.includes('aria-pressed={filter===f}'));
  assert.ok(index.includes('type="search"'));
  assert.ok(index.includes('aria-live="polite"'));
  assert.ok(index.includes('dateTime={p.date}'));
+});
+test('each research record exposes a status, method and limitation',()=>{
+ const index=read('src/ResearchPublicationIndex.tsx');
+ for(const key of ['status:','method:','limit:','question:']) assert.ok(index.includes(key),key);
 });

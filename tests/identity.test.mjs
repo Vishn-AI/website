@@ -23,16 +23,16 @@ test('primary navigation contains only the four requested sections',()=>{
 });
 test('systems page does not present a disconnected product as an autonomous operator',()=>{
  const systems=read('src/PublicPages.tsx');
- assert.ok(systems.includes('Persistent operation'));assert.ok(systems.includes('Research execution'));
+ assert.ok(systems.includes('A persistent runtime'));assert.ok(systems.includes('A research environment'));
  assert.ok(systems.includes('Memory and learning'));assert.ok(systems.includes('Verification and control'));
- assert.ok(systems.includes('does not claim achieved artificial general intelligence or superintelligence'));
+ assert.ok(systems.includes('does not claim that Vishn is already an autonomous or self-improving intelligence'));
 });
 test('footer contact marks point to GitHub, Discord and email',()=>{
  const footer=read('src/components/SiteFooter.tsx');
  assert.ok(footer.includes('https://github.com/Vishn-AI/VishnAI'));
  assert.ok(footer.includes('https://discord.gg/g2ZrucgvT'));
  assert.ok(footer.includes('mailto:dhairytopia@gmail.com'));
- assert.equal((footer.match(/<svg viewBox="0 0 24 24"/g)||[]).length,1);
+ assert.equal((footer.match(/<svg viewBox="0 0 24 24"/g)||[]).length,1);assert.ok(footer.includes('ah-footer-main'));
  assert.equal((footer.match(/label: '(?:GitHub|Discord|Email)'/g)||[]).length,3);
  assert.ok(footer.includes('src="/vishn-mark.svg"'));
  assert.ok(!footer.includes('dhairytopia@gmail.com</a>'));

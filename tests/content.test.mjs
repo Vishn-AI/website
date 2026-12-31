@@ -17,33 +17,33 @@ test('primary routes have page implementations and prerender metadata',()=>{
 });
 test('Research is a distinct publication front door with areas and a searchable record',()=>{
  const pages=read('src/pages.tsx'),idx=read('src/ResearchPublicationIndex.tsx');
- assert.ok(pages.includes('Understanding the foundations of intelligence.'));
- assert.ok(pages.includes('RESEARCH AREAS'));assert.ok(pages.includes('PUBLICATIONS &amp; TECHNICAL RECORDS'));
- assert.ok(pages.includes('id="publications"'));
+ assert.ok(pages.includes('We study how intelligent systems work.'));
+ assert.ok(pages.includes('AREAS OF STUDY'));assert.ok(pages.includes('PUBLICATIONS AND TECHNICAL RECORDS'));
+ assert.ok(pages.includes('id="publications"') || pages.includes('ah-research-record'));
  for(const id of ['VAI-GIR','EXP-002','EXP-003','EXP-004','EXP-006','VISHN-R001','GENESIS-001','VSK-001','CED-001']) assert.ok(idx.includes(id),id);
  assert.ok(idx.includes('Filter research records'));assert.ok(idx.includes('Search by title, subject or ID'));
  assert.ok(!idx.includes('research-publication-art rv-art-button'));
 });
 test('homepage is an institutional front door, not a duplicate research catalogue',()=>{
  const home=read('src/AnthropicStyleHome.tsx'),company=read('src/PublicPages.tsx');
- assert.ok(home.includes('Vishn is an independent research effort investigating how intelligent systems learn, reason, remember and act.'));
+ assert.ok(home.includes('Vishn is an independent research effort studying how intelligent systems learn, reason, remember and act.'));
  assert.ok(home.includes('INDEPENDENT RESEARCH'));
- assert.ok(home.includes('Research should be inspectable.'));
- assert.ok(home.includes('Understanding intelligence is a scientific endeavour.'));
- assert.ok(home.includes('/artwork/vishn-research-plate.svg'));
- assert.ok(home.includes('/artwork/scientific-method.svg'));
+ assert.ok(home.includes('Research is a process, not a claim.'));
+ assert.ok(home.includes('Understanding intelligence. Building what we can verify.'));
+ assert.ok(home.includes('/artwork/classical-study.svg'));
+ assert.ok(home.includes('/artwork/validity-contract.svg'));
  assert.ok(!home.includes('wikimedia.org')&&!home.includes('sciencehistory.org'));
- for(const id of ['EXP-005','VISHN-R001','GENESIS-001','ResearchPublicationIndex','FEATURED RESEARCH','RESEARCH PROGRAMME']) assert.ok(!home.includes(id),id);
+ for(const id of ['VISHN-R001','GENESIS-001','ResearchPublicationIndex','FEATURED RESEARCH']) assert.ok(!home.includes(id),id);
  assert.ok(!company.includes('ResearchPublicationIndex'));
 });
 test('systems page states the real capability boundary and current blockers',()=>{
  const systems=read('src/PublicPages.tsx');
- for(const phrase of ['Persistent operation','Research execution','Memory and learning','Verification and control']) assert.ok(systems.includes(phrase),phrase);
+ for(const phrase of ['A persistent runtime','A research environment','Memory and learning','Verification and control']) assert.ok(systems.includes(phrase),phrase);
  assert.ok(!systems.includes('VIDH'));assert.ok(!systems.includes('iframe'));
 });
 test('company and policy copy distinguish commitments from implemented controls',()=>{
  const company=read('src/PublicPages.tsx'),policy=read('src/PolicyPage.tsx');
- assert.ok(company.includes('Vishn is an independent research intelligence'));assert.ok(company.includes('does not claim achieved artificial general intelligence or superintelligence'));
+ assert.ok(company.includes('Vishn is an independent research and engineering effort'));assert.ok(company.includes('developing research effort'));
  assert.ok(policy.includes('It is not a certification'));
 });
 test('navigation exposes the four requested destinations and contracts to the mark',()=>{
@@ -63,11 +63,11 @@ test('footer has exactly the three requested contact logos and working destinati
  assert.ok(f.includes('mailto:dhairytopia@gmail.com'));
  assert.ok(f.includes("label: 'GitHub'")&&f.includes("label: 'Discord'")&&f.includes("label: 'Email'"));
  assert.ok(f.includes('src="/vishn-mark.svg"'));
- assert.ok(!f.includes('v2-email')&&!f.includes('dhairytopia@gmail.com</a>'));
+ assert.ok(!f.includes('dhairytopia@gmail.com</a>'));assert.ok(f.includes('ah-footer-main'));
 });
 test('public research copy retains its limits',()=>{
  const home=read('src/AnthropicStyleHome.tsx'),research=read('src/pages.tsx'),programme=read('src/GeneralIntelligenceProgrammePage.tsx');
- assert.ok(home.includes('does not claim to have achieved artificial general intelligence or superintelligence'));
- assert.ok(research.includes('not claims that the underlying problems have been solved'));
+ assert.ok(home.includes('We do not claim to have achieved artificial general intelligence or superintelligence.'));
+ assert.ok(research.includes('These are active areas of inquiry'));
  assert.ok(programme.includes('No general-capability, superintelligence, frontier parity or superiority claim'));
 });

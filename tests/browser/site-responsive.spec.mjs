@@ -42,21 +42,21 @@ for(const route of routes) for(const width of (route.path.startsWith('/research/
   await expect(page.locator('main')).not.toContainText('EXP-005');
   await expect(page.locator('main')).not.toContainText('VISHN-R001');
   await expect(page.locator('main')).toContainText('Research into the foundations of intelligence.');
-  await expect(page.locator('main img')).toHaveCount(0);
+  await expect(page.locator('main img').first()).toBeVisible();
  }
  if(route.path==='/research'){
   await expect(page.locator('#publications')).toBeVisible();
   await expect(page.locator('.research-publication-list')).toContainText('EXP-005');
   await expect(page.locator('.research-publication-list')).toContainText('GENESIS-001');
-  await expect(page.locator('.anth-research-list')).toContainText('Representation and abstraction');
-  await expect(page.locator('main img')).toHaveCount(0);
+  await expect(page.locator('.ah-area-list')).toContainText('Representation');
+  await expect(page.locator('main img').first()).toBeVisible();
  }
  if(route.path==='/systems'){
-  await expect(page.locator('main')).toContainText('The foundation remains under development.');
-  await expect(page.locator('main')).toContainText('does not claim achieved artificial general intelligence or superintelligence');
+  await expect(page.locator('main')).toContainText('The foundation is under development.');
+  await expect(page.locator('main')).toContainText('does not claim that Vishn is already an autonomous or self-improving intelligence');
  }
  if(route.path==='/company'){
-  await expect(page.locator('main')).toContainText('Precision before proclamation.');
+  await expect(page.locator('main')).toContainText('A long-term effort to understand intelligence.');
   await expect(page.locator('main .research-publication-list')).toHaveCount(0);
  }
  const dims=await page.evaluate(()=>({viewport:innerWidth,document:document.documentElement.scrollWidth,body:document.body.scrollWidth}));
@@ -64,8 +64,10 @@ for(const route of routes) for(const width of (route.path.startsWith('/research/
  const brand=page.locator('.vh-brand');await expect(brand).toBeVisible();
  await expect(brand.locator('.vh-brand-word')).toHaveText('V/SHN');
  await expect(brand.locator('.vh-brand-logo')).toHaveAttribute('src','/vishn-mark.svg');
- const social=page.locator('.v2-footer-contact a');
+ const social=page.locator('.ah-footer-social a');
  await expect(social).toHaveCount(3);
+  await expect(page.locator('.ah-footer-main')).toBeVisible();
+  await expect(page.locator('.ah-footer-group')).toHaveCount(2);
  await expect(social.nth(0)).toHaveAttribute('href','https://github.com/Vishn-AI/VishnAI');
  await expect(social.nth(1)).toHaveAttribute('href','https://discord.gg/g2ZrucgvT');
  await expect(social.nth(2)).toHaveAttribute('href','mailto:dhairytopia@gmail.com');

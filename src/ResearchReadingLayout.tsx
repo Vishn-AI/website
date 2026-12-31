@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
+import type { ReactNode } from 'react';
 
 type Entry = { id: string; title: string };
 
-export function ResearchReadingLayout({ children }: { children: React.ReactNode }) {
+export function ResearchReadingLayout({ children }: { children: ReactNode }) {
   const root = useRef<HTMLDivElement>(null);
   const [entries, setEntries] = useState<Entry[]>([]);
 

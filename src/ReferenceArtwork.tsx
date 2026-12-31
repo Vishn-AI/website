@@ -73,7 +73,7 @@ const images = {
 export function ReferenceArtwork({ variant = 'observatory', className = '', showSources = true }: { variant?: ArtworkVariant; className?: string; showSources?: boolean }) {
   const art = images[variant];
   return (
-    <figure className={\`vh-reference-artwork vh-reference-artwork--\${variant} \${className}\`}>
+    <figure className={`vh-reference-artwork vh-reference-artwork--${variant} ${className}`}>
       <div className="vh-artwork-primary">
         <img src={art.primary} alt={art.primaryAlt} loading="lazy" decoding="async" />
       </div>

@@ -49,14 +49,14 @@ export function AnthropicStyleHome() {
         </div>
         <div className="vh-reference-paper-grid">
           <a className="vh-reference-paper" href="/research/exp-002">
-            <ReferenceArtwork variant="evidence" className="vh-card-artwork" />
+            <ReferenceArtwork variant="evidence" className="vh-card-artwork" showSources={false} />
             <div className="vh-reference-paper-meta"><span>EXP-002</span><span>SYNTHETIC STUDY</span></div>
             <h3>Evidence-bound decisions under delayed corrections</h3>
             <p>When the evidence behind a decision changes, what should happen at execution?</p>
             <span className="vh-reference-paper-link">Read the study <Arrow /></span>
           </a>
           <a className="vh-reference-paper" href="/research/exp-004">
-            <ReferenceArtwork variant="correlation" className="vh-card-artwork" />
+            <ReferenceArtwork variant="correlation" className="vh-card-artwork" showSources={false} />
             <div className="vh-reference-paper-meta"><span>EXP-004</span><span>SYNTHETIC STUDY</span></div>
             <h3>Correlated evidence and false independence</h3>
             <p>When do repeated reports add information—and when do they repeat one source?</p>

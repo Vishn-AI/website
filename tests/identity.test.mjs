@@ -6,7 +6,7 @@ const root=new URL('..',import.meta.url).pathname;
 const read=p=>readFileSync(join(root,p),'utf8');
 test('brand title contracts to the supplied mark on scroll',()=>{
  const header=read('src/components/SiteHeader.tsx'),css=read('src/styles/site-release.css');
- assert.ok(header.includes('vh-brand-word')&&header.includes('vh-brand-logo'));assert.ok(header.includes('VISHN')&&header.includes('/vishn-mark.svg')&&header.includes('is-compact'));
+ assert.ok(header.includes('vh-brand-word')&&header.includes('vh-brand-logo'));assert.ok(header.includes('VISHN AI')&&header.includes('/vishn-mark.svg')&&header.includes('is-compact'));
  assert.ok(css.includes('.vh-header.is-compact .vh-brand-word'));assert.ok(css.includes('.vh-header.is-compact .vh-brand-logo'));
 });
 test('primary navigation contains only the four requested sections',()=>{

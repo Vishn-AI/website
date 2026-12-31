@@ -1,63 +1,82 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
-
-type Category='All'|'Programme'|'Experiment'|'Working paper'|'Infrastructure';
-type Publication={
- id:string;date:string;dateLabel:string;type:string;category:Exclude<Category,'All'>;
- title:string;summary:string;status:string;href:string;image:string;alt:string;
- question:string;method:string;record:string;limit:string;
+type Publication = {
+  id: string;
+  date: string;
+  type: string;
+  title: string;
+  summary: string;
+  status: string;
+  href: string;
+  image: string;
+  alt: string;
+  contribution: string;
 };
 
-const publications:Publication[]=[
- {id:'VAI-GIR',date:'2026-12-24',dateLabel:'24 DEC 2026',type:'Research programme',category:'Programme',title:'General intelligence: research programme',summary:'A map of the capabilities and scientific questions Vishn is investigating, from representation and memory to learning, planning and control.',status:'Research agenda · not a claim of general capability',href:'/research/general-intelligence',image:'/artwork/research-capability-map.svg',alt:'A geometric map of interacting capability domains.',question:'What would it take to explain and evaluate capability across unfamiliar tasks, rather than measure performance on a narrow set of demonstrations?',method:'A programme of formal models, executable systems and task-specific evaluations across connected capability areas.',record:'A defined set of research domains, open questions and standards for evaluating claims.',limit:'A research agenda is not a unified theory, a completed system or evidence of general intelligence.'},
- {id:'EXP-004',date:'2026-12-23',dateLabel:'23 DEC 2026',type:'Executed synthetic study',category:'Experiment',title:'When several reports are really one source',summary:'A 100-seed simulation examines how copied reports can make a majority appear more certain than the underlying evidence warrants.',status:'Executed synthetic study · 100 seeds · known source groups',href:'/research/exp-004',image:'/artwork/research-intervention-study.svg',alt:'A diagram of dependent evidence sources.',question:'How does duplicated evidence affect a decision rule that treats each report as independent?',method:'Compare flat majority voting with group-balanced aggregation under independent reports and perfectly copied source groups.',record:'Group-balanced aggregation performs better in the copied-source condition when source groups are known; flat majority performs better when reports are independent.',limit:'The result is specific to a synthetic task and correctly identified source groups. It does not establish performance on real-world evidence networks.'},
- {id:'EXP-002',date:'2026-12-22',dateLabel:'22 DEC 2026',type:'Executed synthetic study',category:'Experiment',title:'Decisions when corrections arrive late',summary:'A synthetic workload compares three ways to handle delayed corrections to evidence used in an earlier decision.',status:'Executed synthetic study · blocking cost reported',href:'/research/exp-002',image:'/artwork/verification-lattice.svg',alt:'A diagram of evidence validation and decision states.',question:'Can a decision rule avoid acting on superseded evidence when corrections arrive after the original observation?',method:'Compare latest-arrival, authority-only and evidence-bound policies under a controlled delayed-correction workload.',record:'The evidence-bound condition prevents false authorisation in the simulator, while blocking more work.',limit:'The authority register is assumed correct. The workload is synthetic and does not establish deployment performance.'},
- {id:'VISHN-R001',date:'2026-12-26',dateLabel:'26 DEC 2026',type:'Synthetic evaluation report',category:'Experiment',title:'Learning from verified outcomes in a finite control task',summary:'A bounded controller tests interventions and stores a correction only after an independent check confirms the expected outcome.',status:'G1 · 9,000 synthetic episodes · no held-out generalisation',href:'/research/vishn-r001',image:'/artwork/r001-evidence-timeline.svg',alt:'A timeline of observations, interventions and verification.',question:'Does checking the outcome before retaining a correction improve recovery in a small, known control environment?',method:'Run a finite three-action controller across 9,000 episodes in a stationary, noiseless simulator.',record:'The verified-correction policy reached full recovery in the stated environment, with an exploration cost.',limit:'The environment is small and stationary. The result does not show transfer to unseen tasks, noisy environments or real systems.'},
- {id:'EXP-003',date:'2026-12-21',dateLabel:'21 DEC 2026',type:'Semantic counterexample study',category:'Experiment',title:'Authority depends on when a claim was valid',summary:'Six constructed histories show how ignoring valid time can select an authority assertion that had already expired.',status:'Executable semantic study · six constructed histories',href:'/research/exp-003',image:'/artwork/research-state-dynamics.svg',alt:'A temporal diagram of state and evidence.',question:'Can a system reconstruct who was authorised at a past time when records arrive late or are later corrected?',method:'Construct six histories with separate valid-time and transaction-time intervals, then compare temporal and non-temporal projections.',record:'The bitemporal projection returns the specified answer for all six constructed histories.',limit:'These are semantic counterexamples, not a statistical benchmark or a test of a production identity system.'},
- {id:'EXP-006',date:'2026-12-24',dateLabel:'24 DEC 2026',type:'Pilot and failure analysis',category:'Experiment',title:'When provenance rules do not improve the outcome',summary:'A pilot tests provenance-aware state under temporal and source faults. The added rule abstains more often but does not reduce invalid actions.',status:'G1 · exploratory synthetic pilot · negative result retained',href:'/research/exp-006',image:'/artwork/field-memory.svg',alt:'A diagram of records and their temporal provenance.',question:'Does adding provenance-aware temporal projection reduce invalid actions under the tested fault conditions?',method:'Compare a provenance-aware projection with simpler baselines under synthetic source and timing faults.',record:'The pilot found more abstentions without a measured reduction in invalid actions. The negative result is retained.',limit:'The pilot is exploratory. It does not settle whether other provenance models or workloads would perform differently.'},
- {id:'EXP-005',date:'2026-12-30',dateLabel:'30 DEC 2026',type:'Formal working paper',category:'Working paper',title:'Decision validity at the boundary of action',summary:'A formal model asks whether evidence and authority can change after an agent checks an operation but before an external system applies it.',status:'G0 · formal model · empirical evaluation pending',href:'/research/exp-005',image:'/artwork/validity-contract.svg',alt:'A geometric representation of an action-validity contract.',question:'What can an agent runtime guarantee when the facts and permissions that justify an operation may change before the target applies it?',method:'Define a validity predicate and analyse conditional commit, observation-only revalidation, fencing, idempotency and postcondition verification.',record:'Conditional target-side enforcement gives a validity guarantee under explicit atomicity assumptions. A separate read followed by an unconditional write admits a counterexample schedule.',limit:'The central interleaving experiment has not been implemented. The paper makes no empirical performance or novelty claim.'},
- {id:'COMP-001',date:'2026-12-30',dateLabel:'30 DEC 2026',type:'Experiment specification',category:'Experiment',title:'Composing transformations learned from examples',summary:'A finite benchmark specification asks whether a learner can identify hidden primitive transformations and combine them on unseen inputs.',status:'G1 · implementation present · measured advantage not claimed',href:'/research/comp-001',image:'/artwork/comp-001-composition.svg',alt:'A construction diagram for compositional program induction.',question:'Can a learner infer reusable operations from demonstrations and compose them on examples it has not seen?',method:'Use a finite transformation language, labelled demonstrations and held-out compositions.',record:'The task and implementation provide a bounded setting in which the question can be tested.',limit:'The hypothesis library is known and stronger synthesis baselines plus a reproducible comparative result remain outstanding.'},
- {id:'GENESIS-001',date:'2026-12-24',dateLabel:'24 DEC 2026',type:'Research infrastructure',category:'Infrastructure',title:'A runtime for controlled experiments',summary:'An experiment runner pairs baseline and candidate runs, separates evaluation seeds and retains hash-linked evidence records.',status:'G1 · reproducibility infrastructure',href:'/research/genesis-001/',image:'/artwork/research-kernel-loop.svg',alt:'A research workflow from protocol to retained evidence.',question:'What infrastructure is needed to make small experiments repeatable and their evidence inspectable?',method:'Validate experiment protocols, run paired conditions and retain run-level evidence hashes in a local ledger.',record:'A working research runtime for controlled execution and evidence retention.',limit:'Infrastructure does not establish that a hypothesis is correct or that an experiment is well designed.'},
- {id:'CED-001',date:'2026-12-24',dateLabel:'24 DEC 2026',type:'Executable formalism',category:'Infrastructure',title:'A finite language for entities and state changes',summary:'A declarative formalism represents typed entities, state, guarded transitions and invariants, with a deterministic reference interpreter.',status:'G1 · specification and interpreter · comparative evaluation pending',href:'/research/ced-001/',image:'/artwork/euclidean-construction.svg',alt:'A geometric construction representing typed state and transitions.',question:'Can a small declarative language make state transitions and invariants explicit enough to inspect and execute?',method:'Define a finite syntax and deterministic interpreter for entities, state and guarded transitions.',record:'A specification and reference interpreter that make the defined transitions executable.',limit:'Its generality, usability and comparative value have not yet been established.'},
- {id:'VSK-001',date:'2026-12-24',dateLabel:'24 DEC 2026',type:'Executable research prototype',category:'Infrastructure',title:'A bounded kernel for research tasks',summary:'A task-execution prototype combines objective-bearing task graphs, registered capabilities, budgets and independent verification.',status:'Executable prototype · bounded task execution',href:'/research/vsk-001/',image:'/artwork/evolution-gate.svg',alt:'A bounded task and verification structure.',question:'What minimum runtime structure is needed to execute a research task while retaining limits and evidence?',method:'Represent tasks as explicit graphs, expose registered capabilities and enforce resource budgets with separate verification.',record:'A bounded task-execution prototype with durable event records.',limit:'Arbitrary code execution, unrestricted self-modification and self-deployment are outside its current scope.'}
+const publications: Publication[] = [
+  {
+    id: 'EXP-005',
+    date: '30 DECEMBER 2026',
+    type: 'FORMAL WORKING PAPER · VERSION 0.2',
+    title: 'Decision validity at the boundary of action',
+    summary: 'A formal analysis of the interval between checking an operation and the moment an external system applies it. The paper defines a validity envelope, proves a conditional-commit guarantee under explicit assumptions, and gives a counterexample to observation-only revalidation.',
+    status: 'G0 · Formal model and propositions · Confirmatory experiment pending',
+    href: '/research/exp-005',
+    image: '/artwork/exp-005-validity-boundary.svg',
+    alt: 'An architectural engraving beside a timeline showing the validation-to-effect interval.',
+    contribution: 'Separates conditional commit, fencing, idempotency and postcondition verification. It does not claim a new distributed transaction primitive or a tested production guarantee.'
+  },
+  {
+    id: 'EXP-002',
+    date: '22 DECEMBER 2026',
+    type: 'EXPERIMENTAL REPORT · SYNTHETIC STUDY',
+    title: 'Evidence-bound decisions under delayed corrections',
+    summary: 'A controlled simulation compares latest-arrival, authority-only and evidence-bound decisions when records are corrected after an initial observation. It measures false authorisation alongside blocked work and execution rate.',
+    status: 'G1 · 50,000 generated cases · Synthetic results',
+    href: '/research/exp-002',
+    image: '/artwork/exp-002-evidence-bound.svg',
+    alt: 'An editorial study of layered records, a copper evidence seal and the decision boundary.',
+    contribution: 'The evidence-bound condition reduces false authorisation in the declared generator, at the cost of fewer executed operations. The result depends on a correct, known authority register.'
+  },
+  {
+    id: 'EXP-004',
+    date: '23 DECEMBER 2026',
+    type: 'EXPERIMENTAL REPORT · SYNTHETIC STUDY',
+    title: 'Correlated evidence and false independence',
+    summary: 'A 300,000-case simulation studies how copied reports distort majority voting. It compares flat record-level aggregation, source-group balancing and highest-authority selection as within-group copying increases.',
+    status: 'G1 · 100 seeds × 1,000 cases × 3 conditions · Synthetic results',
+    href: '/research/exp-004',
+    image: '/artwork/exp-004-correlated-evidence.svg',
+    alt: 'A source record branching into copied reports beside independent observations.',
+    contribution: 'Group-balanced aggregation is more accurate in the fully copied condition when provenance groups are known; flat majority is stronger when reports are independent. The study does not solve source-dependency discovery.'
+  }
 ];
 
-const filters:Category[]=['All','Programme','Experiment','Working paper','Infrastructure'];
+function PaperRow({ paper, featured = false }: { paper: Publication; featured?: boolean }) {
+  return (
+    <article className={`rv-paper-row ${featured ? 'is-featured' : ''}`}>
+      <a className="rv-paper-art" href={paper.href} aria-label={paper.title}>
+        <img src={paper.image} alt={paper.alt} loading="lazy" />
+      </a>
+      <div className="rv-paper-copy">
+        <div className="rv-paper-meta"><span>{paper.id}</span><span>{paper.type}</span><span>{paper.date}</span></div>
+        <h3><a href={paper.href}>{paper.title}</a></h3>
+        <p className="rv-paper-summary">{paper.summary}</p>
+        <p className="rv-paper-contribution">{paper.contribution}</p>
+        <div className="rv-paper-bottom"><span>{paper.status}</span><a href={paper.href}>{paper.id === 'EXP-005' ? 'Read the paper' : 'Read the study'} <span aria-hidden="true">↗</span></a></div>
+      </div>
+    </article>
+  );
+}
 
-export function ResearchPublicationIndex(){
- const [filter,setFilter]=useState<Category>('All');
- const [query,setQuery]=useState('');
- const [selected,setSelected]=useState<Publication|null>(null);
- const dialogRef=useRef<HTMLDivElement|null>(null);
- const visible=useMemo(()=>publications.filter(p=>filter==='All'||p.category===filter).filter(p=>[p.id,p.title,p.summary,p.type].join(' ').toLowerCase().includes(query.trim().toLowerCase())).sort((a,b)=>b.date.localeCompare(a.date)||a.id.localeCompare(b.id)),[filter,query]);
- useEffect(()=>{
-  if(!selected)return;
-  const previous=document.body.style.overflow;
-  const previousFocus=document.activeElement as HTMLElement|null;
-  document.body.style.overflow='hidden';
-  dialogRef.current?.querySelector('button')?.focus();
-  const close=(event:KeyboardEvent)=>{if(event.key==='Escape')setSelected(null);};
-  document.addEventListener('keydown',close);
-  return ()=>{document.removeEventListener('keydown',close);document.body.style.overflow=previous;previousFocus?.focus();};
- },[selected]);
- return <div className="research-publication-browser rv-publication-browser">
-  <div className="research-publication-controls"><div className="research-publication-filters" role="group" aria-label="Filter research records">{filters.map(f=><button key={f} type="button" aria-pressed={filter===f} className={filter===f?'is-active':''} onClick={()=>setFilter(f)}>{f==='All'?'All work':f==='Programme'?'Programmes':f==='Experiment'?'Experiments':f==='Working paper'?'Working papers':'Infrastructure'}</button>)}</div><label className="research-publication-search"><span>Find a paper or topic</span><input type="search" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search by title, subject or ID"/></label></div>
-  <p className="research-publication-count" aria-live="polite">{visible.length} {visible.length===1?'record':'records'} · newest first</p>
-  {visible.length?<div className="research-publication-list">{visible.map(p=><article className="research-publication" key={p.id}><a className="research-publication-art" href={p.href} aria-label={p.title}><img src={p.image} alt={p.alt} loading="lazy"/></a><div className="research-publication-content"><div className="research-publication-meta"><time dateTime={p.date}>{p.dateLabel}</time><span>{p.type.toUpperCase()}</span><span>{p.id}</span></div><div className="research-publication-copy"><h3><button type="button" className="rv-title-button" onClick={()=>setSelected(p)}>{p.title}</button></h3><p>{p.summary}</p><span>{p.status}</span><div className="research-publication-actions"><button type="button" onClick={()=>setSelected(p)}>Read the overview <span aria-hidden="true">＋</span></button><a className="research-publication-read" href={p.href}>Open full record <span aria-hidden="true">↗</span></a></div></div></div></article>)}</div>:<p className="research-publication-empty">No records match that search. Try another term or select “All work”.</p>}
-  {selected&&<div className="research-brief-backdrop" role="presentation" onMouseDown={e=>{if(e.target===e.currentTarget)setSelected(null);}}>
-   <div className="research-brief-dialog rv-brief-dialog" role="dialog" aria-modal="true" aria-labelledby="research-brief-title" tabIndex={-1} ref={dialogRef} onKeyDown={event=>{if(event.key!=='Tab')return;const nodes=Array.from(event.currentTarget.querySelectorAll<HTMLElement>('a[href],button:not([disabled])'));if(!nodes.length)return;const first=nodes[0],last=nodes[nodes.length-1];if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus();}else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}}}>
-    <div className="research-brief-top"><span>{selected.id} / {selected.type.toUpperCase()}</span><button type="button" onClick={()=>setSelected(null)} aria-label="Close overview">Close <span aria-hidden="true">×</span></button></div>
-    <p className="research-brief-date">{selected.dateLabel}</p>
-    <h2 id="research-brief-title">{selected.title}</h2>
-    <p className="research-brief-summary">{selected.summary}</p>
-    <div className="rv-brief-grid">
-     <section><span>THE QUESTION</span><p>{selected.question}</p></section>
-     <section><span>APPROACH</span><p>{selected.method}</p></section>
-     <section><span>WHAT THE RECORD SHOWS</span><p>{selected.record}</p></section>
-     <section><span>LIMITS</span><p>{selected.limit}</p></section>
+export function ResearchPublicationIndex() {
+  const featured = publications[0]!;
+  const remaining = publications.slice(1);
+  return (
+    <div className="rv-publication-browser">
+      <PaperRow paper={featured} featured />
+      <div className="rv-paper-secondary">
+        {remaining.map(paper => <PaperRow key={paper.id} paper={paper} />)}
+      </div>
+      <p className="rv-paper-editorial-note">Three studies. Three distinct claims. Each record separates formal analysis, executed synthetic experiments and work that remains untested. The publication count is deliberately small; the evidential standard is not.</p>
     </div>
-    <div className="research-brief-status"><span>RECORD STATUS</span><p>{selected.status}</p></div>
-    <div className="research-brief-actions"><a href={selected.href}>Read the full record <span aria-hidden="true">↗</span></a><button type="button" onClick={()=>setSelected(null)}>Close overview</button></div>
-   </div>
-  </div>}
- </div>;
+  );
 }

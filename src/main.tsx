@@ -12,5 +12,6 @@ import './styles/institutional-v2.css';
 import './styles/site-release.css';
 import './styles/anthropic-finish.css';
 import './styles/vishn-editorial-2027.css';
+import './styles/anthropic-system.css';
 import { App } from './App';
 ReactDOM.createRoot(document.getElementById('root')!).render(<React.StrictMode><App /></React.StrictMode>);

@@ -9,12 +9,12 @@ const routes = {
   systems: {
     file: "systems.html", path: "/systems", title: "Systems / Vishn",
     description: "The current engineering foundation and its documented capability boundaries.",
-    image: "/artwork/vishn-research-plate.svg"
+    image: "/artwork/research-hero-collage.svg"
   },
   research: {
     file: "research.html", path: "/research", title: "Research / Vishn",
-    description: "Research into representation, reasoning, memory, learning, planning, control and evaluation.",
-    image: "/artwork/vishn-research-plate.svg"
+    description: "Three connected studies of evidence dependence, delayed corrections and decision validity at the boundary of action.",
+    image: "/artwork/research-hero-collage.svg"
   },
   "research/general-intelligence": {
     file: "research/general-intelligence/index.html", path: "/research/general-intelligence",
@@ -24,9 +24,9 @@ const routes = {
   },
   "research/exp-002": {
     file: "research/exp-002/index.html", path: "/research/exp-002",
-    title: "EXP-002 / Vishn",
-    description: "A synthetic experiment on evidence-bound decisions under delayed corrections, with correctness and blocking costs reported separately.",
-    image: "/artwork/verification-lattice.svg", type: "article"
+    title: "Evidence-bound decisions / Vishn",
+    description: "A 50,000-case synthetic study of evidence-bound decisions under delayed corrections, reporting false authorisation and blocking costs separately.",
+    image: "/artwork/exp-002-evidence-bound.svg", type: "article"
   },
   "research/exp-003": {
     file: "research/exp-003/index.html", path: "/research/exp-003",
@@ -36,9 +36,9 @@ const routes = {
   },
   "research/exp-004": {
     file: "research/exp-004/index.html", path: "/research/exp-004",
-    title: "EXP-004 / Vishn",
-    description: "A 100-seed synthetic study of evidence aggregation under known source-copying dependence.",
-    image: "/artwork/research-intervention-study.svg", type: "article", publishedTime: "2026-12-23"
+    title: "Correlated evidence / Vishn",
+    description: "A 300,000-case synthetic study of source dependence and evidence aggregation under known copying conditions.",
+    image: "/artwork/exp-004-correlated-evidence.svg", type: "article", publishedTime: "2026-12-23"
   },
   "research/exp-006": {
     file: "research/exp-006/index.html", path: "/research/exp-006",
@@ -64,14 +64,14 @@ const routes = {
   },
   company: {
     file: "company.html", path: "/company", title: "Company / Vishn",
-    description: "Vishn is an independent research and engineering effort focused on the foundations of intelligent systems.",
-    image: "/artwork/vishn-research-plate.svg"
+    description: "Vishn is an independent research effort investigating how intelligent systems learn, reason, remember and act.",
+    image: "/artwork/research-hero-collage.svg"
   },
   "research/exp-005": {
     file: "research/exp-005/index.html", path: "/research/exp-005",
-    title: "EXP-005 / Vishn",
-    description: "A working paper on the interval between final validation and external effect in agentic operations.",
-    image: "/artwork/validation-to-effect-gap.svg", type: "article", publishedTime: "2026-12-30"
+    title: "Decision validity / Vishn",
+    description: "A formal working paper on the validation-to-effect gap in delegated software agents.",
+    image: "/artwork/exp-005-validity-boundary.svg", type: "article", publishedTime: "2026-12-30"
   },
   "research/genesis-001": { file: "research/genesis-001/index.html", path: "/research/genesis-001", title: "GENESIS-001 / Vishn", description: "A technical record of the evidence-gated experiment runtime and its current limits.", image: "/artwork/research-kernel-loop.svg", type: "article", publishedTime: "2026-12-24" },
   "research/vsk-001": { file: "research/vsk-001/index.html", path: "/research/vsk-001", title: "VSK-001 / Vishn", description: "A technical record of the bounded task-execution kernel and its current limits.", image: "/artwork/research-kernel-loop.svg", type: "article", publishedTime: "2026-12-24" },

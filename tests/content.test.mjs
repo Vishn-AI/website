@@ -49,7 +49,7 @@ test('homepage presents the three research questions, not a product catalogue',(
  for(const phrase of [
   'We study what makes intelligent systems reliable.',
   'FEATURED RESEARCH',
-  'Decision validity at the boundary of action',
+  'A decision can expire before it takes effect.',
   'Evidence-bound decisions under delayed corrections',
   'Correlated evidence and false independence',
   'ReferenceArtwork'
@@ -61,7 +61,7 @@ test('homepage presents the three research questions, not a product catalogue',(
 test('systems and company pages distinguish current engineering from aspiration',()=>{
  const pages=read('src/PublicPages.tsx');
  assert.ok(pages.includes('engineering foundation is under active development'));
- assert.ok(pages.includes('not a finished autonomous general intelligence'));
+ assert.ok(pages.includes('it is not a finished autonomous general intelligence'));
  assert.ok(pages.includes('Vishn investigates how intelligent systems learn, reason, remember and act.'));
  assert.ok(pages.includes('No external model or provider is represented as a capability owned by Vishn.'));
  assert.ok(!pages.includes('VIDH'));

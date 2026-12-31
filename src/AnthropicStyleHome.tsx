@@ -1,51 +1,29 @@
 import { useEffect } from 'react';
-
-const Arrow=()=> <span aria-hidden="true">↗</span>;
-
+const A=()=> <span aria-hidden="true">↗</span>;
 export function AnthropicStyleHome(){
- useEffect(()=>{
-  const nodes=document.querySelectorAll<HTMLElement>('[data-reveal]');
-  if(!('IntersectionObserver' in window)||window.matchMedia('(prefers-reduced-motion: reduce)').matches){nodes.forEach(n=>n.classList.add('is-visible'));return;}
-  const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('is-visible');observer.unobserve(e.target);}}),{threshold:.12});
-  nodes.forEach(n=>observer.observe(n));return()=>observer.disconnect();
- },[]);
- return <div className="vhome vishn-home vh-home-v3">
-  <section className="v3-hero">
-   <div className="v3-overline"><span>VISHN</span><span>RESEARCH · COMPUTATION · ENGINEERING</span></div>
-   <div className="v3-hero-grid">
-    <div className="v3-hero-copy">
-     <p className="v3-kicker">A RESEARCH ORGANISATION</p>
-     <h1>How does intelligence generalise?</h1>
-     <p className="v3-lede">A system can solve a problem it has seen before. The harder question is whether it can recognise what matters when the problem changes.</p>
-     <p className="v3-body">Vishn is an independent research and engineering effort concerned with that question. We work across mathematical models, computational systems and controlled experiments. Our present work is preliminary: it includes formal proposals, research infrastructure, synthetic studies and software prototypes. It does not establish general intelligence.</p>
-     <div className="v3-links"><a className="v3-primary" href="/research">Read the research <Arrow/></a><a href="/conjectures">Open conjectures <Arrow/></a></div>
-    </div>
-    <figure className="v3-hero-art">
-     <img src="/artwork/vishn-state-space-plate.svg" alt="A schematic state space with transformations between representations and a held-out region."/>
-     <figcaption><span>RESEARCH NOTE 01</span><span>REPRESENTATION · TRANSFER</span></figcaption>
-    </figure>
+ useEffect(()=>{const nodes=document.querySelectorAll<HTMLElement>('[data-reveal]');if(!('IntersectionObserver'in window)||window.matchMedia('(prefers-reduced-motion: reduce)').matches){nodes.forEach(n=>n.classList.add('is-visible'));return;}const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('is-visible');io.unobserve(e.target);}}),{threshold:.12});nodes.forEach(n=>io.observe(n));return()=>io.disconnect();},[]);
+ return <div className="institutional-page home-v4">
+  <section className="ih-hero">
+   <div className="ih-overline"><span>VISHN</span><span>INDEPENDENT RESEARCH &amp; ENGINEERING</span></div>
+   <div className="ih-hero-grid">
+    <div className="ih-hero-copy"><p className="ih-label">THE CENTRAL QUESTION</p><h1>How does intelligence generalise?</h1><p className="ih-deck">What allows a system to carry an idea, a skill or a method beyond the conditions in which it first learned it?</p><p className="ih-copy">Vishn is an independent research and engineering effort investigating the mathematical and computational foundations of intelligent systems. Its work is early. It includes research questions, formal proposals, software prototypes and bounded experiments. The public record distinguishes these stages rather than treating them as equivalent evidence.</p><div className="ih-actions"><a className="ih-button" href="/research">Explore the research <A/></a><a className="ih-text-link" href="/research/general-intelligence">Research programme <A/></a></div></div>
+    <figure className="ih-hero-figure"><img src="/artwork/representation-transfer.svg" alt="An original research illustration of several task representations connected by shared transformations, with an unseen task family held apart for evaluation."/><figcaption><span>FIGURE 01</span><span>REPRESENTATION &amp; TRANSFER</span></figcaption></figure>
    </div>
-   <div className="v3-hero-foot"><span>FORMAL QUESTIONS</span><span>EXECUTABLE METHODS</span><span>TESTABLE CLAIMS</span></div>
+   <div className="ih-hero-bottom"><span>MATHEMATICAL QUESTIONS</span><span>COMPUTATIONAL METHODS</span><span>REPRODUCIBLE EVIDENCE</span></div>
   </section>
-  <section className="v3-feature" data-reveal>
-   <div className="v3-feature-art"><img src="/artwork/validity-contract.svg" alt="A decision lifecycle showing validation, conditional execution and verification of the resulting state."/></div>
-   <div className="v3-feature-copy"><p className="v3-kicker">CURRENT WORK · EXP-005</p><h2>When does a valid decision stop being valid?</h2><p>A system may check its evidence and authority, then act after the underlying state has changed. EXP-005 formalises this validation-to-effect gap and proposes conditional execution as one possible control. The paper is a formal working model; its proposed interleaving experiment has not yet been run.</p><p className="v3-status">FORMAL MODEL · EMPIRICAL TEST PENDING</p><a href="/research/exp-005">Read the working paper <Arrow/></a></div>
+  <section className="ih-statement" data-reveal><div><p className="ih-label">A RESEARCH POSITION</p><h2>Capability is not the same as generality.</h2></div><div><p>A system may perform well on a familiar benchmark and fail when the representation, objective or environment changes. A convincing account of intelligence must explain more than task completion: it must address how capabilities are acquired, composed, retained, transferred and corrected.</p><p>These are open research problems. Vishn does not claim to have solved them. The aim is to make progress through explicit models, working implementations and tests that can expose failure as readily as success.</p></div></section>
+  <section className="ih-feature" data-reveal><figure><img src="/artwork/conditional-action.svg" alt="A formal lifecycle diagram: observe state, validate evidence and authority, conditionally commit an action, then verify the postcondition."/><figcaption><span>WORKING PAPER / EXP-005</span><span>VALIDITY AT THE POINT OF EFFECT</span></figcaption></figure><div><p className="ih-label">CURRENT RESEARCH</p><p className="ih-status">FORMAL WORKING PAPER · EMPIRICAL TEST PENDING</p><h2>When does a justified decision become an unjustified action?</h2><p>A decision can be valid when checked and stale when executed. EXP-005 formalises the interval between validation and effect, then proposes a test of conditional execution against a separate read followed by an unconditional write. The proposed experiment has not yet been run.</p><a href="/research/exp-005">Read the working paper <A/></a></div></section>
+  <section className="ih-questions" data-reveal><div className="ih-section-head"><div><p className="ih-label">RESEARCH DIRECTIONS</p><h2>Several questions. No single shortcut.</h2></div><p>Each line of inquiry needs its own formal vocabulary, experimental design and standard of evidence. The connections between them are hypotheses to investigate, not conclusions to assume.</p></div>
+   <div className="ih-question-list">
+    <a href="/research/comp-001"><span>01</span><div><h3>Representation and abstraction</h3><p>What structure should a system preserve when it compresses a problem into an internal representation?</p></div><A/></a>
+    <a href="/research/vishn-r001"><span>02</span><div><h3>Learning and transfer</h3><p>Which acquired procedures remain useful when tasks, feedback and environments change?</p></div><A/></a>
+    <a href="/research/exp-006"><span>03</span><div><h3>Memory and temporal state</h3><p>How should a system distinguish what happened, what is true now and what has since been corrected?</p></div><A/></a>
+    <a href="/research/exp-002"><span>04</span><div><h3>Reasoning, planning and control</h3><p>How can a system select actions under uncertainty and determine whether they achieved the intended result?</p></div><A/></a>
+    <a href="/research/general-intelligence"><span>05</span><div><h3>General intelligence</h3><p>What evidence would justify a claim of broad capability across unfamiliar domains?</p></div><A/></a>
+    <a href="/research/genesis-001"><span>06</span><div><h3>Scientific method and research systems</h3><p>How can generated hypotheses be separated from independent evaluation and reproducible findings?</p></div><A/></a>
+   </div><a className="ih-all-link" href="/research">View research and technical records <A/></a>
   </section>
-  <section className="v3-research" data-reveal>
-   <div className="v3-section-heading"><div><p className="v3-kicker">RESEARCH QUESTIONS</p><h2>What must a capable system get right?</h2></div><p>These questions are related, but none is a substitute for the others. Each requires its own theory, implementation and evidence.</p></div>
-   <div className="v3-research-list">
-    <a href="/research/comp-001"><span>01</span><div><h3>Representation and abstraction</h3><p>What structure does a system preserve when it compresses a problem into an internal representation?</p></div><Arrow/></a>
-    <a href="/research/vishn-r001"><span>02</span><div><h3>Learning and transfer</h3><p>Which acquired procedures remain useful when tasks, conditions or feedback change?</p></div><Arrow/></a>
-    <a href="/research/exp-006"><span>03</span><div><h3>Memory and temporal state</h3><p>How should a system distinguish what happened, what is currently true and what it once believed?</p></div><Arrow/></a>
-    <a href="/research/exp-002"><span>04</span><div><h3>Decision and control</h3><p>How can an action remain justified as the world changes between observation and effect?</p></div><Arrow/></a>
-    <a href="/research/genesis-001"><span>05</span><div><h3>Scientific method</h3><p>How can machine-generated hypotheses be tested without reproducing the generator's own errors?</p></div><Arrow/></a>
-    <a href="/research/exp-005"><span>06</span><div><h3>Agency and authority</h3><p>What evidence and permission are required before a system changes an external state?</p></div><Arrow/></a>
-   </div>
-   <a className="v3-all-link" href="/research">View the research record <Arrow/></a>
-  </section>
-  <section className="v3-position" data-reveal>
-   <div><p className="v3-kicker">HOW WE WORK</p><h2>Ambition is not evidence.</h2></div>
-   <div><p>We distinguish a question from a conjecture, a conjecture from a formal result, and a working implementation from an evaluated capability. A result is meaningful only in relation to its assumptions, baselines, data, protocol and failure cases.</p><p>Some published work is synthetic. Some proposals remain unimplemented. Some systems are prototypes. We state these boundaries because they determine what a reader can reasonably conclude—and what the next experiment must establish.</p><div className="v3-links"><a href="/research">Research record <Arrow/></a><a href="/policy">Principles and policy <Arrow/></a><a href="https://github.com/Vishn-AI/research" target="_blank" rel="noreferrer">Research repository <Arrow/></a></div></div>
-  </section>
+  <section className="ih-method" data-reveal><div><p className="ih-label">HOW TO READ OUR WORK</p><h2>Claims have levels. Evidence has limits.</h2></div><div className="ih-method-copy"><p>A conjecture is not a result. A formal specification is not an implementation. A passing test is not an evaluation of general capability. A synthetic experiment is not evidence of performance in the world.</p><p>Research records identify their assumptions, methods, baselines, results and limitations. Where a test has not been run, that fact is stated. Where a result is narrow, the claim remains narrow.</p><div className="ih-method-links"><a href="/conjectures">Open conjectures <A/></a><a href="/policy">Research and engineering policy <A/></a><a href="https://github.com/Vishn-AI/research" target="_blank" rel="noreferrer">Research repository <A/></a></div></div></section>
+  <section className="ih-about" data-reveal><div><p className="ih-label">ABOUT VISHN</p><h2>An independent effort, built around questions rather than claims.</h2></div><div><p>Vishn brings together mathematical inquiry, computational research and engineering. The work is organised around a long-term question: what mechanisms would allow an artificial system to acquire and use a broad range of capabilities reliably?</p><p>The present organisation and its systems are small. We publish the work in progress because a public research record should make it possible to inspect what exists, what has been tested and what remains unknown.</p><a href="/research/general-intelligence">Read the research programme <A/></a></div></section>
  </div>;
 }

@@ -55,8 +55,8 @@ test('navigation exposes the five requested destinations and contracts to the ma
 });
 test('footer has exactly the three requested contact logos and working destinations',()=>{
  const f=read('src/components/SiteFooter.tsx');
- assert.equal((f.match(/<svg viewBox="0 0 24 24"/g)||[]).length,0);
- assert.equal((f.match(/<svg viewBox="0 0 24 24"/g)||[]).length,0);
+ assert.equal((f.match(/<svg viewBox="0 0 24 24"/g)||[]).length,1);
+ assert.equal((f.match(/label: '(?:GitHub|Discord|Email)'/g)||[]).length,3);
  assert.ok(f.includes('https://github.com/Vishn-AI/VishnAI'));
  assert.ok(f.includes('https://discord.gg/g2ZrucgvT'));
  assert.ok(f.includes('mailto:dhairytopia@gmail.com'));

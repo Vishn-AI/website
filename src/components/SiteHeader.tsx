@@ -43,7 +43,7 @@ export function SiteHeader({ menuOpen, setMenuOpen }: Props) {
           {navigation.slice(0, 2).map(link => <a key={link.href} href={link.href}>{link.label}</a>)}
         </nav>
         <a className="vh-brand" href="/" aria-label="Vishn home">
-          <span className="vh-brand-word">VISHN</span>
+          <span className="vh-brand-word">VISHN AI</span>
           <img className="vh-brand-logo" src="/vishn-mark.svg" alt="" width="34" height="34" />
         </a>
         <nav className="vh-nav vh-nav-right" aria-label="Company navigation">

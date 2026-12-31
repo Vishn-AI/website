@@ -7,8 +7,18 @@ const routes=[
  {path:'/systems',name:'systems',title:'Systems / Vishn'},
  {path:'/research',name:'research',title:'Research / Vishn'},
  {path:'/research/exp-002',name:'exp-002',title:'Evidence-bound decisions / Vishn'},
+ {path:'/research/exp-003',name:'exp-003',title:'EXP-003 / Vishn'},
  {path:'/research/exp-004',name:'exp-004',title:'Correlated evidence / Vishn'},
  {path:'/research/exp-005',name:'exp-005',title:'Decision validity / Vishn'},
+ {path:'/research/exp-006',name:'exp-006',title:'EXP-006 / Vishn'},
+ {path:'/research/vishn-r001',name:'vishn-r001',title:'VISHN-R001 / Vishn'},
+ {path:'/research/comp-001',name:'comp-001',title:'COMP-001 / Vishn'},
+ {path:'/research/genesis-001',name:'genesis-001',title:'GENESIS-001 / Vishn'},
+ {path:'/research/vsk-001',name:'vsk-001',title:'VSK-001 / Vishn'},
+ {path:'/research/ced-001',name:'ced-001',title:'CED-001 / Vishn'},
+ {path:'/research/evidence-gated-evolution',name:'evidence-gated-evolution',title:'Evidence-gated evolution / Vishn'},
+ {path:'/research/general-intelligence',name:'general-intelligence',title:'General intelligence / Vishn'},
+ {path:'/conjectures',name:'conjectures',title:'Conjectures / Vishn'},
  {path:'/company',name:'company',title:'Company / Vishn'},
  {path:'/policy',name:'policy',title:'Policy / Vishn'},
 ];
@@ -60,7 +70,7 @@ for(const route of routes) for(const width of (route.path.startsWith('/research/
  const social=page.locator('.vh-footer-social a');
  await expect(social).toHaveCount(3);
  await expect(page.locator('.vh-footer-main')).toBeVisible();
- await expect(page.locator('.vh-footer-group')).toHaveCount(2);
+ await expect(page.locator('.vh-footer-group')).toHaveCount(4);
  await expect(social.nth(0)).toHaveAttribute('href','https://github.com/Vishn-AI/VishnAI');
  await expect(social.nth(1)).toHaveAttribute('href','https://discord.gg/g2ZrucgvT');
  await expect(social.nth(2)).toHaveAttribute('href','mailto:dhairytopia@gmail.com');

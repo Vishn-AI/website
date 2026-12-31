@@ -37,6 +37,10 @@ for(const route of routes) for(const width of (route.path.startsWith('/research/
  expect(response?.status()).toBe(200);
  await expect(page).toHaveTitle(route.title);
  await expect(page.locator('main h1').first()).toBeVisible();
+ const firstImage=page.locator('main img').first();
+ await expect(firstImage).toBeVisible();
+ await expect.poll(()=>firstImage.evaluate(img=>img.complete&&img.naturalWidth>0),{timeout:15000}).toBe(true);
+
  const heading=(await page.locator('main h1').first().innerText()).trim();
  expect(heading.length).toBeGreaterThan(8);
  if(route.path==='/'){

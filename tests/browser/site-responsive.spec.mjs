@@ -53,7 +53,7 @@ for(const route of routes) for(const width of (route.path.startsWith('/research/
  }
  if(route.path==='/systems'){
   await expect(page.locator('main')).toContainText('The foundation is under development.');
-  await expect(page.locator('main')).toContainText('does not claim achieved artificial general intelligence or superintelligence');
+  await expect(page.locator('main')).toContainText('does not claim that Vishn is already an autonomous or self-improving intelligence');
  }
  if(route.path==='/company'){
   await expect(page.locator('main')).toContainText('A long-term effort to understand intelligence.');

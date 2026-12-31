@@ -30,8 +30,8 @@ test('homepage is an institutional front door, not a duplicate research catalogu
  assert.ok(home.includes('Vishn is a private research intelligence'));
  assert.ok(home.includes('Make the question precise.'));
  assert.ok(home.includes('Let evidence set the boundary.'));
- assert.ok(home.includes('Sphaera_Mundi_MET_DP108936.jpg'));
- assert.ok(home.includes('digital.sciencehistory.org/downloads/deriv/jc0ejbh/download_large'));
+ assert.ok(home.includes('thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Sphaera_Mundi_MET_DP108936.jpg/1280px-Sphaera_Mundi_MET_DP108936.jpg'));
+ assert.ok(home.includes('digital.sciencehistory.org/downloads/deriv/jc0ejbh/download_medium'));
  for(const id of ['EXP-005','VISHN-R001','GENESIS-001','ResearchPublicationIndex','FEATURED RESEARCH','RESEARCH PROGRAMME']) assert.ok(!home.includes(id),id);
  assert.ok(!company.includes('ResearchPublicationIndex'));
 });

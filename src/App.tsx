@@ -4,7 +4,6 @@ import { SiteFooter } from './components/SiteFooter';
 import { ResearchPage, ContactPage, NotFoundPage } from './pages';
 import { CompanyPage } from './CompanyPage';
 import { SystemsPage } from './SystemsPage';
-import { ProductExperiencePage } from './ProductExperiencePage';
 import { ResearchPaperPage } from './ResearchPaperPage';
 import { ResearchArticlePage } from './ResearchArticles';
 import { ResearchStudyPage } from './ResearchStudies';
@@ -41,7 +40,7 @@ function route(path: string) {
 
 type PageMetadata = { title: string; description: string; image: string; type?: string; publishedTime?: string };
 const pageMetadata: Record<string, PageMetadata> = {
-  '/': { title: 'Home / Vishn', description: 'Vishn is an independent research and engineering effort pursuing the mathematical and computational foundations of intelligent systems, from representation and learning to memory, reasoning and action.', image: 'https://vishn.pages.dev/artwork/intelligence-state-space.svg' },
+  '/': { title: 'Home / Vishn', description: 'Vishn is an independent research and engineering effort focused on the foundations of intelligent systems, with a public record of research questions, implementations and evidence.', image: 'https://vishn.pages.dev/artwork/intelligence-state-space.svg' },
   '/product': { title: 'Systems / Vishn', description: 'The current intelligence foundation: persistent runtime, bounded research execution, evidence records and a learning system under repair.', image: 'https://vishn.pages.dev/artwork/research-kernel-loop.svg' },
   '/systems': { title: 'Systems / Vishn', description: 'The current intelligence foundation: persistent runtime, bounded research execution, evidence records and a learning system under repair.', image: 'https://vishn.pages.dev/artwork/research-kernel-loop.svg' },
   '/research': { title: 'Research / Vishn', description: 'Research into how intelligent systems might represent the world, acquire capabilities, preserve and revise knowledge, reason under uncertainty and act reliably.', image: 'https://vishn.pages.dev/artwork/vishn-research-plate.svg' },

@@ -5,43 +5,36 @@ import {join} from 'node:path';
 const root=new URL('..',import.meta.url).pathname;
 const read=p=>readFileSync(join(root,p),'utf8');
 
-test('homepage introduces the institution without duplicating the research catalogue',()=>{
- const home=read('src/AnthropicStyleHome.tsx'),pages=read('src/pages.tsx'),programme=read('src/GeneralIntelligenceProgrammePage.tsx');
+test('homepage presents an early intelligence-system effort without claiming achieved generality',()=>{
+ const home=read('src/AnthropicStyleHome.tsx');
  assert.ok(home.includes('INDEPENDENT RESEARCH &amp; ENGINEERING'));
- assert.ok(home.includes('How does intelligence generalise?'));
- assert.ok(home.includes('Vishn studies the mechanisms'));
- assert.ok(!home.includes('vhome-programmes')&&!home.includes('EXP-004')&&!home.includes('ResearchPublicationIndex'));
- assert.ok(pages.includes('Research into the mechanisms of intelligence.'));
- assert.ok(programme.includes('long-term objective'));
+ assert.ok(home.includes('That is an objective, not a description of the current software.'));
+ assert.ok(home.includes('The work is early'));
+ assert.ok(!home.includes('Claims should be traceable to work.'));
+ assert.ok(!home.includes('Vishn studies the mechanisms'));
 });
 
-test('brand title contracts to the supplied mark on scroll',()=>{
- const header=read('src/components/SiteHeader.tsx'),css=read('src/styles/founder-refinement.css');
- assert.ok(header.includes('V/SHN')&&header.includes('vh-brand-word')&&header.includes('vh-brand-logo'));
+test('navigation preserves the translucent centered identity and contracts on scroll',()=>{
+ const header=read('src/components/SiteHeader.tsx'),css=read('src/styles/institutional-v2.css');
+ assert.ok(header.includes('v2-header')&&header.includes('v2-brand'));
  assert.ok(header.includes('/vishn-mark.svg')&&header.includes('is-compact'));
- assert.ok(css.includes('.vh-header.is-compact .vh-brand-word'));
- assert.ok(css.includes('.vh-header.is-compact .vh-brand-logo'));
+ assert.ok(css.includes('.v2-header.is-compact'));
+ assert.ok(css.includes('.v2-brand img'));
 });
 
-test('public copy distinguishes ambition from achieved capability',()=>{
- const home=read('src/AnthropicStyleHome.tsx'),pages=read('src/pages.tsx'),product=read('src/ProductExperiencePage.tsx');
- assert.ok(home.includes('Claims should be traceable to work.'));
- assert.ok(home.includes('synthetic result is not evidence of performance in the world'));
- assert.ok(pages.includes('We do not claim parity with or superiority over other research organisations.'));
- assert.ok(product.includes('does not connect to private company systems'));
+test('public copy distinguishes ambition from demonstrated capability',()=>{
+ const home=read('src/AnthropicStyleHome.tsx'),systems=read('src/ProductExperiencePage.tsx'),company=read('src/CompanyPage.tsx');
+ assert.ok(home.includes('objective, not a description'));
+ assert.ok(home.includes('no persisted, independently verified research executions'));
+ assert.ok(systems.includes('not yet a production intelligence service'));
+ assert.ok(systems.includes('continuous self-improvement'));
+ assert.ok(company.includes('current foundation is early'));
 });
 
-test('footer contains research links and no personal contact coordinates',()=>{
- const f=read('src/components/SiteFooter.tsx');
- assert.ok(f.includes('https://github.com/Vishn-AI/research'));
- assert.ok(f.includes('https://github.com/Vishn-AI/VishnAI'));
- assert.ok(!f.includes('mailto:')&&!f.includes('dhairytopia@gmail.com'));
-});
-
-test('contact page keeps direct contact coordinates out of page copy',()=>{
- const p=read('src/pages.tsx');
- const contact=p.slice(p.indexOf('export function ContactPage'),p.indexOf('export function NotFoundPage'));
- assert.ok(contact.includes('Public discussion keeps the reasoning visible to other readers.'));
- assert.ok(!contact.includes('dhairy'));
- assert.ok(!contact.includes('9133404350'));
+test('footer and company page do not publish personal contact coordinates',()=>{
+ const footer=read('src/components/SiteFooter.tsx'),company=read('src/CompanyPage.tsx');
+ assert.ok(footer.includes('https://github.com/Vishn-AI/research'));
+ assert.ok(company.includes('https://github.com/Vishn-AI/research/issues'));
+ assert.ok(!footer.includes('mailto:')&&!company.includes('mailto:'));
+ assert.ok(!footer.includes('dhairytopia@gmail.com')&&!company.includes('dhairytopia@gmail.com'));
 });

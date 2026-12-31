@@ -247,3 +247,9 @@ body{margin:0;background:var(--vr-paper)!important;color:var(--vr-ink)!important
 
 .vh-card-artwork figcaption{position:static;display:flex;margin-top:6px;min-height:12px;font-size:7px;line-height:1.3}
 .vh-card-artwork figcaption>span:last-child{display:none}
+
+
+.vh-reference-artwork--cosmos .vh-artwork-primary{left:0;top:0;width:72%;height:82%}
+.vh-reference-artwork--cosmos .vh-artwork-secondary{right:0;bottom:0;width:42%;height:54%}
+.vh-reference-artwork--cosmos .vh-artwork-colour--blue{background:#466a91;right:3%;top:4%;opacity:.72}
+.vh-reference-artwork--cosmos .vh-artwork-colour--green{background:#b56c58;left:7%;bottom:7%;opacity:.84}

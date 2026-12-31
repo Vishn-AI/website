@@ -22,7 +22,7 @@ export function SystemsPage() {
    <div className="editorial-component-list">{components.map(item=><article key={item.number}><span className="editorial-component-number">{item.number}</span><div><div className="editorial-component-meta"><h3>{item.title}</h3><small>{item.status}</small></div><p>{item.text}</p></div></article>)}</div>
   </section>
   <section className="editorial-feature-band"><div className="editorial-wrap editorial-two-col"><div><p className="editorial-eyebrow">CAPABILITY BOUNDARY</p><h2>Not yet an autonomous researcher.</h2></div>
-   <div className="editorial-prose"><p>The current foundation is not a general-purpose autonomous researcher, a self-improving neural intelligence or an autonomous company operator. It does not independently build, manage, sell or scale a commercial product. Those are longer-term objectives, not current capabilities.</p>
+   <div className="editorial-prose"><p>The current foundation is not a general-purpose autonomous researcher. It is not yet a self-improving neural intelligence or an autonomous company operator. It does not independently build, manage, sell or scale a commercial product. Those are longer-term objectives, not current capabilities.</p>
     <p>The next meaningful milestone is a bounded research cycle that executes, persists its result, survives restart and passes an independent verification step. Only then should the system be allowed to update its learning state.</p>
     <div className="editorial-link-row"><a href="https://github.com/Vishn-AI/VishnAI" target="_blank" rel="noreferrer">Core engineering repository <Arrow /></a><a href="https://github.com/Vishn-AI/research" target="_blank" rel="noreferrer">Research records <Arrow /></a></div></div></div></section>
  </div>;

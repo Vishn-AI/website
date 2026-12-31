@@ -7,7 +7,7 @@ const read=p=>readFileSync(join(root,p),'utf8');
 test('official identity assets and original research artwork exist',()=>{
  const logo=readFileSync(join(root,'public/vishn-logo.webp'));
  assert.equal(logo.subarray(0,4).toString('ascii'),'RIFF');assert.equal(logo.subarray(8,12).toString('ascii'),'WEBP');
- for(const p of ['public/vishn-mark.svg','public/artwork/field-memory.svg','public/artwork/decision-geometry.svg','public/artwork/verification-lattice.svg','public/artwork/research-intervention-study.svg','public/artwork/research-kernel-loop.svg','public/artwork/validation-to-effect-gap.svg','public/artwork/intelligence-state-space.svg','public/artwork/vishn-institution-field.svg']) assert.ok(existsSync(join(root,p)),p);
+ for(const p of ['public/vishn-mark.svg','public/artwork/classical-study.svg','public/artwork/field-memory.svg','public/artwork/decision-geometry.svg','public/artwork/verification-lattice.svg','public/artwork/research-intervention-study.svg','public/artwork/research-kernel-loop.svg','public/artwork/validation-to-effect-gap.svg','public/artwork/intelligence-state-space.svg','public/artwork/vishn-institution-field.svg']) assert.ok(existsSync(join(root,p)),p);
 });
 test('primary routes have page implementations and prerender metadata',()=>{
  const app=read('src/App.tsx'),pre=read('scripts/prerender-routes.mjs');
@@ -21,8 +21,10 @@ test('research index distinguishes programmes, experiments and technical records
 });
 test('homepage is a restrained research front door, not a duplicate catalogue',()=>{
  const home=read('src/AnthropicStyleHome.tsx');
- assert.ok(home.includes('What would it take to build intelligence that can learn beyond its experience?'));assert.ok(home.includes('The work is at an early stage.'));
- assert.ok(home.includes('Ambition does not substitute for evidence.'));assert.ok(home.includes('A synthetic result is evidence about the synthetic setting.'));
+ assert.ok(home.includes('How does a system learn, reason and act beyond familiar examples?'));
+ assert.ok(home.includes('early-stage, independent research and engineering effort'));
+ assert.ok(home.includes('Claims should not outrun the record.'));
+ assert.ok(home.includes('A synthetic result is evidence about its synthetic setting.'));
  assert.ok(!home.includes('ResearchPublicationIndex'));
 });
 test('systems page states the real capability boundary and current blockers',()=>{

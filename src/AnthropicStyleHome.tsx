@@ -11,7 +11,7 @@ export function AnthropicStyleHome(){
      <p className="v2-body">Vishn is an early-stage, independent research and engineering effort. We publish the questions being studied, the systems and experiments built to examine them, and the evidence those efforts produce. A research direction is not a result; a working prototype is not a validated capability.</p>
      <div className="v2-links"><a className="v2-primary-link" href="/research">Explore the research <Arrow/></a><a href="/policy">Read our standards <Arrow/></a></div>
     </div>
-    <figure className="v2-hero-art"><img src="/artwork/intelligence-state-space.svg" alt="An original research plate exploring possible states and relationships in an intelligent system."/><figcaption><span>RESEARCH PLATE 01</span><span>STATE, STRUCTURE &amp; POSSIBILITY</span></figcaption></figure>
+    <figure className="v2-hero-art"><img src="/artwork/classical-study.svg" alt="An original engraved-style study of a classical marble head within a measured geometric construction."/><figcaption><span>RESEARCH PLATE 01</span><span>FORM, OBSERVATION &amp; REASON</span></figcaption></figure>
    </div>
    <div className="v2-meta-row"><span>MATHEMATICAL FOUNDATIONS</span><span>COMPUTATIONAL METHODS</span><span>EXPERIMENTAL EVIDENCE</span></div>
   </section>

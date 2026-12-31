@@ -52,8 +52,7 @@ test('homepage presents the three research questions, not a product catalogue',(
   'When a decision is no longer valid at the moment of action.',
   'Decisions under delayed evidence',
   'When evidence is not independent',
-  'ReferenceArtwork',
-  'When a decision is no longer valid at the moment of action.'
+  'ReferenceArtwork'
  ]) assert.ok(home.includes(phrase),phrase);
  assert.ok(!home.includes('GENESIS-001'));
  assert.ok(!home.includes('VISHN-R001'));

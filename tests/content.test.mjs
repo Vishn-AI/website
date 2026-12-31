@@ -40,7 +40,7 @@ test('navigation has exactly four destinations and contracts to the mark',()=>{
  for(const label of ['Research','Policy','Company','Systems']) assert.ok(h.includes("label: '"+label+"'"));
  assert.ok(!h.includes('Conjectures')&&!h.includes('Contact')&&!h.includes('Methods'));
  assert.ok(h.includes('/vishn-mark.svg')&&h.includes('vh-brand-word')&&h.includes('is-compact'));
- assert.ok(css.includes('rgba(248,243,232,.31)'));assert.ok(css.includes('backdrop-filter:blur(24px)'));
+ assert.ok(css.includes('rgba(245,242,235,.25)'));assert.ok(css.includes('backdrop-filter:blur(24px)'));
  assert.ok(css.includes('.vh-header.is-compact .vh-brand-word'));assert.ok(css.includes('.vh-header.is-compact .vh-brand-logo'));
 });
 test('footer provides direct email contact and repository links',()=>{

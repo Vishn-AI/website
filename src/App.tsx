@@ -38,6 +38,7 @@ function route(path: string) {
 type PageMetadata = { title: string; description: string; image: string; type?: string; publishedTime?: string };
 const pageMetadata: Record<string, PageMetadata> = {
   '/': { title: 'Home / Vishn', description: 'Vishn is a private research intelligence investigating the foundations of intelligent systems.', image: 'https://vishn.pages.dev/vishn-mark.svg' },
+  '/systems': { title: 'Systems / Vishn', description: 'The current engineering foundation and its documented capability boundaries.', image: 'https://vishn.pages.dev/vishn-mark.svg' },
   '/research': { title: 'Research / Vishn', description: 'Research into representation, reasoning, memory, learning, planning, control and evaluation.', image: 'https://vishn.pages.dev/vishn-mark.svg' },
   '/company': { title: 'Company / Vishn', description: 'Vishn is a private research intelligence focused on the foundations of intelligent systems.', image: 'https://vishn.pages.dev/vishn-mark.svg' },
   '/policy': { title: 'Policy / Vishn', description: 'Research integrity, safety, privacy, evaluation and controlled execution standards.', image: 'https://vishn.pages.dev/vishn-mark.svg' },

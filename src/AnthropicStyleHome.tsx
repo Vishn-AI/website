@@ -15,7 +15,7 @@ export function AnthropicStyleHome(){
     <figure className="vh-home-2027-collage">
      <div className="vh-home-2027-main-image"><img src="https://upload.wikimedia.org/wikipedia/commons/8/8a/Sphaera_Mundi_MET_DP108936.jpg" alt="A 1485 woodcut of a celestial sphere in an early printed edition of Sphaera Mundi."/></div>
      <div className="vh-home-2027-inset"><img src="https://digital.sciencehistory.org/downloads/deriv/jc0ejbh/download_large" alt="An eighteenth-century scientific plate showing astronomical instruments and celestial diagrams."/></div>
-     <figcaption><span>HISTORICAL SCIENTIFIC ILLUSTRATION</span><span><a href="https://commons.wikimedia.org/wiki/File:Sphaera_Mundi_MET_DP108936.jpg" target="_blank" rel="noreferrer">Sphaera Mundi, 1485 · CC0</a></span></figcaption>
+     <figcaption><span>ARCHIVAL SCIENTIFIC ILLUSTRATION</span><span><a href="https://commons.wikimedia.org/wiki/File:Sphaera_Mundi_MET_DP108936.jpg" target="_blank" rel="noreferrer">Sphaera Mundi · CC0</a> · <a href="https://digital.sciencehistory.org/works/a444cea" target="_blank" rel="noreferrer">Astronomie · Public Domain</a></span></figcaption>
     </figure>
    </div>
    <div className="vh-home-2027-meta"><span>MATHEMATICAL INQUIRY</span><span>EXECUTABLE SYSTEMS</span><span>INSPECTABLE EVIDENCE</span></div>

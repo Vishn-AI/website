@@ -5,16 +5,34 @@ export function AnthropicStyleHome(){
   <section className="ah-home-hero">
    <div className="ah-home-kicker"><span>VISHN</span><span>INDEPENDENT RESEARCH · MATHEMATICS · COMPUTATION</span></div>
    <div className="ah-home-hero-grid">
-    <div className="ah-home-copy"><Label>THE FOUNDATIONS OF INTELLIGENCE</Label><h1>Understanding intelligence. Building what we can verify.</h1><p className="ah-home-deck">Vishn is an independent research effort studying how intelligent systems learn, reason, remember and act.</p><p className="ah-home-body">We turn difficult questions into mathematical models, computational experiments and working systems. We publish what the evidence shows—and where it stops.</p><div className="ah-home-actions"><a href="/research">Explore research <Arrow/></a><a href="/company">About Vishn <Arrow/></a></div></div>
-    <figure className="ah-home-art"><div className="ah-art-grid"><img src="/artwork/classical-study.svg" alt="An original engraved study of a classical head within a geometric construction."/><img src="/artwork/plate-geometry.svg" alt="A geometric construction from the Vishn research archive."/><img src="/artwork/plate-memory.svg" alt="An archival-style diagram of memory and temporal relations."/><img src="/artwork/plate-verification.svg" alt="An archival-style study of verification and evidence."/></div><figcaption><span>VISHN / SELECTED RESEARCH PLATES</span><span>FIG. 01—04</span></figcaption></figure>
+    <div className="ah-home-copy">
+     <Label>THE FOUNDATIONS OF INTELLIGENCE</Label>
+     <h1>Intelligence is more than what a system knows.</h1>
+     <p className="ah-home-deck">We study how intelligent systems reason, act, and establish whether their work has achieved its intended result.</p>
+     <p className="ah-home-body">Our research examines the reliability of systems operating beyond a single response: how they represent evidence, preserve context, coordinate actions and recover when the world changes.</p>
+     <div className="ah-home-actions"><a href="/research">Explore our research <Arrow/></a><a href="/company">About Vishn <Arrow/></a></div>
+    </div>
+    <figure className="ah-home-art">
+     <img src="/artwork/research-hero-collage.svg" alt="A bespoke research collage of architectural engraving, source relationships and mathematical constructions."/>
+     <figcaption><span>VISHN / RESEARCH PLATE 01</span><span>TIME · EVIDENCE · STRUCTURE</span></figcaption>
+    </figure>
    </div>
   </section>
-  <section className="ah-home-purpose"><div><Label>OUR APPROACH</Label><h2>Research is a process, not a claim.</h2></div><div><p>Every project starts with a question. We state the assumptions, define a method and decide what would count as evidence before drawing a conclusion.</p><p>A specification is not an implementation. An implementation is not an evaluation. A result in a small simulation is not proof of general capability. We keep those distinctions visible.</p><a className="ah-text-link" href="/policy">Read our research policy <Arrow/></a></div></section>
-  <section className="ah-home-research"><div className="ah-section-heading"><div><Label>THE RESEARCH</Label><h2>Questions worth examining.</h2></div><a href="/research">View all research <Arrow/></a></div><div className="ah-home-research-grid">
-   <a href="/research/general-intelligence"><img src="/artwork/research-capability-map.svg" alt="A map of research questions across capability areas."/><span>RESEARCH PROGRAMME</span><h3>What would it take to build general intelligence?</h3><p>A programme spanning representation, learning, memory, reasoning and control.</p><b>Read the programme <Arrow/></b></a>
-   <a href="/research/exp-005"><img src="/artwork/validity-contract.svg" alt="A formal model of decision validity at the point of action."/><span>WORKING PAPER · EXP-005</span><h3>Decision validity at the boundary of action</h3><p>A formal model of evidence, authority and the gap between validation and effect.</p><b>Read the paper <Arrow/></b></a>
-   <a href="/research/comp-001"><img src="/artwork/comp-001-composition.svg" alt="A study of compositional program induction."/><span>RESEARCH NOTE · COMP-001</span><h3>Compositional program induction</h3><p>A bounded study of learning reusable transformations from demonstrations.</p><b>Read the research note <Arrow/></b></a>
-  </div></section>
-  <section className="ah-home-standards"><div><Label>THE STANDARD</Label><h2>Ambition belongs in the questions. Evidence belongs in the answers.</h2></div><div><p>We are developing the research and engineering foundations. We do not claim to have achieved artificial general intelligence or superintelligence.</p><p>Our public record distinguishes proposals, working systems, completed tests and independently replicated results.</p><a className="ah-text-link" href="/systems">Explore the systems work <Arrow/></a></div></section>
+  <section className="ah-home-purpose">
+   <div><Label>THE QUESTION</Label><h2>What makes an intelligent action justified?</h2></div>
+   <div><p>A system can produce a plausible answer, call a tool successfully and still fail to establish that the intended outcome occurred. The gap between a claim, the evidence behind it and the state it changes is a central problem in reliable intelligence.</p><p>We approach that problem through formal models, controlled experiments and working implementations. We distinguish what has been proved under assumptions, what has been measured in simulation and what remains untested.</p><a className="ah-text-link" href="/research">Read the research record <Arrow/></a></div>
+  </section>
+  <section className="ah-home-research">
+   <div className="ah-section-heading"><div><Label>SELECTED RESEARCH</Label><h2>Three questions. One connected problem.</h2></div><a href="/research">Explore all three papers <Arrow/></a></div>
+   <div className="ah-home-research-grid">
+    <a href="/research/exp-005"><img src="/artwork/exp-005-validity-boundary.svg" alt="The validation-to-effect interval, represented as an architectural and temporal study."/><span>FORMAL WORKING PAPER · EXP-005</span><h3>Decision validity at the boundary of action</h3><p>What can an agent guarantee when evidence and authority may change before an external effect?</p><b>Read the paper <Arrow/></b></a>
+    <a href="/research/exp-002"><img src="/artwork/exp-002-evidence-bound.svg" alt="A study of evidence records, corrections and operational decisions."/><span>EXPERIMENTAL REPORT · EXP-002</span><h3>Evidence-bound decisions under delayed corrections</h3><p>How should a decision change when the evidence that justified it is corrected later?</p><b>Read the study <Arrow/></b></a>
+    <a href="/research/exp-004"><img src="/artwork/exp-004-correlated-evidence.svg" alt="A source record branching into copied reports and independent observations."/><span>EXPERIMENTAL REPORT · EXP-004</span><h3>Correlated evidence and false independence</h3><p>When do repeated reports add information—and when do they merely repeat one source?</p><b>Read the study <Arrow/></b></a>
+   </div>
+  </section>
+  <section className="ah-home-standards">
+   <div><Label>THE STANDARD</Label><h2>Ambition belongs in the questions. Evidence belongs in the answers.</h2></div>
+   <div><p>We do not describe a prototype as a validated capability or a synthetic result as a production outcome. Each publication states its assumptions, evidence class, limitations and reproduction path.</p><p>Our goal is not to publish more titles. It is to make each contribution precise enough to be examined, challenged and improved.</p><a className="ah-text-link" href="/policy">Read our research and engineering policy <Arrow/></a></div>
+  </section>
  </div>;
 }

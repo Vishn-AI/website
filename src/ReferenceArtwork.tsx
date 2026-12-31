@@ -37,7 +37,7 @@ const sources = {
   micrographia: 'https://commons.wikimedia.org/wiki/File:Micrographia_Schem_11.jpg'
 };
 
-export function ReferenceArtwork({ variant = 'observatory', className = '' }: { variant?: ArtworkVariant; className?: string }) {
+export function ReferenceArtwork({ variant = 'observatory', className = '', showSources = true }: { variant?: ArtworkVariant; className?: string; showSources?: boolean }) {
   const art = images[variant];
   const primarySource = variant === 'correlation' ? sources.micrographia : variant === 'evidence' ? sources.hooke : sources.observatory;
   const secondarySource = variant === 'evidence' ? sources.observatory : sources.hooke;
@@ -54,7 +54,7 @@ export function ReferenceArtwork({ variant = 'observatory', className = '' }: { 
       <div className="vh-artwork-mark" aria-hidden="true"><span /><span /><span /></div>
       <figcaption>
         <span>{art.credit}</span>
-        <span><a href={primarySource} target="_blank" rel="noreferrer">Source</a> · <a href={secondarySource} target="_blank" rel="noreferrer">Archive</a></span>
+        {showSources ? <span><a href={primarySource} target="_blank" rel="noreferrer">Source</a> · <a href={secondarySource} target="_blank" rel="noreferrer">Archive</a></span> : null}
       </figcaption>
     </figure>
   );

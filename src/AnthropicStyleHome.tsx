@@ -1,14 +1,18 @@
 const Arrow=()=> <span aria-hidden="true">↗</span>;
+const Eyebrow=({children}:{children:string})=><p className="v2-eyebrow">{children}</p>;
 export function AnthropicStyleHome(){
  return <div className="anth-home">
-  <section className="anth-home-hero">
-   <div className="anth-overline"><span>VISHN / PRIVATE RESEARCH INTELLIGENCE</span><span>MATHEMATICS · COMPUTATION · SYSTEMS</span></div>
-   <p className="v2-eyebrow">INDEPENDENT RESEARCH</p>
-   <h1>Research into the foundations of intelligence.</h1>
-   <p className="anth-home-lede">Vishn investigates how intelligent systems represent information, learn from evidence, reason under uncertainty and act reliably.</p>
-   <p className="anth-home-copy">The work is pursued through mathematical inquiry, computational methods and inspectable engineering. Public claims remain bounded by what has actually been specified, implemented and tested. This is a research direction, not a claim of achieved artificial general intelligence or superintelligence.</p>
-   <div className="anth-home-links"><a href="/research">Research <Arrow/></a><a href="/policy">Policy <Arrow/></a><a href="/company">Company <Arrow/></a><a href="/systems">Systems <Arrow/></a></div>
+  <section className="editorial-hero editorial-home-hero">
+   <div className="editorial-hero-copy"><div className="anth-overline"><span>VISHN / INDEPENDENT RESEARCH</span><span>MATHEMATICS · COMPUTATION · SYSTEMS</span></div><Eyebrow>THE FOUNDATIONS OF INTELLIGENCE</Eyebrow><h1>Understanding intelligence is a scientific endeavour.</h1><p className="anth-lede">Vishn is an independent research effort investigating how intelligent systems learn, reason, remember and act.</p><p className="anth-intro">We work across mathematical inquiry, computational research and systems engineering. Our aim is to turn difficult questions into precise models, experiments and systems whose limits can be examined.</p><div className="editorial-hero-links"><a href="/research">Explore our research <Arrow/></a><a href="/company">About Vishn <Arrow/></a></div></div>
+   <figure className="editorial-hero-art"><img src="/artwork/vishn-research-plate.svg" alt="An original geometric plate exploring intersecting relations and spatial structure."/><figcaption><span>VISHN / FIG. 01</span><span>STRUCTURE, RELATION, FORM</span></figcaption></figure>
   </section>
-  <section className="anth-home-statement"><div><p className="v2-eyebrow">A STANDARD OF WORK</p><h2>Evidence before assertion.</h2></div><div><p>A technical claim must identify what is being claimed, the assumptions it depends on and the evidence that supports it. A working implementation is not yet a result. A result in a controlled environment is not yet a general capability.</p><a className="anth-text-link" href="/research">Read the research record <Arrow/></a></div></section>
+  <section className="editorial-home-intro"><div><Eyebrow>OUR APPROACH</Eyebrow><h2>Research should be inspectable.</h2></div><div><p>We begin with a defined question. We state the assumptions. We build a method that can be examined, compare it with relevant alternatives and preserve the result—including when it is negative or inconclusive.</p><p>We distinguish long-term research objectives from demonstrated capabilities. Vishn does not claim to have achieved artificial general intelligence or superintelligence.</p><a className="anth-text-link" href="/policy">Read our research and engineering policy <Arrow/></a></div></section>
+  <section className="editorial-home-work"><div className="editorial-section-head"><div><Eyebrow>THE WORK</Eyebrow><h2>Four connected responsibilities.</h2></div><p>Research, policy, company and systems describe different parts of the same effort.</p></div><div className="editorial-home-links-grid">
+   <a href="/research"><span>01 / RESEARCH</span><h3>Ask better questions.</h3><p>Investigate representation, learning, memory, reasoning and evaluation.</p><b>Explore research <Arrow/></b></a>
+   <a href="/policy"><span>02 / POLICY</span><h3>Make standards concrete.</h3><p>Set expectations for evidence, authority, safety, privacy and accountability.</p><b>Read the policy <Arrow/></b></a>
+   <a href="/company"><span>03 / COMPANY</span><h3>Explain the work.</h3><p>Understand the purpose, approach and principles behind Vishn.</p><b>About Vishn <Arrow/></b></a>
+   <a href="/systems"><span>04 / SYSTEMS</span><h3>Build what can be tested.</h3><p>Follow the engineering foundations and their documented limits.</p><b>Explore systems <Arrow/></b></a>
+  </div></section>
+  <section className="editorial-home-quote"><img src="/artwork/scientific-method.svg" alt="A scientific method diagram linking hypothesis, protocol, execution, analysis and replication."/><div><Eyebrow>THE STANDARD</Eyebrow><h2>Ambition belongs in the questions. Evidence belongs in the answers.</h2><p>We publish what has been done, what remains uncertain and what would change our view.</p><a className="anth-text-link" href="/research">Read the research record <Arrow/></a></div></section>
  </div>;
 }

@@ -39,12 +39,12 @@ function route(path: string) {
 }
 type PageMetadata = { title: string; description: string; image: string; type?: string; publishedTime?: string };
 const pageMetadata: Record<string, PageMetadata> = {
-  '/': { title: 'Home / Vishn', description: 'Vishn is a private research intelligence investigating the foundations of intelligent systems.', image: 'https://vishn.pages.dev/artwork/classical-study.svg' },
+  '/': { title: 'Home / Vishn', description: 'Vishn is a private research intelligence investigating the foundations of intelligent systems.', image: 'https://upload.wikimedia.org/wikipedia/commons/8/8a/Sphaera_Mundi_MET_DP108936.jpg' },
   '/product': { title: 'Product / Vishn', description: 'Commercial products are distinct from Vishn’s private research intelligence.', image: 'https://vishn.pages.dev/artwork/research-kernel-loop.svg' },
   '/systems': { title: 'Intelligence / Vishn', description: 'The current engineering foundation and its documented capability boundaries.', image: 'https://vishn.pages.dev/artwork/research-kernel-loop.svg' },
   '/intelligence': { title: 'Intelligence / Vishn', description: 'The current engineering foundation and its documented capability boundaries.', image: 'https://vishn.pages.dev/artwork/research-kernel-loop.svg' },
   '/safety': { title: 'Safety / Vishn', description: 'Intrinsic safety as an open research direction and foundational engineering commitment.', image: 'https://vishn.pages.dev/artwork/verification-lattice.svg' },
-  '/research': { title: 'Research / Vishn', description: 'Research into representation, reasoning, memory, learning, planning, control and evaluation.', image: 'https://vishn.pages.dev/artwork/vishn-research-plate.svg' },
+  '/research': { title: 'Research / Vishn', description: 'Research into representation, reasoning, memory, learning, planning, control and evaluation.', image: 'https://digital.sciencehistory.org/downloads/deriv/jc0ejbh/download_large' },
   '/company': { title: 'Company / Vishn', description: 'Vishn is a private research intelligence focused on the foundations of intelligent systems.', image: 'https://vishn.pages.dev/artwork/vishn-institution-field.svg' },
   '/policy': { title: 'Policy / Vishn', description: 'Research integrity, safety, privacy, evaluation and controlled execution standards.', image: 'https://vishn.pages.dev/vishn-logo.webp' },
 };

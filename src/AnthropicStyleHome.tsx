@@ -13,13 +13,13 @@ export function AnthropicStyleHome() {
         </div>
         <div className="vh-reference-hero-grid">
           <div className="vh-reference-hero-copy">
-            <Label>THE FOUNDATIONS OF INTELLIGENCE</Label>
-            <h1>We study what makes intelligent systems reliable.</h1>
-            <p className="vh-reference-deck">How systems represent evidence, reason under change, and act in the world.</p>
-            <p className="vh-reference-body">Vishn is an independent research and engineering effort. We use mathematical models, controlled experiments and working systems to make difficult questions precise—and their answers open to scrutiny.</p>
+            <Label>AN INDEPENDENT RESEARCH EFFORT</Label>
+            <h1>Building a deeper understanding of intelligence.</h1>
+            <p className="vh-reference-deck">We study how intelligent systems represent the world, reason from evidence, learn, and act.</p>
+            <p className="vh-reference-body">Vishn brings mathematical inquiry, controlled experiments and systems engineering to questions about intelligence. We publish methods, evidence and limitations—not claims that outrun the work.</p>
             <div className="vh-reference-actions">
               <a href="/research" className="vh-reference-primary-link">Explore our research <Arrow /></a>
-              <a href="/systems">Our systems <Arrow /></a>
+              <a href="/systems">Explore our systems <Arrow /></a>
             </div>
           </div>
           <ReferenceArtwork variant="observatory" className="vh-home-artwork" />
@@ -33,10 +33,10 @@ export function AnthropicStyleHome() {
         </div>
         <div className="vh-reference-feature-grid">
           <div className="vh-reference-feature-copy">
-            <h2>A decision can expire before it takes effect.</h2>
-            <p>Between checking an operation and the moment it changes an external system, the facts that justified it may change. This paper formalises that interval and separates conditional commit, fencing, idempotency and postcondition verification.</p>
-            <p className="vh-reference-evidence-note">Formal model and propositions. The confirmatory interleaving experiment remains pending.</p>
-            <a className="vh-reference-text-link" href="/research/exp-005">Read the paper <Arrow /></a>
+            <h2>When a decision is no longer valid at the moment of action.</h2>
+            <p>A system may verify its assumptions, then act after the underlying state has changed. EXP-005 formalises this validation-to-effect gap and examines the conditions needed for safe delegated execution.</p>
+            <p className="vh-reference-evidence-note">The current record contains a formal model and propositions. Confirmatory interleaving experiments remain pending.</p>
+            <a className="vh-reference-text-link" href="/research/exp-005">Read the working paper <Arrow /></a>
           </div>
           <ReferenceArtwork variant="instrument" className="vh-feature-artwork" />
         </div>
@@ -44,39 +44,46 @@ export function AnthropicStyleHome() {
 
       <section className="vh-reference-programme">
         <div className="vh-reference-section-head">
-          <div><Label>THE RESEARCH PROGRAMME</Label><h2>Three questions. One connected problem.</h2></div>
-          <a href="/research">All research <Arrow /></a>
+          <div><Label>SELECTED RESEARCH</Label><h2>Questions about evidence, learning and action.</h2></div>
+          <a href="/research">View all research <Arrow /></a>
         </div>
         <div className="vh-reference-paper-grid">
           <a className="vh-reference-paper" href="/research/exp-002">
             <ReferenceArtwork variant="evidence" className="vh-card-artwork" showSources={false} />
             <div className="vh-reference-paper-meta"><span>EXP-002</span><span>SYNTHETIC STUDY</span></div>
-            <h3>Evidence-bound decisions under delayed corrections</h3>
-            <p>When the evidence behind a decision changes, what should happen at execution?</p>
+            <h3>Decisions under delayed evidence</h3>
+            <p>How should a system respond when evidence changes after a decision has been formed?</p>
             <span className="vh-reference-paper-link">Read the study <Arrow /></span>
           </a>
           <a className="vh-reference-paper" href="/research/exp-004">
             <ReferenceArtwork variant="correlation" className="vh-card-artwork" showSources={false} />
             <div className="vh-reference-paper-meta"><span>EXP-004</span><span>SYNTHETIC STUDY</span></div>
-            <h3>Correlated evidence and false independence</h3>
-            <p>When do repeated reports add information—and when do they repeat one source?</p>
+            <h3>When evidence is not independent</h3>
+            <p>How should reports be combined when several sources share the same origin?</p>
             <span className="vh-reference-paper-link">Read the study <Arrow /></span>
+          </a>
+          <a className="vh-reference-paper" href="/research/comp-001">
+            <ReferenceArtwork variant="cosmos" className="vh-card-artwork" showSources={false} />
+            <div className="vh-reference-paper-meta"><span>COMP-001</span><span>BOUNDED EXPERIMENT</span></div>
+            <h3>Learning hidden program transformations</h3>
+            <p>A bounded test of whether inferred primitives can be composed on held-out programs.</p>
+            <span className="vh-reference-paper-link">Read the experiment <Arrow /></span>
           </a>
         </div>
       </section>
 
       <section className="vh-reference-method">
-        <div><Label>HOW WE WORK</Label><h2>Make the question precise. Make the result inspectable.</h2></div>
+        <div><Label>OUR APPROACH</Label><h2>Make the question precise. Make the evidence inspectable.</h2></div>
         <div className="vh-reference-method-copy">
-          <p>We state assumptions before interpreting results. We compare against relevant baselines. We preserve negative findings and distinguish formal arguments from synthetic measurements and deployed behaviour.</p>
-          <p>A passing test is not a scientific result. A simulation is not field evidence. A prototype is not an established capability.</p>
+          <p>We define the problem before selecting a method. We state assumptions, compare against baselines and report what failed as well as what worked.</p>
+          <p>Formal results, synthetic measurements and deployed behaviour are different kinds of evidence. We do not present one as another.</p>
           <a href="/policy">Read our research standards <Arrow /></a>
         </div>
       </section>
 
       <section className="vh-reference-closing">
-        <div><Label>VISHN / SYSTEMS</Label><h2>Research should change what we can build—and what we can prove.</h2></div>
-        <div><p>Our engineering work turns research questions into inspectable software, bounded experiments and systems with explicit capability limits.</p><a href="/systems">Explore the systems work <Arrow /></a></div>
+        <div><Label>FROM RESEARCH TO SYSTEMS</Label><h2>Ideas matter when they survive contact with reality.</h2></div>
+        <div><p>Our engineering work turns research questions into inspectable software and bounded experiments. Each system has a documented scope, a testable claim and known limitations.</p><a href="/systems">Explore the systems work <Arrow /></a></div>
       </section>
     </div>
   );

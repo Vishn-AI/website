@@ -1,4 +1,5 @@
 import type React from 'react';
+import { ReferenceArtwork } from './ReferenceArtwork';
 
 type SectionProps = { n: string; title: string; id?: string; children: React.ReactNode };
 const Section = ({ n, title, id, children }: SectionProps) => (
@@ -23,7 +24,7 @@ function ArticleFrame({ code, title, abstract, date, status, image, imageAlt, fi
       <p className="rp-abstract">{abstract}</p>
       <div className="rp-meta"><span>VERSION 0.1</span><span>PUBLISHED {date}</span><span>RESEARCH NOTE</span><span>VISHN / RESEARCH</span></div>
     </header>
-    <figure className="rp-hero-figure"><img src={image} alt={imageAlt}/><figcaption><span>{code} / FIGURE 01</span><span>{figureCaption}</span></figcaption></figure>
+    <div className="rp-figure-pair"><ReferenceArtwork variant={artworkVariant} className="rp-reference-artwork"/><figure className="rp-hero-figure"><img src={image} alt={imageAlt}/><figcaption><span>{code} / FIGURE 01</span><span>{figureCaption}</span></figcaption></figure></div>
     <div className="rp-status"><strong>Evidence status</strong><span>{status}</span></div>
     <div className="rp-body">{children}</div>
     <footer className="rp-footer">
@@ -215,4 +216,5 @@ export function ResearchArticlePage({ slug }: { slug: string }) {
   if (slug === 'r001') return <R001/>;
   if (slug === 'evidence-gated-evolution') return <EvidenceGatedEvolution/>;
   return null;
-}
+}  const artworkVariant = code.includes('COMP') ? 'correlation' : code.includes('R001') ? 'evidence' : 'instrument';
+

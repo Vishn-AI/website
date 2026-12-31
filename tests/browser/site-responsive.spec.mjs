@@ -45,8 +45,8 @@ for(const route of routes) for(const width of (route.path.startsWith('/research/
  expect(heading.length).toBeGreaterThan(8);
  if(route.path==='/'){
   await expect(page.locator('main .rv-paper-row')).toHaveCount(0);
-  await expect(page.locator('main')).toContainText('We study what makes intelligent systems reliable.');
-  await expect(page.locator('main')).toContainText('A decision can expire before it takes effect.');
+  await expect(page.locator('main')).toContainText('We study how intelligent systems represent the world, reason from evidence, learn, and act.');
+  await expect(page.locator('main')).toContainText('When a decision is no longer valid at the moment of action.');
   await expect(page.locator('main img').first()).toBeVisible();
  }
  if(route.path==='/research'){

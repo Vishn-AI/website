@@ -47,11 +47,11 @@ test('the three research records state their evidence boundaries',()=>{
 test('homepage presents the three research questions, not a product catalogue',()=>{
  const home=read('src/AnthropicStyleHome.tsx');
  for(const phrase of [
-  'We study what makes intelligent systems reliable.',
+  'Building a deeper understanding of intelligence.',
   'FEATURED RESEARCH',
-  'A decision can expire before it takes effect.',
-  'Evidence-bound decisions under delayed corrections',
-  'Correlated evidence and false independence',
+  'When a decision is no longer valid at the moment of action.',
+  'Decisions under delayed evidence',
+  'When evidence is not independent',
   'ReferenceArtwork'
  ]) assert.ok(home.includes(phrase),phrase);
  assert.ok(!home.includes('GENESIS-001'));

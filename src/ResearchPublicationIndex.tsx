@@ -9,6 +9,7 @@ type Publication = {
   image: string;
   alt: string;
   contribution: string;
+  source: string;
 };
 
 const publications: Publication[] = [
@@ -22,7 +23,8 @@ const publications: Publication[] = [
     href: '/research/exp-005',
     image: 'https://upload.wikimedia.org/wikipedia/commons/f/f4/Istambul_observatory_in_1577.jpg',
     alt: 'A 1577 Ottoman miniature showing astronomers working with observational instruments.',
-    contribution: 'Separates conditional commit, fencing, idempotency and postcondition verification. It does not claim a new distributed transaction primitive or a tested production guarantee.'
+    contribution: 'Separates conditional commit, fencing, idempotency and postcondition verification. It does not claim a new distributed transaction primitive or a tested production guarantee.',
+    source: 'https://github.com/Vishn-AI/research/tree/main/exp-005-dve'
   },
   {
     id: 'EXP-002',
@@ -34,7 +36,8 @@ const publications: Publication[] = [
     href: '/research/exp-002',
     image: 'https://upload.wikimedia.org/wikipedia/commons/f/fe/RobertHookeMicrographia1665.jpg',
     alt: 'Robert Hooke’s 1665 microscopic drawing of cork cells.',
-    contribution: 'The evidence-bound condition reduces false authorisation in the declared generator, at the cost of fewer executed operations. The result depends on a correct, known authority register.'
+    contribution: 'The evidence-bound condition reduces false authorisation in the declared generator, at the cost of fewer executed operations. The result depends on a correct, known authority register.',
+    source: 'https://github.com/Vishn-AI/research/tree/main/experiments/EXP-002-evidence-bound-decisions'
   },
   {
     id: 'EXP-004',
@@ -46,7 +49,8 @@ const publications: Publication[] = [
     href: '/research/exp-004',
     image: 'https://upload.wikimedia.org/wikipedia/commons/0/0d/Micrographia_Schem_11.jpg',
     alt: 'A plate from Micrographia showing the structure and texture of cork.',
-    contribution: 'Group-balanced aggregation is more accurate in the fully copied condition when provenance groups are known; flat majority is stronger when reports are independent. The study does not solve source-dependency discovery.'
+    contribution: 'Group-balanced aggregation is more accurate in the fully copied condition when provenance groups are known; flat majority is stronger when reports are independent. The study does not solve source-dependency discovery.',
+    source: 'https://github.com/Vishn-AI/research/tree/main/experiments/EXP-004-correlated-evidence'
   }
 ];
 
@@ -62,7 +66,7 @@ function PaperRow({ paper, featured = false }: { paper: Publication; featured?: 
         <h3><a href={paper.href}>{paper.title}</a></h3>
         <p className="rv-paper-summary">{paper.summary}</p>
         <p className="rv-paper-contribution">{paper.contribution}</p>
-        <div className="rv-paper-bottom"><span>{paper.status}</span><a href={paper.href}>{paper.id === 'EXP-005' ? 'Read the paper' : 'Read the study'} <span aria-hidden="true">↗</span></a></div>
+        <div className="rv-paper-bottom"><span>{paper.status}</span><a href={paper.href}>{paper.id === 'EXP-005' ? 'Read the paper' : 'Read the study'} <span aria-hidden="true">↗</span></a><a href={paper.source} target="_blank" rel="noreferrer">Code and protocol <span aria-hidden="true">↗</span></a></div>
       </div>
     </article>
   );

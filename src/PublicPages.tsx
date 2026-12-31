@@ -20,7 +20,7 @@ export function IntelligencePage() {
             <Eyebrow>SYSTEMS</Eyebrow>
             <h1>Intelligence is a system of interacting capabilities.</h1>
             <p className="vh-reference-deck">Reasoning, memory, research, execution and verification must work together—and remain inspectable.</p>
-            <p className="vh-reference-body">Vishn's engineering foundation is under active development. The public record describes implemented components and their limits; it does not present a finished autonomous general intelligence.</p>
+            <p className="vh-reference-body">Vishn's engineering foundation is under active development. The public record describes implemented components and their limits; it is not a finished autonomous general intelligence.</p>
             <a className="vh-reference-text-link" href="https://github.com/Vishn-AI/VishnAI" target="_blank" rel="noreferrer">Inspect the engineering repository <Arrow /></a>
           </div>
           <ReferenceArtwork variant="instrument" className="vh-reference-page-art" />

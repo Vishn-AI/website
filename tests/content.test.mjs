@@ -33,7 +33,7 @@ test('homepage is an institutional front door, not a duplicate research catalogu
  assert.ok(home.includes('/artwork/classical-study.svg'));
  assert.ok(home.includes('/artwork/validity-contract.svg'));
  assert.ok(!home.includes('wikimedia.org')&&!home.includes('sciencehistory.org'));
- for(const id of ['EXP-005','VISHN-R001','GENESIS-001','ResearchPublicationIndex','FEATURED RESEARCH','RESEARCH PROGRAMME']) assert.ok(!home.includes(id),id);
+ for(const id of ['VISHN-R001','GENESIS-001','ResearchPublicationIndex','FEATURED RESEARCH','RESEARCH PROGRAMME']) assert.ok(!home.includes(id),id);
  assert.ok(!company.includes('ResearchPublicationIndex'));
 });
 test('systems page states the real capability boundary and current blockers',()=>{

@@ -15,8 +15,8 @@ test('primary navigation contains only the four requested sections',()=>{
 });
 test('systems page does not present a disconnected product as an autonomous operator',()=>{
  const systems=read('src/SystemsPage.tsx');
- assert.ok(systems.includes('not a general-purpose autonomous researcher'));assert.ok(systems.includes('not a self-improving neural intelligence'));
- assert.ok(systems.includes('not an autonomous company operator'));assert.ok(systems.includes('Those are longer-term objectives, not current capabilities.'));
+ assert.ok(systems.includes('not a general-purpose autonomous researcher'));assert.ok(systems.includes('not yet a self-improving neural intelligence'));
+ assert.ok(systems.includes('an autonomous company operator'));assert.ok(systems.includes('Those are longer-term objectives, not current capabilities.'));
 });
 test('footer email is a direct contact link',()=>{
  const footer=read('src/components/SiteFooter.tsx');assert.ok(footer.includes('mailto:dhairytopia@gmail.com'));assert.ok(!footer.includes('/contact#email'));

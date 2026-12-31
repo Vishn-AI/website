@@ -41,3 +41,6 @@ html{scroll-behavior:smooth;scroll-padding-top:100px}body{background:var(--v-pap
 .v2-subhero h1,.v2-hero-copy h1{font-size:clamp(44px,5.4vw,70px);line-height:1.04}
 .v2-deck{font-size:20px;line-height:1.5}.v2-research-grid h3{font-size:22px}.v2-research-grid p{font-size:14px}
 @media(max-width:680px){.v2-wrap{width:calc(100% - 36px)}.v2-subhero h1,.v2-hero-copy h1{font-size:clamp(40px,11vw,54px)}}
+
+.vh-header.is-compact .vh-brand-word{opacity:0;width:0;overflow:hidden;letter-spacing:0;transition:opacity .2s,width .2s,letter-spacing .2s}.vh-header.is-compact .vh-brand-logo{width:30px;height:30px;transform:scale(1.08);transition:transform .2s}
+@media(prefers-reduced-motion:reduce){.vh-header .vh-brand-word,.vh-header .vh-brand-logo{transition:none}}

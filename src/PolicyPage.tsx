@@ -1,4 +1,3 @@
-const Arrow=()=> <span aria-hidden="true">↗</span>;
 const Eyebrow=({children}:{children:string})=><p className="v2-eyebrow">{children}</p>;
 const standards=[
  ['Research integrity','State the question, method, assumptions and evidence. Do not extend a result beyond the conditions tested.'],

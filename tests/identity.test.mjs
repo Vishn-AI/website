@@ -9,7 +9,7 @@ test('homepage presents an early intelligence-system effort without claiming ach
  const home=read('src/AnthropicStyleHome.tsx');
  assert.ok(home.includes('INDEPENDENT RESEARCH &amp; ENGINEERING'));
  assert.ok(home.includes('That is an objective, not a description of the current software.'));
- assert.ok(home.includes('The work is early'));
+ assert.ok(home.includes('The present work is foundational'));
  assert.ok(!home.includes('Claims should be traceable to work.'));
  assert.ok(!home.includes('Vishn studies the mechanisms'));
 });

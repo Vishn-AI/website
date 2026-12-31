@@ -256,3 +256,24 @@ html{scroll-behavior:smooth;scroll-padding-top:100px}body{background:var(--v-pap
  .v2-footer-bottom{align-items:flex-start;flex-direction:column;gap:12px}
  .v2-footer-bottom nav{flex-wrap:wrap;gap:15px}
 }
+
+/* Policy page follows the same compact editorial measure as the other sections. */
+.policy-v4 .ip-hero{width:min(1120px,calc(100% - 80px));margin:0 auto;padding:56px 0 44px!important}
+.policy-v4 .ip-hero .ip-overline{margin-bottom:34px}
+.policy-v4 .ip-hero h1{max-width:760px!important;margin:0!important;font:500 clamp(36px,4vw,48px)/1.1 var(--v-serif)!important;letter-spacing:-.035em!important}
+.policy-v4 .ip-deck{max-width:760px!important;font:400 clamp(18px,1.6vw,21px)/1.55 var(--v-serif)!important}
+.policy-v4 .ip-meta{margin-top:24px}
+.policy-v4 .ip-position,.policy-v4 .ip-standards,.policy-v4 .ip-lifecycle,.policy-v4 .ip-limits{width:min(1120px,calc(100% - 80px));margin-inline:auto}
+.policy-v4 .ip-position{padding:36px 0 44px!important}
+.policy-v4 .ip-position h2,.policy-v4 .ip-section-head h2,.policy-v4 .ip-lifecycle h2,.policy-v4 .ip-limits h2{font:500 clamp(27px,3vw,36px)/1.15 var(--v-serif)!important;letter-spacing:-.025em!important}
+.policy-v4 .ip-standards,.policy-v4 .ip-lifecycle,.policy-v4 .ip-limits{padding:40px 0!important}
+.policy-v4 .ip-section-head{grid-template-columns:1fr .62fr!important;gap:44px!important}
+.policy-v4 .ip-list article{padding:18px 0!important}
+.policy-v4 .ip-list h3,.policy-v4 .ip-stage-grid h3{font:500 19px/1.25 var(--v-serif)!important}
+.policy-v4 .ip-list p,.policy-v4 .ip-stage-grid p,.policy-v4 .ip-position p,.policy-v4 .ip-limits p{font:13px/1.75 var(--v-sans)!important}
+@media(max-width:680px){
+ .policy-v4 .ip-hero,.policy-v4 .ip-position,.policy-v4 .ip-standards,.policy-v4 .ip-lifecycle,.policy-v4 .ip-limits{width:calc(100% - 36px)}
+ .policy-v4 .ip-hero{padding:38px 0 30px!important}
+ .policy-v4 .ip-hero h1{font-size:36px!important}
+ .policy-v4 .ip-section-head{grid-template-columns:1fr!important;gap:10px!important}
+}

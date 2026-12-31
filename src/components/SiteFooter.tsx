@@ -4,7 +4,7 @@ const contacts=[
  {label: 'Email',href:'mailto:dhairytopia@gmail.com',icon:<path fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" d="M3 5.5h18v13H3zM3.5 6l8.5 7 8.5-7"/>}
 ];
 const groups=[
- {title:'Research',links:[['Research overview','/research'],['General intelligence programme','/research/general-intelligence'],['Working papers','/research#publications']]},
+ {title:'Research',links:[['Research overview','/research'],['Decision validity · EXP-005','/research/exp-005'],['Delayed corrections · EXP-002','/research/exp-002'],['Correlated evidence · EXP-004','/research/exp-004']]},
  {title:'Vishn',links:[['Policy','/policy'],['Company','/company'],['Systems','/systems']]},
 ];
 export function SiteFooter(){return <footer className="site-footer ah-footer">

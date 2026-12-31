@@ -4,10 +4,13 @@ import {readFileSync} from 'node:fs';
 import {join} from 'node:path';
 const root=new URL('..',import.meta.url).pathname;
 const read=p=>readFileSync(join(root,p),'utf8');
-test('brand title contracts to the supplied mark on scroll',()=>{
- const header=read('src/components/SiteHeader.tsx'),css=read('src/styles/site-release.css');
- assert.ok(header.includes('vh-brand-word')&&header.includes('vh-brand-logo'));assert.ok(header.includes('VISHN AI')&&header.includes('/vishn-mark.svg')&&header.includes('is-compact'));
- assert.ok(css.includes('.vh-header.is-compact .vh-brand-word'));assert.ok(css.includes('.vh-header.is-compact .vh-brand-logo'));
+test('V/SHN title resolves to the supplied mark on scroll',()=>{
+ const header=read('src/components/SiteHeader.tsx'),css=read('src/styles/anthropic-finish.css');
+ assert.ok(header.includes('V/SHN')&&header.includes('vh-brand-word')&&header.includes('vh-brand-logo'));
+ assert.ok(header.includes('/vishn-mark.svg')&&header.includes('is-compact'));
+ assert.ok(css.includes('.vh-header.is-compact .vh-brand-word'));
+ assert.ok(css.includes('.vh-header.is-compact .vh-brand-logo'));
+ assert.ok(css.includes('rgba(250,249,245,.25)')&&css.includes('blur(24px)'));
 });
 test('primary navigation contains only the four requested sections',()=>{
  const header=read('src/components/SiteHeader.tsx');const nav=header.slice(header.indexOf('const navigation'),header.indexOf('];'));

@@ -44,7 +44,7 @@ for(const route of routes) for(const width of viewports) test(`${route.name} ren
  const dims=await page.evaluate(()=>({viewport:innerWidth,document:document.documentElement.scrollWidth,body:document.body.scrollWidth}));
  expect(dims.document).toBeLessThanOrEqual(width);expect(dims.body).toBeLessThanOrEqual(width);
  const brand=page.locator('.vh-brand');await expect(brand).toBeVisible();
- await expect(brand.locator('.vh-brand-word')).toHaveText('VISHN AI');
+ await expect(brand.locator('.vh-brand-word')).toHaveText('V/SHN');
  await expect(brand.locator('.vh-brand-logo')).toHaveAttribute('src','/vishn-mark.svg');
  const navLabels=await page.locator('.vh-nav a').allTextContents();
  if(width>680){

@@ -14,7 +14,7 @@ export function SiteHeader({ menuOpen, setMenuOpen }: Props) {
   const headerRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    const update = () => setCompact(window.scrollY > 48);
+    const update = () => setCompact(window.scrollY > 24);
     update();
     window.addEventListener('scroll', update, { passive: true });
     return () => window.removeEventListener('scroll', update);
@@ -42,8 +42,8 @@ export function SiteHeader({ menuOpen, setMenuOpen }: Props) {
         <nav className="vh-nav vh-nav-left" aria-label="Primary navigation">
           {navigation.slice(0, 2).map(link => <a key={link.href} href={link.href}>{link.label}</a>)}
         </nav>
-        <a className="vh-brand" href="/" aria-label="Vishn home">
-          <span className="vh-brand-word">VISHN AI</span>
+        <a className="vh-brand" href="/" aria-label="V/SHN home">
+          <span className="vh-brand-word">V/SHN</span>
           <img className="vh-brand-logo" src="/vishn-mark.svg" alt="" width="34" height="34" />
         </a>
         <nav className="vh-nav vh-nav-right" aria-label="Company navigation">

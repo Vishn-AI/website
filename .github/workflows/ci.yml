@@ -4,6 +4,9 @@ on:
     branches: [main, research-paper-and-editorial-revision-2026-12-30]
   pull_request:
     branches: [main]
+concurrency:
+  group: website-checks-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:

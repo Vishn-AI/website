@@ -39,9 +39,9 @@ function route(path: string) {
 
 type PageMetadata = { title: string; description: string; image: string; type?: string; publishedTime?: string };
 const pageMetadata: Record<string, PageMetadata> = {
-  '/': { title: 'Home / Vishn', description: 'Vishn is an independent research and engineering organisation studying how intelligent systems represent information, learn, reason and act.', image: 'https://vishn.pages.dev/artwork/vishn-state-space-plate.svg' },
+  '/': { title: 'Home / Vishn', description: 'Vishn is an independent research and engineering effort investigating the mathematical and computational foundations of intelligent systems.', image: 'https://vishn.pages.dev/artwork/vishn-state-space-plate.svg' },
   '/product': { title: 'Systems / Vishn', description: 'A bounded public evaluation environment for analysing supplied business records and preparing reviewable outputs.', image: 'https://vishn.pages.dev/artwork/evolution-gate.svg' },
-  '/research': { title: 'Research / Vishn', description: 'Research into how intelligent systems represent information, learn, reason, plan and act, with methods and limitations documented.', image: 'https://vishn.pages.dev/artwork/vishn-research-plate.svg' },
+  '/research': { title: 'Research / Vishn', description: 'Research into representation, learning, memory, reasoning, transfer and reliable action, with methods and evidence status documented.', image: 'https://vishn.pages.dev/artwork/vishn-research-plate.svg' },
   '/research/general-intelligence': { title: 'General intelligence / Vishn', description: 'A research agenda for representation, reasoning, memory, learning, planning, scientific discovery and broad capability evaluation.', image: 'https://vishn.pages.dev/artwork/research-capability-map.svg' },
   '/research/r001': { title: 'Research / Vishn', description: 'Research into representation, reasoning, memory, learning, planning, control and the evaluation of intelligent systems.', image: 'https://vishn.pages.dev/artwork/vishn-research-plate.svg' },
   '/research/exp-002': { title: 'EXP-002 / Vishn', description: 'A synthetic experiment on evidence-bound decisions under delayed corrections, with correctness and blocking costs reported separately.', image: 'https://vishn.pages.dev/artwork/verification-lattice.svg', type: 'article' },

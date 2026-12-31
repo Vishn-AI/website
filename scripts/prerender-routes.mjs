@@ -21,7 +21,7 @@ const routes = {
   research: {
     file: "research.html", path: "/research", title: "Research / Vishn",
     description: "Research into how intelligent systems represent information, learn, reason, plan and act, with methods and limitations documented.",
-    image: "https://digital.sciencehistory.org/downloads/deriv/jc0ejbh/download_large"
+    image: "https://digital.sciencehistory.org/downloads/deriv/jc0ejbh/download_medium"
   },
   "research/general-intelligence": {
     file: "research/general-intelligence/index.html", path: "/research/general-intelligence",

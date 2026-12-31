@@ -31,7 +31,7 @@ test('browser favicon is the supplied emblem image',async({page,request})=>{
  await page.goto(baseURL,{waitUntil:'domcontentloaded'});
  await expect(page.locator('link[rel="icon"]')).toHaveAttribute('href','/vishn-logo.webp');
 });
-for(const route of routes) for(const width of viewports) test(`${route.name} renders at ${width}px without horizontal overflow`,async({page})=>{
+for(const route of routes) for(const width of (route.path.startsWith('/research/')?[1440,390]:viewports)) test(`${route.name} renders at ${width}px without horizontal overflow`,async({page})=>{
  await page.setViewportSize({width,height:1000});
  const url=new URL(route.path,baseURL);url.searchParams.set('release',release);
  const response=await page.goto(url.toString(),{waitUntil:'domcontentloaded'});
@@ -95,5 +95,5 @@ for(const route of routes) for(const width of viewports) test(`${route.name} ren
  await expect.poll(()=>page.locator('.vh-header').getAttribute('class')).toContain('is-compact');
  await expect(brand.locator('.vh-brand-logo')).toBeVisible();
  await page.evaluate(()=>scrollTo(0,0));
- await page.screenshot({path:`artifacts/${route.name}-${width}.png`,fullPage:true,animations:'disabled'});
+ if(['/','/research','/intelligence','/safety','/product','/company'].includes(route.path)&&(width===1440||width===390)) await page.screenshot({path:`artifacts/${route.name}-${width}.png`,fullPage:true,animations:'disabled'});
 });

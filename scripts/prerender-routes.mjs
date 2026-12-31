@@ -72,11 +72,6 @@ const routes = {
     description: "Vishn is an independent research and engineering effort focused on the foundations of intelligent systems.",
     image: "/artwork/vishn-institution-field.svg"
   },
-  contact: {
-    file: "contact.html", path: "/contact", title: "Contact / Vishn",
-    description: "Contact Vishn about research, reproducibility, engineering and evaluation.",
-    image: "/vishn-logo.webp"
-  },
   "research/exp-005": {
     file: "research/exp-005/index.html", path: "/research/exp-005",
     title: "EXP-005 / Vishn",

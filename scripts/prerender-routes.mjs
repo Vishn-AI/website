@@ -8,7 +8,7 @@ const origin = "https://vishn.pages.dev";
 const routes = {
   product: {
     file: "product.html", path: "/product", title: "Systems / Vishn",
-    description: "Applied systems and working prototypes developed alongside Vishn research.",
+    description: "The current intelligence-system architecture, engineering state and limits of the Vishn foundation.",
     image: "/artwork/evolution-gate.svg"
   },
   research: {
@@ -63,13 +63,8 @@ const routes = {
     image: "/artwork/vishn-state-space-plate.svg"
   },
   company: {
-    file: "company.html", path: "/company", title: "About / Vishn",
-    description: "About Vishn: the research questions, software systems and experiments under development.",
-    image: "/vishn-logo.webp"
-  },
-  contact: {
-    file: "contact.html", path: "/contact", title: "Contact / Vishn",
-    description: "Contact Vishn about research, reproducibility, engineering and evaluation.",
+    file: "company.html", path: "/company", title: "Company / Vishn",
+    description: "About Vishn: an independent effort to develop and evaluate an intelligence system.",
     image: "/vishn-logo.webp"
   },
   "research/exp-005": {

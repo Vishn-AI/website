@@ -2,7 +2,8 @@ import { useEffect, useLayoutEffect, useState } from 'react';
 import { SiteHeader } from './components/SiteHeader';
 import { SiteFooter } from './components/SiteFooter';
 import { ResearchPage, NotFoundPage } from './pages';
-import { ProductExperiencePage } from './ProductExperiencePage';
+import { SystemsPage } from './ProductExperiencePage';
+import { CompanyPage } from './CompanyPage';
 import { ResearchPaperPage } from './ResearchPaperPage';
 import { ResearchArticlePage } from './ResearchArticles';
 import { ResearchStudyPage } from './ResearchStudies';
@@ -15,7 +16,7 @@ import { ResearchInfrastructurePage } from './ResearchInfrastructurePages';
 function route(path: string) {
   const clean = path.replace(/\/$/, '') || '/';
   if (clean === '/') return <AnthropicStyleHome />;
-  if (clean === '/product') return <ProductExperiencePage />;
+  if (clean === '/product') return <SystemsPage />;
   if (clean === '/research') return <ResearchPage />;
   if (clean === '/research/general-intelligence') return <GeneralIntelligenceProgrammePage />;
   if (clean === '/research/exp-002') return <ResearchStudyPage slug="exp-002" />;
@@ -32,15 +33,14 @@ function route(path: string) {
   if (clean === '/research/evidence-gated-evolution') return <ResearchArticlePage slug="evidence-gated-evolution" />;
   if (clean === '/policy') return <PolicyPage />;
   if (clean === '/conjectures') return <ConjecturesPage />;
-  if (clean === '/company') return <AnthropicStyleHome />;
-  if (clean === '/contact') return <AnthropicStyleHome />;
+  if (clean === '/company') return <CompanyPage />;
   return <NotFoundPage />;
 }
 
 type PageMetadata = { title: string; description: string; image: string; type?: string; publishedTime?: string };
 const pageMetadata: Record<string, PageMetadata> = {
-  '/': { title: 'Home / Vishn', description: 'Vishn is an independent research and engineering effort pursuing the mathematical and computational foundations of intelligent systems, from representation and learning to memory, reasoning and action.', image: 'https://vishn.pages.dev/artwork/intelligence-state-space.svg' },
-  '/product': { title: 'Systems / Vishn', description: 'A bounded public evaluation environment for analysing supplied business records and preparing reviewable outputs.', image: 'https://vishn.pages.dev/artwork/evolution-gate.svg' },
+  '/': { title: 'Home / Vishn', description: 'Vishn is an independent effort to develop an intelligence system and the foundations needed to evaluate it. The work is early; public claims are limited to documented evidence.', image: 'https://vishn.pages.dev/artwork/intelligence-state-space.svg' },
+  '/product': { title: 'Systems / Vishn', description: 'The current intelligence-system architecture, engineering state and limits of the Vishn foundation.', image: 'https://vishn.pages.dev/artwork/evolution-gate.svg' },
   '/research': { title: 'Research / Vishn', description: 'Research into how intelligent systems might represent the world, acquire capabilities, preserve and revise knowledge, reason under uncertainty and act reliably.', image: 'https://vishn.pages.dev/artwork/vishn-research-plate.svg' },
   '/research/general-intelligence': { title: 'General intelligence / Vishn', description: 'A research agenda for representation, reasoning, memory, learning, planning, scientific discovery and broad capability evaluation.', image: 'https://vishn.pages.dev/artwork/research-capability-map.svg' },
   '/research/r001': { title: 'Research / Vishn', description: 'Research into representation, reasoning, memory, learning, planning, control and the evaluation of intelligent systems.', image: 'https://vishn.pages.dev/artwork/vishn-research-plate.svg' },
@@ -57,8 +57,7 @@ const pageMetadata: Record<string, PageMetadata> = {
   '/research/evidence-gated-evolution': { title: 'Evidence-gated evolution / Vishn', description: 'An engineering research note on bounded candidate search, holdout evaluation and authorised policy promotion.', image: 'https://vishn.pages.dev/artwork/evolution-gate.svg', type: 'article', publishedTime: '2026-12-30' },
   '/policy': { title: 'Policy / Vishn', description: 'The standards Vishn intends its research, engineering, public claims, data practices and controlled execution to meet.', image: 'https://vishn.pages.dev/vishn-logo.webp' },
   '/conjectures': { title: 'Conjectures / Vishn', description: 'Open research propositions from Vishn, each stated with a test that could revise or reject it.', image: 'https://vishn.pages.dev/artwork/vishn-geometric-field.svg' },
-  '/company': { title: 'About / Vishn', description: 'About Vishn: the research questions, software systems and experiments under development.', image: 'https://vishn.pages.dev/vishn-logo.webp' },
-  '/contact': { title: 'Contact / Vishn', description: 'How to discuss research, report reproducibility issues and contact Vishn through public project channels.', image: 'https://vishn.pages.dev/vishn-logo.webp' },
+  '/company': { title: 'Company / Vishn', description: 'About Vishn: an independent effort to develop and evaluate an intelligence system.', image: 'https://vishn.pages.dev/vishn-logo.webp' },
 };
 
 function setMeta(attribute: 'name' | 'property', key: string, value: string) {

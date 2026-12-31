@@ -37,11 +37,14 @@ function route(path: string) {
 }
 type PageMetadata = { title: string; description: string; image: string; type?: string; publishedTime?: string };
 const pageMetadata: Record<string, PageMetadata> = {
-  '/': { title: 'Home / Vishn', description: 'Vishn is a private research intelligence investigating the foundations of intelligent systems.', image: 'https://vishn.pages.dev/artwork/vishn-research-plate.svg' },
-  '/systems': { title: 'Systems / Vishn', description: 'The current engineering foundation and its documented capability boundaries.', image: 'https://vishn.pages.dev/artwork/vishn-research-plate.svg' },
-  '/research': { title: 'Research / Vishn', description: 'Research into representation, reasoning, memory, learning, planning, control and evaluation.', image: 'https://vishn.pages.dev/artwork/vishn-research-plate.svg' },
-  '/company': { title: 'Company / Vishn', description: 'Vishn is a private research intelligence focused on the foundations of intelligent systems.', image: 'https://vishn.pages.dev/artwork/vishn-research-plate.svg' },
-  '/policy': { title: 'Policy / Vishn', description: 'Research integrity, safety, privacy, evaluation and controlled execution standards.', image: 'https://vishn.pages.dev/artwork/vishn-research-plate.svg' },
+  '/': { title: 'Home / Vishn', description: 'Vishn is a private research intelligence investigating the foundations of intelligent systems.', image: 'https://vishn.pages.dev/artwork/research-hero-collage.svg' },
+  '/systems': { title: 'Systems / Vishn', description: 'The current engineering foundation and its documented capability boundaries.', image: 'https://vishn.pages.dev/artwork/research-hero-collage.svg' },
+  '/research': { title: 'Research / Vishn', description: 'Three connected studies of evidence dependence, delayed corrections and decision validity at the boundary of action.', image: 'https://vishn.pages.dev/artwork/research-hero-collage.svg' },
+  '/research/exp-002': { title: 'Evidence-bound decisions / Vishn', description: 'A synthetic experiment on decisions under delayed evidence corrections, with false authorisation and blocking costs reported.', image: 'https://vishn.pages.dev/artwork/exp-002-evidence-bound.svg', type: 'article' },
+  '/research/exp-004': { title: 'Correlated evidence / Vishn', description: 'A synthetic study of source dependence and aggregation when reports are copied from shared origins.', image: 'https://vishn.pages.dev/artwork/exp-004-correlated-evidence.svg', type: 'article' },
+  '/research/exp-005': { title: 'Decision validity / Vishn', description: 'A formal working paper on the validation-to-effect gap in delegated software agents.', image: 'https://vishn.pages.dev/artwork/exp-005-validity-boundary.svg', type: 'article' },
+  '/company': { title: 'Company / Vishn', description: 'Vishn is a private research intelligence focused on the foundations of intelligent systems.', image: 'https://vishn.pages.dev/artwork/research-hero-collage.svg' },
+  '/policy': { title: 'Policy / Vishn', description: 'Research integrity, safety, privacy, evaluation and controlled execution standards.', image: 'https://vishn.pages.dev/artwork/research-hero-collage.svg' },
 };
 function setMeta(attribute: 'name' | 'property', key: string, value: string) {
   const selector = 'meta[' + attribute + '="' + key + '"]';

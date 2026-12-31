@@ -243,3 +243,7 @@ body{margin:0;background:var(--vr-paper)!important;color:var(--vr-ink)!important
  .rv-paper-copy h3{font-size:23px}
  .rv-paper-bottom{align-items:flex-start;flex-direction:column;gap:9px}
 }
+
+
+.vh-card-artwork figcaption{position:static;display:flex;margin-top:6px;min-height:12px;font-size:7px;line-height:1.3}
+.vh-card-artwork figcaption>span:last-child{display:none}

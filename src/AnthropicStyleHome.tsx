@@ -9,7 +9,7 @@ export function AnthropicStyleHome(){
      <p className="vh-home-2027-eyebrow">AN INDEPENDENT RESEARCH INTELLIGENCE</p>
      <h1>Understanding intelligence is a scientific and engineering problem.</h1>
      <p className="vh-home-2027-deck">Vishn investigates how artificial systems represent the world, acquire reusable capabilities, reason under uncertainty and act reliably.</p>
-     <p className="vh-home-2027-body">The work is pursued through mathematical inquiry, computational methods and inspectable engineering. Vishn is private research intelligence—not a commercial product. Its public claims remain bounded by what has actually been specified, implemented and tested.</p>
+     <p className="vh-home-2027-body">The work is pursued through mathematical inquiry, computational methods and inspectable engineering. Vishn is a private research intelligence—not a commercial product. Its public claims remain bounded by what has actually been specified, implemented and tested.</p>
      <div className="vh-home-2027-actions"><a href="/research">Explore the research <Arrow/></a><a href="/company">About Vishn <Arrow/></a></div>
     </div>
     <figure className="vh-home-2027-collage">

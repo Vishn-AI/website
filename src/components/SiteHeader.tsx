@@ -27,7 +27,7 @@ export function SiteHeader({ menuOpen, setMenuOpen }: Props) {
   return <header ref={headerRef} className={`site-header vh-header ${compact ? 'is-compact' : ''} ${menuOpen ? 'menu-open' : ''}`}>
     <div className="vh-header-inner">
       <nav className="vh-nav" aria-label="Primary navigation">{navigation.slice(0, 2).map(link => <a key={link.href} href={link.href}>{link.label}</a>)}</nav>
-      <a className="vh-brand" href="/" aria-label="Vishn home"><span className="vh-brand-word">VISHN</span><img className="vh-brand-logo" src="/vishn-mark.svg" alt="" width="28" height="28" /></a>
+      <a className="vh-brand" href="/" aria-label="Vishn home"><span className="vh-brand-word">V/SHN</span><img className="vh-brand-logo" src="/vishn-mark.svg" alt="" width="28" height="28" /></a>
       <nav className="vh-nav vh-nav-right" aria-label="More navigation">{navigation.slice(2).map(link => <a key={link.href} href={link.href}>{link.label}</a>)}</nav>
       <button className="vh-menu-toggle" type="button" aria-expanded={menuOpen} aria-controls="mobile-primary-navigation" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? 'Close' : 'Menu'}</button>
     </div>

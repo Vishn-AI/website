@@ -54,8 +54,8 @@ const pageMetadata: Record<string, PageMetadata> = {
   '/research/exp-002': { title: 'Evidence-bound decisions / Vishn', description: 'A synthetic experiment on decisions under delayed evidence corrections, with false authorisation and blocking costs reported.', image: 'https://upload.wikimedia.org/wikipedia/commons/f/fe/RobertHookeMicrographia1665.jpg', type: 'article' },
   '/research/exp-004': { title: 'Correlated evidence / Vishn', description: 'A synthetic study of source dependence and aggregation when reports are copied from shared origins.', image: 'https://upload.wikimedia.org/wikipedia/commons/0/0d/Micrographia_Schem_11.jpg', type: 'article' },
   '/research/exp-005': { title: 'Decision validity / Vishn', description: 'A formal working paper on the validation-to-effect gap in delegated software agents.', image: 'https://upload.wikimedia.org/wikipedia/commons/f/f4/Istambul_observatory_in_1577.jpg', type: 'article' },
-  '/company': { title: 'Company / Vishn', description: 'Vishn is an independent research effort focused on the foundations of intelligent systems.', image: 'https://upload.wikimedia.org/wikipedia/commons/f/f4/Istambul_observatory_in_1577.jpg' },
-  '/policy': { title: 'Policy / Vishn', description: 'Research integrity, safety, privacy, evaluation and controlled execution standards.', image: 'https://upload.wikimedia.org/wikipedia/commons/f/f4/Istambul_observatory_in_1577.jpg' },
+  '/company': { title: 'Company / Vishn', description: 'Vishn is an independent research effort focused on the foundations of intelligent systems.', image: 'https://science.nasa.gov/wp-content/uploads/2023/04/hubble_ultra_deep_field_stsci-prc04-07a-jpg.webp' },
+  '/policy': { title: 'Policy / Vishn', description: 'Research integrity, safety, privacy, evaluation and controlled execution standards.', image: 'https://upload.wikimedia.org/wikipedia/commons/0/0d/Micrographia_Schem_11.jpg' },
 };
 function setMeta(attribute: 'name' | 'property', key: string, value: string) {
   const selector = 'meta[' + attribute + '="' + key + '"]';

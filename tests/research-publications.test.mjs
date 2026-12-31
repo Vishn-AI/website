@@ -24,7 +24,7 @@ test('reported experimental results retain their synthetic boundaries',()=>{
 
 test('research discovery is editorial, focused and accessible',()=>{
  const index=read('src/ResearchPublicationIndex.tsx');
- assert.ok(index.includes('aria-label="'));
+ assert.ok(index.includes('aria-label={paper.title}'));
  assert.ok(index.includes('rv-paper-row'));
  assert.ok(index.includes('Read the paper'));
  assert.ok(index.includes('Read the study'));

@@ -22,7 +22,7 @@ The check runs TypeScript, the content and asset tests, and a production Vite bu
 ## Routes
 
 - `/` — Home
-- `/product` — Product scope, current workflows and limitations, including the merchant order-exception review
+- `/systems` — The current intelligence foundation, its implemented components and verified limitations
 - `/research` — Research programmes, evidence gates and study status
 - `/company` — Purpose and operating principles
 - `/contact` — Public pilot, product and research contact routes

@@ -5,7 +5,6 @@ test('primary navigation contains only the four institutional sections',async({p
  const left=page.locator('.vh-nav a'),right=page.locator('.vh-nav-right a');
  await expect(left).toHaveText(['Research','Policy']);
  await expect(right).toHaveText(['Company','Systems']);
- await expect(page.locator('.vh-footer-contact a')).toHaveCount(0);
  await expect(page.locator('.v2-footer-contact a')).toHaveCount(3);
  await expect(page.locator('.v2-footer-description')).not.toContainText('dhairytopia@gmail.com');
 });

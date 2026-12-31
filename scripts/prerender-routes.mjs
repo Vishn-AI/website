@@ -11,6 +11,11 @@ const routes = {
     description: "The current engineering foundation and its documented capability boundaries.",
     image: "/vishn-mark.svg"
   },
+  research: {
+    file: "research.html", path: "/research", title: "Research / Vishn",
+    description: "Research into representation, reasoning, memory, learning, planning, control and evaluation.",
+    image: "/vishn-mark.svg"
+  },
   "research/general-intelligence": {
     file: "research/general-intelligence/index.html", path: "/research/general-intelligence",
     title: "General intelligence / Vishn",

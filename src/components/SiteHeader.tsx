@@ -1,36 +1,4 @@
 import { useEffect, useRef, useState } from 'react';
-
-type Props = { menuOpen: boolean; setMenuOpen: (open: boolean) => void };
-
-const navigation = [
-  { href: '/research', label: 'Research' },
-  { href: '/conjectures', label: 'Conjectures' },
-  { href: '/product', label: 'Systems' },
-  { href: '/policy', label: 'Policy' },
-];
-
-export function SiteHeader({ menuOpen, setMenuOpen }: Props) {
-  const [compact, setCompact] = useState(false);
-  const headerRef = useRef<HTMLElement>(null);
-  useEffect(() => {
-    const update = () => setCompact(window.scrollY > 42);
-    update(); window.addEventListener('scroll', update, { passive: true });
-    return () => window.removeEventListener('scroll', update);
-  }, []);
-  useEffect(() => {
-    if (!menuOpen) return;
-    const onKeyDown = (event: KeyboardEvent) => { if (event.key === 'Escape') setMenuOpen(false); };
-    const onPointerDown = (event: PointerEvent) => { if (event.target instanceof Node && !headerRef.current?.contains(event.target)) setMenuOpen(false); };
-    document.addEventListener('keydown', onKeyDown); document.addEventListener('pointerdown', onPointerDown);
-    return () => { document.removeEventListener('keydown', onKeyDown); document.removeEventListener('pointerdown', onPointerDown); };
-  }, [menuOpen, setMenuOpen]);
-  return <header ref={headerRef} className={`site-header vh-header ${compact ? 'is-compact' : ''} ${menuOpen ? 'menu-open' : ''}`}>
-    <div className="vh-header-inner">
-      <nav className="vh-nav vh-nav-left" aria-label="Primary navigation">{navigation.slice(0,2).map(link=><a key={link.label} href={link.href}>{link.label}</a>)}</nav>
-      <a className="vh-brand" href="/" aria-label="Vishn home"><span className="vh-brand-word">V/SHN</span><img className="vh-brand-logo" src="/vishn-mark.svg" alt="" width="34" height="34"/></a>
-      <nav className="vh-nav vh-nav-right" aria-label="Systems and policy navigation">{navigation.slice(2).map(link=><a key={link.label} href={link.href}>{link.label}</a>)}</nav>
-      <button className="vh-menu-toggle" type="button" aria-expanded={menuOpen} aria-controls="mobile-primary-navigation" onClick={()=>setMenuOpen(!menuOpen)}>{menuOpen?'Close':'Menu'}</button>
-    </div>
-    {menuOpen&&<nav className="vh-mobile-nav" id="mobile-primary-navigation" aria-label="Mobile navigation">{navigation.map(link=><a key={link.label} href={link.href} onClick={()=>setMenuOpen(false)}>{link.label}</a>)}</nav>}
-  </header>;
-}
+type Props={menuOpen:boolean;setMenuOpen:(open:boolean)=>void};
+const nav=[{href:'/research',label:'Research'},{href:'/conjectures',label:'Conjectures'},{href:'/product',label:'Systems'},{href:'/policy',label:'Policy'}];
+export function SiteHeader({menuOpen,setMenuOpen}:Props){const [compact,setCompact]=useState(false);const ref=useRef<HTMLElement>(null);useEffect(()=>{const f=()=>setCompact(window.scrollY>24);f();window.addEventListener('scroll',f,{passive:true});return()=>window.removeEventListener('scroll',f);},[]);useEffect(()=>{if(!menuOpen)return;const key=(e:KeyboardEvent)=>{if(e.key==='Escape')setMenuOpen(false)};const outside=(e:PointerEvent)=>{if(e.target instanceof Node&&!ref.current?.contains(e.target))setMenuOpen(false)};document.addEventListener('keydown',key);document.addEventListener('pointerdown',outside);return()=>{document.removeEventListener('keydown',key);document.removeEventListener('pointerdown',outside)};},[menuOpen,setMenuOpen]);return <header ref={ref} className={`site-header vh-header institutional-header ${compact?'is-compact':''} ${menuOpen?'menu-open':''}`}><div className="ih-nav-inner"><nav className="ih-nav ih-nav-left" aria-label="Primary">{nav.slice(0,2).map(n=><a key={n.href} href={n.href}>{n.label}</a>)}</nav><a className="ih-brand" href="/" aria-label="Vishn home"><img src="/vishn-mark.svg" alt="" width="30" height="30"/><span>Vishn</span></a><nav className="ih-nav ih-nav-right" aria-label="Systems and policy">{nav.slice(2).map(n=><a key={n.href} href={n.href}>{n.label}</a>)}</nav><button className="ih-menu-toggle" type="button" aria-expanded={menuOpen} aria-controls="ih-mobile-nav" onClick={()=>setMenuOpen(!menuOpen)}>{menuOpen?'Close':'Menu'}</button></div>{menuOpen&&<nav className="ih-mobile-nav" id="ih-mobile-nav" aria-label="Mobile navigation">{nav.map(n=><a key={n.href} href={n.href} onClick={()=>setMenuOpen(false)}>{n.label}</a>)}</nav>}</header>}

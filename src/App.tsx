@@ -34,7 +34,6 @@ function route(path: string) {
   if (clean === '/policy') return <PolicyPage />;
   if (clean === '/conjectures') return <ConjecturesPage />;
   if (clean === '/company') return <CompanyPage />;
-  if (clean === '/contact') return <CompanyPage />;
   return <NotFoundPage />;
 }
 
@@ -58,8 +57,7 @@ const pageMetadata: Record<string, PageMetadata> = {
   '/research/evidence-gated-evolution': { title: 'Evidence-gated evolution / Vishn', description: 'An engineering research note on bounded candidate search, holdout evaluation and authorised policy promotion.', image: 'https://vishn.pages.dev/artwork/evolution-gate.svg', type: 'article', publishedTime: '2026-12-30' },
   '/policy': { title: 'Policy / Vishn', description: 'The standards Vishn intends its research, engineering, public claims, data practices and controlled execution to meet.', image: 'https://vishn.pages.dev/vishn-logo.webp' },
   '/conjectures': { title: 'Conjectures / Vishn', description: 'Open research propositions from Vishn, each stated with a test that could revise or reject it.', image: 'https://vishn.pages.dev/artwork/vishn-geometric-field.svg' },
-  '/company': { title: 'About / Vishn', description: 'About Vishn: an independent effort to develop and evaluate an intelligence system.', image: 'https://vishn.pages.dev/vishn-logo.webp' },
-  '/contact': { title: 'Contact / Vishn', description: 'How to discuss research, report reproducibility issues and contact Vishn through public project channels.', image: 'https://vishn.pages.dev/vishn-logo.webp' },
+  '/company': { title: 'Company / Vishn', description: 'About Vishn: an independent effort to develop and evaluate an intelligence system.', image: 'https://vishn.pages.dev/vishn-logo.webp' },
 };
 
 function setMeta(attribute: 'name' | 'property', key: string, value: string) {

@@ -1,10 +1,14 @@
 import type React from 'react';
 import { ResearchReadingLayout } from './ResearchReadingLayout';
+import { ReferenceArtwork } from './ReferenceArtwork';
 
 type SectionProps = { n: string; title: string; children: React.ReactNode };
 const Section = ({ n, title, children }: SectionProps) => <section className="rp-section"><div className="rp-section-no">{n}</div><div><h2>{title}</h2>{children}</div></section>;
 const Repo = ({ path, children }: { path: string; children: React.ReactNode }) => <a href={`https://github.com/Vishn-AI/research/blob/main/${path}`} target="_blank" rel="noreferrer">{children} ↗</a>;
-const Figure = ({ src, alt, caption }: { src: string; alt: string; caption: string }) => <figure className="rp-hero-figure"><img src={src} alt={alt}/><figcaption><span>VISHN RESEARCH / FIGURE</span><span>{caption}</span></figcaption></figure>;
+const Figure = ({ src, alt, caption }: { src: string; alt: string; caption: string }) => {
+  const variant = src.includes('exp-004') ? 'correlation' : src.includes('exp-002') ? 'evidence' : 'instrument';
+  return <div className="rp-figure-pair"><ReferenceArtwork variant={variant} className="rp-reference-artwork"/><figure className="rp-hero-figure"><img src={src} alt={alt}/><figcaption><span>VISHN RESEARCH / FIGURE</span><span>{caption}</span></figcaption></figure></div>;
+};
 const Frame = ({ code, title, date, status, abstract, documentTitle, children }: { code: string; title: string; date: string; status: string; abstract: string; documentTitle?: string; children: React.ReactNode }) => <article className="research-paper-page"><title>{documentTitle ?? `${code} / Vishn`}</title>
   <header className="rp-header"><a className="rp-back" href="/research">← Research index</a><p className="rp-kicker">VISHN RESEARCH / {code}</p><h1>{title}</h1><p className="rp-abstract">{abstract}</p><div className="rp-meta"><span>{code}</span><span>{date}</span><span>TECHNICAL RESEARCH REPORT</span><span>VERSION 0.1</span></div></header>
   <div className="rp-status"><strong>Evidence status</strong><span>{status}</span></div>

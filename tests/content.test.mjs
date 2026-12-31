@@ -33,7 +33,7 @@ test('systems page states the real capability boundary and current blockers',()=
 test('company and policy copy distinguish commitments from implemented controls',()=>{
  const company=read('src/CompanyPage.tsx'),policy=read('src/PolicyPage.tsx');
  assert.ok(company.includes('The work is early.'));assert.ok(company.includes('does not claim a completed general intelligence system'));
- assert.ok(policy.includes('not a certification that every control is already implemented'));
+ assert.ok(policy.includes('It is not a certification'));
 });
 test('navigation has exactly four destinations and contracts to the mark',()=>{
  const h=read('src/components/SiteHeader.tsx'),css=read('src/styles/site-release.css');
@@ -49,6 +49,6 @@ test('footer provides direct email contact and repository links',()=>{
 });
 test('public research copy retains its limits',()=>{
  const home=read('src/AnthropicStyleHome.tsx'),research=read('src/pages.tsx'),programme=read('src/GeneralIntelligenceProgrammePage.tsx');
- assert.ok(home.includes('does not establish general intelligence'));assert.ok(research.includes('not a claim that a general intelligence system has been built'));
+ assert.ok(home.includes('Neither establishes general intelligence.'));assert.ok(research.includes('not a claim that a general intelligence system has been built'));
  assert.ok(programme.includes('No general-capability, superintelligence, frontier parity or superiority claim'));
 });

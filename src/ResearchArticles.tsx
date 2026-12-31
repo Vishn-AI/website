@@ -10,7 +10,7 @@ const Section = ({ n, title, id, children }: SectionProps) => (
 );
 const Arrow = () => <span aria-hidden="true">↗</span>;
 const RepoLink = ({ path, children }: { path: string; children: React.ReactNode }) => (
-  <a href={`https://github.com/Vishn-AI/VishnAI/blob/main/${path}`} target="_blank" rel="noreferrer">{children} <Arrow/></a>
+  <a href={`https://github.com/Vishn-AI/research/blob/main/${path}`} target="_blank" rel="noreferrer">{children} <Arrow/></a>
 );
 
 function ArticleFrame({ code, title, abstract, date, status, image, imageAlt, figureCaption, children }: {
@@ -31,7 +31,7 @@ function ArticleFrame({ code, title, abstract, date, status, image, imageAlt, fi
     <footer className="rp-footer">
       <span>VISHN RESEARCH / {code} / VERSION 0.1</span>
       <a href="/research">Return to research index →</a>
-      <a href="https://github.com/Vishn-AI/VishnAI" target="_blank" rel="noreferrer">Inspect source repository</a>
+      <a href="https://github.com/Vishn-AI/research" target="_blank" rel="noreferrer">Inspect source repository</a>
     </footer>
   </article>;
 }

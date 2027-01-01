@@ -16,8 +16,8 @@ export function VishnHome() {
       <div className="editorial-hero-grid">
         <div className="editorial-hero-copy">
           <p className="editorial-eyebrow">MATHEMATICS · COMPUTATION · INTELLIGENCE</p>
-          <h1>Intelligence must do more than produce an answer. It must know why, learn what holds, and act on what is true.</h1>
-          <p className="editorial-lead">Vishn is an independent research and engineering initiative investigating the foundations of reliable intelligence: representation, reasoning, learning, memory and action.</p>
+          <h1>Intelligence is more than an answer. It is the ability to build a model, revise what is known, and act on what remains true.</h1>
+          <p className="editorial-lead">Vishn is an independent research and engineering initiative studying the mathematical and computational foundations of intelligent systems.</p>
           <p className="editorial-body">We develop formal models, implement mechanisms and test them under controlled conditions. We publish what the evidence supports, identify what remains uncertain, and treat reproducibility as part of the result.</p>
           <div className="editorial-actions"><a className="editorial-primary-link" href="/research">Explore the research <span aria-hidden="true">↗</span></a><a className="editorial-secondary-link" href="/company">About Vishn</a></div>
         </div>

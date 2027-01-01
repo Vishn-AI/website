@@ -49,17 +49,17 @@ for(const route of routes) for(const width of viewports) test(route.name + ' ren
  expect(imageNodes.every(img=>!img.src?.startsWith('http'))).toBe(true);
 
  if(route.path==='/'){
-  await expect(page.locator('main h1')).toContainText('Intelligence is not one capability. It is a system of mechanisms.');
+  await expect(page.locator('main h1')).toContainText('Intelligence is not a single capability. It is a system of mechanisms.');
   await expect(page.locator('main')).toContainText('RESEARCH BEFORE CLAIMS');
   await expect(page.locator('.vishn-question-grid article')).toHaveCount(4);
-  await expect(page.locator('.vishn-study-card').first()).toContainText('WORKING PAPER 01');
+  await expect(page.locator('.vishn-study-card').first()).toContainText('FORMAL ANALYSIS');
  }
  if(route.path==='/research'){
   await expect(page.locator('#publications')).toBeVisible();
   await expect(page.locator('.research-area-card')).toHaveCount(4);
   await expect(page.locator('.research-publication')).toHaveCount(3);
   await expect(page.locator('.research-publication').first()).toContainText('WORKING PAPER 01');
-  await expect(page.locator('.research-publication').last()).toContainText('RESEARCH REPORT 03');
+  await expect(page.locator('.research-publication').last()).toContainText('SYNTHETIC STUDY');
  }
  const dims=await page.evaluate(()=>({viewport:innerWidth,document:document.documentElement.scrollWidth,body:document.body.scrollWidth}));
  expect(dims.document).toBeLessThanOrEqual(width);

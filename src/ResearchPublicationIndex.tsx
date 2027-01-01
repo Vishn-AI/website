@@ -36,15 +36,15 @@ const publications: Publication[] = [
     alt: 'Layered evidence records with provenance and a revision boundary.'
   },
   {
-    code: 'RESEARCH NOTE 03',
+    code: 'RESEARCH REPORT 03',
     kind: 'BOUNDED EXPERIMENT',
-    area: 'LEARNING & GENERALISATION',
-    title: 'Compositional program induction',
-    abstract: 'A finite symbolic benchmark for identifying hidden primitive transformations and composing them on held-out inputs. The benchmark exists; a reproducible performance result is not claimed here.',
-    status: 'Benchmark implemented · Evaluation pending',
-    href: '/research/comp-001',
-    image: '/artwork/comp-001-composition.svg',
-    alt: 'Primitive symbolic transformations composed into a multi-step program.'
+    area: 'EVIDENCE & PROVENANCE',
+    title: 'Correlated evidence and false independence',
+    abstract: 'A controlled synthetic study of how source dependence changes the accuracy of evidence aggregation. It tests when record-level majority voting overweights copied reports and when provenance grouping discards useful independent observations.',
+    status: 'Synthetic study · 100 seeds · 300,000 cases',
+    href: '/research/exp-004',
+    image: '/artwork/exp-004-correlated-evidence.svg',
+    alt: 'A diagram of three upstream evidence groups with uneven numbers of dependent downstream records.'
   }
 ];
 
@@ -60,7 +60,7 @@ export function ResearchPublicationIndex() {
   return <div className="research-publication-browser vishn-publication-browser">
     <div className="research-publication-controls">
       <div className="research-publication-filters" aria-label="Filter research by area">
-        {['ALL', 'AGENCY & CONTROL', 'EVIDENCE & PROVENANCE', 'LEARNING & GENERALISATION'].map(value =>
+        {['ALL', 'AGENCY & CONTROL', 'EVIDENCE & PROVENANCE'].map(value =>
           <button key={value} type="button" className={filter === value ? 'is-active' : ''} aria-pressed={filter === value} onClick={() => setFilter(value)}>{value}</button>
         )}
       </div>

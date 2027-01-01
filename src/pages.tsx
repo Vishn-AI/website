@@ -1,5 +1,4 @@
 import { ResearchPublicationIndex } from './ResearchPublicationIndex';
-import { ReferenceArtwork } from './ReferenceArtwork';
 
 const Arrow = () => <span aria-hidden="true">↗</span>;
 const Label = ({ children }: { children: string }) => <p className="v2-eyebrow">{children}</p>;
@@ -23,7 +22,7 @@ export function ResearchPage() {
           <p className="vh-reference-body">The work spans mathematical analysis, software systems and controlled experiments. Each record identifies its question, method, evidence and unresolved limitations.</p>
           <div className="research-index-hero-links"><a href="#publications">Read the research <Arrow/></a><a href="/policy">How we evaluate <Arrow/></a></div>
         </div>
-        <ReferenceArtwork variant="study" className="research-index-hero-art" />
+        <figure className="research-index-hero-art editorial-image-plate"><img src="/artwork/vishn-research-plate.svg" alt="An original geometric research plate showing interacting systems, measured relations and state transitions."/><figcaption><span>FIG. 02</span><span>GEOMETRY OF INTERDEPENDENT SYSTEMS</span></figcaption></figure>
       </div>
     </header>
 

@@ -37,7 +37,7 @@ const publications: Publication[] = [
   },
   {
     code: 'RESEARCH REPORT 03',
-    kind: 'BOUNDED EXPERIMENT',
+    kind: 'SYNTHETIC MECHANISM STUDY',
     area: 'EVIDENCE & PROVENANCE',
     title: 'Correlated evidence and false independence',
     abstract: 'A controlled synthetic study of how source dependence changes the accuracy of evidence aggregation. It tests when record-level majority voting overweights copied reports and when provenance grouping discards useful independent observations.',

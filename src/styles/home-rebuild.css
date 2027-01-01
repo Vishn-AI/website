@@ -27,3 +27,48 @@
  .vishn-header-centred .vishn-primary-nav-left,.vishn-header-centred .vishn-primary-nav-right{display:none}
  .vishn-header-centred .vishn-menu-toggle{grid-column:2;grid-row:1}
 }
+
+
+/* Preserve the centered Vishn navigation, but remove the inherited frosted pill.
+   The wordmark remains centered and collapses to the emblem on scroll. */
+.site-header.vishn-header,
+.site-header.vishn-header.is-compact{
+  position:sticky!important;
+  top:0!important;
+  width:100%!important;
+  max-width:none!important;
+  height:82px!important;
+  margin:0 auto!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+  box-shadow:none!important;
+  transition:height .25s ease!important;
+}
+.site-header.vishn-header::before,
+.site-header.vishn-header::after{
+  content:none!important;
+  display:none!important;
+}
+.site-header.vishn-header.is-compact{height:66px!important}
+.site-header.vishn-header .vishn-header-inner{
+  width:min(1320px,calc(100% - 96px))!important;
+  margin:0 auto!important;
+}
+.site-header.vishn-header .vishn-primary-nav a{font-size:13px!important;color:#3a2a21!important}
+.site-header.vishn-header .vishn-brand{color:#3a2a21!important}
+@media(max-width:760px){
+  .site-header.vishn-header,
+  .site-header.vishn-header.is-compact{
+    width:100%!important;
+    height:70px!important;
+    padding:0!important;
+    background:transparent!important;
+  }
+  .site-header.vishn-header .vishn-header-inner{
+    width:calc(100% - 40px)!important;
+  }
+}

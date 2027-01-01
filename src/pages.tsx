@@ -18,12 +18,12 @@ export function ResearchPage() {
       <div className="research-index-hero-grid">
         <div className="research-index-hero-copy">
           <Label>THE RESEARCH PROGRAMME</Label>
-          <h1>The mechanisms behind intelligence.</h1>
+          <h1>How intelligent systems form knowledge, reason and act.</h1>
           <p className="vh-reference-deck">We study how intelligent systems represent the world, build knowledge, transfer methods and act under changing conditions.</p>
-          <p className="vh-reference-body">The programme moves between mathematical analysis, computational models and controlled experiments. We publish the question, assumptions, method, results and limitations so that each claim can be examined on its own terms.</p>
+          <p className="vh-reference-body">Our research connects mathematical analysis, computational models and controlled experiments. Each publication sets out its question, assumptions, method, results and limitations. The aim is not to make a claim difficult to question; it is to make the question precise enough that the claim can be tested.</p>
           <div className="research-index-hero-links"><a href="#publications">Read the research <Arrow/></a><a href="/policy">How we evaluate <Arrow/></a></div>
         </div>
-        <figure className="research-index-hero-art editorial-image-plate"><img src="/artwork/vishn-research-plate.svg" alt="An original geometric research plate showing interacting systems, measured relations and state transitions."/><figcaption><span>FIG. 02</span><span>GEOMETRY OF INTERDEPENDENT SYSTEMS</span></figcaption></figure>
+        <figure className="research-index-hero-art editorial-image-plate"><img src="/artwork/intelligence-atlas.svg" alt="An original geometric research plate showing interacting systems, measured relations and state transitions."/><figcaption><span>FIG. 02</span><span>GEOMETRY OF INTERDEPENDENT SYSTEMS</span></figcaption></figure>
       </div>
     </header>
 
@@ -43,7 +43,7 @@ export function ResearchPage() {
     <section className="research-publications-section" id="publications">
       <div className="research-section-heading research-publications-heading">
         <div><Label>THREE CORE RESEARCH PAPERS</Label><h2>The evidence, not just the conclusion.</h2></div>
-        <p>The public catalogue is deliberately limited to three investigations. Each paper states its assumptions, method, results and unresolved limitations.</p>
+        <p>The public catalogue brings together three investigations. They differ in method and evidential status; each makes those boundaries explicit and identifies the work still needed.</p>
       </div>
       <ResearchPublicationIndex/>
     </section>

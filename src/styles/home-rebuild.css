@@ -14,3 +14,16 @@
 @media(prefers-reduced-motion:reduce){.vishn-field-plate img,.vishn-field-plate:after{animation:none}}
 @media(max-width:900px){.vishn-home-hero{width:min(100% - 48px,720px)}.vishn-home-hero-grid{grid-template-columns:1fr;gap:38px;padding:54px 0}.vishn-field-plate{max-width:720px}}
 @media(max-width:600px){.vishn-home-hero{width:calc(100% - 36px);padding-top:24px}.vishn-home-kicker,.vishn-home-footline{font-size:7px;letter-spacing:.08em}.vishn-home-copy h1{font-size:clamp(44px,12vw,62px)}.vishn-field-caption{font-size:7px;letter-spacing:.04em}}
+
+/* Centered institutional masthead and responsive lockup. */
+.vishn-header-centred .vishn-header-inner{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:28px}
+.vishn-header-centred .vishn-primary-nav-left{justify-self:start}
+.vishn-header-centred .vishn-brand-centred{justify-self:center;white-space:nowrap}
+.vishn-header-centred .vishn-primary-nav-right{justify-self:end;display:flex;align-items:center;gap:25px}
+.vishn-header-centred .vishn-header-action{display:inline-flex;align-items:center;white-space:nowrap;margin-left:3px;padding:10px 13px}
+@media(max-width:900px){
+ .vishn-header-centred .vishn-header-inner{position:relative;grid-template-columns:1fr auto}
+ .vishn-header-centred .vishn-brand-centred{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+ .vishn-header-centred .vishn-primary-nav-left,.vishn-header-centred .vishn-primary-nav-right{display:none}
+ .vishn-header-centred .vishn-menu-toggle{grid-column:2;grid-row:1}
+}

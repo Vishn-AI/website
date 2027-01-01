@@ -1,4 +1,4 @@
-type ArtworkVariant = 'observatory' | 'evidence' | 'correlation' | 'instrument' | 'cosmos' | 'study';
+type ArtworkVariant = 'observatory' | 'evidence' | 'correlation' | 'instrument' | 'cosmos' | 'study' | 'timeline' | 'fault' | 'intervention' | 'composition' | 'runtime' | 'kernel' | 'formal' | 'memory';
 const palettes = {
   observatory: ['#c7d0ca','#b47a5c','#e8d9bd','#5b6f70'],
   evidence: ['#d4c2a9','#a66c50','#e9e4d8','#596b72'],
@@ -13,7 +13,15 @@ const captions: Record<ArtworkVariant, string> = {
   correlation: 'RELATION / DEPENDENCE',
   instrument: 'ACTION / VERIFICATION',
   cosmos: 'GENERALISATION / TRANSFER',
-  study: 'INQUIRY / EXPERIMENT'
+  study: 'INQUIRY / EXPERIMENT',
+  timeline: 'TIME / REVISION',
+  fault: 'FAULT / RECOVERY',
+  intervention: 'CONTROL / OUTCOME',
+  composition: 'COMPOSITION / TRANSFER',
+  runtime: 'PROTOCOL / EXECUTION',
+  kernel: 'TASK / DEPENDENCY',
+  formal: 'STATE / INVARIANT',
+  memory: 'MEMORY / RETRIEVAL'
 };
 export function ReferenceArtwork({ variant = 'observatory', className = '', showSources = true }: { variant?: ArtworkVariant; className?: string; showSources?: boolean }) {
   const p = palettes[variant];
@@ -29,6 +37,14 @@ export function ReferenceArtwork({ variant = 'observatory', className = '', show
       {variant === 'instrument' && <><path d="M168 298 L286 119 L412 298 Z" fill={p[0]} stroke={p[3]} strokeWidth="1.3"/><path d="M286 119 V298 M168 298 H412 M220 220 H352" fill="none" stroke={p[3]}/><circle cx="286" cy="220" r="44" fill="none" stroke={p[1]} strokeWidth="8"/><circle cx="286" cy="220" r="13" fill={p[1]}/><path d="M286 176 V264 M242 220 H330 M255 189 L317 251 M317 189 L255 251" stroke="#f5f1e8" strokeWidth="1.3"/></>}
       {variant === 'cosmos' && <><g fill="none" stroke={p[3]} strokeWidth="1.1"><ellipse cx="310" cy="220" rx="175" ry="68" transform="rotate(-24 310 220)"/><ellipse cx="310" cy="220" rx="175" ry="68" transform="rotate(36 310 220)"/><ellipse cx="310" cy="220" rx="175" ry="68" transform="rotate(90 310 220)"/></g><circle cx="310" cy="220" r="56" fill={p[0]}/><circle cx="310" cy="220" r="25" fill={p[1]}/><g fill={p[3]}><circle cx="155" cy="139" r="5"/><circle cx="460" cy="112" r="4"/><circle cx="476" cy="302" r="6"/><circle cx="177" cy="324" r="4"/></g></>}
       {variant === 'study' && <><path d="M142 316 C180 250 180 150 255 126 C334 100 429 155 452 232 C472 300 413 348 340 347 C256 346 196 361 142 316Z" fill={p[0]}/><path d="M195 290 C240 270 242 195 293 180 C350 164 399 207 397 253 C394 294 345 316 294 303 C256 294 229 313 195 290Z" fill="none" stroke={p[3]} strokeWidth="2"/><path d="M215 242 C250 220 261 155 310 155 C362 155 381 205 373 245 C362 291 300 320 258 281" fill="none" stroke={p[1]} strokeWidth="7" opacity=".8"/><circle cx="310" cy="236" r="13" fill={p[1]}/></>}
+      {variant === 'timeline' && <><path d="M112 220 H508" stroke={p[3]} strokeWidth="7" opacity=".35"/><path d="M112 220 H508" stroke={p[3]} strokeWidth="1.5"/><g fill={p[0]} stroke={p[3]} strokeWidth="2"><circle cx="150" cy="220" r="31"/><circle cx="286" cy="220" r="43"/><circle cx="464" cy="220" r="31"/></g><g fill={p[1]}><circle cx="150" cy="220" r="10"/><circle cx="286" cy="220" r="14"/><circle cx="464" cy="220" r="10"/></g><path d="M150 171 V127 M286 155 V105 M464 171 V127" stroke={p[3]} strokeWidth="1.5"/><path d="M137 127 H163 M273 105 H299 M451 127 H477" stroke={p[1]} strokeWidth="3"/></>}
+      {variant === 'fault' && <><path d="M150 145 L270 220 L390 145 M270 220 L390 300 L500 220" fill="none" stroke={p[3]} strokeWidth="3"/><path d="M270 220 L335 260" stroke={p[1]} strokeWidth="4" strokeDasharray="8 8"/><g fill={p[0]} stroke={p[3]} strokeWidth="2"><circle cx="150" cy="145" r="30"/><circle cx="270" cy="220" r="43"/><circle cx="390" cy="145" r="30"/><circle cx="390" cy="300" r="30"/><circle cx="500" cy="220" r="30"/></g><path d="M320 196 L345 244 M345 196 L320 244" stroke={p[1]} strokeWidth="6"/></>}
+      {variant === 'intervention' && <><circle cx="310" cy="220" r="112" fill="none" stroke={p[3]} strokeWidth="2"/><circle cx="310" cy="220" r="78" fill={p[0]} stroke={p[3]} strokeWidth="1.5"/><circle cx="310" cy="220" r="38" fill={p[1]}/><path d="M310 108 V142 M422 220 H388 M310 332 V298 M198 220 H232" stroke={p[1]} strokeWidth="9"/><path d="M310 142 C370 142 388 178 388 220 C388 282 352 298 310 298 C248 298 232 262 232 220 C232 178 268 142 310 142Z" fill="none" stroke="#f7f3eb" strokeWidth="2"/></>}
+      {variant === 'composition' && <><g stroke={p[3]} strokeWidth="1.5"><rect x="150" y="150" width="105" height="105" fill={p[0]}/><rect x="260" y="150" width="105" height="105" fill={p[2]}/><rect x="370" y="150" width="105" height="105" fill={p[0]}/><rect x="205" y="260" width="105" height="105" fill={p[2]}/><rect x="315" y="260" width="105" height="105" fill={p[0]}/></g><path d="M202 202 H312 V312 H367" fill="none" stroke={p[1]} strokeWidth="8"/><circle cx="202" cy="202" r="8" fill={p[1]}/><circle cx="367" cy="312" r="8" fill={p[1]}/></>}
+      {variant === 'runtime' && <><g fill={p[0]} stroke={p[3]} strokeWidth="1.5"><path d="M170 150 H450 V315 H170Z"/><path d="M198 125 H478 V290 H198Z"/><path d="M226 100 H506 V265 H226Z"/></g><path d="M260 145 H468 M260 177 H440 M260 209 H462" stroke={p[3]} strokeWidth="3" opacity=".6"/><circle cx="366" cy="304" r="28" fill={p[1]}/><path d="M352 304 L362 314 L382 291" fill="none" stroke="#f8f5ed" strokeWidth="3"/></>}
+      {variant === 'kernel' && <><g fill="none" stroke={p[3]} strokeWidth="2"><path d="M310 118 V322 M208 220 H412 M238 148 L382 292 M382 148 L238 292"/><circle cx="310" cy="220" r="106"/><circle cx="310" cy="220" r="66"/></g><g fill={p[0]} stroke={p[3]} strokeWidth="1.5"><rect x="276" y="93" width="68" height="48"/><rect x="276" y="299" width="68" height="48"/><rect x="183" y="196" width="50" height="48"/><rect x="387" y="196" width="50" height="48"/></g><circle cx="310" cy="220" r="26" fill={p[1]}/></>}
+      {variant === 'formal' && <><path d="M310 122 L205 214 H415Z" fill={p[0]} stroke={p[3]} strokeWidth="1.5"/><path d="M205 214 L150 316 H260Z M415 214 L360 316 H470Z" fill={p[2]} stroke={p[3]} strokeWidth="1.5"/><path d="M310 122 V214 M205 214 V316 M415 214 V316" stroke={p[3]} strokeWidth="1.5"/><circle cx="310" cy="122" r="11" fill={p[1]}/><circle cx="205" cy="214" r="9" fill={p[1]}/><circle cx="415" cy="214" r="9" fill={p[1]}/></>}
+      {variant === 'memory' && <><g transform="rotate(-12 300 220)"><rect x="150" y="125" width="245" height="190" fill={p[0]} stroke={p[3]} strokeWidth="1.5"/><path d="M180 165 H360 M180 195 H330 M180 225 H350" stroke={p[3]} strokeWidth="3" opacity=".55"/></g><g transform="rotate(9 360 235)"><rect x="250" y="150" width="220" height="175" fill={p[2]} stroke={p[3]} strokeWidth="1.5"/><path d="M280 190 H440 M280 220 H420 M280 250 H435" stroke={p[3]} strokeWidth="3" opacity=".55"/></g><circle cx="360" cy="300" r="24" fill={p[1]}/></>}
       <g fill="none" stroke="#393a35" opacity=".5"><path d="M36 36 H110 M36 36 V110 M584 36 H510 M584 36 V110 M36 404 H110 M36 404 V330 M584 404 H510 M584 404 V330"/></g>
       <text x="38" y="25" fill="#66645d" fontSize="9" letterSpacing="2.4">VISHN / RESEARCH PLATE</text><text x="582" y="423" textAnchor="end" fill="#66645d" fontSize="9" letterSpacing="2">{captions[variant]}</text>
     </svg>

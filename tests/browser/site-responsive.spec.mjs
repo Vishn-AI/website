@@ -47,7 +47,8 @@ for(const route of routes) for(const width of viewports) test(`${route.name} ren
  expect(externalImages).toEqual([]);
 
  if(route.path==='/'){
-  await expect(page.locator('main')).toContainText('Intelligence is a problem to understand, not a label to claim.');
+  await expect(page.locator('main')).toContainText('Intelligence is a problem to understand.');
+  await expect(page.locator('main')).toContainText('It is not a label to claim.');
   await expect(page.locator('.home-area-card')).toHaveCount(4);
   await expect(page.locator('.home-featured-copy')).toContainText('EXP-005');
  }

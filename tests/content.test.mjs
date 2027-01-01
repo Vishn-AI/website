@@ -13,6 +13,10 @@ test('official identity and original research artwork exist',()=>{
   'public/vishn-mark.svg',
   'public/artwork/vishn-research-plate.svg',
   'public/artwork/intelligence-emergence.svg',
+  'public/artwork/intelligence-atlas.svg',
+  'public/artwork/decision-validity-plate.svg',
+  'public/artwork/evidence-revision-plate.svg',
+  'public/artwork/correlated-evidence-plate.svg',
   'public/artwork/exp-002-evidence-bound.svg',
   'public/artwork/exp-004-correlated-evidence.svg',
   'public/artwork/exp-005-validity-boundary.svg'
@@ -33,14 +37,14 @@ test('public research catalogue contains exactly three selected papers',()=>{
 });
 
 test('homepage leads with its research thesis and uses original model-formation artwork',()=>{
- const home=read('src/VishnHome.tsx'),css=read('src/styles/home-rebuild.css'),art=read('public/artwork/intelligence-emergence.svg');
- assert.ok(home.includes('Intelligence is more than a model.'));
+ const home=read('src/VishnHome.tsx'),css=read('src/styles/home-rebuild.css'),art=read('public/artwork/intelligence-atlas.svg');
+ assert.ok(home.includes('Research into the systems that make intelligence possible'));
  assert.ok(home.includes('represent the world'));
  assert.ok(home.includes('FORMAL QUESTIONS'));
  assert.ok(home.includes('CONCEPTUAL ARTWORK · NOT DATA'));
- assert.ok(home.includes('/artwork/intelligence-emergence.svg'));
- assert.ok(art.includes('OBSERVATION → MODEL'));
- assert.ok(art.includes('SOURCE A'));
+ assert.ok(home.includes('/artwork/intelligence-atlas.svg'));
+ assert.ok(art.includes('An atlas of intelligence'));
+ assert.ok(art.includes('RELATIONAL FIELD'));
  assert.ok(css.includes('prefers-reduced-motion:reduce'));
  assert.ok(css.includes('plate-arrive'));
  assert.ok(!home.includes('frontier'));

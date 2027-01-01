@@ -34,7 +34,7 @@ export function PolicyPage() {
     <section className="vh-reference-evidence"><div><Eyebrow>ACCOUNTABILITY</Eyebrow><h2>The standard must be visible in the work.</h2></div><div>
       <p>For any particular system or experiment, consult its technical record for the controls implemented, the evidence collected and the limitations observed. If those details are absent, treat the capability as unverified.</p>
       <p>Questions, reproducibility reports and substantive corrections are part of the research process.</p>
-      <a href="mailto:dhairytopia@gmail.com">Contact Vishn about the standard <span aria-hidden="true">↗</span></a>
+      <a href="https://github.com/Vishn-AI/VishnAI/issues">Discuss the research standard <span aria-hidden="true">↗</span></a>
     </div></section>
   </div>;
 }

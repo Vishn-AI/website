@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 
 type Publication = {
   code: string;
-  kind: string;
+  type: string;
   area: string;
   title: string;
   abstract: string;
@@ -15,7 +15,7 @@ type Publication = {
 const publications: Publication[] = [
   {
     code: 'WORKING PAPER 01',
-    kind: 'FORMAL WORKING PAPER',
+    type: 'FORMAL WORKING PAPER',
     area: 'AGENCY & CONTROL',
     title: 'Decision validity at the boundary of action',
     abstract: 'A formal model of the validation-to-effect gap in delegated software actions. The paper distinguishes validity predicates, target-side conditional commit, duplicate suppression and postcondition verification. Confirmatory concurrency experiments remain pending.',
@@ -26,7 +26,7 @@ const publications: Publication[] = [
   },
   {
     code: 'RESEARCH REPORT 02',
-    kind: 'SYNTHETIC EXPERIMENT',
+    type: 'SYNTHETIC EXPERIMENT',
     area: 'EVIDENCE & PROVENANCE',
     title: 'Evidence-bound decisions under delayed correction',
     abstract: 'A synthetic mechanism experiment on evidence that may be corrected or superseded after a decision is formed. Its conclusions are conditional on an explicit authority register and a narrow approval predicate.',
@@ -37,7 +37,7 @@ const publications: Publication[] = [
   },
   {
     code: 'RESEARCH REPORT 03',
-    kind: 'SYNTHETIC MECHANISM STUDY',
+    type: 'SYNTHETIC MECHANISM STUDY',
     area: 'EVIDENCE & PROVENANCE',
     title: 'Correlated evidence and false independence',
     abstract: 'A controlled synthetic study of how source dependence changes the accuracy of evidence aggregation. It tests when record-level majority voting overweights copied reports and when provenance grouping discards useful independent observations.',
@@ -71,8 +71,8 @@ export function ResearchPublicationIndex() {
     <p className="research-publication-count">{filtered.length} of 3 research papers</p>
     <div className="research-publication-list vishn-publication-list">
       {filtered.map(item => <article className="research-publication vishn-publication" key={item.code}>
-        <a className="research-publication-art" href={item.href}><img src={item.image} alt={item.alt}/></a>
-        <div className="research-publication-meta"><span>{item.code}</span><span>{item.kind}</span><span>{item.area}</span></div>
+        <a className="research-publication-art" href={item.href} aria-label={item.title}><img src={item.image} alt={item.alt}/></a>
+        <div className="research-publication-meta"><span>{item.code}</span><span>{item.type}</span><span>{item.area}</span></div>
         <div className="research-publication-copy">
           <h3><a href={item.href}>{item.title}</a></h3>
           <p>{item.abstract}</p>

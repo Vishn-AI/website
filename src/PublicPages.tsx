@@ -61,14 +61,14 @@ export function CompanyPage() {
       <div className="vh-reference-kicker"><span>VISHN / COMPANY</span><span>INDEPENDENT RESEARCH AND ENGINEERING</span></div>
       <div className="vh-reference-page-grid"><div>
         <Eyebrow>ABOUT VISHN</Eyebrow>
-        <h1>Understand intelligence by studying how it works.</h1>
-        <p className="vh-reference-deck">Vishn is an independent research and engineering effort investigating the mechanisms behind intelligent behaviour.</p>
-        <p className="vh-reference-body">The work connects mathematics, computation and experimental systems. We turn broad questions into explicit models, build small implementations that expose those models to failure, and report what the evidence can support. The effort is early; the public record is a record of work in progress.</p>
+        <h1>Build an account of intelligence that can withstand examination.</h1>
+        <p className="vh-reference-deck">Vishn is an independent research and engineering effort focused on a central scientific question: how do intelligent systems form useful models, learn from evidence, generalise beyond experience and act reliably?</p>
+        <p className="vh-reference-body">The programme connects mathematics, computer science and experimental systems. We translate broad questions into explicit models, build implementations that make assumptions testable, and compare their behaviour with meaningful alternatives. The effort is early. Its ambition is substantial; its public claims remain bounded by the work that has actually been completed.</p>
         <a className="vh-reference-text-link" href="/research">Explore the research <Arrow /></a>
       </div><ReferenceArtwork variant="observatory" className="vh-reference-page-art"/></div>
     </header>
     <section className="vh-reference-method">
-      <div><Eyebrow>THE QUESTION</Eyebrow><h2>How do separate capabilities become a coherent intelligence?</h2></div>
+      <div><Eyebrow>THE QUESTION</Eyebrow><h2>What makes separate mechanisms work as one system?</h2></div>
       <div className="vh-reference-method-copy"><p>Reasoning depends on representation. Learning depends on what is retained and what can be revised. Planning depends on a model of the world and the limits of available actions. Reliable action depends on authority, state and verification.</p><p>These are not isolated features. They are interacting mechanisms. A system can perform well on one task and still fail when information changes, a method must transfer or an action has consequences.</p></div>
     </section>
     <section className="vh-reference-question-section">

@@ -32,10 +32,10 @@ export function VishnHome() {
       <div className="vishn-home-kicker"><span>INDEPENDENT RESEARCH IN INTELLIGENCE</span><span>MATHEMATICS · COMPUTATION · SYSTEMS</span></div>
       <div className="vishn-home-hero-grid">
         <div className="vishn-home-copy">
-          <p className="vishn-eyebrow">VISHN / RESEARCH AND ENGINEERING</p>
-          <h1>Intelligence must do more than produce an answer.</h1>
-          <p className="vishn-home-deck">It must build a model of the world, revise that model when evidence changes, and act without losing track of what it knows—or what it has done.</p>
-          <p className="vishn-home-detail">Vishn is an independent research and engineering effort studying the foundations of intelligent systems: representation, reasoning, learning, memory and reliable action. We move between mathematical models, executable systems and experiments whose assumptions and limitations can be inspected.</p>
+          <p className="vishn-eyebrow">AN INDEPENDENT RESEARCH AND ENGINEERING EFFORT</p>
+          <h1>Vishn studies the foundations of dependable intelligence.</h1>
+          <p className="vishn-home-deck">Intelligent systems must do more than generate answers. They must form useful models, revise them when evidence changes, and remain reliable when reasoning becomes action.</p>
+          <p className="vishn-home-detail">Vishn is an independent research and engineering effort studying how intelligent systems represent the world, reason from incomplete evidence, learn procedures that transfer, and act reliably. The work moves between mathematical analysis, executable systems and experiments designed to make assumptions and limitations inspectable.</p>
           <div className="vishn-home-actions">
             <a className="vishn-button-primary" href="/research">Explore the research <span aria-hidden="true">↗</span></a>
             <a className="vishn-text-link" href="/company">About Vishn</a>

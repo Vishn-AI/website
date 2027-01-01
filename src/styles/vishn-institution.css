@@ -388,3 +388,60 @@ body,.vishn-home,.vh-reference-page,.editorial-page,.research-paper-page{backgro
 .vishn-footer-mark{color:#F1D49A!important}
 .vishn-footer-bottom{color:#C0C29D!important;font-size:10px!important}
 @media(max-width:650px){.vishn-footer-groups a{font-size:14px!important}.vishn-footer-principle p{font-size:21px!important}}
+
+
+/* Cohesive editorial system: the six requested colours are roles, not competing accents. */
+:root{
+ --v-paper:#F6F3E8;--v-paper-deep:#C0C29D;--v-paper-soft:#F1D49A;
+ --v-ink:#2A4343;--v-secondary:#416B66;--v-muted:#646756;
+ --v-copper:#D35E36;--v-gold:#F1D49A;--v-line:rgba(42,67,67,.2);
+ --v-serif:'Source Serif 4 Variable',Georgia,serif;--v-sans:'Inter Variable',Arial,sans-serif;
+}
+body,.site-shell,.vishn-home,.vh-reference-page,.editorial-page,.research-paper-page{background:var(--v-paper);color:var(--v-ink)}
+.vishn-home-hero,.vishn-research-section,.vishn-questions-section,.vishn-method-section,.vishn-closing,
+.editorial-wrap,.vh-reference-page-hero,.research-area-section,.research-publications-section,.research-method-section{color:var(--v-ink)}
+.vishn-eyebrow,.vishn-section-label,.editorial-eyebrow,.v2-eyebrow,.vh-reference-kicker,.editorial-kicker{color:var(--v-copper)}
+.vishn-home-copy h1,.vishn-thesis-content h2,.vishn-section-heading h2,.vishn-method-heading h2,
+.editorial-hero h1,.editorial-two-col h2,.editorial-section-heading h2,.vh-reference-page h1,
+.vh-reference-page h2,.research-index-hero h1,.research-section-heading h2{color:var(--v-ink)}
+.vishn-home-deck,.vh-reference-deck{color:var(--v-secondary)}
+.vishn-home-detail,.vishn-section-heading>p,.vishn-question-grid p,.vishn-cycle-list p,
+.editorial-body,.editorial-prose,.vh-reference-body,.vh-reference-method-copy{color:var(--v-muted)}
+.vishn-button-primary,.vhome-primary{background:var(--v-ink);color:var(--v-paper)}
+.vishn-button-primary:hover{background:var(--v-secondary)}
+.vishn-thesis-band,.vishn-method-section{background:var(--v-paper-deep)}
+.vishn-integrity-band{background:var(--v-ink);color:var(--v-paper)}
+.vishn-integrity-band h2,.vishn-integrity-band p{color:var(--v-paper)}
+.vishn-integrity-band .vishn-eyebrow{color:var(--v-paper-soft)}
+.vishn-integrity-band a,.vishn-closing a{border-color:var(--v-copper)}
+.vishn-study-card,.research-publication,.research-area-card{border-color:var(--v-line)}
+.vishn-study-image,.research-publication-art,.editorial-image-plate{background:var(--v-paper-soft)}
+.vishn-study-meta,.vishn-study-status,.research-publication-meta,.research-publication-count{color:var(--v-muted)}
+.vishn-study-read,.research-publication-read,.editorial-link,.vh-reference-text-link{color:var(--v-secondary);border-color:var(--v-secondary)}
+.editorial-band,.vh-reference-method{background:var(--v-paper-deep);color:var(--v-ink)}
+.editorial-dark-band,.editorial-feature-band,.vishn-footer{background:var(--v-ink);color:var(--v-paper)}
+.editorial-dark-band h2,.editorial-feature-band h2,.editorial-dark-band p,.editorial-feature-band p{color:var(--v-paper)}
+.vishn-footer{padding-top:88px}
+.vishn-footer-identity>p{font-size:24px;line-height:1.42;color:var(--v-paper-soft)}
+.vishn-footer-contact{font-size:14px;color:var(--v-paper)}
+.vishn-footer-groups h2{font-size:12px;color:var(--v-paper-soft)}
+.vishn-footer-groups a{font-size:16px;line-height:1.55;color:var(--v-paper)}
+.vishn-footer-groups a:hover{color:var(--v-copper)}
+.vishn-footer-principle>div>span{font-size:11px;color:var(--v-paper-soft)}
+.vishn-footer-principle p{font-size:27px;color:var(--v-paper)}
+.vishn-footer-mark{color:var(--v-paper-soft)}
+.vishn-footer-bottom{font-size:11px;color:var(--v-paper-soft)}
+.rp-header h1,.rp-section h2,.rp-section h3{color:var(--v-ink)}
+.rp-abstract,.rp-section p,.rp-section li{color:#405653}
+.rp-equation,.rp-hero-figure{background:#E9E9D8;border-color:var(--v-line)}
+.rp-equation{border-left-color:var(--v-copper);color:var(--v-ink)}
+.rp-status{border-color:var(--v-copper);background:#EDECDD;color:var(--v-ink)}
+.rp-kicker,.rp-meta,.rp-section-no,.rp-hero-figure figcaption{color:var(--v-muted)}
+::selection{background:var(--v-paper-soft);color:var(--v-ink)}
+@media(max-width:760px){
+ .vishn-footer{padding:58px 22px 20px}
+ .vishn-footer-main{gap:42px}
+ .vishn-footer-groups{gap:18px}
+ .vishn-footer-groups a{font-size:14px}
+ .vishn-footer-principle p{font-size:22px}
+}

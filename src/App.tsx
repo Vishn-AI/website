@@ -55,7 +55,7 @@ const pageMetadata: Record<string, PageMetadata> = {
   '/research/exp-004': { title: 'Correlated evidence / Vishn', description: 'A synthetic study of source dependence and aggregation when reports are copied from shared origins.', image: 'https://vishn.pages.dev/vishn-logo.webp', type: 'article' },
   '/research/exp-005': { title: 'Decision validity / Vishn', description: 'A formal working paper on the validation-to-effect gap in delegated software agents.', image: 'https://vishn.pages.dev/vishn-logo.webp', type: 'article' },
   '/company': { title: 'Company / Vishn', description: 'An independent research and engineering effort studying the mechanisms behind intelligent systems.', image: 'https://vishn.pages.dev/vishn-logo.webp' },
-  '/policy': { title: 'Research standard / Vishn', description: 'The standards governing research integrity, evaluation, reproducibility, privacy and controlled execution at Vishn.', image: 'https://vishn.pages.dev/vishn-logo.webp' },
+  '/policy': { title: 'Policy / Vishn', description: 'The standards governing research integrity, evaluation, reproducibility, privacy and controlled execution at Vishn.', image: 'https://vishn.pages.dev/vishn-logo.webp' },
 };
 function setMeta(attribute: 'name' | 'property', key: string, value: string) {
   const selector = 'meta[' + attribute + '="' + key + '"]';

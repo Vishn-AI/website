@@ -23,8 +23,8 @@ export function AnthropicStyleHome() {
       <div className="vh-reference-hero-grid">
         <div className="vh-reference-hero-copy">
           <Label>RESEARCH · MATHEMATICS · COMPUTATION</Label>
-          <h1>How does a system learn to understand, reason and act?</h1>
-          <p className="vh-reference-deck">Vishn studies intelligence through the mechanisms that make it possible: representation, memory, learning, reasoning and control.</p>
+          <h1>What does it take for a system to reason about a world that keeps changing?</h1>
+          <p className="vh-reference-deck">Vishn investigates how intelligent systems represent what they observe, revise what they know, learn new methods and act under changing conditions.</p>
           <p className="vh-reference-body">We develop formal models, build systems that can be examined, and design experiments to find out where their capabilities hold—and where they fail.</p>
           <div className="vh-reference-actions"><a className="vh-reference-primary-link" href="/research">Explore the research <Arrow/></a><a href="/company">About Vishn <Arrow/></a></div>
         </div>

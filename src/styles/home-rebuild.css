@@ -1,0 +1,16 @@
+/* Original editorial motion plate: evidence resolves into a model. */
+.vishn-home-hero{width:min(1360px,calc(100% - 104px));padding:34px 0 28px}
+.vishn-home-kicker,.vishn-home-footline{font-size:9px;letter-spacing:.14em}
+.vishn-home-hero-grid{grid-template-columns:minmax(0,.88fr) minmax(440px,1.12fr);gap:clamp(38px,6vw,92px);padding:76px 0 68px}
+.vishn-home-copy h1{max-width:700px;font-size:clamp(56px,6.2vw,88px);line-height:1.015;letter-spacing:-.052em}
+.vishn-home-deck{max-width:620px;font-size:clamp(21px,2vw,25px);line-height:1.45}
+.vishn-home-detail{font-size:15px;line-height:1.78}
+.vishn-field-plate{position:relative;min-width:0;background:#eee6d8;border:1px solid #d7c9b4;padding:14px 16px 12px;overflow:hidden}
+.vishn-field-plate img{display:block;width:100%;height:auto;animation:plate-arrive 6.4s cubic-bezier(.2,.7,.2,1) both}
+.vishn-field-plate:after{content:"";position:absolute;inset:14px 16px 42px;pointer-events:none;background:linear-gradient(112deg,transparent 28%,rgba(255,255,255,.24) 48%,transparent 63%);transform:translateX(-115%);animation:plate-light 6.4s ease-in-out both}
+.vishn-field-caption{display:flex;justify-content:space-between;gap:12px;padding-top:11px;border-top:1px solid #cdbda6;color:#796b58;font:8px 'DM Mono',monospace;letter-spacing:.1em}
+@keyframes plate-arrive{0%{opacity:.45;transform:translateY(10px) scale(.985);filter:blur(2px)}28%{opacity:1;filter:blur(0)}100%{transform:translateY(0) scale(1)}}
+@keyframes plate-light{0%,20%{transform:translateX(-115%)}68%,100%{transform:translateX(115%)}}
+@media(prefers-reduced-motion:reduce){.vishn-field-plate img,.vishn-field-plate:after{animation:none}}
+@media(max-width:900px){.vishn-home-hero{width:min(100% - 48px,720px)}.vishn-home-hero-grid{grid-template-columns:1fr;gap:38px;padding:54px 0}.vishn-field-plate{max-width:720px}}
+@media(max-width:600px){.vishn-home-hero{width:calc(100% - 36px);padding-top:24px}.vishn-home-kicker,.vishn-home-footline{font-size:7px;letter-spacing:.08em}.vishn-home-copy h1{font-size:clamp(44px,12vw,62px)}.vishn-field-caption{font-size:7px;letter-spacing:.04em}}

@@ -7,15 +7,15 @@ const routes=[
  {path:'/systems',name:'systems',title:'Systems / Vishn'},
  {path:'/research',name:'research',title:'Research / Vishn'},
  {path:'/research/exp-002',name:'exp-002',title:'Evidence-bound decisions / Vishn'},
- {path:'/research/exp-003',name:'exp-003',title:'EXP-003 / Vishn'},
+ {path:'/research/exp-003',name:'exp-003',title:'Bitemporal authority selection / Vishn'},
  {path:'/research/exp-004',name:'exp-004',title:'Correlated evidence / Vishn'},
  {path:'/research/exp-005',name:'exp-005',title:'Decision validity / Vishn'},
- {path:'/research/exp-006',name:'exp-006',title:'EXP-006 / Vishn'},
- {path:'/research/vishn-r001',name:'vishn-r001',title:'VISHN-R001 / Vishn'},
- {path:'/research/comp-001',name:'comp-001',title:'COMP-001 / Vishn'},
- {path:'/research/genesis-001',name:'genesis-001',title:'GENESIS-001 / Vishn'},
- {path:'/research/vsk-001',name:'vsk-001',title:'VSK-001 / Vishn'},
- {path:'/research/ced-001',name:'ced-001',title:'CED-001 / Vishn'},
+ {path:'/research/exp-006',name:'exp-006',title:'Provenance-aware operational state / Vishn'},
+ {path:'/research/vishn-r001',name:'vishn-r001',title:'Verified intervention-based self-correction / Vishn'},
+ {path:'/research/comp-001',name:'comp-001',title:'Compositional program induction / Vishn'},
+ {path:'/research/genesis-001',name:'genesis-001',title:'Research runtime / Vishn'},
+ {path:'/research/vsk-001',name:'vsk-001',title:'Task execution kernel / Vishn'},
+ {path:'/research/ced-001',name:'ced-001',title:'Declarative execution model / Vishn'},
  {path:'/research/evidence-gated-evolution',name:'evidence-gated-evolution',title:'Evidence-gated evolution / Vishn'},
  {path:'/research/general-intelligence',name:'general-intelligence',title:'General intelligence / Vishn'},
  {path:'/conjectures',name:'conjectures',title:'Conjectures / Vishn'},
@@ -49,7 +49,7 @@ for(const route of routes) for(const width of viewports) test(route.name + ' ren
  expect(imageNodes.every(img=>!img.src?.startsWith('http'))).toBe(true);
 
  if(route.path==='/'){
-  await expect(page.locator('main h1')).toContainText('Intelligence is more than a model.');
+  await expect(page.locator('main h1')).toContainText('Research into the systems that make intelligence possible');
   await expect(page.locator('main')).toContainText('FORMAL QUESTIONS');
   await expect(page.locator('.vishn-question-grid article')).toHaveCount(4);
   await expect(page.locator('.vishn-study-card').first()).toContainText('SELECTED PAPER');

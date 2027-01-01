@@ -23,7 +23,7 @@ export function IntelligencePage() {
       <div className="vh-reference-kicker"><span>VISHN / SYSTEMS</span><span>ENGINEERING · IMPLEMENTATION · EVALUATION</span></div>
       <div className="vh-reference-page-grid"><div>
         <Eyebrow>THE ENGINEERING PROGRAMME</Eyebrow>
-        <h1>Intelligence depends on the system around the model.</h1>
+        <h1>Building the foundations for reliable intelligence.</h1>
         <p className="vh-reference-deck">A capable system must preserve context, work across time, use tools under clear authority and establish whether its actions had the intended effect.</p>
         <p className="vh-reference-body">Vishn is building the foundations for persistent research and operational intelligence. The implementation remains incomplete. This page separates the intended architecture from capabilities that have been demonstrated.</p>
         <a className="vh-reference-text-link" href="https://github.com/Vishn-AI/VishnAI" target="_blank" rel="noreferrer">Inspect the engineering repository <Arrow /></a>
@@ -61,7 +61,7 @@ export function CompanyPage() {
       <div className="vh-reference-kicker"><span>VISHN / COMPANY</span><span>INDEPENDENT RESEARCH AND ENGINEERING</span></div>
       <div className="vh-reference-page-grid"><div>
         <Eyebrow>ABOUT VISHN</Eyebrow>
-        <h1>Build an account of intelligence that can withstand examination.</h1>
+        <h1>A research effort to understand intelligence.</h1>
         <p className="vh-reference-deck">Vishn is an independent research and engineering effort focused on a central scientific question: how do intelligent systems form useful models, learn from evidence, generalise beyond experience and act reliably?</p>
         <p className="vh-reference-body">The programme connects mathematics, computer science and experimental systems. We translate broad questions into explicit models, build implementations that make assumptions testable, and compare their behaviour with meaningful alternatives. The effort is early. Its ambition is substantial; its public claims remain bounded by the work that has actually been completed.</p>
         <a className="vh-reference-text-link" href="/research">Explore the research <Arrow /></a>

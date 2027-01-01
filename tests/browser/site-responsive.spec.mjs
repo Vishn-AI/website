@@ -71,7 +71,7 @@ for(const route of routes) for(const width of viewports) test(`${route.name} ren
  await expect(social.nth(0)).toHaveAttribute('href','https://github.com/Vishn-AI/VishnAI');
  await expect(social.nth(1)).toHaveAttribute('href','https://discord.gg/g2ZrucgvT');
  await expect(social.nth(2)).toHaveAttribute('href','mailto:dhairytopia@gmail.com');
- if(width>800){
+ if(width>700){
   const navLabels=[...(await page.locator('.vh-nav').first().locator('a').allTextContents()),...(await page.locator('.vh-nav-right a').allTextContents())];
   expect(navLabels).toEqual(primary);
  }else{

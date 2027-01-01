@@ -25,7 +25,7 @@ test('public research catalogue contains exactly three selected papers',()=>{
  const index=read('src/ResearchPublicationIndex.tsx');
  const pages=read('src/pages.tsx');
  for(const slug of ['exp-002','exp-004','exp-005']) assert.ok(index.includes("href: '/research/"+slug+"'"),slug);
- for(const code of ['WORKING PAPER 01','RESEARCH REPORT 02','RESEARCH REPORT 03']) assert.ok(index.includes(code),code);
+ for(const label of ['FORMAL ANALYSIS','SYNTHETIC EVALUATION','SYNTHETIC STUDY']) assert.ok(index.includes(label),label);
  assert.ok(index.includes('filtered.length} of 3 research papers'));
  assert.ok(!index.includes('comp-001'));
  assert.ok(pages.includes('THREE CORE RESEARCH PAPERS'));
@@ -34,8 +34,8 @@ test('public research catalogue contains exactly three selected papers',()=>{
 
 test('homepage leads with its research thesis and uses original model-formation artwork',()=>{
  const home=read('src/VishnHome.tsx'),css=read('src/styles/home-rebuild.css'),art=read('public/artwork/intelligence-emergence.svg');
- assert.ok(home.includes('Intelligence must do more than produce an answer.'));
- assert.ok(home.includes('build a model of the world'));
+ assert.ok(home.includes('Vishn studies the foundations of dependable intelligence.'));
+ assert.ok(home.includes('form useful models'));
  assert.ok(home.includes('RESEARCH BEFORE CLAIMS'));
  assert.ok(home.includes('ILLUSTRATIVE RESEARCH ARTWORK · NOT DATA'));
  assert.ok(home.includes('/artwork/intelligence-emergence.svg'));

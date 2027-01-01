@@ -81,15 +81,16 @@ test('policy distinguishes a standard from certification',()=>{
  assert.ok(policy.includes('Technical access is not permission'));
 });
 
-test('navigation and footer expose the intended public destinations',()=>{
+test('navigation and footer preserve the centered identity and all public contacts',()=>{
  const header=read('src/components/SiteHeader.tsx'),footer=read('src/components/SiteFooter.tsx');
  const nav=[...header.matchAll(/label: '([^']+)'/g)].map(x=>x[1]);
- assert.deepEqual(nav,['Research','Systems','Policy','Company']);
- assert.ok(header.includes('vishn-brand-centred'));
- assert.ok(header.includes('vishn-primary-nav-left'));
- assert.ok(header.includes('vishn-primary-nav-right'));
+ assert.deepEqual(nav,['Research','Policy','Company','Systems']);
+ assert.ok(header.includes('className="vh-brand"'));
+ assert.ok(header.includes('vh-nav-right'));
  assert.ok(footer.includes('https://github.com/Vishn-AI/VishnAI'));
- assert.ok(footer.includes('https://github.com/Vishn-AI/VishnAI/issues'));
- assert.ok(footer.includes('src="/vishn-mark.svg"'));
- assert.ok(footer.includes("['Research policy', '/policy']"));
+ assert.ok(footer.includes('https://discord.gg/g2ZrucgvT'));
+ assert.ok(footer.includes("label: 'Email'"));
+ assert.ok(footer.includes("href: '/contact'"));
+ assert.ok(footer.includes("['Public standard', '/policy']"));
+ assert.ok(!footer.includes('THE WORK'));
 });

@@ -1,4 +1,3 @@
-import { ReferenceArtwork } from './ReferenceArtwork';
 const Arrow = () => <span aria-hidden="true">↗</span>;
 const principles = [
   ['Define the question', 'A useful investigation begins with a question precise enough to distinguish competing explanations. Assumptions and failure conditions belong in the design, not in the footnotes.'],
@@ -10,12 +9,12 @@ export function CompanyPage() {
   return <div className="editorial-page company-page">
     <section className="editorial-hero editorial-wrap">
       <div className="editorial-kicker"><span>VISHN / COMPANY</span><span>RESEARCH · ENGINEERING · EVALUATION</span></div>
-      <div className="editorial-hero-grid">
+      <div className="editorial-hero-grid text-only">
         <div><p className="editorial-eyebrow">AN INDEPENDENT RESEARCH EFFORT</p><h1>Understanding intelligence requires more than building a model.</h1>
           <p className="editorial-deck">Vishn is an independent research and engineering effort studying the mechanisms behind intelligent systems.</p>
           <p className="editorial-body">We work across mathematics, computation and experimental systems. The aim is to understand how capabilities are formed, how they can be combined, and what makes their use dependable. The effort is early; the public record describes work in progress, not a finished intelligence system.</p>
           <a className="editorial-link" href="/research">Read the research <Arrow /></a></div>
-        <ReferenceArtwork variant="observatory" className="editorial-figure"/>
+        
       </div>
     </section>
     <section className="editorial-band"><div className="editorial-wrap editorial-two-col">

@@ -7,7 +7,7 @@ const contacts = [
 const groups = [
   { title: 'Research', links: [['Research overview', '/research'], ['Decision validity', '/research/decision-validity'], ['Delayed corrections', '/research/evidence-bound-decisions'], ['Correlated evidence', '/research/correlated-evidence']] },
   { title: 'Policy', links: [['Public standard', '/policy'], ['Open conjectures', '/conjectures']] },
-  { title: 'Company', links: [['About Vishn', '/company'], ['Contact', 'mailto:dhairytopia@gmail.com']] },
+  { title: 'Company', links: [['About Vishn', '/company'], ['Contact', '/contact']] },
   { title: 'Systems', links: [['Engineering', '/systems'], ['GitHub', 'https://github.com/Vishn-AI/VishnAI']] }
 ];
 

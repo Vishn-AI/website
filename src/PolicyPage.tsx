@@ -1,4 +1,3 @@
-import { ReferenceArtwork } from './ReferenceArtwork';
 const Eyebrow = ({ children }: { children: React.ReactNode }) => <p className="v2-eyebrow">{children}</p>;
 
 const standards = [
@@ -16,12 +15,12 @@ export function PolicyPage() {
   return <div className="vh-reference-page vh-reference-policy">
     <header className="vh-reference-page-hero">
       <div className="vh-reference-kicker"><span>VISHN / POLICY</span><span>RESEARCH STANDARD · VERSION 1.3</span></div>
-      <div className="vh-reference-page-grid"><div>
+      <div className="vh-reference-page-grid text-only"><div>
         <Eyebrow>RESEARCH INTEGRITY AND SYSTEMS PRACTICE</Eyebrow>
         <h1>Research must withstand scrutiny.</h1>
         <p className="vh-reference-deck">This standard governs how Vishn frames research questions, builds and evaluates systems, handles external authority and communicates the state of its work.</p>
         <p className="vh-reference-body">It defines the standard the programme is expected to meet. It is not a certification that every control is already implemented in every prototype.</p>
-      </div><ReferenceArtwork variant="correlation" className="vh-reference-page-art"/></div>
+      </div></div>
     </header>
     <section className="vh-reference-method">
       <div><Eyebrow>THE GOVERNING PRINCIPLE</Eyebrow><h2>A claim must not outrun its evidence. An action must not outrun its authority.</h2></div>

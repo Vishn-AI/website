@@ -1,5 +1,4 @@
 import { ResearchPublicationIndex } from './ResearchPublicationIndex';
-import { ReferenceArtwork } from './ReferenceArtwork';
 
 const Arrow = () => <span aria-hidden="true">↗</span>;
 const Label = ({ children }: { children: string }) => <p className="v2-eyebrow">{children}</p>;
@@ -60,7 +59,7 @@ export function ResearchPage() {
 }
 
 export function ContactPage() {
-  return <div className="vh-reference-page"><header className="vh-reference-page-hero"><div className="vh-reference-kicker"><span>VISHN / CONTACT</span><span>RESEARCH CORRESPONDENCE</span></div><div className="vh-reference-page-grid"><div><Label>CONTACT</Label><h1>Correspond with Vishn.</h1><p className="vh-reference-deck">For questions about the research, technical correspondence or general enquiries.</p><a className="vh-reference-text-link" href="https://github.com/Vishn-AI/VishnAI/issues" target="_blank" rel="noreferrer">Open a research discussion <Arrow/></a></div><ReferenceArtwork variant="instrument" className="vh-reference-page-art"/></div></header></div>;
+  return <div className="vh-reference-page"><header className="vh-reference-page-hero"><div className="vh-reference-kicker"><span>VISHN / CONTACT</span><span>RESEARCH CORRESPONDENCE</span></div><div className="vh-reference-page-grid text-only"><div><Label>CONTACT</Label><h1>Correspond with Vishn.</h1><p className="vh-reference-deck">For questions about the research, technical correspondence or general enquiries.</p><a className="vh-reference-text-link" href="https://github.com/Vishn-AI/VishnAI/issues" target="_blank" rel="noreferrer">Open a research discussion <Arrow/></a></div></div></header></div>;
 }
 
 export function NotFoundPage() {

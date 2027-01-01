@@ -30,7 +30,7 @@ const routes = {
   },
   "research/exp-003": {
     file: "research/exp-003/index.html", path: "/research/exp-003",
-    title: "EXP-003 / Vishn",
+    title: "Bitemporal authority selection / Vishn",
     description: "A six-history semantic counterexample study of valid time, transaction time and authority-ranked evidence.",
     image: "/artwork/evidence-revision-editorial.svg", type: "article", publishedTime: "2026-12-21"
   },
@@ -42,13 +42,13 @@ const routes = {
   },
   "research/exp-006": {
     file: "research/exp-006/index.html", path: "/research/exp-006",
-    title: "EXP-006 / Vishn",
+    title: "Provenance-aware operational state / Vishn",
     description: "A synthetic pilot and negative result for provenance-aware temporal state under operational faults.",
     image: "/artwork/correlated-evidence-editorial.svg", type: "article", publishedTime: "2026-12-24"
   },
   "research/vishn-r001": {
     file: "research/vishn-r001/index.html", path: "/research/vishn-r001",
-    title: "VISHN-R001 / Vishn",
+    title: "Verified intervention learning / Vishn",
     description: "A bounded synthetic evaluation of postcondition-verified intervention learning in a finite control environment.",
     image: "/artwork/vishn-research-field.svg", type: "article", publishedTime: "2026-12-26"
   },
@@ -91,12 +91,12 @@ const routes = {
     description: "A formal working paper on the validation-to-effect gap in delegated software agents.",
     image: "/artwork/vishn-research-field.svg", type: "article", publishedTime: "2026-12-30"
   },
-  "research/genesis-001": { file: "research/genesis-001/index.html", path: "/research/genesis-001", title: "GENESIS-001 / Vishn", description: "A technical record of the evidence-gated experiment runtime and its current limits.", image: "/artwork/vishn-research-field.svg", type: "article", publishedTime: "2026-12-24" },
-  "research/vsk-001": { file: "research/vsk-001/index.html", path: "/research/vsk-001", title: "VSK-001 / Vishn", description: "A technical record of the bounded task-execution kernel and its current limits.", image: "/artwork/vishn-research-field.svg", type: "article", publishedTime: "2026-12-24" },
-  "research/ced-001": { file: "research/ced-001/index.html", path: "/research/ced-001", title: "CED-001 / Vishn", description: "A technical record of a finite declarative formalism for typed entities, state, guarded transitions and invariants.", image: "/artwork/evidence-revision-editorial.svg", type: "article", publishedTime: "2026-12-24" },
+  "research/genesis-001": { file: "research/genesis-001/index.html", path: "/research/genesis-001", title: "Research execution runtime / Vishn", description: "A technical record of the evidence-gated experiment runtime and its current limits.", image: "/artwork/vishn-research-field.svg", type: "article", publishedTime: "2026-12-24" },
+  "research/vsk-001": { file: "research/vsk-001/index.html", path: "/research/vsk-001", title: "Bounded task execution kernel / Vishn", description: "A technical record of the bounded task-execution kernel and its current limits.", image: "/artwork/vishn-research-field.svg", type: "article", publishedTime: "2026-12-24" },
+  "research/ced-001": { file: "research/ced-001/index.html", path: "/research/ced-001", title: "Declarative state model / Vishn", description: "A technical record of a finite declarative formalism for typed entities, state, guarded transitions and invariants.", image: "/artwork/evidence-revision-editorial.svg", type: "article", publishedTime: "2026-12-24" },
   "research/comp-001": {
     file: "research/comp-001/index.html", path: "/research/comp-001",
-    title: "COMP-001 / Vishn",
+    title: "Compositional program induction / Vishn",
     description: "A bounded experiment on identifying hidden primitive transformations and composing them on held-out programs.",
     image: "/artwork/correlated-evidence-editorial.svg", type: "article", publishedTime: "2026-12-30"
   },

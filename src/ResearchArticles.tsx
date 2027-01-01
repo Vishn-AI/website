@@ -17,19 +17,19 @@ function ArticleFrame({ code, title, abstract, date, status, image, imageAlt, fi
   code: string; title: string; abstract: string; date: string; status: string; image: string; imageAlt: string; figureCaption: string; children: React.ReactNode
 }) {
   const artworkVariant = code.includes('COMP') ? 'correlation' : code.includes('R001') ? 'evidence' : 'instrument';
-  return <article className="research-paper-page"><title>{code === 'RESEARCH NOTE / 002' ? 'Evidence-gated evolution / Vishn' : `${code} / Vishn`}</title>
+  return <article className="research-paper-page"><title>{title} / Vishn</title>
     <header className="rp-header">
       <a className="rp-back" href="/research">← Research index</a>
-      <p className="rp-kicker">VISHN RESEARCH / {code}</p>
+      <p className="rp-kicker">VISHN RESEARCH / RESEARCH NOTE</p>
       <h1>{title}</h1>
       <p className="rp-abstract">{abstract}</p>
       <div className="rp-meta"><span>VERSION 0.1</span><span>PUBLISHED {date}</span><span>RESEARCH NOTE</span><span>VISHN / RESEARCH</span></div>
     </header>
-    <div className="rp-figure-pair"><ReferenceArtwork variant={artworkVariant} className="rp-reference-artwork"/><figure className="rp-hero-figure"><img src={image} alt={imageAlt}/><figcaption><span>{code} / FIGURE 01</span><span>{figureCaption}</span></figcaption></figure></div>
+    <div className="rp-figure-pair"><ReferenceArtwork variant={artworkVariant} className="rp-reference-artwork"/><figure className="rp-hero-figure"><img src={image} alt={imageAlt}/><figcaption><span>FIGURE 01</span><span>{figureCaption}</span></figcaption></figure></div>
     <div className="rp-status"><strong>Evidence status</strong><span>{status}</span></div>
     <div className="rp-body">{children}</div>
     <footer className="rp-footer">
-      <span>VISHN RESEARCH / {code} / VERSION 0.1</span>
+      <span>VISHN RESEARCH / RESEARCH NOTE / VERSION 0.1</span>
       <a href="/research">Return to research index →</a>
       <a href="https://github.com/Vishn-AI/research" target="_blank" rel="noreferrer">Inspect source repository</a>
     </footer>

@@ -96,7 +96,7 @@ function MotionStudy() {
 }
 
 export function VishnHome() {
-  return <main className="vishn-home">
+  return <div className="vishn-home">
     <section className="vishn-home-hero">
       <div className="vishn-home-kicker"><span>INDEPENDENT RESEARCH</span><span>MATHEMATICS · COMPUTATION · INTELLIGENCE</span></div>
       <div className="vishn-home-hero-grid">
@@ -166,5 +166,5 @@ export function VishnHome() {
       <h2>Begin with the question. Follow the evidence.</h2>
       <a href="/research">Enter the research programme <span aria-hidden="true">↗</span></a>
     </section>
-  </main>;
+  </div>;
 }

@@ -1,7 +1,7 @@
 name: Website checks
 on:
   push:
-    branches: [main, research-paper-and-editorial-revision-2026-12-30, redesign/four-section-anthropic-editorial]
+    branches: [main, research-paper-and-editorial-revision-2026-12-30, redesign/four-section-anthropic-editorial, rebuild/vishn-research-institution-2027-01-01]
   pull_request:
     branches: [main]
 concurrency:

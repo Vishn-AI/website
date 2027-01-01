@@ -1,19 +1,17 @@
-import { ReferenceArtwork } from './ReferenceArtwork';
-
 const Arrow = () => <span aria-hidden="true">↗</span>;
 const Label = ({ children }: { children: string }) => <p className="v2-eyebrow">{children}</p>;
 
 const areas = [
-  { n:'01', title:'Representation and reasoning', text:'How a system forms an account of its environment, draws conclusions from it and detects when that account is no longer adequate.', href:'/research/general-intelligence', art:'cosmos' as const },
-  { n:'02', title:'Evidence and memory', text:'How knowledge keeps its source, context and history—and how a system should respond when the record changes.', href:'/research/exp-003', art:'evidence' as const },
-  { n:'03', title:'Learning and generalisation', text:'How experience becomes a reusable capability, and whether that capability survives unfamiliar tasks and changing conditions.', href:'/research/comp-001', art:'study' as const },
-  { n:'04', title:'Agency and verification', text:'How a system turns a decision into an action without losing the conditions that made the decision valid.', href:'/research/exp-005', art:'instrument' as const },
+  { n:'01', title:'Representation and reasoning', text:'How a system forms an account of its environment, draws conclusions from it and detects when that account is no longer adequate.', href:'/research/general-intelligence', image:'/artwork/research-capability-map.svg', alt:'A radial map of connected capabilities and their dependencies.' },
+  { n:'02', title:'Evidence and memory', text:'How knowledge keeps its source, context and history—and how a system should respond when the record changes.', href:'/research/exp-003', image:'/artwork/field-memory.svg', alt:'An original diagram of evidence records and temporal memory.' },
+  { n:'03', title:'Learning and generalisation', text:'How experience becomes a reusable capability, and whether that capability survives unfamiliar tasks and changing conditions.', href:'/research/comp-001', image:'/artwork/learning-transfer.svg', alt:'A diagram of learned structure transferring across tasks.' },
+  { n:'04', title:'Agency and verification', text:'How a system turns a decision into an action without losing the conditions that made the decision valid.', href:'/research/exp-005', image:'/artwork/validation-to-effect-gap.svg', alt:'A technical plate showing the boundary between validation and effect.' },
 ];
 
 const studies = [
-  { code:'EXP-005', type:'FORMAL WORKING PAPER', title:'Decision validity at the boundary of action', copy:'A formal account of what can go wrong between checking an operation and the moment it takes effect. The paper states the guarantees available under explicit assumptions—and the guarantees that observation alone cannot provide.', status:'Formal model published · Confirmatory experiment pending', href:'/research/exp-005', art:'instrument' as const },
-  { code:'EXP-004', type:'SYNTHETIC EXPERIMENT', title:'When several sources are not several witnesses', copy:'A simulation of correlated reports asks when majority agreement becomes misleading, and whether grouping evidence by origin changes the decisions that follow.', status:'300,000 generated cases · Synthetic evaluation', href:'/research/exp-004', art:'correlation' as const },
-  { code:'COMP-001', type:'BOUNDED EXPERIMENT', title:'Learning a procedure from its examples', copy:'A finite symbolic benchmark tests whether a system can infer hidden transformations and compose them on programs it has not seen.', status:'Benchmark implemented · Reproducible CI run required', href:'/research/comp-001', art:'composition' as const },
+  { code:'EXP-005', type:'FORMAL WORKING PAPER', title:'Decision validity at the boundary of action', copy:'A formal account of what can go wrong between checking an operation and the moment it takes effect. The paper states the guarantees available under explicit assumptions—and the guarantees that observation alone cannot provide.', status:'Formal model published · Confirmatory experiment pending', href:'/research/exp-005', image:'/artwork/exp-005-validity-boundary.svg', alt:'Formal diagram of a validity boundary around an external action.' },
+  { code:'EXP-004', type:'SYNTHETIC EXPERIMENT', title:'When several sources are not several witnesses', copy:'A simulation of correlated reports asks when majority agreement becomes misleading, and whether grouping evidence by origin changes the decisions that follow.', status:'300,000 generated cases · Synthetic evaluation', href:'/research/exp-004', image:'/artwork/exp-004-correlated-evidence.svg', alt:'Evidence graph showing correlated sources and shared origin.' },
+  { code:'COMP-001', type:'BOUNDED EXPERIMENT', title:'Learning a procedure from its examples', copy:'A finite symbolic benchmark tests whether a system can infer hidden transformations and compose them on programs it has not seen.', status:'Benchmark implemented · Reproducible CI run required', href:'/research/comp-001', image:'/artwork/comp-001-composition.svg', alt:'Compositional operators arranged as a sequence of transformations.' },
 ];
 
 export function AnthropicStyleHome() {
@@ -28,7 +26,10 @@ export function AnthropicStyleHome() {
           <p className="vh-reference-body">The aim is not to make a system sound intelligent. It is to make its capabilities measurable, its reasoning inspectable and its failures useful for the next experiment.</p>
           <div className="vh-reference-actions"><a className="vh-reference-primary-link" href="/research">Explore the research <Arrow/></a><a href="/company">About Vishn <Arrow/></a></div>
         </div>
-        <ReferenceArtwork variant="observatory" className="vh-home-artwork" showSources={true}/>
+        <figure className="vishn-hero-plate">
+          <img src="/artwork/research-hero-collage.svg" alt="An original research plate connecting architectural geometry, evidence records, mathematical relations and changing states."/>
+          <figcaption><span>FIG. 01</span><span>REPRESENTATION · EVIDENCE · STATE</span></figcaption>
+        </figure>
       </div>
     </section>
 
@@ -41,7 +42,7 @@ export function AnthropicStyleHome() {
       <div className="home-section-heading"><div><Label>RESEARCH AREAS</Label><h2>Four connected lines of inquiry.</h2></div><a href="/research">All research <Arrow/></a></div>
       <div className="home-area-grid">
         {areas.map(area => <a className="home-area-card" key={area.n} href={area.href}>
-          <ReferenceArtwork variant={area.art} showSources={false} className="home-area-art"/>
+          <figure className="home-area-art"><img src={area.image} alt={area.alt}/></figure>
           <div className="home-area-meta"><span>{area.n}</span><span>RESEARCH AREA</span></div>
           <h3>{area.title}</h3><p>{area.text}</p><span className="home-area-link">Explore this area <Arrow/></span>
         </a>)}
@@ -52,7 +53,7 @@ export function AnthropicStyleHome() {
       <div className="home-section-heading"><div><Label>SELECTED RESEARCH</Label><h2>Questions made concrete.</h2></div><a href="/research">Browse the research record <Arrow/></a></div>
       <div className="vishn-study-grid">
         {studies.map(study => <article className="vishn-study-card" key={study.code}>
-          <a className="vishn-study-art" href={study.href} aria-label={study.title}><ReferenceArtwork variant={study.art} showSources={false}/></a>
+          <a className="vishn-study-art" href={study.href} aria-label={study.title}><img src={study.image} alt={study.alt}/></a>
           <div className="vishn-study-meta"><span>{study.code}</span><span>{study.type}</span></div>
           <h3><a href={study.href}>{study.title}</a></h3>
           <p>{study.copy}</p>

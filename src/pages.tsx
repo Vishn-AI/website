@@ -7,7 +7,7 @@ const Label = ({ children }: { children: string }) => <p className="v2-eyebrow">
 const areas = [
   { n:'01', title:'Representation and reasoning', copy:'What forms of representation let a system build useful models, reason across them and recognise when its assumptions no longer fit?', href:'/research/general-intelligence', tag:'FOUNDATIONS' },
   { n:'02', title:'Evidence and memory', copy:'How should a system preserve the origin, timing and reliability of information—and revise its conclusions when the record changes?', href:'/research/exp-003', tag:'INFORMATION' },
-  { n:'03', title:'Learning and generalisation', copy:'When does experience produce a reusable procedure, rather than a response tied to the examples on which it was learned?', href:'/research/comp-001', tag:'ADAPTATION' },
+  { n:'03', title:'Evidence dependence and provenance', copy:'When do repeated records provide independent corroboration, and when are they copies of the same underlying assertion?', href:'/research/exp-004', tag:'DEPENDENCE' },
   { n:'04', title:'Agency and control', copy:'What conditions must remain true when a decision becomes an external action, and how can the resulting state be checked?', href:'/research/exp-005', tag:'ACTION' },
 ];
 
@@ -42,8 +42,8 @@ export function ResearchPage() {
 
     <section className="research-publications-section" id="publications">
       <div className="research-section-heading research-publications-heading">
-        <div><Label>PUBLICATIONS AND TECHNICAL RECORDS</Label><h2>The evidence, not just the conclusion.</h2></div>
-        <p>Working papers, experimental reports, engineering records and open programmes. Their status is stated individually; the catalogue does not treat them as equivalent evidence.</p>
+        <div><Label>THREE CORE RESEARCH PAPERS</Label><h2>The evidence, not just the conclusion.</h2></div>
+        <p>The public catalogue is deliberately limited to three investigations. Each paper states its assumptions, method, results and unresolved limitations.</p>
       </div>
       <ResearchPublicationIndex/>
     </section>

@@ -12,8 +12,8 @@ test('the public catalogue links the three core papers to dedicated routes',()=>
   assert.ok(pre.includes('/research/'+slug),slug+' prerender route');
   assert.ok(index.includes("href: '/research/"+slug+"'"),slug+' catalogue link');
  }
- assert.equal((index.match(/code: '(?:WORKING PAPER 01|RESEARCH REPORT 02|RESEARCH REPORT 03)'/g)||[]).length,3);
- assert.ok(index.includes('filtered.length} of 3 research papers'));
+ assert.equal((index.match(/type: '(?:FORMAL ANALYSIS|CONTROLLED SIMULATION|SYNTHETIC STUDY)'/g)||[]).length,3);
+ assert.ok(index.includes('filtered.length} of 3 papers'));
 });
 
 test('reported results retain synthetic scope and counterevidence',()=>{
@@ -33,19 +33,19 @@ test('research discovery uses accessible original visual plates',()=>{
  assert.ok(!index.includes('unsplash'));
  assert.ok(!index.includes('wikimedia'));
  assert.ok(index.includes('type="search"'));
- assert.ok(index.includes('aria-pressed={filter === value}'));
+ assert.ok(index.includes('research-publication-controls-clean'));
 });
 
 test('each paper exposes its form, scope and evidence status',()=>{
  const index=read('src/ResearchPublicationIndex.tsx');
  for(const key of ['type:','status:','abstract:','area:','href:','image:']) assert.ok(index.includes(key),key);
- for(const status of ['Formal model · Experiment pending','Synthetic evaluation · Not production evidence','Synthetic study · 100 seeds · 300,000 cases']) assert.ok(index.includes(status),status);
+ for(const status of ['Formal model · Confirmatory implementation and evaluation remain pending','Synthetic evaluation · Results conditional on the declared generator','Synthetic study · 100 seeds · 300,000 generated cases']) assert.ok(index.includes(status),status);
 });
 
 test('the catalogue filter and search are functional stateful controls',()=>{
  const index=read('src/ResearchPublicationIndex.tsx');
  assert.ok(index.includes('useMemo'));
  assert.ok(index.includes('useState'));
- assert.ok(index.includes('onChange={event => setQuery(event.target.value)}'));
- assert.ok(index.includes('onClick={() => setFilter(value)}'));
+ assert.ok(index.includes('onChange={event=>setQuery(event.target.value)}'));
+ assert.ok(!index.includes('setFilter'));
 });

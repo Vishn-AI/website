@@ -9,10 +9,10 @@ export function ResearchPaperPage(){
  return <article className="research-paper-page"><title>Decision validity / Vishn</title>
   <header className="rp-header">
    <a className="rp-back" href="/research">← Research index</a>
-   <p className="rp-kicker">VISHN RESEARCH / WORKING PAPER 01 / EXP-005</p>
+   <p className="rp-kicker">VISHN RESEARCH / FORMAL ANALYSIS</p>
    <h1>Decision validity at the boundary of action: a formal model of the validation-to-effect gap</h1>
    <p className="rp-abstract">Delegated software agents act on evidence, permissions, policies and resource state that may change after an operation is checked. This paper defines a validity contract for such actions, proves the limits of observation-only revalidation, distinguishes the guarantees of conditional commit, fencing, idempotency and postcondition verification, and specifies an experiment that could falsify the proposed design. It reports no confirmatory empirical result.</p>
-   <div className="rp-meta"><span>VISHN RESEARCH</span><span>30 DECEMBER 2026</span><span>WORKING PAPER · VERSION 0.2</span><span>G0 · FORMAL MODEL</span></div>
+   <div className="rp-meta"><span>VISHN RESEARCH</span><span>30 DECEMBER 2026</span><span>FORMAL WORKING PAPER · VERSION 0.2</span><span>FORMAL MODEL</span></div>
   </header>
   <div className="rp-figure-pair"><ReferenceArtwork variant="instrument" className="rp-reference-artwork"/><figure className="rp-hero-figure"><img src="/artwork/exp-005-validity-boundary.svg" alt="Formal action lifecycle: evidence and authority snapshots are validated, the target enforces a versioned condition at the commit boundary, then an independent observer checks the postcondition."/><figcaption><span>FIGURE 1 / ACTION VALIDITY CONTRACT</span><span>FORMAL MODEL · NOT EXPERIMENTAL DATA</span></figcaption></figure></div>
   <div className="rp-status"><strong>Evidence and contribution status</strong><span>This is a formal working paper at specification stage. The model and propositions below are analytical claims under stated assumptions. The repository contains a synthetic development simulator, but it does not yet implement the interleaving schedule required to test the central validation-to-effect race. No performance, safety-rate or novelty claim is made.</span></div>

@@ -12,6 +12,7 @@ test('official identity and original research artwork exist',()=>{
  for(const p of [
   'public/vishn-mark.svg',
   'public/artwork/vishn-research-plate.svg',
+  'public/artwork/intelligence-emergence.svg',
   'public/artwork/exp-002-evidence-bound.svg',
   'public/artwork/exp-004-correlated-evidence.svg',
   'public/artwork/exp-005-validity-boundary.svg'
@@ -24,21 +25,24 @@ test('public research catalogue contains exactly three selected papers',()=>{
  const index=read('src/ResearchPublicationIndex.tsx');
  const pages=read('src/pages.tsx');
  for(const slug of ['exp-002','exp-004','exp-005']) assert.ok(index.includes("href: '/research/"+slug+"'"),slug);
- for(const code of ['WORKING PAPER 01','RESEARCH REPORT 02','RESEARCH REPORT 03']) assert.ok(index.includes(code),code);
- assert.ok(index.includes('filtered.length} of 3 research papers'));
+ for(const label of ['FORMAL ANALYSIS','CONTROLLED SIMULATION','SYNTHETIC STUDY']) assert.ok(index.includes(label),label);
+ assert.ok(index.includes('filtered.length} of 3 papers'));
  assert.ok(!index.includes('comp-001'));
  assert.ok(pages.includes('THREE CORE RESEARCH PAPERS'));
  assert.ok(pages.includes('id="publications"'));
 });
 
-test('homepage has original motion artwork and a bounded research claim',()=>{
- const home=read('src/VishnHome.tsx'),css=read('src/styles/vishn-institution.css');
- assert.ok(home.includes('Intelligence is not one capability. It is a system of mechanisms.'));
- assert.ok(home.includes('RESEARCH BEFORE CLAIMS'));
- assert.ok(home.includes('ILLUSTRATIVE · NOT EXPERIMENTAL DATA'));
- assert.ok(home.includes('SIX-SECOND SVG MOTION STUDY'));
- assert.ok(css.includes('animation:field-turn 6s'));
+test('homepage leads with its research thesis and uses original model-formation artwork',()=>{
+ const home=read('src/VishnHome.tsx'),css=read('src/styles/home-rebuild.css'),art=read('public/artwork/intelligence-emergence.svg');
+ assert.ok(home.includes('Intelligence is more than a model.'));
+ assert.ok(home.includes('represent the world'));
+ assert.ok(home.includes('FORMAL QUESTIONS'));
+ assert.ok(home.includes('CONCEPTUAL ARTWORK · NOT DATA'));
+ assert.ok(home.includes('/artwork/intelligence-emergence.svg'));
+ assert.ok(art.includes('OBSERVATION → MODEL'));
+ assert.ok(art.includes('SOURCE A'));
  assert.ok(css.includes('prefers-reduced-motion:reduce'));
+ assert.ok(css.includes('plate-arrive'));
  assert.ok(!home.includes('frontier'));
  assert.ok(!home.includes('groundbreaking'));
 });
@@ -71,10 +75,13 @@ test('policy distinguishes a standard from certification',()=>{
 
 test('navigation and footer expose the intended public destinations',()=>{
  const header=read('src/components/SiteHeader.tsx'),footer=read('src/components/SiteFooter.tsx');
- const nav=header.slice(header.indexOf('const navigation'),header.indexOf('];'));
- assert.deepEqual([...nav.matchAll(/label: '([^']+)'/g)].map(x=>x[1]),['Research','Policy','Company','Systems']);
+ const nav=[...header.matchAll(/label: '([^']+)'/g)].map(x=>x[1]);
+ assert.deepEqual(nav,['Research','Systems','Policy','Company']);
+ assert.ok(header.includes('vishn-brand-centred'));
+ assert.ok(header.includes('vishn-primary-nav-left'));
+ assert.ok(header.includes('vishn-primary-nav-right'));
  assert.ok(footer.includes('https://github.com/Vishn-AI/VishnAI'));
  assert.ok(footer.includes('https://github.com/Vishn-AI/VishnAI/issues'));
  assert.ok(footer.includes('src="/vishn-mark.svg"'));
- assert.ok(footer.includes("['Policy', '/policy']"));
+ assert.ok(footer.includes("['Research policy', '/policy']"));
 });

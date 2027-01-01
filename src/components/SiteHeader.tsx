@@ -1,11 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
 
 type Props = { menuOpen: boolean; setMenuOpen: (open: boolean) => void };
-const navigation = [
+const leftNavigation = [
   { href: '/research', label: 'Research' },
-  { href: '/policy', label: 'Policy' },
-  { href: '/company', label: 'Company' },
   { href: '/systems', label: 'Systems' }
+];
+const rightNavigation = [
+  { href: '/policy', label: 'Policy' },
+  { href: '/company', label: 'Company' }
 ];
 
 export function SiteHeader({ menuOpen, setMenuOpen }: Props) {
@@ -35,21 +37,22 @@ export function SiteHeader({ menuOpen, setMenuOpen }: Props) {
     };
   }, [menuOpen, setMenuOpen]);
 
-  return <header ref={headerRef} className={"site-header vishn-header " + (compact ? "is-compact" : "") + (menuOpen ? " menu-open" : "")}>
+  return <header ref={headerRef} className={"site-header vishn-header vishn-header-centred " + (compact ? "is-compact " : "") + (menuOpen ? "menu-open" : "")}>
     <div className="vishn-header-inner">
-      <a className="vishn-brand" href="/" aria-label="Vishn home">
+      <nav className="vishn-primary-nav vishn-primary-nav-left" aria-label="Primary navigation">
+        {leftNavigation.map(link => <a key={link.href} href={link.href}>{link.label}</a>)}
+      </nav>
+      <a className="vishn-brand vishn-brand-centred" href="/" aria-label="Vishn home">
         <img src="/vishn-mark.svg" alt="" width="34" height="34"/>
         <span>Vishn</span>
       </a>
-      <nav className="vishn-primary-nav" aria-label="Primary navigation">
-        {navigation.map(link => <a key={link.href} href={link.href}>{link.label}</a>)}
+      <nav className="vishn-primary-nav vishn-primary-nav-right" aria-label="Secondary navigation">
+        {rightNavigation.map(link => <a key={link.href} href={link.href}>{link.label}</a>)}
       </nav>
-      <a className="vishn-header-action" href="/research">Read our research <span aria-hidden="true">↗</span></a>
       <button className="vishn-menu-toggle" type="button" aria-expanded={menuOpen} aria-controls="vishn-mobile-navigation" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? 'Close' : 'Menu'}</button>
     </div>
     {menuOpen && <nav className="vishn-mobile-nav" id="vishn-mobile-navigation" aria-label="Mobile navigation">
-      {navigation.map(link => <a key={link.href} href={link.href} onClick={() => setMenuOpen(false)}>{link.label}<span aria-hidden="true">↗</span></a>)}
-      <a href="/research" onClick={() => setMenuOpen(false)}>Read our research <span aria-hidden="true">↗</span></a>
+      {[...leftNavigation, ...rightNavigation].map(link => <a key={link.href} href={link.href} onClick={() => setMenuOpen(false)}>{link.label}<span aria-hidden="true">↗</span></a>)}
     </nav>}
   </header>;
 }

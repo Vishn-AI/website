@@ -8,6 +8,7 @@ import './styles/site.css';
 import './styles/research-paper.css';
 import './styles/research-publications.css';
 import './styles/vishn-institution.css';
+import './styles/home-rebuild.css';
 import { App } from './App';
 
 ReactDOM.createRoot(document.getElementById('root')!).render(

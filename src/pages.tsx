@@ -18,9 +18,9 @@ export function ResearchPage() {
       <div className="research-index-hero-grid">
         <div className="research-index-hero-copy">
           <Label>THE RESEARCH PROGRAMME</Label>
-          <h1>Studying the mechanisms behind intelligent behaviour.</h1>
-          <p className="vh-reference-deck">We investigate how systems form representations, learn from evidence, reason across problems and act in changing environments.</p>
-          <p className="vh-reference-body">The work spans mathematical analysis, software systems and controlled experiments. Each record identifies its question, method, evidence and unresolved limitations.</p>
+          <h1>The mechanisms behind intelligence.</h1>
+          <p className="vh-reference-deck">We study how intelligent systems represent the world, build knowledge, transfer methods and act under changing conditions.</p>
+          <p className="vh-reference-body">The programme moves between mathematical analysis, computational models and controlled experiments. We publish the question, assumptions, method, results and limitations so that each claim can be examined on its own terms.</p>
           <div className="research-index-hero-links"><a href="#publications">Read the research <Arrow/></a><a href="/policy">How we evaluate <Arrow/></a></div>
         </div>
         <figure className="research-index-hero-art editorial-image-plate"><img src="/artwork/vishn-research-plate.svg" alt="An original geometric research plate showing interacting systems, measured relations and state transitions."/><figcaption><span>FIG. 02</span><span>GEOMETRY OF INTERDEPENDENT SYSTEMS</span></figcaption></figure>
@@ -29,7 +29,7 @@ export function ResearchPage() {
 
     <section className="research-area-section">
       <div className="research-section-heading">
-        <div><Label>AREAS OF INVESTIGATION</Label><h2>Capabilities, examined at their foundations.</h2></div>
+        <div><Label>AREAS OF INVESTIGATION</Label><h2>The questions beneath the capabilities.</h2></div>
         <p>These questions overlap. A system cannot reason well from information it cannot interpret, learn reliably from evidence it cannot assess, or act safely without knowing whether its assumptions still hold.</p>
       </div>
       <div className="research-area-grid">

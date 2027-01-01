@@ -7,11 +7,11 @@ const Section = ({ n, title, children }: SectionProps) => <section className="rp
 const Repo = ({ path, children }: { path: string; children: React.ReactNode }) => <a href={`https://github.com/Vishn-AI/research/blob/main/${path}`} target="_blank" rel="noreferrer">{children} ↗</a>;
 const Figure = ({ src, alt, caption }: { src: string; alt: string; caption: string }) => <figure className="rp-hero-figure"><img src={src} alt={alt}/><figcaption><span>VISHN RESEARCH / FIGURE</span><span>{caption}</span></figcaption></figure>;
 const Frame = ({ code, title, date, status, abstract, documentTitle, children }: { code: string; title: string; date: string; status: string; abstract: string; documentTitle?: string; children: React.ReactNode }) => <article className="research-paper-page"><title>{documentTitle ?? `${code} / Vishn`}</title>
-  <header className="rp-header"><a className="rp-back" href="/research">← Research index</a><p className="rp-kicker">VISHN RESEARCH / {code}</p><h1>{title}</h1><p className="rp-abstract">{abstract}</p><div className="rp-meta"><span>{code}</span><span>{date}</span><span>TECHNICAL RESEARCH REPORT</span><span>VERSION 0.1</span></div></header>
+  <header className="rp-header"><a className="rp-back" href="/research">← Research index</a><p className="rp-kicker">VISHN RESEARCH / SYNTHETIC EVALUATION</p><h1>{title}</h1><p className="rp-abstract">{abstract}</p><div className="rp-meta"><span>RESEARCH REPORT</span><span>{date}</span><span>SYNTHETIC EVALUATION</span><span>VERSION 0.1</span></div></header>
   <div className="rp-programme-art"><ReferenceArtwork variant={code.includes('EXP-004') ? 'correlation' : code.includes('EXP-002') ? 'evidence' : code.includes('VISHN-R001') ? 'instrument' : 'observatory'} className="rp-reference-artwork"/></div>
   <div className="rp-status"><strong>Evidence status</strong><span>{status}</span></div>
   <ResearchReadingLayout>{children}</ResearchReadingLayout>
-  <footer className="rp-footer"><span>VISHN RESEARCH / {code}</span><a href="/research">Return to research index →</a><a href="https://github.com/Vishn-AI/research" target="_blank" rel="noreferrer">Inspect research repository ↗</a></footer>
+  <footer className="rp-footer"><span>VISHN RESEARCH / RESEARCH REPORT</span><a href="/research">Return to research index →</a><a href="https://github.com/Vishn-AI/research" target="_blank" rel="noreferrer">Inspect research repository ↗</a></footer>
 </article>;
 
 function EXP002() {

@@ -14,11 +14,11 @@ const publications: Publication[] = [
   {
     type: 'FORMAL ANALYSIS',
     area: 'AGENCY AND CONTROL',
-    title: 'Decision validity at the boundary of action',
+    title: 'The validation-to-effect gap in delegated action',
     abstract: 'A formal treatment of the interval between authorising an operation and its effect. It defines a decision-validity predicate, derives the guarantee available from target-side conditional commit, and establishes why observation followed by an unconditional write cannot provide the same guarantee in an asynchronous system.',
     status: 'Formal model · Confirmatory implementation and evaluation remain pending',
-    href: '/research/exp-005',
-    image: '/artwork/decision-validity-plate.svg',
+    href: '/research/decision-validity',
+    image: '/artwork/decision-validity-editorial.svg',
     alt: 'A formal diagram of validation, a conditional effect boundary and independent verification.'
   },
   {
@@ -27,18 +27,18 @@ const publications: Publication[] = [
     title: 'Evidence-bound decisions under delayed correction',
     abstract: 'A controlled simulation of evidence that arrives late, conflicts with earlier records or is later corrected. It compares decision policies across false authorisation, false blocking and execution cost, while making the simulator\'s authority assumptions explicit.',
     status: 'Synthetic evaluation · Results conditional on the declared generator',
-    href: '/research/exp-002',
-    image: '/artwork/evidence-revision-plate.svg',
+    href: '/research/evidence-bound-decisions',
+    image: '/artwork/evidence-revision-editorial.svg',
     alt: 'Layered evidence records with provenance, revision and a decision boundary.'
   },
   {
     type: 'SYNTHETIC STUDY',
     area: 'EVIDENCE AND PROVENANCE',
-    title: 'Correlated evidence and false independence',
+    title: 'When many reports are only one source',
     abstract: 'A synthetic study of dependence in reported evidence. It examines how copied observations inflate apparent agreement, and compares flat aggregation with provenance-aware grouping under controlled changes in shared-source dependence.',
     status: 'Synthetic study · 100 seeds · 300,000 generated cases',
-    href: '/research/exp-004',
-    image: '/artwork/correlated-evidence-plate.svg',
+    href: '/research/correlated-evidence',
+    image: '/artwork/correlated-evidence-editorial.svg',
     alt: 'Evidence reports grouped by their shared upstream origins.'
   }
 ];

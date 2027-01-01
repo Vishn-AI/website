@@ -1,7 +1,7 @@
 const studies = [
-  { area:'AGENCY & CONTROL', title:'Decision validity at the boundary of action', summary:'A formal account of the gap between checking an operation and the moment it takes effect. It separates validity, conditional commit, duplicate suppression and independent verification.', status:'Formal model · Confirmatory evaluation not yet completed', href:'/research/exp-005', image:'/artwork/decision-validity-plate.svg', alt:'A formal illustration of a decision moving through validation, conditional commit and independent verification.' },
-  { area:'EVIDENCE & PROVENANCE', title:'Evidence-bound decisions under delayed correction', summary:'A controlled simulation of decisions whose supporting records may arrive late, be corrected or be superseded. It examines the trade-off between false authorisation and conservative blocking.', status:'Synthetic experiment · Conclusions limited to the stated generator', href:'/research/exp-002', image:'/artwork/evidence-revision-plate.svg', alt:'A layered evidence record showing provenance, revision and a decision boundary.' },
-  { area:'EVIDENCE & PROVENANCE', title:'When many reports are only one source', summary:'A synthetic study of correlated evidence. It tests how copied reports distort aggregation, and when provenance-aware grouping better reflects the number of genuinely independent observations.', status:'Synthetic study · 100 seeds · 300,000 generated cases', href:'/research/exp-004', image:'/artwork/correlated-evidence-plate.svg', alt:'Evidence reports grouped by shared upstream origins.' }
+  { area:'AGENCY & CONTROL', title:'Decision validity at the boundary of action', summary:'A formal account of the gap between checking an operation and the moment it takes effect. It separates validity, conditional commit, duplicate suppression and independent verification.', status:'Formal model · Confirmatory evaluation not yet completed', href:'/research/decision-validity', image:'/artwork/decision-validity-editorial.svg', alt:'A formal illustration of a decision moving through validation, conditional commit and independent verification.' },
+  { area:'EVIDENCE & PROVENANCE', title:'Evidence-bound decisions under delayed correction', summary:'A controlled simulation of decisions whose supporting records may arrive late, be corrected or be superseded. It examines the trade-off between false authorisation and conservative blocking.', status:'Synthetic experiment · Conclusions limited to the stated generator', href:'/research/evidence-bound-decisions', image:'/artwork/evidence-revision-editorial.svg', alt:'A layered evidence record showing provenance, revision and a decision boundary.' },
+  { area:'EVIDENCE & PROVENANCE', title:'When many reports are only one source', summary:'A synthetic study of correlated evidence. It tests how copied reports distort aggregation, and when provenance-aware grouping better reflects the number of genuinely independent observations.', status:'Synthetic study · 100 seeds · 300,000 generated cases', href:'/research/correlated-evidence', image:'/artwork/correlated-evidence-editorial.svg', alt:'Evidence reports grouped by shared upstream origins.' }
 ];
 const questions = [
   ['Representation','How can a system build useful models of the world, preserve relationships and recognise when its assumptions no longer fit?'],
@@ -19,7 +19,7 @@ const cycle = [
 ];
 function FieldPlate() {
   return <figure className="vishn-field-plate">
-    <img src="/artwork/intelligence-atlas.svg" alt="Original scientific artwork: separate observations resolving into a structured model."/>
+    <img src="/artwork/vishn-research-field.svg" alt="Original scientific artwork: separate observations resolving into a structured model."/>
     <figcaption className="vishn-field-caption"><span>VISHN / INTELLIGENCE AS A SYSTEM</span><span>CONCEPTUAL ARTWORK · NOT DATA</span></figcaption>
   </figure>;
 }
@@ -30,9 +30,9 @@ export function VishnHome() {
       <div className="vishn-home-hero-grid">
         <div className="vishn-home-copy">
           <p className="vishn-eyebrow">VISHN</p>
-          <h1>Research into the systems that make intelligence possible—and dependable.</h1>
-          <p className="vishn-home-deck">Vishn is an independent research initiative investigating how intelligent systems represent the world, form and revise knowledge, learn methods that transfer, and turn reasoning into reliable action.</p>
-          <p className="vishn-home-detail">Our work connects mathematical foundations, computational methods and experimental systems. We formulate precise questions, develop models, build instruments and test claims against explicit alternatives. We publish the methods and the limits alongside the results.</p>
+          <h1>Intelligence is a system, not a single capability.</h1>
+          <p className="vishn-home-deck">Vishn is an independent research and engineering initiative studying how intelligent systems represent the world, form and revise knowledge, learn methods that transfer, and act reliably as conditions change.</p>
+          <p className="vishn-home-detail">We connect mathematical models, computational methods and controlled experiments. We make assumptions explicit, compare against relevant baselines, and publish the evidence—including negative results and unresolved limits.</p>
           <div className="vishn-home-actions">
             <a className="vishn-button-primary" href="/research">Explore the research <span aria-hidden="true">↗</span></a>
             <a className="vishn-text-link" href="/company">About Vishn</a>
@@ -46,8 +46,8 @@ export function VishnHome() {
     <section className="vishn-thesis-band">
       <div className="vishn-section-label">THE RESEARCH QUESTION</div>
       <div className="vishn-thesis-content">
-        <h2>How can an intelligent system keep learning, reasoning and acting correctly as the world changes?</h2>
-        <p>It must do more than produce a plausible answer. It must preserve context, distinguish evidence from assumption, learn methods that transfer, recognise uncertainty and establish whether its actions had the intended effect. These are not separate finishing touches. They are central problems in the study of intelligence.</p>
+        <h2>A capable system must do more than produce a plausible answer.</h2>
+        <p>It must maintain a useful model of the world, distinguish observation from inference, revise beliefs when evidence changes, transfer methods beyond familiar examples, and establish whether an action had its intended effect. These are connected research problems—not finishing touches added after a model has been built.</p>
       </div>
     </section>
 

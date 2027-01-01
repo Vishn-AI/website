@@ -38,7 +38,7 @@ export function AnthropicStyleHome() {
 
     <section className="anth-announcements">
       <div className="anth-section-heading"><div><Label>SELECTED RESEARCH</Label><h2>Questions, methods and evidence.</h2></div><a href="/research">View all research <Arrow/></a></div>
-      <div className="anth-announcement-list">{features.map((item,i)=><article className="anth-announcement" key={item.code}>
+      <div className="anth-announcement-list">{features.map(item=><article className="anth-announcement" key={item.code}>
         <div className="anth-announcement-main"><div className="anth-announcement-meta"><span>{item.code}</span><span>{item.category}</span></div><h3><a href={item.href}>{item.title}</a></h3><p>{item.text}</p><div className="anth-announcement-status">{item.status}</div><a className="anth-text-link" href={item.href}>Read the research <Arrow/></a></div>
         <a className="anth-announcement-image" href={item.href} aria-label={item.title}><img src={item.image} alt={item.alt}/></a>
       </article>)}</div>

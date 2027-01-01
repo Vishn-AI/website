@@ -34,7 +34,8 @@ test('all research imagery is original and relevant to its subject',()=>{
  assert.ok(!art.includes('wikimedia'));
  assert.ok(!idx.includes('iiif.wellcomecollection'));
  assert.ok(!idx.includes('upload.wikimedia'));
- assert.ok(home.includes('Intelligence is a problem to understand, not a label to claim.'));
+ assert.ok(home.includes('Intelligence is a problem to understand.'));
+ assert.ok(home.includes('It is not a label to claim.'));
  assert.ok(home.includes('FEATURED RESEARCH'));
 });
 

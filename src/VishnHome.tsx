@@ -30,9 +30,9 @@ export function VishnHome() {
       <div className="vishn-home-hero-grid">
         <div className="vishn-home-copy">
           <p className="vishn-eyebrow">VISHN</p>
-          <h1>Intelligence is more than a model.</h1>
-          <p className="vishn-home-deck">Vishn is an independent research effort studying the systems that let machines represent the world, learn from evidence, reason across problems and act reliably.</p>
-          <p className="vishn-home-detail">We work across mathematics, computer science and experimental systems. We develop formal accounts, build working systems and test specific claims. The aim is to understand which mechanisms produce intelligent behaviour—and which conditions make them reliable.</p>
+          <h1>Research into the systems that make intelligence possible—and dependable.</h1>
+          <p className="vishn-home-deck">Vishn is an independent research initiative investigating how intelligent systems represent the world, form and revise knowledge, learn methods that transfer, and turn reasoning into reliable action.</p>
+          <p className="vishn-home-detail">Our work connects mathematical foundations, computational methods and experimental systems. We formulate precise questions, develop models, build instruments and test claims against explicit alternatives. We publish the methods and the limits alongside the results.</p>
           <div className="vishn-home-actions">
             <a className="vishn-button-primary" href="/research">Explore the research <span aria-hidden="true">↗</span></a>
             <a className="vishn-text-link" href="/company">About Vishn</a>
@@ -46,7 +46,7 @@ export function VishnHome() {
     <section className="vishn-thesis-band">
       <div className="vishn-section-label">THE RESEARCH QUESTION</div>
       <div className="vishn-thesis-content">
-        <h2>What would it take for an intelligent system to remain useful when the world changes?</h2>
+        <h2>How can an intelligent system keep learning, reasoning and acting correctly as the world changes?</h2>
         <p>It must do more than produce a plausible answer. It must preserve context, distinguish evidence from assumption, learn methods that transfer, recognise uncertainty and establish whether its actions had the intended effect. These are not separate finishing touches. They are central problems in the study of intelligence.</p>
       </div>
     </section>
@@ -85,6 +85,6 @@ export function VishnHome() {
       <div><p>We distinguish hypotheses, formal arguments, implemented systems, synthetic evaluations and independent replications. We report limitations and negative results. We do not describe a capability as achieved because its architecture has been proposed or its demo has succeeded.</p><a href="/policy">Read our research standard <span aria-hidden="true">↗</span></a></div>
     </section>
 
-    <section className="vishn-closing"><p className="vishn-eyebrow">VISHN / RESEARCH</p><h2>The work begins with a question worth answering.</h2><a href="/research">Enter the research programme <span aria-hidden="true">↗</span></a></section>
+    <section className="vishn-closing"><p className="vishn-eyebrow">VISHN / RESEARCH</p><h2>A difficult question deserves more than a plausible answer.</h2><a href="/research">Enter the research programme <span aria-hidden="true">↗</span></a></section>
   </div>;
 }

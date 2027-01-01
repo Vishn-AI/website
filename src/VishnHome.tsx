@@ -1,114 +1,47 @@
 const studies = [
-  {
-    code: 'WORKING PAPER 01',
-    area: 'AGENCY & CONTROL',
-    title: 'Decision validity at the boundary of action',
-    summary: 'A formal account of the gap between checking an operation and the moment it takes effect. It separates validation, conditional commit, duplicate suppression and postcondition verification.',
-    status: 'Formal model · Confirmatory experiment pending',
-    href: '/research/exp-005',
-    image: '/artwork/exp-005-validity-boundary.svg',
-    alt: 'A schematic of an operation passing from validation through a conditional effect boundary to independent verification.'
-  },
-  {
-    code: 'RESEARCH REPORT 02',
-    area: 'EVIDENCE & PROVENANCE',
-    title: 'Evidence-bound decisions under delayed correction',
-    summary: 'A controlled synthetic study of decisions whose supporting records can be revised, superseded or received late. The report makes the authority assumptions explicit.',
-    status: 'Synthetic mechanism experiment · Scope limited',
-    href: '/research/exp-002',
-    image: '/artwork/exp-002-evidence-bound.svg',
-    alt: 'A layered evidence record with provenance and revision relationships.'
-  },
-  {
-    code: 'RESEARCH REPORT 03',
-    area: 'EVIDENCE & PROVENANCE',
-    title: 'Correlated evidence and false independence',
-    summary: 'A controlled study of how copied records distort majority decisions when several reports share an upstream origin. It measures the trade-off between record-level aggregation and provenance-group balancing.',
-    status: 'Synthetic study · 100 seeds · 300,000 cases',
-    href: '/research/exp-004',
-    image: '/artwork/exp-004-correlated-evidence.svg',
-    alt: 'A schematic of records sharing upstream sources and being aggregated as evidence.'
-  }
+  { code:'WORKING PAPER 01', area:'AGENCY & CONTROL', title:'Decision validity at the boundary of action', summary:'A formal model of the interval between validating an operation and its external effect. It separates validity predicates, conditional commit, duplicate suppression and postcondition verification.', status:'Formal model · Confirmatory concurrency evaluation pending', href:'/research/exp-005', image:'/artwork/exp-005-validity-boundary.svg', alt:'A schematic of validation, a conditional effect boundary and independent verification.' },
+  { code:'RESEARCH REPORT 02', area:'EVIDENCE & PROVENANCE', title:'Evidence-bound decisions under delayed correction', summary:'A synthetic mechanism study of records that may arrive late, be revised or be superseded. It examines whether binding a decision to its supporting evidence changes false authorisation and the cost of conservative blocking.', status:'Synthetic evaluation · Assumptions and scope stated in paper', href:'/research/exp-002', image:'/artwork/exp-002-evidence-bound.svg', alt:'A layered evidence record with provenance and revision relationships.' },
+  { code:'RESEARCH REPORT 03', area:'EVIDENCE & PROVENANCE', title:'Correlated evidence and false independence', summary:'A controlled simulation of evidence reports that share upstream origins. It compares record-level aggregation with provenance-aware grouping and measures when duplicated testimony distorts a decision.', status:'Synthetic study · 100 seeds · 300,000 generated cases', href:'/research/exp-004', image:'/artwork/exp-004-correlated-evidence.svg', alt:'Evidence records grouped by their shared upstream sources.' }
 ];
 
 const questions = [
-  ['01', 'Representation', 'What structure must a system preserve to build useful models rather than merely match surface patterns?'],
-  ['02', 'Evidence and memory', 'How should information retain its origin, time, authority and uncertainty as the world changes?'],
-  ['03', 'Learning and transfer', 'When does experience become a reusable procedure that survives unfamiliar inputs and compositions?'],
-  ['04', 'Agency and control', 'What must remain true when a decision crosses into an external effect—and how can the result be verified?']
+  ['01','Representation','What structure lets a system build useful models, preserve relations and recognise when its assumptions no longer fit?'],
+  ['02','Evidence and memory','How should information retain its origin, timing, authority and uncertainty as the underlying world changes?'],
+  ['03','Learning and transfer','When does experience become a reusable procedure that survives unfamiliar inputs and new compositions?'],
+  ['04','Agency and control','What must remain true when a decision becomes an external action—and how can the resulting state be established?']
 ];
-
 const cycle = [
-  ['Observe', 'Record state and preserve provenance.'],
-  ['Interpret', 'Resolve context and uncertainty.'],
-  ['Hypothesise', 'Make competing explanations explicit.'],
-  ['Test', 'Design a falsifiable experiment.'],
-  ['Verify', 'Check the result independently.'],
-  ['Revise', 'Retain failures and update the account.']
+  ['Observe','Record state and preserve provenance.'],
+  ['Interpret','Resolve context and make uncertainty explicit.'],
+  ['Hypothesise','Compare explanations that could be wrong in different ways.'],
+  ['Test','Design a bounded, reproducible experiment.'],
+  ['Verify','Check the outcome independently.'],
+  ['Revise','Retain failures and update the account.']
 ];
 
-function MotionStudy() {
-  return <div className="vishn-motion-study" role="img" aria-label="Six-second abstract motion study: a measured field resolves into connected geometric structures.">
-    <div className="motion-study-top"><span>VISHN / FIELD STUDY 001</span><span>REPRESENTATION IN MOTION</span></div>
-    <svg viewBox="0 0 720 520" aria-hidden="true" focusable="false">
-      <defs>
-        <radialGradient id="fieldGlow"><stop offset="0" stopColor="#c9a77a" stopOpacity=".42"/><stop offset="1" stopColor="#c9a77a" stopOpacity="0"/></radialGradient>
-        <linearGradient id="fieldLine" x1="0" x2="1" y1="0" y2="1"><stop stopColor="#9d6849"/><stop offset="1" stopColor="#6d786e"/></linearGradient>
-      </defs>
-      <rect width="720" height="520" fill="#eee6d8"/>
-      <circle cx="360" cy="258" r="206" fill="url(#fieldGlow)"/>
-      <g className="motion-orbit motion-orbit-a" fill="none" stroke="#89745e" strokeWidth="1">
-        <ellipse cx="360" cy="258" rx="250" ry="92"/>
-        <ellipse cx="360" cy="258" rx="250" ry="92" transform="rotate(60 360 258)"/>
-        <ellipse cx="360" cy="258" rx="250" ry="92" transform="rotate(120 360 258)"/>
-      </g>
-      <g className="motion-orbit motion-orbit-b" fill="none" stroke="#b18b64" strokeWidth="1.2">
-        <circle cx="360" cy="258" r="150" strokeDasharray="2 9"/>
-        <circle cx="360" cy="258" r="104" strokeDasharray="1 7"/>
-      </g>
-      <g fill="none" stroke="url(#fieldLine)" strokeWidth="1.5">
-        <path className="motion-link motion-link-1" d="M150 150 L360 258 L558 139"/>
-        <path className="motion-link motion-link-2" d="M178 372 L360 258 L545 378"/>
-        <path className="motion-link motion-link-3" d="M150 150 L178 372 L545 378 L558 139 Z"/>
-        <path className="motion-link motion-link-4" d="M150 150 L545 378 M558 139 L178 372"/>
-      </g>
-      <g className="motion-nodes">
-        <circle cx="360" cy="258" r="31" fill="#a56a43"/>
-        <circle cx="360" cy="258" r="12" fill="#f8f3e8"/>
-        <circle cx="150" cy="150" r="9" fill="#6c5039"/>
-        <circle cx="558" cy="139" r="9" fill="#6c5039"/>
-        <circle cx="178" cy="372" r="9" fill="#6c5039"/>
-        <circle cx="545" cy="378" r="9" fill="#6c5039"/>
-      </g>
-      <g fill="#6c5039" fontFamily="monospace" fontSize="10" letterSpacing="2">
-        <text x="112" y="126">OBSERVATION</text>
-        <text x="535" y="112">STRUCTURE</text>
-        <text x="108" y="403">EVIDENCE</text>
-        <text x="523" y="409">INFERENCE</text>
-        <text x="382" y="250">STATE</text>
-      </g>
-      <path className="motion-sweep" d="M110 258 H610" fill="none" stroke="#b59452" strokeWidth="1.2"/>
-    </svg>
-    <div className="motion-study-bottom"><span>AN ORIGINAL SIX-SECOND SVG MOTION STUDY</span><span>ILLUSTRATIVE · NOT EXPERIMENTAL DATA</span></div>
-  </div>;
+function FieldPlate() {
+  return <figure className="vishn-field-plate">
+    <img src="/artwork/intelligence-emergence.svg" alt="A scientific illustration showing separate observations resolving into a structured model."/>
+    <figcaption className="vishn-field-caption"><span>VISHN / REPRESENTATION STUDY 001</span><span>ILLUSTRATIVE RESEARCH ARTWORK · NOT DATA</span></figcaption>
+  </figure>;
 }
 
 export function VishnHome() {
   return <div className="vishn-home">
     <section className="vishn-home-hero">
-      <div className="vishn-home-kicker"><span>INDEPENDENT RESEARCH</span><span>MATHEMATICS · COMPUTATION · INTELLIGENCE</span></div>
+      <div className="vishn-home-kicker"><span>INDEPENDENT RESEARCH IN INTELLIGENCE</span><span>MATHEMATICS · COMPUTATION · SYSTEMS</span></div>
       <div className="vishn-home-hero-grid">
         <div className="vishn-home-copy">
-          <p className="vishn-eyebrow">THE MECHANISMS OF INTELLIGENCE</p>
-          <h1>Intelligence is not one capability. It is a system of mechanisms.</h1>
-          <p className="vishn-home-deck">We study how intelligent systems represent the world, learn from evidence, reason across problems and act in changing environments.</p>
-          <p className="vishn-home-detail">Vishn is an independent research and engineering effort. We move between mathematical models, executable systems and experiments designed to make both progress and failure inspectable.</p>
+          <p className="vishn-eyebrow">VISHN / RESEARCH AND ENGINEERING</p>
+          <h1>Intelligence must do more than produce an answer.</h1>
+          <p className="vishn-home-deck">It must build a model of the world, revise that model when evidence changes, and act without losing track of what it knows—or what it has done.</p>
+          <p className="vishn-home-detail">Vishn is an independent research and engineering effort studying the foundations of intelligent systems: representation, reasoning, learning, memory and reliable action. We move between mathematical models, executable systems and experiments whose assumptions and limitations can be inspected.</p>
           <div className="vishn-home-actions">
             <a className="vishn-button-primary" href="/research">Explore the research <span aria-hidden="true">↗</span></a>
             <a className="vishn-text-link" href="/company">About Vishn</a>
           </div>
         </div>
-        <MotionStudy />
+        <FieldPlate/>
       </div>
       <div className="vishn-home-footline"><span>RESEARCH BEFORE CLAIMS</span><span>FORMALISM · EXPERIMENT · REPRODUCIBILITY</span><span>EST. 2026</span></div>
     </section>
@@ -123,12 +56,12 @@ export function VishnHome() {
 
     <section className="vishn-research-section" id="research">
       <div className="vishn-section-heading">
-        <div><p className="vishn-eyebrow">SELECTED RESEARCH</p><h2>Three questions. Three sustained investigations.</h2></div>
-        <p>The public programme is deliberately narrow. Each paper has a defined question and an explicit evidence status. We will add work when it is ready to withstand scrutiny.</p>
+        <div><p className="vishn-eyebrow">SELECTED RESEARCH</p><h2>Three investigations. A clear account of the evidence.</h2></div>
+        <p>The programme is deliberately narrow. Each paper states its question, method, result and limits. We will make stronger claims only when the work supports them.</p>
       </div>
       <div className="vishn-study-list">
-        {studies.map((study, index) => <article className="vishn-study-card" key={study.code}>
-          <a className="vishn-study-image" href={study.href}><img src={study.image} alt={study.alt}/><span>0{index + 1}</span></a>
+        {studies.map((study,index)=><article className="vishn-study-card" key={study.code}>
+          <a className="vishn-study-image" href={study.href}><img src={study.image} alt={study.alt}/><span>0{index+1}</span></a>
           <div className="vishn-study-meta"><span>{study.code}</span><span>{study.area}</span></div>
           <div className="vishn-study-copy"><h3><a href={study.href}>{study.title}</a></h3><p>{study.summary}</p><div className="vishn-study-status">{study.status}</div><a className="vishn-study-read" href={study.href}>Read the paper <span aria-hidden="true">↗</span></a></div>
         </article>)}
@@ -141,16 +74,12 @@ export function VishnHome() {
         <div><p className="vishn-eyebrow">AREAS OF INVESTIGATION</p><h2>Separate mechanisms. Interdependent questions.</h2></div>
         <p>Progress in one area can expose a limitation in another. A representation that cannot preserve provenance is not enough for evidence-sensitive reasoning; a learned procedure that cannot be verified is not enough for reliable action.</p>
       </div>
-      <div className="vishn-question-grid">
-        {questions.map(([number, title, copy]) => <article key={number}><span>{number}</span><h3>{title}</h3><p>{copy}</p></article>)}
-      </div>
+      <div className="vishn-question-grid">{questions.map(([number,title,copy])=><article key={number}><span>{number}</span><h3>{title}</h3><p>{copy}</p></article>)}</div>
     </section>
 
     <section className="vishn-method-section">
       <div className="vishn-method-heading"><p className="vishn-eyebrow">HOW WE WORK</p><h2>A research cycle with no hidden step between idea and evidence.</h2></div>
-      <div className="vishn-cycle-list">
-        {cycle.map(([name, detail], index) => <article key={name}><span>0{index + 1}</span><h3>{name}</h3><p>{detail}</p></article>)}
-      </div>
+      <div className="vishn-cycle-list">{cycle.map(([name,detail],index)=><article key={name}><span>0{index+1}</span><h3>{name}</h3><p>{detail}</p></article>)}</div>
       <p className="vishn-method-note">A result is only as strong as its assumptions, protocol, comparison and replication. A design is not an experiment. An experiment is not a general capability claim.</p>
     </section>
 
@@ -159,10 +88,6 @@ export function VishnHome() {
       <div><p>We distinguish formal arguments, implemented systems, synthetic evaluations, external evaluations and independent replications. Negative results remain part of the record. Uncertainty is reported rather than edited out.</p><a href="/policy">Read the research standard <span aria-hidden="true">↗</span></a></div>
     </section>
 
-    <section className="vishn-closing">
-      <p className="vishn-eyebrow">VISHN / RESEARCH</p>
-      <h2>Begin with the question. Follow the evidence.</h2>
-      <a href="/research">Enter the research programme <span aria-hidden="true">↗</span></a>
-    </section>
+    <section className="vishn-closing"><p className="vishn-eyebrow">VISHN / RESEARCH</p><h2>Begin with the question. Follow the evidence.</h2><a href="/research">Enter the research programme <span aria-hidden="true">↗</span></a></section>
   </div>;
 }

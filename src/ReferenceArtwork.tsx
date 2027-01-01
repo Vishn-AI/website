@@ -5,7 +5,15 @@ const palettes = {
   correlation: ['#c7d1c9','#9e735c','#e7d6b5','#6a7a70'],
   instrument: ['#d6c4b2','#b26f52','#e8e0d2','#536b7d'],
   cosmos: ['#c9c6d4','#9b705a','#e8d9be','#5d6d85'],
-  study: ['#c7d0d1','#a56d4d','#e9dfcb','#617a70']
+  study: ['#c7d0d1','#a56d4d','#e9dfcb','#617a70'],
+  timeline: ['#d4c7b4','#a56d4d','#eee4d1','#687987'],
+  fault: ['#c8c8bf','#a45f50','#e9e2d6','#65706b'],
+  intervention: ['#d1c6d7','#9b6e56','#e8dfcf','#5e6d81'],
+  composition: ['#c7d0c6','#b07555','#e9dfcb','#6b7880'],
+  runtime: ['#d1c9b8','#a56d4d','#ece5d8','#5c7270'],
+  kernel: ['#c9c8d1','#9b705a','#e9e2d4','#637080'],
+  formal: ['#c8d1d2','#a66e4f','#eae1d0','#5c6e7c'],
+  memory: ['#d3c9bd','#a16d51','#e9dfd1','#62776f']
 } as const;
 const captions: Record<ArtworkVariant, string> = {
   observatory: 'REPRESENTATION / STRUCTURE',

@@ -43,7 +43,7 @@ export function AnthropicStyleHome() {
 
     <section className="home-featured-research">
       <div className="home-featured-visual"><ReferenceArtwork variant="instrument" showSources={false}/><span>WORKING PAPER / EXP-005</span></div>
-      <div className="home-featured-copy"><Label>FEATURED RESEARCH · 30 DECEMBER 2026</Label><h2>Decision validity at the boundary of action.</h2><p>A formal analysis of the gap between checking an operation and the moment an external system applies it. The paper defines a validity envelope and derives conditional guarantees under explicit assumptions.</p><p className="home-evidence-caveat">Formal model and propositions. Confirmatory interleaving experiments remain pending.</p><a href="/research/exp-005">Read the working paper <Arrow/></a></div>
+      <div className="home-featured-copy"><Label>EXP-005 · FEATURED RESEARCH · 30 DECEMBER 2026</Label><h2>Decision validity at the boundary of action.</h2><p>A formal analysis of the gap between checking an operation and the moment an external system applies it. The paper defines a validity envelope and derives conditional guarantees under explicit assumptions.</p><p className="home-evidence-caveat">Formal model and propositions. Confirmatory interleaving experiments remain pending.</p><a href="/research/exp-005">Read the working paper <Arrow/></a></div>
     </section>
 
     <section className="home-method-section">

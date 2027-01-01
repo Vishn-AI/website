@@ -18,8 +18,8 @@ export function ResearchPage() {
       <div className="research-index-hero-grid">
         <div className="research-index-hero-copy">
           <Label>THE RESEARCH PROGRAMME</Label>
-          <h1>How does intelligence become coherent, adaptive and dependable?</h1>
-          <p className="vh-reference-deck">Vishn investigates the mechanisms by which intelligent systems represent the world, build knowledge, transfer methods and act under changing conditions.</p>
+          <h1>The mechanisms behind intelligence.</h1>
+          <p className="vh-reference-deck">We study how intelligent systems represent the world, build knowledge, transfer methods and act under changing conditions.</p>
           <p className="vh-reference-body">The programme moves between mathematical analysis, computational models and controlled experiments. We publish the question, assumptions, method, results and limitations so that each claim can be examined on its own terms.</p>
           <div className="research-index-hero-links"><a href="#publications">Read the research <Arrow/></a><a href="/policy">How we evaluate <Arrow/></a></div>
         </div>

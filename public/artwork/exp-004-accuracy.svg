@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" role="img" aria-labelledby="title desc">
+<title id="title">Accuracy as within-group copying increases</title>
+<desc id="desc">A line chart of three synthetic evidence aggregation policies at copy probabilities zero, one half and one. Flat majority falls from 97.168 percent to 77.912 percent. Group-balanced aggregation rises relative to flat majority and reaches 87.602 percent at full copying. Highest authority remains near 78 percent.</desc>
+<rect width="1200" height="700" fill="#f8f3e8"/>
+<text x="72" y="64" fill="#6c5039" font-family="monospace" font-size="15" letter-spacing="3">VISHN RESEARCH / EXP-004</text>
+<text x="72" y="118" fill="#211b16" font-family="Georgia,serif" font-size="36">The value of grouping depends on copying.</text>
+<text x="72" y="151" fill="#766d61" font-family="Arial,sans-serif" font-size="15">Mean accuracy across 100 seeds · 1,000 cases per seed · synthetic generator</text>
+<g stroke="#d8cdbb" stroke-width="1">
+<path d="M170 220H1080M170 270H1080M170 320H1080M170 370H1080M170 420H1080M170 470H1080M170 520H1080"/>
+<path d="M260 205V520M620 205V520M980 205V520" stroke-dasharray="3 7"/>
+</g>
+<g fill="#766d61" font-family="monospace" font-size="13" text-anchor="end">
+<text x="145" y="525">70%</text><text x="145" y="475">75%</text><text x="145" y="425">80%</text><text x="145" y="375">85%</text><text x="145" y="325">90%</text><text x="145" y="275">95%</text><text x="145" y="225">100%</text>
+</g>
+<g fill="#6c5039" font-family="monospace" font-size="13" text-anchor="middle">
+<text x="260" y="553">0.0</text><text x="620" y="553">0.5</text><text x="980" y="553">1.0</text>
+<text x="620" y="595" letter-spacing="2">WITHIN-GROUP COPY PROBABILITY ρ</text>
+</g>
+<g fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+<path d="M260 253.32L620 298.5L980 440.88" stroke="#6c5039"/>
+<path d="M260 297.27L620 304.57L980 343.98" stroke="#a56a43"/>
+<path d="M260 435.24L620 439.15L980 440.88" stroke="#738071"/>
+</g>
+<g>
+<g fill="#6c5039"><circle cx="260" cy="253.32" r="7"/><circle cx="620" cy="298.5" r="7"/><circle cx="980" cy="440.88" r="7"/></g>
+<g fill="#a56a43"><circle cx="260" cy="297.27" r="7"/><circle cx="620" cy="304.57" r="7"/><circle cx="980" cy="343.98" r="7"/></g>
+<g fill="#738071"><circle cx="260" cy="435.24" r="7"/><circle cx="620" cy="439.15" r="7"/><circle cx="980" cy="440.88" r="7"/></g>
+</g>
+<g fill="#211b16" font-family="monospace" font-size="12">
+<text x="278" y="239">97.168</text><text x="638" y="285">89.850</text><text x="998" y="428">77.912</text>
+<text x="278" y="318">92.273</text><text x="638" y="328">89.343</text><text x="998" y="331">87.602</text>
+</g>
+<g font-family="Arial,sans-serif" font-size="14">
+<path d="M170 635H215" stroke="#6c5039" stroke-width="4"/><text x="228" y="640" fill="#211b16">Flat majority</text>
+<path d="M420 635H465" stroke="#a56a43" stroke-width="4"/><text x="478" y="640" fill="#211b16">Group-balanced</text>
+<path d="M720 635H765" stroke="#738071" stroke-width="4"/><text x="778" y="640" fill="#211b16">Highest authority</text>
+</g>
+<text x="1080" y="680" fill="#8b7c68" font-family="monospace" font-size="10" text-anchor="end">SYNTHETIC RESULTS · NOT PRODUCTION PERFORMANCE</text>
+</svg>

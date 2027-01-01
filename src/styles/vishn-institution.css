@@ -1,9 +1,7 @@
-@import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&family=Inter:wght@400;450;500;550;600;650&family=DM+Mono:wght@400;500&display=swap');
-
 :root{
   --v-paper:#f8f3e8;--v-paper-deep:#eee6d8;--v-paper-soft:#f3ede2;--v-ink:#211b16;
   --v-secondary:#6c5039;--v-copper:#a56a43;--v-gold:#b59452;--v-line:#d8cdbb;
-  --v-muted:#766d61;--v-serif:'Source Serif 4',Georgia,serif;--v-sans:'Inter',Arial,sans-serif;--v-mono:'DM Mono',monospace;
+  --v-muted:#766d61;--v-serif:'Source Serif 4 Variable',Georgia,serif;--v-sans:'Inter Variable',Arial,sans-serif;--v-mono:'DM Mono',monospace;
   color-scheme:light;
 }
 html{scroll-behavior:smooth;background:var(--v-paper)}

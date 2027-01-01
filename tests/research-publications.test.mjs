@@ -12,7 +12,7 @@ test('the public catalogue links the three core papers to dedicated routes',()=>
   assert.ok(pre.includes('/research/'+slug),slug+' prerender route');
   assert.ok(index.includes("href: '/research/"+slug+"'"),slug+' catalogue link');
  }
- assert.equal((index.match(/code: '(?:FORMAL ANALYSIS|SYNTHETIC EVALUATION|SYNTHETIC STUDY)'/g)||[]).length,3);
+ assert.equal((index.match(/code: '(?:WORKING PAPER|RESEARCH STUDY)'/g)||[]).length,3);
  assert.ok(index.includes('filtered.length} of 3 research papers'));
 });
 

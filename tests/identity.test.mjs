@@ -20,10 +20,13 @@ test('browser tab uses the supplied emblem image',()=>{
  assert.ok(html.includes('<link rel="apple-touch-icon" href="/vishn-logo.webp" />'));
 });
 
-test('primary navigation contains exactly four sections in order',()=>{
- const header=read('src/components/SiteHeader.tsx');
- const nav=header.slice(header.indexOf('const navigation'),header.indexOf('];'));
- assert.deepEqual([...nav.matchAll(/label: '([^']+)'/g)].map(x=>x[1]),['Research','Policy','Company','Systems']);
+test('primary navigation contains four sections around a centered identity',()=>{
+ const header=read('src/components/SiteHeader.tsx'),css=read('src/styles/home-rebuild.css');
+ const nav=[...header.matchAll(/label: '([^']+)'/g)].map(x=>x[1]);
+ assert.deepEqual(nav,['Research','Systems','Policy','Company']);
+ assert.ok(header.includes('vishn-brand-centred'));
+ assert.ok(css.includes('grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)'));
+ assert.ok(css.includes('left:50%'));
 });
 
 test('systems page marks unfinished capabilities as unfinished',()=>{

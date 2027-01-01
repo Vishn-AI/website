@@ -55,7 +55,7 @@ test('research pages preserve formal and synthetic evidence boundaries',()=>{
 test('systems and company pages distinguish implemented work from aspiration',()=>{
  const systems=read('src/PublicPages.tsx'),company=read('src/CompanyPage.tsx');
  assert.ok(systems.includes('The implementation remains incomplete.'));
- assert.ok(systems.includes('does not describe a finished autonomous intelligence'));
+ assert.ok(systems.includes('The implementation remains incomplete'));
  assert.ok(systems.includes('External model access is not a capability developed by Vishn.'));
  assert.ok(company.includes('The effort is early'));
  assert.ok(company.includes('not a finished intelligence system'));

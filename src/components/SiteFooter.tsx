@@ -1,6 +1,6 @@
 const groups = [
   { title: 'Research', links: [['Research programme', '/research'], ['Decision validity', '/research/exp-005'], ['Evidence and provenance', '/research/exp-002'], ['Compositional learning', '/research/comp-001']] },
-  { title: 'Practice', links: [['Systems', '/systems'], ['Research standard', '/policy'], ['Open questions', '/conjectures']] },
+  { title: 'Practice', links: [['Systems', '/systems'], ['Policy', '/policy'], ['Open questions', '/conjectures']] },
   { title: 'Vishn', links: [['Company', '/company'], ['Contact', '/contact'], ['GitHub', 'https://github.com/Vishn-AI/VishnAI']] }
 ];
 
@@ -10,7 +10,7 @@ export function SiteFooter() {
       <div className="vishn-footer-identity">
         <a href="/" className="vishn-footer-brand"><img src="/vishn-mark.svg" alt="" width="38" height="38"/><span>Vishn</span></a>
         <p>Independent research into the mechanisms behind intelligent behaviour.</p>
-        <a className="vishn-footer-contact" href="/contact">Research correspondence <span aria-hidden="true">↗</span></a>
+        <a className="vishn-footer-contact" href="https://github.com/Vishn-AI/VishnAI/issues">Research correspondence <span aria-hidden="true">↗</span></a>
       </div>
       <div className="vishn-footer-groups">
         {groups.map(group => <nav key={group.title} aria-label={group.title}>

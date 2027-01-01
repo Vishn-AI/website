@@ -1,0 +1,129 @@
+/* Vishn editorial system — final harmonisation layer.
+   The shared navigation component and its geometry are deliberately untouched. */
+:root {
+  --v-ink: #171916;
+  --v-graphite: #242722;
+  --v-charcoal: #30352e;
+  --v-paper: #f3f0e7;
+  --v-champagne: #f7e7ce;
+  --v-stone: #adafa5;
+  --v-copper: #c58a64;
+  --v-border: #d1cec3;
+  --v-sage: #8ba88b;
+  --v-warning: #d8aa64;
+  --v-critical: #c77a73;
+}
+html, body, #root, .site-shell { background: var(--v-paper) !important; color: var(--v-ink); }
+body { font-size: 15px; line-height: 1.68; }
+a { text-underline-offset: 4px; }
+.editorial-home, .vh-reference-page, .research-paper-page, .institutional-page {
+  background: var(--v-paper) !important;
+  color: var(--v-ink) !important;
+}
+.editorial-home section { max-width: 1240px; }
+.editorial-home-hero { padding-top: clamp(104px, 11vw, 138px) !important; padding-bottom: 36px !important; }
+.editorial-overline { color: #65695f !important; border-color: var(--v-border) !important; }
+.editorial-hero-grid {
+  grid-template-columns: minmax(0, 1fr) minmax(220px, .58fr) !important;
+  gap: clamp(34px, 5vw, 66px) !important;
+  align-items: end !important;
+  padding-top: 34px !important;
+}
+.editorial-hero-copy { max-width: 760px !important; }
+.editorial-eyebrow, .editorial-paper-meta, .editorial-paper-status,
+.editorial-principles, .editorial-hero-art figcaption {
+  color: #77796f !important;
+  font-size: 10px !important;
+  letter-spacing: .105em !important;
+}
+.editorial-hero-copy h1 {
+  max-width: 760px !important;
+  font-size: clamp(42px, 4.25vw, 56px) !important;
+  line-height: 1.075 !important;
+  letter-spacing: -.038em !important;
+  font-weight: 430 !important;
+  text-wrap: balance !important;
+}
+.editorial-lead { max-width: 650px !important; color: #34382f !important; font-size: 19px !important; line-height: 1.52 !important; }
+.editorial-body { max-width: 640px !important; color: #5f645b !important; font-size: 14px !important; line-height: 1.78 !important; }
+.editorial-hero-art { max-width: 340px !important; width: 100% !important; justify-self: end; margin: 0 0 8px !important; }
+.editorial-hero-art img { width: 100%; display: block; aspect-ratio: 1.12; object-fit: contain; background: #e9e4d8; padding: 12px; }
+.editorial-hero-art figcaption { border-color: var(--v-border) !important; }
+.editorial-primary-link { background: var(--v-ink) !important; color: var(--v-paper) !important; }
+.editorial-secondary-link, .editorial-read-link, .editorial-all-link, .editorial-method-copy a { color: var(--v-ink) !important; }
+.editorial-thesis, .editorial-method { border-color: var(--v-border) !important; }
+.editorial-thesis h2, .editorial-section-heading h2, .editorial-method h2 {
+  color: var(--v-ink) !important;
+  font-size: clamp(30px, 3vw, 40px) !important;
+  line-height: 1.16 !important;
+}
+.editorial-thesis > div p, .editorial-section-heading > p, .editorial-method-copy p {
+  color: #5f645b !important; font-size: 14px !important; line-height: 1.78 !important;
+}
+.editorial-papers, .editorial-areas { padding-top: 76px !important; padding-bottom: 78px !important; }
+.editorial-paper { border-color: var(--v-border) !important; grid-template-columns: minmax(190px, .56fr) minmax(0, 1.44fr) !important; gap: clamp(28px, 4vw, 54px) !important; padding: 28px 0 !important; }
+.editorial-paper-art { min-height: 0 !important; padding: 12px !important; background: #e9e4d8 !important; }
+.editorial-paper-art img { height: 176px !important; object-fit: contain !important; mix-blend-mode: multiply; }
+.editorial-paper-copy h3 { font-size: clamp(23px, 2.25vw, 29px) !important; line-height: 1.2 !important; }
+.editorial-paper-copy > p:not(.editorial-paper-meta):not(.editorial-paper-status) { color: #5f645b !important; font-size: 14px !important; line-height: 1.75 !important; }
+.editorial-areas { background: #e9e6dc !important; }
+.editorial-area-grid article { border-color: #d1cec3 !important; }
+.editorial-area-grid h3 { color: var(--v-ink) !important; }
+.editorial-area-grid p { color: #5f645b !important; font-size: 14px !important; }
+.vishn-research-editorial .research-index-hero {
+  padding-top: 118px !important;
+  padding-bottom: 54px !important;
+}
+.vishn-research-editorial .research-index-hero-grid {
+  grid-template-columns: minmax(0, 1fr) minmax(210px, .58fr) !important;
+  gap: clamp(34px, 5vw, 66px) !important;
+}
+.vishn-research-editorial .research-index-hero-copy h1 {
+  max-width: 690px !important;
+  font-size: clamp(40px, 4.1vw, 54px) !important;
+  line-height: 1.08 !important;
+  letter-spacing: -.038em !important;
+}
+.vishn-research-editorial .research-index-hero-art {
+  max-width: 340px; justify-self: end; background: #e9e4d8 !important; padding: 12px !important;
+}
+.vishn-research-editorial .research-index-hero-art img { max-height: 290px !important; }
+.vishn-research-editorial .research-section-heading h2 { font-size: clamp(29px, 2.8vw, 38px) !important; }
+.vishn-research-editorial .research-area-card { border-color: var(--v-border) !important; }
+.vishn-research-editorial .research-publication { grid-template-columns: minmax(190px, .56fr) minmax(0, 1.44fr) !important; gap: clamp(28px, 4vw, 54px) !important; border-color: var(--v-border) !important; }
+.vishn-research-editorial .research-publication-art { min-height: 0 !important; padding: 12px !important; background: #e9e4d8 !important; }
+.vishn-research-editorial .research-publication-art img { height: 176px !important; object-fit: contain !important; mix-blend-mode: multiply; }
+.vishn-research-editorial .research-publication-copy h3 { font-size: clamp(23px, 2.25vw, 29px) !important; line-height: 1.2 !important; }
+.vishn-research-editorial .research-publication-copy p { color: #5f645b !important; font-size: 14px !important; line-height: 1.75 !important; }
+.rp-header { max-width: 760px !important; }
+.rp-header h1 { font-size: clamp(39px, 4.1vw, 54px) !important; line-height: 1.08 !important; letter-spacing: -.038em !important; }
+.rp-abstract { font-size: 18px !important; line-height: 1.65 !important; color: #4c5149 !important; }
+.rp-section { max-width: 720px; }
+.rp-section p, .rp-section li { font-size: 15px !important; line-height: 1.82 !important; color: #3f443d !important; }
+.rp-equation { background: #e9e6dc !important; border-color: var(--v-border) !important; }
+.rp-table th { color: #6b7066 !important; }
+.rp-table td { color: #3f443d !important; }
+.site-footer.vh-footer { background: var(--v-ink) !important; color: var(--v-paper) !important; }
+.vh-footer-main { padding-top: 60px !important; padding-bottom: 50px !important; }
+.vh-footer-identity p { font-size: 15px !important; line-height: 1.7 !important; color: #d2d1c8 !important; }
+.vh-footer-group h2 { color: var(--v-stone) !important; }
+.vh-footer-group a { font-size: 15px !important; line-height: 1.9 !important; color: var(--v-paper) !important; }
+.vh-footer-bottom { color: var(--v-stone) !important; border-color: #444940 !important; font-size: 11px !important; }
+/* Do not alter .vh-header, .vh-brand, or scroll-compaction mechanics. */
+@media (max-width: 800px) {
+  .editorial-hero-grid, .vishn-research-editorial .research-index-hero-grid { grid-template-columns: 1fr !important; gap: 28px !important; }
+  .editorial-hero-art, .vishn-research-editorial .research-index-hero-art { justify-self: start; max-width: 430px !important; }
+  .editorial-paper, .vishn-research-editorial .research-publication { grid-template-columns: minmax(0, 1fr) !important; gap: 20px !important; }
+  .editorial-paper-art, .vishn-research-editorial .research-publication-art { max-width: 460px; }
+  .editorial-paper-art img, .vishn-research-editorial .research-publication-art img { height: 190px !important; }
+}
+@media (max-width: 520px) {
+  .editorial-home-hero { padding-top: 98px !important; }
+  .editorial-hero-copy h1, .vishn-research-editorial .research-index-hero-copy h1 { font-size: clamp(37px, 9.4vw, 46px) !important; }
+  .editorial-lead, .vishn-research-editorial .vh-reference-deck { font-size: 17px !important; }
+  .vh-footer-main, .vh-footer-bottom { width: calc(100% - 40px) !important; }
+  .vh-footer-group a { font-size: 14px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}

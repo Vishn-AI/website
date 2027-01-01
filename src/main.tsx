@@ -20,5 +20,6 @@ import './styles/editorial-rebuild-2027.css';
 import './styles/editorial-release.css';
 import './styles/editorial-system-2027.css';
 import './styles/vishn-editorial-overhaul.css';
+import './styles/vishn-editorial-final.css';
 import { App } from './App';
 ReactDOM.createRoot(document.getElementById('root')!).render(<React.StrictMode><App /></React.StrictMode>);

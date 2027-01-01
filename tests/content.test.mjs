@@ -94,3 +94,10 @@ test('navigation and footer preserve the centered identity and all public contac
  assert.ok(footer.includes("['Public standard', '/policy']"));
  assert.ok(!footer.includes('THE WORK'));
 });
+
+
+test('public research titles do not expose internal experiment identifiers',()=>{
+ const paper=read('src/ResearchPaperPage.tsx'), conjectures=read('src/ConjecturesPage.tsx');
+ assert.ok(!paper.includes('EXP-005'));
+ assert.ok(!conjectures.includes('EXP-005'));
+});

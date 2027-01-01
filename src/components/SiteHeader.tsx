@@ -35,7 +35,7 @@ export function SiteHeader({ menuOpen, setMenuOpen }: Props) {
     };
   }, [menuOpen, setMenuOpen]);
 
-  return <header ref={headerRef} className={\`site-header vishn-header \${compact ? 'is-compact' : ''} \${menuOpen ? 'menu-open' : ''}\`}>
+  return <header ref={headerRef} className={"site-header vishn-header " + (compact ? "is-compact" : "") + (menuOpen ? " menu-open" : "")}>
     <div className="vishn-header-inner">
       <a className="vishn-brand" href="/" aria-label="Vishn home">
         <img src="/vishn-mark.svg" alt="" width="34" height="34"/>

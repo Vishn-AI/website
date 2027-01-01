@@ -14,7 +14,7 @@ type Publication = {
 
 const publications: Publication[] = [
   {
-    code: 'WORKING PAPER 01',
+    code: 'FORMAL ANALYSIS',
     type: 'FORMAL WORKING PAPER',
     area: 'AGENCY & CONTROL',
     title: 'Decision validity at the boundary of action',
@@ -25,7 +25,7 @@ const publications: Publication[] = [
     alt: 'Formal diagram of a decision crossing a conditional effect boundary.'
   },
   {
-    code: 'RESEARCH REPORT 02',
+    code: 'SYNTHETIC EVALUATION',
     type: 'SYNTHETIC EXPERIMENT',
     area: 'EVIDENCE & PROVENANCE',
     title: 'Evidence-bound decisions under delayed correction',
@@ -36,7 +36,7 @@ const publications: Publication[] = [
     alt: 'Layered evidence records with provenance and a revision boundary.'
   },
   {
-    code: 'RESEARCH REPORT 03',
+    code: 'SYNTHETIC STUDY',
     type: 'SYNTHETIC MECHANISM STUDY',
     area: 'EVIDENCE & PROVENANCE',
     title: 'Correlated evidence and false independence',
@@ -53,7 +53,7 @@ export function ResearchPublicationIndex() {
   const [filter, setFilter] = useState('ALL');
   const filtered = useMemo(() => publications.filter(item => {
     const matchesFilter = filter === 'ALL' || item.area === filter;
-    const text = (item.code + ' ' + item.title + ' ' + item.abstract + ' ' + item.area).toLowerCase();
+    const text = (item.title + ' ' + item.abstract + ' ' + item.area).toLowerCase();
     return matchesFilter && text.includes(query.trim().toLowerCase());
   }), [filter, query]);
 
@@ -65,7 +65,7 @@ export function ResearchPublicationIndex() {
         )}
       </div>
       <label className="research-publication-search">Search the research
-        <input type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder="Title, topic or paper code"/>
+        <input type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder="Title or research topic"/>
       </label>
     </div>
     <p className="research-publication-count">{filtered.length} of 3 research papers</p>

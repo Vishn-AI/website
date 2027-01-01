@@ -21,6 +21,7 @@ const routes=[
  {path:'/conjectures',name:'conjectures',title:'Conjectures / Vishn'},
  {path:'/company',name:'company',title:'Company / Vishn'},
  {path:'/policy',name:'policy',title:'Policy / Vishn'},
+ {path:'/contact',name:'contact',title:'Contact / Vishn'}
 ];
 const primary=['Research','Policy','Company','Systems'];
 
@@ -32,7 +33,7 @@ test('browser favicon is the supplied emblem image',async({page,request})=>{
  await expect(page.locator('link[rel="icon"]')).toHaveAttribute('href','/vishn-logo.webp');
 });
 
-for(const route of routes) for(const width of viewports) test(`${route.name} renders at ${width}px without overflow`,async({page})=>{
+for(const route of routes) for(const width of viewports) test(route.name + ' renders at ' + width + 'px without overflow',async({page})=>{
  await page.setViewportSize({width,height:1000});
  const url=new URL(route.path,baseURL);url.searchParams.set('release',release);
  const response=await page.goto(url.toString(),{waitUntil:'domcontentloaded'});
@@ -43,45 +44,40 @@ for(const route of routes) for(const width of viewports) test(`${route.name} ren
  expect((await heading.innerText()).trim().length).toBeGreaterThan(8);
  const visual=page.locator('main .vh-artwork-canvas, main img').first();
  await expect(visual).toBeVisible();
- const externalImages=await page.locator('main img').evaluateAll(images=>images.map(img=>img.getAttribute('src')).filter(src=>src&&src.startsWith('http')));
- expect(externalImages.every(src=>src.startsWith('https://images.unsplash.com/'))).toBe(true);
- const remoteImageNodes=await page.locator('main img').evaluateAll(images=>images.filter(img=>img.getAttribute('src')?.startsWith('https://')).map(img=>({alt:img.getAttribute('alt'),src:img.getAttribute('src')})));
- expect(remoteImageNodes.every(img=>Boolean(img.alt?.trim()))).toBe(true);
+ const imageNodes=await page.locator('main img').evaluateAll(images=>images.map(img=>({alt:img.getAttribute('alt'),src:img.getAttribute('src')})));
+ expect(imageNodes.every(img=>Boolean(img.alt?.trim()))).toBe(true);
+ expect(imageNodes.every(img=>!img.src?.startsWith('http'))).toBe(true);
 
  if(route.path==='/'){
-  await expect(page.locator('main h1')).toContainText('What does it take for a system to reason about a world that keeps changing?');
-  await expect(page.locator('main')).toContainText('Vishn investigates how intelligent systems represent what they observe');
-  await expect(page.locator('.home-area-card')).toHaveCount(4);
-  await expect(page.locator('.vishn-study-card').first()).toContainText('EXP-005');
+  await expect(page.locator('main h1')).toContainText('Intelligence is not one capability. It is a system of mechanisms.');
+  await expect(page.locator('main')).toContainText('RESEARCH BEFORE CLAIMS');
+  await expect(page.locator('.vishn-question-grid article')).toHaveCount(4);
+  await expect(page.locator('.vishn-study-card').first()).toContainText('WORKING PAPER 01');
  }
  if(route.path==='/research'){
   await expect(page.locator('#publications')).toBeVisible();
   await expect(page.locator('.research-area-card')).toHaveCount(4);
-  await expect(page.locator('.research-publication-card')).toHaveCount(12);
-  await expect(page.locator('.research-publication-card').first()).toContainText('EXP-005');
-  await expect(page.locator('.research-publication-card').last()).toContainText('VAI-GIR');
+  await expect(page.locator('.research-publication')).toHaveCount(3);
+  await expect(page.locator('.research-publication').first()).toContainText('WORKING PAPER 01');
+  await expect(page.locator('.research-publication').last()).toContainText('RESEARCH REPORT 03');
  }
  const dims=await page.evaluate(()=>({viewport:innerWidth,document:document.documentElement.scrollWidth,body:document.body.scrollWidth}));
  expect(dims.document).toBeLessThanOrEqual(width);
  expect(dims.body).toBeLessThanOrEqual(width);
- const brand=page.locator('.vh-brand');
+ const brand=page.locator('.vishn-brand');
  await expect(brand).toBeVisible();
- await expect(brand.locator('.vh-brand-word')).toHaveText('V/SHN');
- await expect(brand.locator('.vh-brand-logo')).toHaveAttribute('src','/vishn-mark.svg');
- const social=page.locator('.vh-footer-social a');
- await expect(social).toHaveCount(3);
- await expect(page.locator('.vh-footer-main')).toBeVisible();
- await expect(social.nth(0)).toHaveAttribute('href','https://github.com/Vishn-AI/VishnAI');
- await expect(social.nth(1)).toHaveAttribute('href','https://discord.gg/g2ZrucgvT');
- await expect(social.nth(2)).toHaveAttribute('href','mailto:dhairytopia@gmail.com');
- if(width>700){
-  const navLabels=[...(await page.locator('.vh-nav').first().locator('a').allTextContents()),...(await page.locator('.vh-nav-right a').allTextContents())];
+ await expect(brand.locator('span')).toHaveText('Vishn');
+ await expect(brand.locator('img')).toHaveAttribute('src','/vishn-mark.svg');
+ await expect(page.locator('.vishn-footer')).toBeVisible();
+ await expect(page.locator('.vishn-footer-contact')).toHaveAttribute('href','https://github.com/Vishn-AI/VishnAI/issues');
+ if(width>900){
+  const navLabels=await page.locator('.vishn-primary-nav a').allTextContents();
   expect(navLabels).toEqual(primary);
  }else{
   const menu=page.getByRole('button',{name:'Menu'});
   await expect(menu).toBeVisible();
   await menu.click();
-  const nav=page.locator('#mobile-primary-navigation');
+  const nav=page.locator('#vishn-mobile-navigation');
   await expect(nav).toBeVisible();
   for(const label of primary) await expect(nav.getByRole('link',{name:new RegExp(label)})).toBeVisible();
   await page.getByRole('button',{name:'Close'}).click();
@@ -89,9 +85,9 @@ for(const route of routes) for(const width of viewports) test(`${route.name} ren
  }
  if(route.path==='/'||route.path==='/research'){
   await page.evaluate(()=>scrollTo(0,120));
-  await expect.poll(()=>page.locator('.vh-header').getAttribute('class')).toContain('is-compact');
+  await expect.poll(()=>page.locator('.vishn-header').getAttribute('class')).toContain('is-compact');
   await page.evaluate(()=>scrollTo(0,0));
  }
  if(['/','/research','/systems','/company','/policy'].includes(route.path)&&(width===1440||width===390))
-  await page.screenshot({path:`artifacts/${route.name}-${width}.png`,fullPage:false,animations:'disabled'});
+  await page.screenshot({path:'artifacts/' + route.name + '-' + width + '.png',fullPage:false,animations:'disabled'});
 });

@@ -5,38 +5,47 @@ import {join} from 'node:path';
 const root=new URL('..',import.meta.url).pathname;
 const read=p=>readFileSync(join(root,p),'utf8');
 
-test('the complete research catalogue links to dedicated research routes',()=>{
+test('the public catalogue links the three core papers to dedicated routes',()=>{
  const app=read('src/App.tsx'),pre=read('scripts/prerender-routes.mjs'),index=read('src/ResearchPublicationIndex.tsx');
- for(const slug of ['exp-002','exp-003','exp-004','exp-005','exp-006','vishn-r001','comp-001','genesis-001','vsk-001','ced-001','evidence-gated-evolution','general-intelligence']){
-  assert.ok(app.includes('/research/'+slug),slug+' client route');
+ for(const slug of ['exp-002','exp-004','exp-005']){
+  assert.ok(app.includes("'/research/"+slug+"'"),slug+' client route');
   assert.ok(pre.includes('/research/'+slug),slug+' prerender route');
-  assert.ok(index.includes("href:' /research/"+slug+"'")||index.includes("href:'/research/"+slug+"'"),slug+' catalogue link');
+  assert.ok(index.includes("href: '/research/"+slug+"'"),slug+' catalogue link');
  }
- assert.equal((index.match(/\{ id:'/g)||[]).length,12);
- for(const id of ['EXP-002','EXP-003','EXP-004','EXP-005','EXP-006','VISHN-R001','COMP-001','GENESIS-001','VSK-001','CED-001','NOTE-002','VAI-GIR']) assert.ok(index.includes("id:'"+id+"'"),id);
+ assert.equal((index.match(/code: '(?:WORKING PAPER 01|RESEARCH REPORT 02|RESEARCH REPORT 03)'/g)||[]).length,3);
+ assert.ok(index.includes('filtered.length} of 3 research papers'));
 });
 
-test('reported experimental results retain their synthetic and incomplete boundaries',()=>{
- const studies=read('src/ResearchStudies.tsx');
- for(const phrase of ['54.462%','22.740%','31.588%','0.01766','97.168%','87.602%','77.912%','300,000 generated cases','Group labels are supplied perfectly','known and correct']) assert.ok(studies.includes(phrase),phrase);
+test('reported results retain synthetic scope and counterevidence',()=>{
+ const studies=read('src/ResearchStudies.tsx'),formal=read('src/ResearchPaperPage.tsx');
+ for(const phrase of ['54.462%','22.740%','31.588%','97.168%','87.602%','77.912%','300,000 generated cases','Group labels are supplied perfectly']) assert.ok(studies.includes(phrase),phrase);
+ assert.ok(formal.includes('Conditional-commit validity'));
+ assert.ok(formal.includes('Observation-only revalidation is insufficient'));
+ assert.ok(formal.includes('Verification does not imply prevention'));
 });
 
-test('research discovery uses accessible original visual plates and clear evidence labels',()=>{
- const index=read('src/ResearchPublicationIndex.tsx'),art=read('src/ReferenceArtwork.tsx');
- assert.ok(index.includes('aria-label={paper.title}'));
- assert.ok(index.includes('research-publication-card'));
- assert.ok(index.includes('Read the research'));
- assert.ok(index.includes('Source and protocol'));
- assert.ok(index.includes('research-publication-status'));
- assert.ok(art.includes('ORIGINAL VISHN RESEARCH ARTWORK'));
- assert.ok(!index.includes('wellcomecollection'));
- assert.ok(!index.includes('wikimedia'));
- assert.ok(!index.includes('type="search"'));
- assert.ok(!index.includes('Filter research records'));
-});
-
-test('each publication exposes type, evidence status and a bounded summary',()=>{
+test('research discovery uses accessible original visual plates',()=>{
  const index=read('src/ResearchPublicationIndex.tsx');
- for(const key of ['status:','type:','summary:','category:']) assert.ok(index.includes(key),key);
- for(const status of ['G0 · Formal model · Experiment pending','G1 · 50,000 generated cases · Synthetic results','G1 · 300,000 generated cases · Synthetic results','G1 · Incomplete pilot · No advantage established']) assert.ok(index.includes(status),status);
+ assert.ok(index.includes('aria-label={item.title}'));
+ assert.ok(index.includes('research-publication-art'));
+ assert.ok(index.includes('research-publication-read'));
+ assert.ok(index.includes('alt:'));
+ assert.ok(!index.includes('unsplash'));
+ assert.ok(!index.includes('wikimedia'));
+ assert.ok(index.includes('type="search"'));
+ assert.ok(index.includes('aria-pressed={filter === value}'));
+});
+
+test('each paper exposes its form, scope and evidence status',()=>{
+ const index=read('src/ResearchPublicationIndex.tsx');
+ for(const key of ['type:','status:','abstract:','area:','href:','image:']) assert.ok(index.includes(key),key);
+ for(const status of ['Formal model · Experiment pending','Synthetic evaluation · Not production evidence','Synthetic study · 100 seeds · 300,000 cases']) assert.ok(index.includes(status),status);
+});
+
+test('the catalogue filter and search are functional stateful controls',()=>{
+ const index=read('src/ResearchPublicationIndex.tsx');
+ assert.ok(index.includes('useMemo'));
+ assert.ok(index.includes('useState'));
+ assert.ok(index.includes('onChange={event => setQuery(event.target.value)}'));
+ assert.ok(index.includes('onClick={() => setFilter(value)}'));
 });

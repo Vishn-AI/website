@@ -23,7 +23,7 @@ const routes=[
  {path:'/policy',name:'policy',title:'Policy / Vishn'},
  {path:'/contact',name:'contact',title:'Contact / Vishn'}
 ];
-const primary=['Research','Policy','Company','Systems'];
+const primary=['Research','Systems','Policy','Company'];
 
 test('browser favicon is the supplied emblem image',async({page,request})=>{
  const response=await request.get(new URL('/vishn-logo.webp',baseURL).toString());

@@ -34,10 +34,10 @@ test('public research catalogue contains exactly three selected papers',()=>{
 
 test('homepage leads with its research thesis and uses original model-formation artwork',()=>{
  const home=read('src/VishnHome.tsx'),css=read('src/styles/home-rebuild.css'),art=read('public/artwork/intelligence-emergence.svg');
- assert.ok(home.includes('Intelligence is not a single capability. It is a system of mechanisms.'));
+ assert.ok(home.includes('Intelligence is more than a model. It is the system that learns, reasons and acts.'));
  assert.ok(home.includes('form models'));
- assert.ok(home.includes('RESEARCH BEFORE CLAIMS'));
- assert.ok(home.includes('ILLUSTRATIVE RESEARCH ARTWORK · NOT DATA'));
+ assert.ok(home.includes('FORMAL QUESTIONS'));
+ assert.ok(home.includes('CONCEPTUAL ARTWORK · NOT DATA'));
  assert.ok(home.includes('/artwork/intelligence-emergence.svg'));
  assert.ok(art.includes('OBSERVATION → MODEL'));
  assert.ok(art.includes('SOURCE A'));
@@ -83,5 +83,5 @@ test('navigation and footer expose the intended public destinations',()=>{
  assert.ok(footer.includes('https://github.com/Vishn-AI/VishnAI'));
  assert.ok(footer.includes('https://github.com/Vishn-AI/VishnAI/issues'));
  assert.ok(footer.includes('src="/vishn-mark.svg"'));
- assert.ok(footer.includes("['Policy', '/policy']"));
+ assert.ok(footer.includes("['Research policy', '/policy']"));
 });

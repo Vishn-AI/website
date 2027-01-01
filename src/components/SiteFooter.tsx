@@ -1,6 +1,6 @@
 const groups = [
   { title: 'Research', links: [['Research programme', '/research'], ['Decision validity', '/research/exp-005'], ['Evidence and provenance', '/research/exp-002'], ['Compositional learning', '/research/comp-001']] },
-  { title: 'Standards', links: [['Systems', '/systems'], ['Research policy', '/policy'], ['Open questions', '/conjectures']] },
+  { title: 'Standards', links: [['Systems', '/systems'], ['Policy', '/policy'], ['Open questions', '/conjectures']] },
   { title: 'About', links: [['Company', '/company'], ['Contact', '/contact'], ['Research repository', 'https://github.com/Vishn-AI/VishnAI']] }
 ];
 

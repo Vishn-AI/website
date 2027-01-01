@@ -1,4 +1,6 @@
 
+import { ReferenceArtwork } from './ReferenceArtwork';
+
 const Arrow = () => <span aria-hidden="true">↗</span>;
 const Eyebrow = ({ children }: { children: string }) => <p className="v2-eyebrow">{children}</p>;
 
@@ -22,7 +24,7 @@ export function IntelligencePage() {
             <p className="vh-reference-body">The engineering foundation remains under active development. This page describes the intended architecture and the limits recorded in the current implementation; it does not describe a finished autonomous intelligence.</p>
             <a className="vh-reference-text-link" href="https://github.com/Vishn-AI/VishnAI" target="_blank" rel="noreferrer">Inspect the engineering repository <Arrow /></a>
           </div>
-          <figure className="vh-reference-page-art vishn-photo-figure"><img src="https://images.unsplash.com/photo-1778867127717-8e55e8e9dea4?fm=jpg&q=85&w=1600&fit=crop" alt="Historic electricity laboratory with scientific instruments and work tables."/><figcaption>Electricity Laboratory, Arts and Industries Building · Smithsonian, via Unsplash</figcaption></figure>
+          <ReferenceArtwork variant="instrument" className="vh-reference-page-art"/>
         </div>
       </header>
 
@@ -68,7 +70,7 @@ export function CompanyPage() {
             <p className="vh-reference-deck">Vishn studies how intelligent systems represent information, acquire capabilities, reason from evidence and act in changing environments.</p>
             <p className="vh-reference-body">The programme connects mathematical inquiry, computational experiments and systems engineering. Its purpose is to turn broad questions about intelligence into mechanisms that can be specified, implemented and tested. The work remains in development; its public claims are limited to what has been demonstrated.</p>
           </div>
-          <figure className="vh-reference-page-art vishn-photo-figure"><img src="https://images.unsplash.com/photo-1773178102669-19f1b173c2b8?fm=jpg&q=85&w=1600&fit=crop" alt="Close view of a telescope in an observatory."/><figcaption>Observational instruments · Al Butler, via Unsplash</figcaption></figure>
+          <ReferenceArtwork variant="observatory" className="vh-reference-page-art"/>
         </div>
       </header>
 

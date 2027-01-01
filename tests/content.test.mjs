@@ -19,7 +19,7 @@ test('research landing page exposes the complete current publication catalogue',
  for(const route of ["clean === '/research/exp-002'","clean === '/research/exp-003'","clean === '/research/exp-004'","clean === '/research/exp-005'","clean === '/research/exp-006'","clean === '/research/vishn-r001'","clean === '/research/comp-001'","clean === '/research/genesis-001'","clean === '/research/vsk-001'","clean === '/research/ced-001'"]) assert.ok(app.includes(route),route);
  for(const id of ['EXP-005','EXP-002','EXP-003','EXP-004','EXP-006','VISHN-R001','COMP-001','GENESIS-001','VSK-001','CED-001','NOTE-002','VAI-GIR']) assert.ok(idx.includes("id:'"+id+"'"),id);
  assert.equal((idx.match(/\{ id:'/g)||[]).length,12);
- assert.ok(pages.includes('Understanding intelligence. Building the means to test it.'));
+ assert.ok(pages.includes('Studying the mechanisms behind intelligent behaviour.'));
  assert.ok(pages.includes('PUBLICATIONS AND TECHNICAL RECORDS'));
  assert.ok(pages.includes('id="publications"'));
 });
@@ -34,9 +34,9 @@ test('all research imagery is original and relevant to its subject',()=>{
  assert.ok(!art.includes('wikimedia'));
  assert.ok(!idx.includes('iiif.wellcomecollection'));
  assert.ok(!idx.includes('upload.wikimedia'));
- assert.ok(home.includes('Intelligence is a problem to understand.'));
- assert.ok(home.includes('It is not a label to claim.'));
- assert.ok(home.includes('FEATURED RESEARCH'));
+ assert.ok(home.includes('What does it take for a system to reason about a world that keeps changing?'));
+ assert.ok(home.includes('Vishn investigates how intelligent systems represent what they observe'));
+ assert.ok(home.includes('SELECTED RESEARCH'));
 });
 
 test('research papers retain their evidence boundaries',()=>{
@@ -52,18 +52,18 @@ test('research papers retain their evidence boundaries',()=>{
 
 test('systems and company pages distinguish implementation from aspiration',()=>{
  const pages=read('src/PublicPages.tsx'),company=read('src/CompanyPage.tsx');
- assert.ok(pages.includes('engineering foundation is under active development'));
- assert.ok(pages.includes('it is not a finished autonomous general intelligence'));
- assert.ok(pages.includes('No external model or provider is represented as a capability owned by Vishn.'));
- assert.ok(company.includes('The work is early.'));
- assert.ok(company.includes('does not claim a completed general intelligence system'));
+ assert.ok(pages.includes('engineering foundation remains under active development'));
+ assert.ok(pages.includes('does not describe a finished autonomous intelligence'));
+ assert.ok(pages.includes('Access to an external model is not a capability developed by Vishn.'));
+ assert.ok(pages.includes('The work remains in development; its public claims are limited to what has been demonstrated.'));
+ assert.ok(pages.includes('No general-intelligence capability or superiority over other research organisations is claimed.'));
  assert.ok(!pages.includes('VIDH'));
 });
 
 test('policy describes commitments without presenting them as certification',()=>{
  const policy=read('src/PolicyPage.tsx');
  assert.ok(policy.includes('It is not a certification'));
- assert.ok(policy.includes('Review the closest relevant literature before claiming novelty'));
+ assert.ok(policy.includes('Review the closest relevant literature before making a novelty claim'));
  assert.ok(policy.includes('Preserve negative and inconclusive findings'));
  assert.ok(policy.includes('Technical access is not permission'));
 });

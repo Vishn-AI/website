@@ -20,7 +20,7 @@ export function SiteFooter() {
             <img src="/vishn-mark.svg" alt="" width="34" height="34" />
             <span>Vishn</span>
           </a>
-          <p>Independent research into the foundations of intelligent systems.</p>
+          <p>An independent effort to understand how intelligent systems represent, learn, reason and act.</p>
           <div className="vh-footer-social" aria-label="Contact Vishn">
             {contacts.map(({ label, href, icon }) => (
               <a key={label} href={href} target={href.startsWith('http') ? '_blank' : undefined} rel={href.startsWith('http') ? 'noreferrer' : undefined} aria-label={label} title={label}>
@@ -39,8 +39,8 @@ export function SiteFooter() {
         </div>
       </div>
       <div className="vh-footer-purpose">
-        <div><span>OUR PURPOSE</span><p>To understand how intelligent systems work—and to build them with evidence, care and clear limits.</p></div>
-        <a href="/research">Read the research record <span aria-hidden="true">↗</span></a>
+        <div><span>THE WORK</span><p>We study the mechanisms behind intelligent behaviour, build systems that can be examined and report what the evidence supports.</p></div>
+        <a href="/research">Explore the research <span aria-hidden="true">↗</span></a>
       </div>
       <div className="vh-footer-bottom">
         <span>© {new Date().getFullYear()} Vishn</span>

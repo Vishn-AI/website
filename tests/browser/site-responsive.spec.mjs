@@ -44,13 +44,15 @@ for(const route of routes) for(const width of viewports) test(`${route.name} ren
  const visual=page.locator('main .vh-artwork-canvas, main img').first();
  await expect(visual).toBeVisible();
  const externalImages=await page.locator('main img').evaluateAll(images=>images.map(img=>img.getAttribute('src')).filter(src=>src&&src.startsWith('http')));
- expect(externalImages).toEqual([]);
+ expect(externalImages.every(src=>src.startsWith('https://images.unsplash.com/'))).toBe(true);
+ const remoteImageNodes=await page.locator('main img').evaluateAll(images=>images.filter(img=>img.getAttribute('src')?.startsWith('https://')).map(img=>({alt:img.getAttribute('alt'),src:img.getAttribute('src')})));
+ expect(remoteImageNodes.every(img=>Boolean(img.alt?.trim()))).toBe(true);
 
  if(route.path==='/'){
-  await expect(page.locator('main')).toContainText('Intelligence is a problem to understand.');
-  await expect(page.locator('main')).toContainText('It is not a label to claim.');
+  await expect(page.locator('main h1')).toContainText('What does it take for a system to reason about a world that keeps changing?');
+  await expect(page.locator('main')).toContainText('Vishn investigates how intelligent systems represent what they observe');
   await expect(page.locator('.home-area-card')).toHaveCount(4);
-  await expect(page.locator('.home-featured-copy')).toContainText('EXP-005');
+  await expect(page.locator('.vishn-study-card').first()).toContainText('EXP-005');
  }
  if(route.path==='/research'){
   await expect(page.locator('#publications')).toBeVisible();

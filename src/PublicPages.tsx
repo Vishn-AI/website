@@ -1,4 +1,3 @@
-import { ReferenceArtwork } from './ReferenceArtwork';
 
 const Arrow = () => <span aria-hidden="true">↗</span>;
 const Eyebrow = ({ children }: { children: string }) => <p className="v2-eyebrow">{children}</p>;
@@ -18,19 +17,19 @@ export function IntelligencePage() {
         <div className="vh-reference-page-grid">
           <div>
             <Eyebrow>SYSTEMS</Eyebrow>
-            <h1>Intelligence is a system of interacting capabilities.</h1>
-            <p className="vh-reference-deck">Reasoning, memory, research, execution and verification must work together—and remain inspectable.</p>
-            <p className="vh-reference-body">Vishn's engineering foundation is under active development. The public record describes implemented components and their limits; it is not a finished autonomous general intelligence.</p>
+            <h1>A dependable system must connect reasoning to memory, execution and verification.</h1>
+            <p className="vh-reference-deck">The question is not whether each component exists. It is whether the complete system behaves coherently when information changes, tasks fail and actions have consequences.</p>
+            <p className="vh-reference-body">The engineering foundation remains under active development. This page describes the intended architecture and the limits recorded in the current implementation; it does not describe a finished autonomous intelligence.</p>
             <a className="vh-reference-text-link" href="https://github.com/Vishn-AI/VishnAI" target="_blank" rel="noreferrer">Inspect the engineering repository <Arrow /></a>
           </div>
-          <ReferenceArtwork variant="instrument" className="vh-reference-page-art" />
+          <figure className="vh-reference-page-art vishn-photo-figure"><img src="https://images.unsplash.com/photo-1778867127717-8e55e8e9dea4?fm=jpg&q=85&w=1600&fit=crop" alt="Historic electricity laboratory with scientific instruments and work tables."/><figcaption>Electricity Laboratory, Arts and Industries Building · Smithsonian, via Unsplash</figcaption></figure>
         </div>
       </header>
 
       <section className="vh-reference-question-section">
         <div className="vh-reference-section-head">
-          <div><Eyebrow>ENGINEERING RESPONSIBILITIES</Eyebrow><h2>Four parts of the foundation.</h2></div>
-          <p>Each has a distinct purpose, interface and verification boundary.</p>
+          <div><Eyebrow>ENGINEERING RESPONSIBILITIES</Eyebrow><h2>The responsibilities the system must meet.</h2></div>
+          <p>Each responsibility requires its own implementation, evidence and failure handling.</p>
         </div>
         <div className="vh-reference-question-list">
           {systemParts.map(([n, title, copy]) => <article key={n}><span>{n}</span><div><h3>{title}</h3><p>{copy}</p></div></article>)}
@@ -38,18 +37,18 @@ export function IntelligencePage() {
       </section>
 
       <section className="vh-reference-method">
-        <div><Eyebrow>OPERATING MODEL</Eyebrow><h2>Observe. Investigate. Plan. Act. Verify.</h2></div>
+        <div><Eyebrow>OPERATING MODEL</Eyebrow><h2>From observation to verified outcome.</h2></div>
         <div className="vh-reference-method-copy">
-          <p>A persistent process is only a foundation. A useful system must notice relevant changes, form a plan from evidence, act within explicit authority and inspect the resulting state.</p>
+          <p>Persistence keeps work available across time. It does not make the work correct. A useful system must identify relevant changes, reason from current evidence, plan within constraints, act under explicit authority and establish what changed.</p>
           <p>A successful tool response is not proof that the intended change persisted. When the evidence is incomplete, the system must preserve the uncertainty rather than manufacture closure.</p>
         </div>
       </section>
 
       <section className="vh-reference-evidence">
-        <div><Eyebrow>CAPABILITY BOUNDARY</Eyebrow><h2>What has not been established.</h2></div>
+        <div><Eyebrow>CAPABILITY BOUNDARY</Eyebrow><h2>What the current system cannot yet claim.</h2></div>
         <div>
-          <p>Persistence is not independent research. Stored corrections are not proof of learning. Passing software tests does not establish broad capability. Claims of autonomy, transfer and generalisation require separate, repeatable evidence.</p>
-          <p>No external model or provider is represented as a capability owned by Vishn. The system's actual runtime, integrations and execution limits must be documented separately.</p>
+          <p>A running service is not an autonomous researcher. A retained record is not evidence of learning. Passing software tests does not establish general capability. Autonomy, transfer and generalisation require separate evaluations with defined baselines and repeatable results.</p>
+          <p>Access to an external model is not a capability developed by Vishn. Runtime dependencies, integrations, permissions and execution limits must be documented as part of the system itself.</p>
           <a href="/research">Read the research record <Arrow /></a>
         </div>
       </section>
@@ -65,18 +64,18 @@ export function CompanyPage() {
         <div className="vh-reference-page-grid">
           <div>
             <Eyebrow>COMPANY</Eyebrow>
-            <h1>Understanding intelligence is a scientific and engineering problem.</h1>
-            <p className="vh-reference-deck">Vishn investigates how intelligent systems learn, reason, remember and act.</p>
-            <p className="vh-reference-body">The work brings mathematical inquiry, computational experiments and systems engineering into one research programme. The aim is to develop mechanisms that can be inspected, tested and improved—not to present ambition as an achieved capability.</p>
+            <h1>A research effort built around the mechanisms of intelligence.</h1>
+            <p className="vh-reference-deck">Vishn studies how intelligent systems represent information, acquire capabilities, reason from evidence and act in changing environments.</p>
+            <p className="vh-reference-body">The programme connects mathematical inquiry, computational experiments and systems engineering. Its purpose is to turn broad questions about intelligence into mechanisms that can be specified, implemented and tested. The work remains in development; its public claims are limited to what has been demonstrated.</p>
           </div>
-          <ReferenceArtwork variant="cosmos" className="vh-reference-page-art" />
+          <figure className="vh-reference-page-art vishn-photo-figure"><img src="https://images.unsplash.com/photo-1773178102669-19f1b173c2b8?fm=jpg&q=85&w=1600&fit=crop" alt="Close view of a telescope in an observatory."/><figcaption>Observational instruments · Al Butler, via Unsplash</figcaption></figure>
         </div>
       </header>
 
       <section className="vh-reference-question-section">
         <div className="vh-reference-section-head">
-          <div><Eyebrow>METHOD</Eyebrow><h2>Make the question precise. Make the result inspectable.</h2></div>
-          <p>Research, engineering and evaluation are separate responsibilities.</p>
+          <div><Eyebrow>METHOD</Eyebrow><h2>A research process with separate standards for discovery, implementation and evaluation.</h2></div>
+          <p>They inform one another, but one cannot stand in for another.</p>
         </div>
         <div className="vh-reference-company-columns">
           <article><h3>Research</h3><p>Identify a concrete problem, examine the closest prior work, state assumptions and define what evidence would change the conclusion.</p></article>
@@ -86,9 +85,9 @@ export function CompanyPage() {
       </section>
 
       <section className="vh-reference-method">
-        <div><Eyebrow>PUBLIC RECORD</Eyebrow><h2>Describe the work as it exists.</h2></div>
+        <div><Eyebrow>PUBLIC RECORD</Eyebrow><h2>The public record reflects the state of the work.</h2></div>
         <div className="vh-reference-method-copy">
-          <p>Vishn is a developing research and engineering effort, not a completed research institution or a finished general intelligence system. Public descriptions distinguish formal arguments, prototypes, synthetic evaluations and independently replicated findings.</p>
+          <p>Vishn is an independent research and engineering effort in an early stage of development. Its public record distinguishes formal arguments, prototypes, synthetic evaluations and independently replicated findings. No general-intelligence capability or superiority over other research organisations is claimed.</p>
           <p>The current papers examine evidence dependence, delayed corrections and decision validity at the point of effect. They are starting points for deeper work, not claims of superiority over other laboratories.</p>
           <a href="/research">Read the research record <Arrow /></a>
         </div>

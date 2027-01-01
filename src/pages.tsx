@@ -5,54 +5,54 @@ const Arrow = () => <span aria-hidden="true">↗</span>;
 const Label = ({ children }: { children: string }) => <p className="v2-eyebrow">{children}</p>;
 
 const areas = [
-  { n:'01', title:'Representation and reasoning', copy:'How should an intelligent system construct useful models of a changing world, reason over them and recognise when its abstractions fail?', href:'/research/general-intelligence', tag:'FOUNDATIONS' },
-  { n:'02', title:'Evidence and memory', copy:'How should information retain its source, validity, revision history and uncertainty as new observations arrive?', href:'/research/exp-003', tag:'INFORMATION' },
-  { n:'03', title:'Learning and generalisation', copy:'When does a learned procedure transfer beyond the examples that produced it, and how can that transfer be measured?', href:'/research/comp-001', tag:'ADAPTATION' },
-  { n:'04', title:'Agency and control', copy:'What must remain true between a decision and its execution, and how can a system verify the state it changed?', href:'/research/exp-005', tag:'ACTION' },
+  { n:'01', title:'Representation and reasoning', copy:'What forms of representation let a system build useful models, reason across them and recognise when its assumptions no longer fit?', href:'/research/general-intelligence', tag:'FOUNDATIONS' },
+  { n:'02', title:'Evidence and memory', copy:'How should a system preserve the origin, timing and reliability of information—and revise its conclusions when the record changes?', href:'/research/exp-003', tag:'INFORMATION' },
+  { n:'03', title:'Learning and generalisation', copy:'When does experience produce a reusable procedure, rather than a response tied to the examples on which it was learned?', href:'/research/comp-001', tag:'ADAPTATION' },
+  { n:'04', title:'Agency and control', copy:'What conditions must remain true when a decision becomes an external action, and how can the resulting state be checked?', href:'/research/exp-005', tag:'ACTION' },
 ];
 
 export function ResearchPage() {
-  return <div className="vh-reference-page vh-reference-research research-index-page">
+  return <div className="vh-reference-page vh-reference-research research-index-page vishn-research-editorial">
     <header className="vh-reference-page-hero research-index-hero">
       <div className="vh-reference-kicker"><span>VISHN / RESEARCH</span><span>MATHEMATICS · COMPUTATION · INTELLIGENCE</span></div>
       <div className="research-index-hero-grid">
         <div className="research-index-hero-copy">
-          <Label>RESEARCH AT VISHN</Label>
-          <h1>Understanding intelligence. Building the means to test it.</h1>
-          <p className="vh-reference-deck">Our research examines the mechanisms that let intelligent systems represent the world, learn from evidence, reason across domains and act reliably.</p>
-          <p className="vh-reference-body">We work across mathematical models, controlled experiments and systems engineering. Each publication states what was investigated, how it was tested and what remains unknown.</p>
-          <div className="research-index-hero-links"><a href="#publications">Explore the research <Arrow/></a><a href="/policy">Research standards <Arrow/></a></div>
+          <Label>THE RESEARCH PROGRAMME</Label>
+          <h1>Studying the mechanisms behind intelligent behaviour.</h1>
+          <p className="vh-reference-deck">We investigate how systems form representations, learn from evidence, reason across problems and act in changing environments.</p>
+          <p className="vh-reference-body">The work spans mathematical analysis, software systems and controlled experiments. Each record identifies its question, method, evidence and unresolved limitations.</p>
+          <div className="research-index-hero-links"><a href="#publications">Read the research <Arrow/></a><a href="/policy">How we evaluate <Arrow/></a></div>
         </div>
-        <ReferenceArtwork variant="cosmos" className="research-index-hero-art"/>
+        <figure className="research-index-hero-art vishn-photo-figure"><img src="https://images.unsplash.com/photo-1778867127717-8e55e8e9dea4?fm=jpg&q=85&w=1800&fit=crop" alt="Historic scientific laboratory with instruments arranged across work tables."/><figcaption>Electricity Laboratory · Smithsonian, via Unsplash</figcaption></figure>
       </div>
     </header>
 
     <section className="research-area-section">
       <div className="research-section-heading">
-        <div><Label>AREAS OF INVESTIGATION</Label><h2>Questions that connect.</h2></div>
-        <p>Intelligence is not a single capability. It emerges from interacting mechanisms that must be studied both separately and as a system.</p>
+        <div><Label>AREAS OF INVESTIGATION</Label><h2>Capabilities, examined at their foundations.</h2></div>
+        <p>These questions overlap. A system cannot reason well from information it cannot interpret, learn reliably from evidence it cannot assess, or act safely without knowing whether its assumptions still hold.</p>
       </div>
       <div className="research-area-grid">
         {areas.map(area => <a className="research-area-card" key={area.n} href={area.href}>
           <div className="research-area-card-top"><span>{area.n}</span><span>{area.tag}</span></div>
-          <h3>{area.title}</h3><p>{area.copy}</p><span className="research-area-link">Explore this area <Arrow/></span>
+          <h3>{area.title}</h3><p>{area.copy}</p><span className="research-area-link">Explore the questions <Arrow/></span>
         </a>)}
       </div>
     </section>
 
     <section className="research-publications-section" id="publications">
       <div className="research-section-heading research-publications-heading">
-        <div><Label>PUBLICATIONS AND TECHNICAL RECORDS</Label><h2>The work, with its limits attached.</h2></div>
-        <p>Formal working papers, experimental reports, infrastructure records and open programmes. Each entry identifies its evidence status.</p>
+        <div><Label>PUBLICATIONS AND TECHNICAL RECORDS</Label><h2>The evidence, not just the conclusion.</h2></div>
+        <p>Working papers, experimental reports, engineering records and open programmes. Their status is stated individually; the catalogue does not treat them as equivalent evidence.</p>
       </div>
       <ResearchPublicationIndex/>
     </section>
 
     <section className="research-method-section">
-      <div><Label>HOW WE REPORT RESULTS</Label><h2>A result is only as strong as the test that supports it.</h2></div>
+      <div><Label>READING THE RECORD</Label><h2>What has been shown—and what has not.</h2></div>
       <div className="research-method-copy">
-        <p>We state the question before the method. We compare against relevant baselines, separate development from evaluation, preserve negative findings and make protocols inspectable wherever possible.</p>
-        <p>A formal proposition is not an experiment. A synthetic result is not production evidence. A working prototype is not a validated general capability. The distinction belongs in the record.</p>
+        <p>A formal result establishes what follows from stated assumptions. A synthetic experiment describes behaviour in a defined simulation. An engineering record documents an implementation. Each can be useful; none should be mistaken for the others.</p>
+        <p>We report the scope of each test, the baselines used, the limitations observed and the work still required. Where the evidence does not settle a question, we leave it open.</p>
         <a href="/policy">Read the research and evaluation standard <Arrow/></a>
       </div>
     </section>
@@ -60,9 +60,9 @@ export function ResearchPage() {
 }
 
 export function ContactPage() {
-  return <div className="vh-reference-page"><header className="vh-reference-page-hero"><div className="vh-reference-kicker"><span>VISHN / CONTACT</span><span>RESEARCH CORRESPONDENCE</span></div><div className="vh-reference-page-grid"><div><Label>CONTACT</Label><h1>Contact Vishn.</h1><p className="vh-reference-deck">For research correspondence and general enquiries.</p><a className="vh-reference-text-link" href="mailto:dhairytopia@gmail.com">Send an email <Arrow/></a></div><ReferenceArtwork variant="instrument" className="vh-reference-page-art"/></div></header></div>;
+  return <div className="vh-reference-page"><header className="vh-reference-page-hero"><div className="vh-reference-kicker"><span>VISHN / CONTACT</span><span>RESEARCH CORRESPONDENCE</span></div><div className="vh-reference-page-grid"><div><Label>CONTACT</Label><h1>Correspond with Vishn.</h1><p className="vh-reference-deck">For questions about the research, technical correspondence or general enquiries.</p><a className="vh-reference-text-link" href="mailto:dhairytopia@gmail.com">Email Vishn <Arrow/></a></div><ReferenceArtwork variant="instrument" className="vh-reference-page-art"/></div></header></div>;
 }
 
 export function NotFoundPage() {
-  return <section className="vh-reference-page-hero"><Label>404 / NOT FOUND</Label><h1>This page is not here.</h1><p className="vh-reference-deck">The address may have changed. Return to the homepage.</p><a className="vh-reference-text-link" href="/">Vishn home <Arrow/></a></section>;
+  return <section className="vh-reference-page-hero"><Label>404 / NOT FOUND</Label><h1>We could not find that page.</h1><p className="vh-reference-deck">The address may have changed or the page may no longer be available.</p><a className="vh-reference-text-link" href="/">Return to Vishn <Arrow/></a></section>;
 }

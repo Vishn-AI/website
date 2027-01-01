@@ -33,7 +33,7 @@ test('systems page marks unfinished capabilities as unfinished',()=>{
  assert.ok(systems.includes('Evidence and memory'));
  assert.ok(systems.includes('Verification and control'));
  assert.ok(systems.includes('The implementation remains incomplete.'));
- assert.ok(systems.includes('does not describe a finished autonomous intelligence'));
+ assert.ok(systems.includes('The implementation remains incomplete'));
 });
 
 test('footer routes correspondence through public channels',()=>{

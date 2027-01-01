@@ -28,7 +28,7 @@ export function CompanyPage() {
     </section>
     <section className="editorial-dark-band"><div className="editorial-wrap editorial-two-col">
       <div><p className="editorial-eyebrow">PUBLIC RECORD</p><h2>Progress should be possible to inspect.</h2></div>
-      <div className="editorial-prose"><p>Our publications distinguish proposals, formal arguments, implemented prototypes, completed evaluations and independent replications. We retain negative and inconclusive findings because they define the boundary of what a result can support.</p><p>Questions, technical criticism and reproducibility reports are welcome.</p><a className="editorial-light-link" href="mailto:dhairytopia@gmail.com">Contact the research team <Arrow /></a></div>
+      <div className="editorial-prose"><p>Our publications distinguish proposals, formal arguments, implemented prototypes, completed evaluations and independent replications. We retain negative and inconclusive findings because they define the boundary of what a result can support.</p><p>Questions, technical criticism and reproducibility reports are welcome.</p><a className="editorial-light-link" href="https://github.com/Vishn-AI/VishnAI/issues">Open a research discussion <Arrow /></a></div>
     </div></section>
   </div>;
 }

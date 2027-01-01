@@ -17,7 +17,7 @@ export function AnthropicStyleHome() {
       <div className="vh-reference-hero-grid">
         <div className="vh-reference-hero-copy">
           <Label>RESEARCH · MATHEMATICS · COMPUTATION</Label>
-          <h1>Intelligence is a problem to understand, not a label to claim.</h1>
+          <h1><strong>Intelligence is a problem to understand.</strong><em>It is not a label to claim.</em></h1>
           <p className="vh-reference-deck">We investigate how intelligent systems represent the world, learn, reason and act—and what it takes to make those abilities reliable.</p>
           <div className="vh-reference-actions"><a className="vh-reference-primary-link" href="/research">Explore our research <Arrow/></a><a href="/company">About Vishn <Arrow/></a></div>
         </div>

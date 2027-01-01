@@ -32,7 +32,7 @@ test('browser favicon is the supplied emblem image',async({page,request})=>{
  await expect(page.locator('link[rel="icon"]')).toHaveAttribute('href','/vishn-logo.webp');
 });
 
-for(const route of routes) for(const width of viewports) test(\`\${route.name} renders at \${width}px without overflow\`,async({page})=>{
+for(const route of routes) for(const width of viewports) test(`${route.name} renders at ${width}px without overflow`,async({page})=>{
  await page.setViewportSize({width,height:1000});
  const url=new URL(route.path,baseURL);url.searchParams.set('release',release);
  const response=await page.goto(url.toString(),{waitUntil:'domcontentloaded'});
@@ -43,7 +43,7 @@ for(const route of routes) for(const width of viewports) test(\`\${route.name} r
  expect((await heading.innerText()).trim().length).toBeGreaterThan(8);
  const visual=page.locator('main .vh-artwork-canvas, main img').first();
  await expect(visual).toBeVisible();
- const externalImages=await page.locator('main img').evaluateAll(images=>images.map(img=>img.getAttribute('src')).filter(src=>src&&/^https?:\/\//.test(src)));
+ const externalImages=await page.locator('main img').evaluateAll(images=>images.map(img=>img.getAttribute('src')).filter(src=>src&&/^https?:///.test(src)));
  expect(externalImages).toEqual([]);
 
  if(route.path==='/'){
@@ -90,5 +90,5 @@ for(const route of routes) for(const width of viewports) test(\`\${route.name} r
   await page.evaluate(()=>scrollTo(0,0));
  }
  if(['/','/research','/systems','/company','/policy'].includes(route.path)&&(width===1440||width===390))
-  await page.screenshot({path:\`artifacts/\${route.name}-\${width}.png\`,fullPage:false,animations:'disabled'});
+  await page.screenshot({path:`artifacts/${route.name}-${width}.png`,fullPage:false,animations:'disabled'});
 });

@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useState } from 'react';
 import { SiteHeader } from './components/SiteHeader';
 import { SiteFooter } from './components/SiteFooter';
-import { ResearchPage, NotFoundPage } from './pages';
+import { ResearchPage, NotFoundPage, ContactPage } from './pages';
 import { CompanyPage, IntelligencePage } from './PublicPages';
 import { ResearchPaperPage } from './ResearchPaperPage';
 import { ResearchArticlePage } from './ResearchArticles';
@@ -33,11 +33,13 @@ function route(path: string) {
   if (clean === '/policy') return <PolicyPage />;
   if (clean === '/conjectures') return <ConjecturesPage />;
   if (clean === '/company') return <CompanyPage />;
+  if (clean === '/contact') return <ContactPage />;
   return <NotFoundPage />;
 }
 type PageMetadata = { title: string; description: string; image: string; type?: string; publishedTime?: string };
 const pageMetadata: Record<string, PageMetadata> = {
   '/': { title: 'Home / Vishn', description: 'Independent research into how intelligent systems represent information, acquire capabilities, reason from evidence and act in changing environments.', image: 'https://vishn.pages.dev/vishn-logo.webp' },
+  '/contact': { title: 'Contact / Vishn', description: 'Research correspondence and technical enquiries for Vishn.', image: 'https://vishn.pages.dev/vishn-logo.webp' },
   '/systems': { title: 'Systems / Vishn', description: 'The engineering foundation for persistent research execution, evidence records and verified action, including current limitations.', image: 'https://vishn.pages.dev/vishn-logo.webp' },
   '/research': { title: 'Research / Vishn', description: 'Research papers, experiments and technical records on representation, evidence, learning, decision validity and reliable action.', image: 'https://vishn.pages.dev/vishn-logo.webp' },
   '/research/general-intelligence': { title: 'General intelligence / Vishn', description: 'A research agenda for representation, reasoning, memory, learning, planning and scientific discovery.', image: 'https://vishn.pages.dev/vishn-logo.webp', type: 'article' },

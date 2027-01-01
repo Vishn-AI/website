@@ -26,7 +26,7 @@ test('public research catalogue contains exactly three selected papers',()=>{
  const pages=read('src/pages.tsx');
  for(const slug of ['exp-002','exp-004','exp-005']) assert.ok(index.includes("href: '/research/"+slug+"'"),slug);
  for(const label of ['FORMAL ANALYSIS','CONTROLLED SIMULATION','SYNTHETIC STUDY']) assert.ok(index.includes(label),label);
- assert.ok(index.includes('filtered.length} of 3 research papers'));
+ assert.ok(index.includes('filtered.length} of 3 papers'));
  assert.ok(!index.includes('comp-001'));
  assert.ok(pages.includes('THREE CORE RESEARCH PAPERS'));
  assert.ok(pages.includes('id="publications"'));

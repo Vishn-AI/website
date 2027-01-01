@@ -305,3 +305,13 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
  html{scroll-behavior:auto}
  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+
+/* Research index composition: the same editorial grid as other institutional pages. */
+.research-index-hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:72px;align-items:center;padding-top:62px}
+.research-index-hero-art{display:block;width:100%;margin:0;padding:12px;background:#eee6d8;border:1px solid var(--v-line)}
+.research-index-hero-art img{display:block;width:100%;height:auto}
+.research-index-hero-art figcaption{display:flex;justify-content:space-between;gap:12px;padding:10px 3px 2px;color:#7b6d5c;font:8px var(--v-mono);letter-spacing:.08em}
+.research-index-hero-links{display:flex;gap:28px;flex-wrap:wrap;margin-top:27px}
+.research-index-hero-links a{display:inline-flex;gap:18px;padding-bottom:6px;border-bottom:1px solid #b9a58b;font-size:11px}
+@media(max-width:900px){.research-index-hero-grid{grid-template-columns:1fr;gap:34px;padding-top:46px}.research-index-hero-art{max-width:680px;margin-inline:auto}}

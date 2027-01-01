@@ -2,12 +2,12 @@
 <title id="title">Armillary geometry and relations</title>
 <desc id="desc">A classical geometric plate with a wireframe polyhedron, intersecting orbital ellipses, measured radii and a fine coordinate lattice.</desc>
 <defs>
- <linearGradient id="paper2" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f8f3e9"/><stop offset="1" stop-color="#e6dac7"/></linearGradient>
+ <linearGradient id="paper2" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F6F3E8"/><stop offset="1" stop-color="#C0C29D"/></linearGradient>
  <linearGradient id="bronze" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b88a5c"/><stop offset=".5" stop-color="#815c43"/><stop offset="1" stop-color="#b49c75"/></linearGradient>
- <pattern id="mesh" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#9e8c73" stroke-opacity=".15"/></pattern>
+ <pattern id="mesh" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#646756" stroke-opacity=".15"/></pattern>
  <filter id="glow"><feGaussianBlur stdDeviation="22"/></filter>
  <style>
- .line{fill:none;stroke:#8d765c;stroke-width:1;opacity:.62}
+ .line{fill:none;stroke:#646756;stroke-width:1;opacity:.62}
  .thin{fill:none;stroke:#a18b6c;stroke-width:.7;opacity:.43}
  .bronze{fill:none;stroke:url(#bronze);stroke-width:1.7}
  .moving{transform-box:fill-box;transform-origin:center}
@@ -36,9 +36,9 @@
  <path d="M600 225 460 565M600 225 740 565M415 340 740 565M785 340 460 565"/>
  <path d="M600 225 600 675 415 340M600 675 785 340"/>
 </g>
-<g fill="#f8f3e9" stroke="#8e684a" stroke-width="1.8">
+<g fill="#F6F3E8" stroke="#8e684a" stroke-width="1.8">
  <circle cx="600" cy="225" r="7"/><circle cx="785" cy="340" r="7"/><circle cx="740" cy="565" r="7"/><circle cx="460" cy="565" r="7"/><circle cx="415" cy="340" r="7"/><circle cx="600" cy="675" r="7"/>
- <circle cx="600" cy="450" r="24"/><circle cx="600" cy="450" r="5" fill="#a56a43"/>
+ <circle cx="600" cy="450" r="24"/><circle cx="600" cy="450" r="5" fill="#D35E36"/>
 </g>
 <g class="bronze moving"><path d="M160 450C300 140 900 140 1040 450C900 760 300 760 160 450Z" stroke-dasharray="5 8"><animateTransform attributeName="transform" type="rotate" from="0 600 450" to="360 600 450" dur="90s" repeatCount="indefinite"/></path></g>
 <g fill="#80694f" font-family="Georgia,serif">

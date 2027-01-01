@@ -11,6 +11,6 @@ test('primary navigation contains only the four institutional sections',async({p
 test('legacy commercial routes are not part of the public information architecture',async({page})=>{
  for(const path of ['/product','/safety','/intelligence']){
   await page.goto(new URL(path,baseURL).toString(),{waitUntil:'domcontentloaded'});
-  await expect(page.locator('main h1')).toContainText('This page is not here.');
+  await expect(page.locator('main h1')).toContainText('We could not find that page.');
  }
 });

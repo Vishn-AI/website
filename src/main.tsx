@@ -18,5 +18,6 @@ import './styles/editorial-final-2027.css';
 import './styles/editorial-pages-2027.css';
 import './styles/editorial-rebuild-2027.css';
 import './styles/editorial-release.css';
+import './styles/editorial-system-2027.css';
 import { App } from './App';
 ReactDOM.createRoot(document.getElementById('root')!).render(<React.StrictMode><App /></React.StrictMode>);

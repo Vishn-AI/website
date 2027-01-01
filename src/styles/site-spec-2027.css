@@ -1,0 +1,86 @@
+/* Vishn 2027 — specification correction layer.
+   Editorial hierarchy replaces the earlier card-heavy, template-like treatment. */
+:root{
+  --v-paper:#f8f3e8;--v-paper-alt:#efe7d8;--v-ink:#211b16;--v-secondary:#6c5039;
+  --v-copper:#a56a43;--v-gold:#b59452;--v-line:rgba(54,42,29,.19);
+  --v-serif:"Source Serif 4",Georgia,serif;--v-sans:Inter,Arial,sans-serif;
+  --v-mono:"DM Mono",monospace;--v-width:1320px;
+}
+html,body,#root,.site-shell{background:var(--v-paper)!important;color:var(--v-ink)!important}
+body{font-family:var(--v-sans)!important}
+main{padding-top:0!important}
+.site-header.vh-header{width:min(calc(100% - 64px),var(--v-width))!important;height:72px!important;top:18px!important;border:1px solid rgba(33,27,22,.13)!important;border-radius:2px!important;background:rgba(248,243,232,.69)!important;box-shadow:0 8px 38px rgba(33,27,22,.045)!important;backdrop-filter:blur(30px) saturate(105%)!important}
+.site-header.vh-header.is-compact{height:58px!important;background:rgba(248,243,232,.91)!important}
+.vh-header-inner{padding:0 34px!important}
+.vh-nav{gap:clamp(18px,2.3vw,34px)!important}
+.vh-nav a{font-size:12px!important;color:var(--v-secondary)!important;letter-spacing:.015em!important}
+.vh-nav a:hover{color:var(--v-copper)!important}
+.vh-brand-word{font-family:var(--v-sans)!important;font-size:13px!important;font-weight:600!important;letter-spacing:.26em!important}
+.vh-brand-logo{width:25px!important;height:25px!important}
+.v2-eyebrow,.editorial-eyebrow,.vh-reference-kicker,.editorial-kicker,.ic-overline,.rp-kicker,.rp-meta,.ih-label{color:var(--v-secondary)!important;letter-spacing:.17em!important}
+h1,h2,h3{font-family:var(--v-serif)!important;color:var(--v-ink)!important;font-weight:400!important;letter-spacing:-.04em!important}
+h1{font-size:clamp(52px,6.6vw,92px)!important;line-height:.98!important}
+h2{font-size:clamp(36px,4.5vw,62px)!important;line-height:1.03!important}
+h3{font-size:clamp(23px,2.2vw,31px)!important;line-height:1.12!important}
+p{color:var(--v-secondary)}
+.vh-reference-hero,.editorial-hero,.vh-reference-page-hero,.ic-hero,.rp-header{width:min(calc(100% - 112px),var(--v-width))!important;padding-top:190px!important;padding-bottom:112px!important}
+.vh-reference-kicker,.editorial-kicker,.ic-overline{border-bottom:1px solid var(--v-line)!important;padding-bottom:22px!important;margin-bottom:62px!important}
+.vh-reference-hero-grid,.editorial-hero-grid,.vh-reference-page-grid,.research-index-hero-grid{grid-template-columns:minmax(0,1.1fr) minmax(360px,.9fr)!important;gap:clamp(58px,8vw,132px)!important}
+.vh-reference-deck,.editorial-deck,.ic-deck,.rp-abstract{font-size:clamp(21px,2.2vw,27px)!important;line-height:1.48!important;color:#514537!important}
+.vh-reference-body,.editorial-body{font-size:14px!important;line-height:1.95!important;color:#786a58!important}
+.vh-reference-artwork,.editorial-figure,.rp-reference-artwork{border:0!important;background:transparent!important}
+.vh-reference-artwork .vh-artwork-canvas{aspect-ratio:1.18!important}
+.vh-reference-artwork figcaption{background:transparent!important;border-top:1px solid var(--v-line)!important;padding:12px 0!important;color:#7c6a57!important}
+.home-introduction-band,.home-method-section,.home-closing-section,.vh-reference-method,.vh-reference-evidence,.ic-intro,.ic-footer,.editorial-band,.editorial-dark-band{padding:108px max(56px,calc((100% - var(--v-width))/2))!important;gap:clamp(56px,9vw,140px)!important;border-top:1px solid var(--v-line)!important}
+.home-introduction-band,.vh-reference-method,.ic-intro,.editorial-band{background:var(--v-paper-alt)!important}
+.home-research-areas,.home-featured-research,.editorial-principles,.vh-reference-question-section,.ic-list,.rp-content,.research-area-section,.research-publications-section,.research-method-section{width:min(calc(100% - 112px),var(--v-width))!important;padding:112px 0!important}
+.home-section-heading,.editorial-section-heading,.vh-reference-section-head,.research-section-heading{margin-bottom:54px!important}
+.home-area-grid,.research-area-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:0 42px!important}
+.home-area-card,.research-area-card,.vishn-study-card,.research-publication-card{background:transparent!important;border:0!important;border-top:1px solid var(--v-line)!important;box-shadow:none!important;transform:none!important}
+.home-area-card{display:grid!important;grid-template-columns:minmax(150px,.7fr) minmax(0,1.3fr)!important;grid-template-rows:auto auto 1fr auto!important;column-gap:28px!important;padding:26px 0 32px!important}
+.home-area-art{grid-column:1;grid-row:1/5!important;margin:0!important;border:0!important;align-self:center!important}
+.home-area-art .vh-artwork-canvas{aspect-ratio:1.25!important}
+.home-area-meta{grid-column:2!important;padding:0!important}
+.home-area-card h3,.home-area-card p,.home-area-link{grid-column:2!important;padding:0!important}
+.home-area-card h3{margin:15px 0 8px!important}
+.home-area-card p{font-size:13px!important;line-height:1.85!important}
+.home-area-link{padding-top:12px!important}
+.vishn-study-grid{grid-template-columns:1fr!important;gap:0!important}
+.vishn-study-card{display:grid!important;grid-template-columns:190px minmax(0,1fr)!important;grid-template-rows:auto auto 1fr auto!important;column-gap:32px!important;padding:28px 0!important}
+.vishn-study-art{grid-column:1;grid-row:1/5!important;margin:0!important}
+.vishn-study-art .vh-reference-artwork .vh-artwork-canvas{aspect-ratio:1.15!important}
+.vishn-study-meta,.vishn-study-card h3,.vishn-study-card>p,.vishn-study-status,.vishn-study-link{grid-column:2!important;padding-left:0!important;padding-right:0!important}
+.vishn-study-card h3{margin:12px 0!important}
+.vishn-study-status{margin-left:0!important;margin-right:0!important}
+.vh-reference-question-list article,.vh-reference-policy-list article,.editorial-principle-list article{grid-template-columns:72px minmax(0,1fr)!important;padding:32px 0!important;border-color:var(--v-line)!important}
+.vh-reference-company-columns{gap:42px!important}
+.vh-reference-company-columns article{border-color:var(--v-line)!important}
+.site-footer.vh-reference-footer{padding:0 max(56px,calc((100% - var(--v-width))/2))!important;background:#211b16!important}
+.vh-footer-main{padding:88px 0 70px!important}
+.vh-footer-brand{font-size:30px!important}
+.vh-footer-purpose{padding:28px 0!important}
+@media(max-width:900px){
+ .vh-reference-hero,.editorial-hero,.vh-reference-page-hero,.ic-hero,.rp-header{width:calc(100% - 64px)!important;padding-top:155px!important}
+ .vh-reference-hero-grid,.editorial-hero-grid,.vh-reference-page-grid,.research-index-hero-grid{grid-template-columns:1fr 1fr!important;gap:36px!important}
+ .home-research-areas,.home-featured-research,.editorial-principles,.vh-reference-question-section,.ic-list,.rp-content,.research-area-section,.research-publications-section,.research-method-section{width:calc(100% - 64px)!important}
+ .home-area-grid,.research-area-grid{gap:0 24px!important}
+}
+@media(max-width:700px){
+ .site-header.vh-header{width:calc(100% - 24px)!important;top:10px!important;height:58px!important}
+ .vh-header-inner{padding:0 18px!important}
+ .vh-reference-hero,.editorial-hero,.vh-reference-page-hero,.ic-hero,.rp-header{width:calc(100% - 40px)!important;padding:118px 0 58px!important}
+ h1{font-size:clamp(43px,12vw,59px)!important}
+ h2{font-size:clamp(34px,9vw,45px)!important}
+ .vh-reference-kicker,.editorial-kicker,.ic-overline{margin-bottom:34px!important}
+ .home-introduction-band,.home-method-section,.home-closing-section,.vh-reference-method,.vh-reference-evidence,.ic-intro,.ic-footer,.editorial-band,.editorial-dark-band{padding:58px 20px!important;gap:22px!important}
+ .home-research-areas,.home-featured-research,.editorial-principles,.vh-reference-question-section,.ic-list,.rp-content,.research-area-section,.research-publications-section,.research-method-section{width:calc(100% - 40px)!important;padding:64px 0!important}
+ .home-area-grid,.research-area-grid{grid-template-columns:1fr!important}
+ .home-area-card{grid-template-columns:112px minmax(0,1fr)!important;column-gap:18px!important}
+ .home-area-card h3{font-size:23px!important}
+ .home-area-card p{font-size:12px!important}
+ .vishn-study-card{grid-template-columns:100px minmax(0,1fr)!important;column-gap:18px!important}
+ .vishn-study-card h3{font-size:22px!important}
+ .vishn-study-card>p{font-size:12px!important}
+ .vh-reference-question-list article,.vh-reference-policy-list article,.editorial-principle-list article{grid-template-columns:34px 1fr!important;gap:14px!important}
+ .site-footer.vh-reference-footer{padding:0 20px!important}
+}

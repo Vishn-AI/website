@@ -20,14 +20,14 @@ const studies = [
     alt: 'A layered evidence record with provenance and revision relationships.'
   },
   {
-    code: 'RESEARCH NOTE 03',
-    area: 'LEARNING & GENERALISATION',
-    title: 'Compositional program induction',
-    summary: 'A finite symbolic benchmark for identifying hidden primitive transformations and composing them on held-out programs. The benchmark is implemented; a reproducible result is not yet claimed.',
-    status: 'Benchmark implemented · Evaluation pending',
-    href: '/research/comp-001',
-    image: '/artwork/comp-001-composition.svg',
-    alt: 'A diagram showing primitive transformations combined into a new program.'
+    code: 'RESEARCH REPORT 03',
+    area: 'EVIDENCE & PROVENANCE',
+    title: 'Correlated evidence and false independence',
+    summary: 'A controlled study of how copied records distort majority decisions when several reports share an upstream origin. It measures the trade-off between record-level aggregation and provenance-group balancing.',
+    status: 'Synthetic study · 100 seeds · 300,000 cases',
+    href: '/research/exp-004',
+    image: '/artwork/exp-004-correlated-evidence.svg',
+    alt: 'A schematic of records sharing upstream sources and being aggregated as evidence.'
   }
 ];
 

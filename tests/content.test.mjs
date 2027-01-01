@@ -15,6 +15,10 @@ test('official identity and original research artwork exist',()=>{
   'public/artwork/intelligence-emergence.svg',
   'public/artwork/intelligence-atlas.svg',
   'public/artwork/decision-validity-plate.svg',
+  'public/artwork/vishn-research-field.svg',
+  'public/artwork/decision-validity-editorial.svg',
+  'public/artwork/evidence-revision-editorial.svg',
+  'public/artwork/correlated-evidence-editorial.svg',
   'public/artwork/evidence-revision-plate.svg',
   'public/artwork/correlated-evidence-plate.svg',
   'public/artwork/exp-002-evidence-bound.svg',
@@ -28,7 +32,7 @@ test('official identity and original research artwork exist',()=>{
 test('public research catalogue contains exactly three selected papers',()=>{
  const index=read('src/ResearchPublicationIndex.tsx');
  const pages=read('src/pages.tsx');
- for(const slug of ['exp-002','exp-004','exp-005']) assert.ok(index.includes("href: '/research/"+slug+"'"),slug);
+ for(const slug of ['decision-validity','evidence-bound-decisions','correlated-evidence']) assert.ok(index.includes("href: '/research/"+slug+"'"),slug);
  for(const label of ['FORMAL ANALYSIS','CONTROLLED SIMULATION','SYNTHETIC STUDY']) assert.ok(index.includes(label),label);
  assert.ok(index.includes('filtered.length} of 3 papers'));
  assert.ok(!index.includes('comp-001'));
@@ -37,16 +41,16 @@ test('public research catalogue contains exactly three selected papers',()=>{
 });
 
 test('homepage leads with its research thesis and uses original model-formation artwork',()=>{
- const home=read('src/VishnHome.tsx'),css=read('src/styles/home-rebuild.css'),art=read('public/artwork/intelligence-atlas.svg');
- assert.ok(home.includes('Research into the systems that make intelligence possible'));
+ const home=read('src/VishnHome.tsx'),css=read('src/styles/editorial-release.css'),art=read('public/artwork/vishn-research-field.svg');
+ assert.ok(home.includes('Intelligence is a system, not a single capability.'));
  assert.ok(home.includes('represent the world'));
  assert.ok(home.includes('FORMAL QUESTIONS'));
- assert.ok(home.includes('CONCEPTUAL ARTWORK · NOT DATA'));
- assert.ok(home.includes('/artwork/intelligence-atlas.svg'));
- assert.ok(art.includes('An atlas of intelligence'));
- assert.ok(art.includes('RELATIONAL FIELD'));
+ assert.ok(home.includes('CONCEPTUAL ARTWORK · NOT DATA') || home.includes('CONCEPTUAL RESEARCH PLATE'));
+ assert.ok(home.includes('/artwork/vishn-research-field.svg'));
+ assert.ok(art.includes('A field model of intelligence'));
+ assert.ok(art.includes('REPRESENTATION'));
  assert.ok(css.includes('prefers-reduced-motion:reduce'));
- assert.ok(css.includes('plate-arrive'));
+ assert.ok(css.includes('--vr-paper:#e8ddd1'));
  assert.ok(!home.includes('frontier'));
  assert.ok(!home.includes('groundbreaking'));
 });
@@ -77,15 +81,23 @@ test('policy distinguishes a standard from certification',()=>{
  assert.ok(policy.includes('Technical access is not permission'));
 });
 
-test('navigation and footer expose the intended public destinations',()=>{
+test('navigation and footer preserve the centered identity and all public contacts',()=>{
  const header=read('src/components/SiteHeader.tsx'),footer=read('src/components/SiteFooter.tsx');
  const nav=[...header.matchAll(/label: '([^']+)'/g)].map(x=>x[1]);
- assert.deepEqual(nav,['Research','Systems','Policy','Company']);
- assert.ok(header.includes('vishn-brand-centred'));
- assert.ok(header.includes('vishn-primary-nav-left'));
- assert.ok(header.includes('vishn-primary-nav-right'));
+ assert.deepEqual(nav,['Research','Policy','Company','Systems']);
+ assert.ok(header.includes('className="vh-brand"'));
+ assert.ok(header.includes('vh-nav-right'));
  assert.ok(footer.includes('https://github.com/Vishn-AI/VishnAI'));
- assert.ok(footer.includes('https://github.com/Vishn-AI/VishnAI/issues'));
- assert.ok(footer.includes('src="/vishn-mark.svg"'));
- assert.ok(footer.includes("['Research policy', '/policy']"));
+ assert.ok(footer.includes('https://discord.gg/g2ZrucgvT'));
+ assert.ok(footer.includes("label: 'Email'"));
+ assert.ok(footer.includes("href: '/contact'"));
+ assert.ok(footer.includes("['Public standard', '/policy']"));
+ assert.ok(!footer.includes('THE WORK'));
+});
+
+
+test('public research titles do not expose internal experiment identifiers',()=>{
+ const paper=read('src/ResearchPaperPage.tsx'), conjectures=read('src/ConjecturesPage.tsx');
+ assert.ok(!paper.includes('EXP-005'));
+ assert.ok(!conjectures.includes('EXP-005'));
 });

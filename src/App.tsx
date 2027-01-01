@@ -23,6 +23,9 @@ function route(path: string) {
   if (clean === '/research/exp-004') return <ResearchStudyPage slug="exp-004" />;
   if (clean === '/research/exp-006') return <ResearchStudyPage slug="exp-006" />;
   if (clean === '/research/vishn-r001') return <ResearchStudyPage slug="vishn-r001" />;
+  if (clean === '/research/decision-validity') return <ResearchPaperPage />;
+  if (clean === '/research/evidence-bound-decisions') return <ResearchStudyPage slug="exp-002" />;
+  if (clean === '/research/correlated-evidence') return <ResearchStudyPage slug="exp-004" />;
   if (clean === '/research/exp-005') return <ResearchPaperPage />;
   if (clean === '/research/comp-001') return <ResearchArticlePage slug="comp-001" />;
   if (clean === '/research/genesis-001') return <ResearchInfrastructurePage slug="genesis-001" />;
@@ -38,7 +41,7 @@ function route(path: string) {
 }
 type PageMetadata = { title: string; description: string; image: string; type?: string; publishedTime?: string };
 const pageMetadata: Record<string, PageMetadata> = {
-  '/': { title: 'Home / Vishn', description: 'Vishn is an independent research effort investigating how intelligent systems represent the world, learn from evidence, reason across problems and act reliably.', image: 'https://vishn.pages.dev/vishn-logo.webp' },
+  '/': { title: 'Home / Vishn', description: 'Vishn is an independent research and engineering initiative studying how intelligent systems represent the world, revise knowledge, learn methods that transfer and act reliably.', image: 'https://vishn.pages.dev/artwork/vishn-research-field.svg' },
   '/contact': { title: 'Contact / Vishn', description: 'Research correspondence and technical enquiries for Vishn.', image: 'https://vishn.pages.dev/vishn-logo.webp' },
   '/systems': { title: 'Systems / Vishn', description: 'The engineering foundation for persistent research execution, evidence records and verified action, including current limitations.', image: 'https://vishn.pages.dev/vishn-logo.webp' },
   '/research': { title: 'Research / Vishn', description: 'Three research papers on decision validity, evidence under revision and source dependence, with methods, results and limitations.', image: 'https://vishn.pages.dev/vishn-logo.webp' },
@@ -55,7 +58,10 @@ const pageMetadata: Record<string, PageMetadata> = {
   '/conjectures': { title: 'Conjectures / Vishn', description: 'Open research propositions with explicit assumptions, proposed tests and conditions that could weaken or falsify them.', image: 'https://vishn.pages.dev/vishn-logo.webp' },
   '/research/exp-002': { title: 'Evidence-bound decisions / Vishn', description: 'A synthetic experiment on decisions under delayed evidence corrections, with false authorisation and blocking costs reported.', image: 'https://vishn.pages.dev/vishn-logo.webp', type: 'article' },
   '/research/exp-004': { title: 'Correlated evidence / Vishn', description: 'A synthetic study of source dependence and aggregation when reports are copied from shared origins.', image: 'https://vishn.pages.dev/vishn-logo.webp', type: 'article' },
-  '/research/exp-005': { title: 'Decision validity / Vishn', description: 'A formal working paper on the validation-to-effect gap in delegated software agents.', image: 'https://vishn.pages.dev/vishn-logo.webp', type: 'article' },
+  '/research/decision-validity': { title: 'The validation-to-effect gap / Vishn', description: 'A formal model of decision validity when delegated actions cross a changing state boundary.', image: 'https://vishn.pages.dev/vishn-logo.webp', type: 'article', publishedTime: '2026-12-30' },
+  '/research/evidence-bound-decisions': { title: 'Evidence-bound decisions / Vishn', description: 'A controlled simulation of decisions under delayed evidence correction, including the cost of conservative blocking.', image: 'https://vishn.pages.dev/vishn-logo.webp', type: 'article', publishedTime: '2026-12-24' },
+  '/research/correlated-evidence': { title: 'Correlated evidence / Vishn', description: 'A synthetic study of source dependence and false corroboration in aggregated reports.', image: 'https://vishn.pages.dev/vishn-logo.webp', type: 'article', publishedTime: '2026-12-23' },
+  '/research/exp-005': { title: 'The validation-to-effect gap / Vishn', description: 'A formal model of decision validity when delegated actions cross a changing state boundary.', image: 'https://vishn.pages.dev/vishn-logo.webp', type: 'article', publishedTime: '2026-12-30' },
   '/company': { title: 'Company / Vishn', description: 'An independent research and engineering effort studying the mechanisms behind intelligent systems.', image: 'https://vishn.pages.dev/vishn-logo.webp' },
   '/policy': { title: 'Policy / Vishn', description: 'The standards governing research integrity, evaluation, reproducibility, privacy and controlled execution at Vishn.', image: 'https://vishn.pages.dev/vishn-logo.webp' },
 };

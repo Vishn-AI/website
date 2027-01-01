@@ -1,5 +1,4 @@
 import type React from 'react';
-import { ReferenceArtwork } from './ReferenceArtwork';
 
 type SectionProps = { n: string; title: string; id?: string; children: React.ReactNode };
 const Section = ({ n, title, id, children }: SectionProps) => (
@@ -13,10 +12,9 @@ const RepoLink = ({ path, children }: { path: string; children: React.ReactNode 
   <a href={`https://github.com/Vishn-AI/research/blob/main/${path}`} target="_blank" rel="noreferrer">{children} <Arrow/></a>
 );
 
-function ArticleFrame({ code, title, abstract, date, status, image, imageAlt, figureCaption, children }: {
-  code: string; title: string; abstract: string; date: string; status: string; image: string; imageAlt: string; figureCaption: string; children: React.ReactNode
+function ArticleFrame({ title, abstract, date, status, image, imageAlt, figureCaption, children }: {
+  title: string; abstract: string; date: string; status: string; image: string; imageAlt: string; figureCaption: string; children: React.ReactNode
 }) {
-  const artworkVariant = code.includes('COMP') ? 'correlation' : code.includes('R001') ? 'evidence' : 'instrument';
   return <article className="research-paper-page"><title>{title} / Vishn</title>
     <header className="rp-header">
       <a className="rp-back" href="/research">← Research index</a>
@@ -25,7 +23,7 @@ function ArticleFrame({ code, title, abstract, date, status, image, imageAlt, fi
       <p className="rp-abstract">{abstract}</p>
       <div className="rp-meta"><span>VERSION 0.1</span><span>PUBLISHED {date}</span><span>RESEARCH NOTE</span><span>VISHN / RESEARCH</span></div>
     </header>
-    <div className="rp-figure-pair"><ReferenceArtwork variant={artworkVariant} className="rp-reference-artwork"/><figure className="rp-hero-figure"><img src={image} alt={imageAlt}/><figcaption><span>FIGURE 01</span><span>{figureCaption}</span></figcaption></figure></div>
+    <figure className="rp-hero-figure"><img src={image} alt={imageAlt}/><figcaption><span>FIGURE 01</span><span>{figureCaption}</span></figcaption></figure>
     <div className="rp-status"><strong>Evidence status</strong><span>{status}</span></div>
     <div className="rp-body">{children}</div>
     <footer className="rp-footer">
@@ -37,7 +35,7 @@ function ArticleFrame({ code, title, abstract, date, status, image, imageAlt, fi
 }
 
 function Comp001() {
-  return <ArticleFrame code="COMP-001" title="Compositional program induction in a finite transformation language"
+  return <ArticleFrame title="Compositional program induction in a finite transformation language"
     image="/artwork/comp-001-composition.svg" imageAlt="Four-stage diagram from labelled demonstrations to primitive identification, composition and held-out testing." figureCaption="METHOD OVERVIEW · NOT A PERFORMANCE RESULT"
     date="30 DECEMBER 2026"
     abstract="A bounded experiment asks whether a learner can identify hidden primitive transformations from labelled demonstrations and compose them into correct programs on unseen inputs. The benchmark isolates one narrow form of compositional generalisation in a finite symbolic domain."
@@ -98,7 +96,7 @@ function Comp001() {
 }
 
 function R001() {
-  return <ArticleFrame code="VISHN-R001" title="Temporal outcome verification under incomplete evidence"
+  return <ArticleFrame title="Temporal outcome verification under incomplete evidence"
     image="/artwork/r001-evidence-timeline.svg" imageAlt="Simulated evidence obligations arriving over time before a closure decision, with a possible reversal or conflict."
     figureCaption="SYNTHETIC SCENARIO STRUCTURE · NOT MEASURED DATA"
     date="30 DECEMBER 2026"
@@ -154,7 +152,7 @@ function R001() {
 }
 
 function EvidenceGatedEvolution() {
-  return <ArticleFrame code="RESEARCH NOTE / 002" title="Evidence-gated evolution of operational decision policies"
+  return <ArticleFrame title="Evidence-gated evolution of operational decision policies"
     image="/artwork/evolution-gate.svg" imageAlt="Verified outcomes feed bounded candidate search, holdout evaluation and a separate authorised promotion decision."
     figureCaption="PROPOSED CONTROL FLOW · NOT AN AUTONOMOUS DEPLOYMENT"
     date="30 DECEMBER 2026"

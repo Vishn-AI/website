@@ -38,7 +38,7 @@ function route(path: string) {
 }
 type PageMetadata = { title: string; description: string; image: string; type?: string; publishedTime?: string };
 const pageMetadata: Record<string, PageMetadata> = {
-  '/': { title: 'Home / Vishn', description: 'Independent research into how intelligent systems represent information, acquire capabilities, reason from evidence and act in changing environments.', image: 'https://vishn.pages.dev/vishn-logo.webp' },
+  '/': { title: 'Home / Vishn', description: 'Independent research into the mechanisms behind intelligent behaviour: representation, evidence, learning and action.', image: 'https://vishn.pages.dev/vishn-logo.webp' },
   '/contact': { title: 'Contact / Vishn', description: 'Research correspondence and technical enquiries for Vishn.', image: 'https://vishn.pages.dev/vishn-logo.webp' },
   '/systems': { title: 'Systems / Vishn', description: 'The engineering foundation for persistent research execution, evidence records and verified action, including current limitations.', image: 'https://vishn.pages.dev/vishn-logo.webp' },
   '/research': { title: 'Research / Vishn', description: 'Research papers, experiments and technical records on representation, evidence, learning, decision validity and reliable action.', image: 'https://vishn.pages.dev/vishn-logo.webp' },

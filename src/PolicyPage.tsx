@@ -18,7 +18,7 @@ export function PolicyPage() {
       <div className="vh-reference-kicker"><span>VISHN / POLICY</span><span>RESEARCH STANDARD · VERSION 1.3</span></div>
       <div className="vh-reference-page-grid"><div>
         <Eyebrow>RESEARCH INTEGRITY AND SYSTEMS PRACTICE</Eyebrow>
-        <h1>Make claims carefully. Test them openly. Correct them when needed.</h1>
+        <h1>Research must withstand scrutiny.</h1>
         <p className="vh-reference-deck">This standard governs how Vishn frames research questions, builds and evaluates systems, handles external authority and communicates the state of its work.</p>
         <p className="vh-reference-body">It defines the standard the programme is expected to meet. It is not a certification that every control is already implemented in every prototype.</p>
       </div><ReferenceArtwork variant="correlation" className="vh-reference-page-art"/></div>

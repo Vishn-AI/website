@@ -1,4 +1,5 @@
 import { ResearchPublicationIndex } from './ResearchPublicationIndex';
+import { ReferenceArtwork } from './ReferenceArtwork';
 
 const Arrow = () => <span aria-hidden="true">↗</span>;
 const Label = ({ children }: { children: string }) => <p className="v2-eyebrow">{children}</p>;

@@ -1,92 +1,37 @@
 type ArtworkVariant = 'observatory' | 'evidence' | 'correlation' | 'instrument' | 'cosmos' | 'study';
-
-const sources = {
-  observatory: 'https://wellcomecollection.org/works/ee583p8j',
-  instruments: 'https://wellcomecollection.org/works/e6f2w4d7',
-  astronomyLecture: 'https://wellcomecollection.org/works/gact9b4h',
-  refractingTelescope: 'https://wellcomecollection.org/works/tbvra27u',
-  greenwichTelescope: 'https://wellcomecollection.org/works/gbfjw6hg',
-  venusTransit: 'https://wellcomecollection.org/works/rv4bjq8r',
-  reflectingTelescope: 'https://wellcomecollection.org/works/vfhk9p3h',
-  hooke: 'https://commons.wikimedia.org/wiki/File:RobertHookeMicrographia1665.jpg',
-  micrographia: 'https://commons.wikimedia.org/wiki/File:Micrographia_Schem_11.jpg',
-  nasa: 'https://science.nasa.gov/image-detail/hubble_ultra_deep_field_stsci-prc04-07a/'
-};
-
-const images = {
-  observatory: {
-    primary: 'https://iiif.wellcomecollection.org/image/V0014324/full/full/0/default.jpg',
-    primaryAlt: 'An eighteenth-century etching of the Royal Observatory in Paris, with astronomers and measuring instruments in the foreground.',
-    primarySource: sources.observatory,
-    secondary: 'https://iiif.wellcomecollection.org/image/V0024834/full/full/0/default.jpg',
-    secondaryAlt: 'An engraving from 1748 showing an astronomer explaining the sciences of geography and astronomy to a group of scholars.',
-    secondarySource: sources.astronomyLecture,
-    credit: 'Royal Observatory, Paris · Astronomy lecture, 1748 · Wellcome Collection · Public Domain Mark'
-  },
-  evidence: {
-    primary: 'https://upload.wikimedia.org/wikipedia/commons/f/fe/RobertHookeMicrographia1665.jpg',
-    primaryAlt: 'Robert Hooke’s 1665 engraved study of microscopic structures.',
-    primarySource: sources.hooke,
-    secondary: 'https://iiif.wellcomecollection.org/image/V0024716/full/full/0/default.jpg',
-    secondaryAlt: 'An engraved study of a large refracting telescope.',
-    secondarySource: sources.refractingTelescope,
-    credit: 'Robert Hooke, Micrographia, 1665 · Refracting telescope engraving · Public domain / Wellcome Collection'
-  },
-  correlation: {
-    primary: 'https://upload.wikimedia.org/wikipedia/commons/0/0d/Micrographia_Schem_11.jpg',
-    primaryAlt: 'An engraved plate from Robert Hooke’s Micrographia documenting the structure of a natural specimen.',
-    primarySource: sources.micrographia,
-    secondary: 'https://iiif.wellcomecollection.org/image/V0024764/full/full/0/default.jpg',
-    secondaryAlt: 'A coloured wood engraving of the large telescope at Greenwich Observatory.',
-    secondarySource: sources.greenwichTelescope,
-    credit: 'Robert Hooke, Micrographia, 1665 · Greenwich Observatory engraving · Public domain / Wellcome Collection'
-  },
-  instrument: {
-    primary: 'https://iiif.wellcomecollection.org/image/V0007542/full/full/0/default.jpg',
-    primaryAlt: 'An 1835 lithograph assembling astronomical, optical and scientific instruments with books and natural-history objects.',
-    primarySource: sources.instruments,
-    secondary: 'https://iiif.wellcomecollection.org/image/V0024771/full/full/0/default.jpg',
-    secondaryAlt: 'An engraving of an observatory telescope and an astronomer recording the transit of Venus.',
-    secondarySource: sources.venusTransit,
-    credit: 'J.-B.-J. Jorand, 1835 · James Basire, transit of Venus · Wellcome Collection · Public Domain Mark'
-  },
-  cosmos: {
-    primary: 'https://science.nasa.gov/wp-content/uploads/2023/04/hubble_ultra_deep_field_stsci-prc04-07a-jpg.webp',
-    primaryAlt: 'The Hubble Ultra Deep Field, showing galaxies at a range of distances and stages of development.',
-    primarySource: sources.nasa,
-    secondary: 'https://iiif.wellcomecollection.org/image/V0024709/full/full/0/default.jpg',
-    secondaryAlt: 'An engraving of a reflecting telescope and an apparatus for observing the transit of Venus.',
-    secondarySource: sources.reflectingTelescope,
-    credit: 'NASA / ESA · Hubble Ultra Deep Field · Wellcome Collection · Public Domain Mark'
-  },
-  study: {
-    primary: 'https://iiif.wellcomecollection.org/image/V0024834/full/full/0/default.jpg',
-    primaryAlt: 'An engraving from 1748 showing an astronomer explaining geography and astronomy to a group of scholars.',
-    primarySource: sources.astronomyLecture,
-    secondary: 'https://iiif.wellcomecollection.org/image/V0024709/full/full/0/default.jpg',
-    secondaryAlt: 'An engraving of a reflecting telescope and an apparatus for observing the transit of Venus.',
-    secondarySource: sources.reflectingTelescope,
-    credit: 'Astronomy lecture, 1748 · Transit of Venus instrument engraving · Wellcome Collection · Public Domain Mark'
-  }
+const palettes = {
+  observatory: ['#c7d0ca','#b47a5c','#e8d9bd','#5b6f70'],
+  evidence: ['#d4c2a9','#a66c50','#e9e4d8','#596b72'],
+  correlation: ['#c7d1c9','#9e735c','#e7d6b5','#6a7a70'],
+  instrument: ['#d6c4b2','#b26f52','#e8e0d2','#536b7d'],
+  cosmos: ['#c9c6d4','#9b705a','#e8d9be','#5d6d85'],
+  study: ['#c7d0d1','#a56d4d','#e9dfcb','#617a70']
 } as const;
-
+const captions: Record<ArtworkVariant, string> = {
+  observatory: 'REPRESENTATION / STRUCTURE',
+  evidence: 'EVIDENCE / PROVENANCE',
+  correlation: 'RELATION / DEPENDENCE',
+  instrument: 'ACTION / VERIFICATION',
+  cosmos: 'GENERALISATION / TRANSFER',
+  study: 'INQUIRY / EXPERIMENT'
+};
 export function ReferenceArtwork({ variant = 'observatory', className = '', showSources = true }: { variant?: ArtworkVariant; className?: string; showSources?: boolean }) {
-  const art = images[variant];
-  return (
-    <figure className={`vh-reference-artwork vh-reference-artwork--${variant} ${className}`}>
-      <div className="vh-artwork-primary">
-        <img src={art.primary} alt={art.primaryAlt} loading="lazy" decoding="async" />
-      </div>
-      <div className="vh-artwork-secondary" aria-hidden="true">
-        <img src={art.secondary} alt="" loading="lazy" decoding="async" />
-      </div>
-      <div className="vh-artwork-colour vh-artwork-colour--blue" aria-hidden="true" />
-      <div className="vh-artwork-colour vh-artwork-colour--green" aria-hidden="true" />
-      <div className="vh-artwork-mark" aria-hidden="true"><span /><span /><span /></div>
-      <figcaption>
-        <span>{art.credit}</span>
-        {showSources ? <span><a href={art.primarySource} target="_blank" rel="noreferrer">Primary source</a> · <a href={art.secondarySource} target="_blank" rel="noreferrer">Secondary source</a></span> : null}
-      </figcaption>
-    </figure>
-  );
+  const p = palettes[variant];
+  return <figure className={\`vh-reference-artwork vh-reference-artwork--\${variant} \${className}\`} aria-label={captions[variant]}>
+    <svg className="vh-artwork-canvas" viewBox="0 0 620 440" role="img" aria-label={captions[variant]} xmlns="http://www.w3.org/2000/svg">
+      <rect width="620" height="440" fill="#eeeae1"/>
+      <path d="M0 336 C110 285 154 371 258 320 S430 270 620 330 V440 H0Z" fill={p[2]} opacity=".8"/>
+      <path d="M0 92 C110 24 205 82 284 44 S488 28 620 88 M0 112 C112 44 208 101 288 63 S492 48 620 106" fill="none" stroke={p[3]} strokeWidth="1" opacity=".45"/>
+      <g fill="none" stroke="#292b29" strokeWidth="1.1" opacity=".65"><path d="M76 337 L188 118 L316 288 L430 94 L550 330 M76 337 L316 288 L550 330 M188 118 L430 94 M188 118 L252 216 L430 94 M252 216 L316 288"/><circle cx="76" cy="337" r="4" fill={p[1]}/><circle cx="188" cy="118" r="4" fill={p[1]}/><circle cx="316" cy="288" r="4" fill={p[1]}/><circle cx="430" cy="94" r="4" fill={p[1]}/><circle cx="550" cy="330" r="4" fill={p[1]}/></g>
+      {variant === 'observatory' && <><path d="M208 294 C190 232 222 161 292 142 C350 126 403 161 414 219 C425 278 376 324 317 331 C267 337 224 324 208 294Z" fill={p[0]}/><path d="M250 286 C232 246 250 194 289 177 C333 158 375 186 380 227 C386 270 350 300 310 305 C281 309 260 300 250 286Z" fill="none" stroke={p[3]} strokeWidth="2"/><path d="M314 169 V310 M241 239 H389 M266 190 L365 290 M365 190 L266 290" stroke={p[3]} opacity=".7"/><circle cx="314" cy="239" r="25" fill={p[1]}/></>}
+      {variant === 'evidence' && <><g transform="rotate(-9 310 220)"><rect x="174" y="110" width="280" height="218" fill={p[2]} stroke="#3b3b36"/><rect x="194" y="130" width="240" height="178" fill="none" stroke={p[3]}/><path d="M218 164 H408 M218 190 H386 M218 216 H399 M218 242 H348" stroke="#4a4a43" strokeWidth="3" opacity=".55"/><circle cx="365" cy="270" r="23" fill={p[1]}/><path d="M352 270 L362 280 L380 258" fill="none" stroke="#f6f1e7" strokeWidth="2.5"/></g><path d="M130 326 L230 274 L275 330 L376 274 L494 340" fill="none" stroke={p[3]} strokeWidth="2"/></>}
+      {variant === 'correlation' && <><g fill={p[0]} stroke={p[3]} strokeWidth="1.2"><circle cx="310" cy="220" r="62"/><circle cx="215" cy="160" r="39"/><circle cx="412" cy="152" r="39"/><circle cx="205" cy="294" r="42"/><circle cx="410" cy="294" r="42"/></g><g fill="none" stroke={p[1]} strokeWidth="3"><path d="M215 160 L310 220 L412 152 M310 220 L205 294 M310 220 L410 294"/></g><g fill={p[1]}><circle cx="310" cy="220" r="9"/><circle cx="215" cy="160" r="5"/><circle cx="412" cy="152" r="5"/><circle cx="205" cy="294" r="5"/><circle cx="410" cy="294" r="5"/></g></>}
+      {variant === 'instrument' && <><path d="M168 298 L286 119 L412 298 Z" fill={p[0]} stroke={p[3]} strokeWidth="1.3"/><path d="M286 119 V298 M168 298 H412 M220 220 H352" fill="none" stroke={p[3]}/><circle cx="286" cy="220" r="44" fill="none" stroke={p[1]} strokeWidth="8"/><circle cx="286" cy="220" r="13" fill={p[1]}/><path d="M286 176 V264 M242 220 H330 M255 189 L317 251 M317 189 L255 251" stroke="#f5f1e8" strokeWidth="1.3"/></>}
+      {variant === 'cosmos' && <><g fill="none" stroke={p[3]} strokeWidth="1.1"><ellipse cx="310" cy="220" rx="175" ry="68" transform="rotate(-24 310 220)"/><ellipse cx="310" cy="220" rx="175" ry="68" transform="rotate(36 310 220)"/><ellipse cx="310" cy="220" rx="175" ry="68" transform="rotate(90 310 220)"/></g><circle cx="310" cy="220" r="56" fill={p[0]}/><circle cx="310" cy="220" r="25" fill={p[1]}/><g fill={p[3]}><circle cx="155" cy="139" r="5"/><circle cx="460" cy="112" r="4"/><circle cx="476" cy="302" r="6"/><circle cx="177" cy="324" r="4"/></g></>}
+      {variant === 'study' && <><path d="M142 316 C180 250 180 150 255 126 C334 100 429 155 452 232 C472 300 413 348 340 347 C256 346 196 361 142 316Z" fill={p[0]}/><path d="M195 290 C240 270 242 195 293 180 C350 164 399 207 397 253 C394 294 345 316 294 303 C256 294 229 313 195 290Z" fill="none" stroke={p[3]} strokeWidth="2"/><path d="M215 242 C250 220 261 155 310 155 C362 155 381 205 373 245 C362 291 300 320 258 281" fill="none" stroke={p[1]} strokeWidth="7" opacity=".8"/><circle cx="310" cy="236" r="13" fill={p[1]}/></>}
+      <g fill="none" stroke="#393a35" opacity=".5"><path d="M36 36 H110 M36 36 V110 M584 36 H510 M584 36 V110 M36 404 H110 M36 404 V330 M584 404 H510 M584 404 V330"/></g>
+      <text x="38" y="25" fill="#66645d" fontSize="9" letterSpacing="2.4">VISHN / RESEARCH PLATE</text><text x="582" y="423" textAnchor="end" fill="#66645d" fontSize="9" letterSpacing="2">{captions[variant]}</text>
+    </svg>
+    <figcaption><span>ORIGINAL VISHN RESEARCH ARTWORK</span>{showSources ? <span>{captions[variant]}</span> : null}</figcaption>
+  </figure>;
 }

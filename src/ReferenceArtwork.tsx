@@ -1,69 +1,71 @@
 import { useId } from 'react';
+
 type ArtworkVariant = 'observatory' | 'evidence' | 'correlation' | 'instrument' | 'cosmos' | 'study' | 'timeline' | 'fault' | 'intervention' | 'composition' | 'runtime' | 'kernel' | 'formal' | 'memory';
-const palettes = {
-  observatory: ['#c7d0ca','#b47a5c','#e8d9bd','#5b6f70'],
-  evidence: ['#d4c2a9','#a66c50','#e9e4d8','#596b72'],
-  correlation: ['#c7d1c9','#9e735c','#e7d6b5','#6a7a70'],
-  instrument: ['#d6c4b2','#b26f52','#e8e0d2','#536b7d'],
-  cosmos: ['#c9c6d4','#9b705a','#e8d9be','#5d6d85'],
-  study: ['#c7d0d1','#a56d4d','#e9dfcb','#617a70'],
-  timeline: ['#d4c7b4','#a56d4d','#eee4d1','#687987'],
-  fault: ['#c8c8bf','#a45f50','#e9e2d6','#65706b'],
-  intervention: ['#d1c6d7','#9b6e56','#e8dfcf','#5e6d81'],
-  composition: ['#c7d0c6','#b07555','#e9dfcb','#6b7880'],
-  runtime: ['#d1c9b8','#a56d4d','#ece5d8','#5c7270'],
-  kernel: ['#c9c8d1','#9b705a','#e9e2d4','#637080'],
-  formal: ['#c8d1d2','#a66e4f','#eae1d0','#5c6e7c'],
-  memory: ['#d3c9bd','#a16d51','#e9dfd1','#62776f']
-} as const;
+
 const captions: Record<ArtworkVariant, string> = {
-  observatory: 'REPRESENTATION / STRUCTURE',
-  evidence: 'EVIDENCE / PROVENANCE',
-  correlation: 'RELATION / DEPENDENCE',
-  instrument: 'ACTION / VERIFICATION',
-  cosmos: 'GENERALISATION / TRANSFER',
-  study: 'INQUIRY / EXPERIMENT',
-  timeline: 'TIME / REVISION',
-  fault: 'FAULT / RECOVERY',
-  intervention: 'CONTROL / OUTCOME',
-  composition: 'COMPOSITION / TRANSFER',
-  runtime: 'PROTOCOL / EXECUTION',
-  kernel: 'TASK / DEPENDENCY',
-  formal: 'STATE / INVARIANT',
-  memory: 'MEMORY / RETRIEVAL'
+  observatory:'REPRESENTATION / STRUCTURE', evidence:'EVIDENCE / PROVENANCE',
+  correlation:'RELATION / DEPENDENCE', instrument:'ACTION / VERIFICATION',
+  cosmos:'GENERALISATION / TRANSFER', study:'INQUIRY / EXPERIMENT',
+  timeline:'TIME / REVISION', fault:'FAULT / RECOVERY',
+  intervention:'CONTROL / OUTCOME', composition:'COMPOSITION / TRANSFER',
+  runtime:'PROTOCOL / EXECUTION', kernel:'TASK / DEPENDENCY',
+  formal:'STATE / INVARIANT', memory:'MEMORY / RETRIEVAL'
 };
-export function ReferenceArtwork({ variant = 'observatory', className = '', showSources = true }: { variant?: ArtworkVariant; className?: string; showSources?: boolean }) {
+
+const palettes: Record<ArtworkVariant, { ground:string; paper:string; ink:string; accent:string; muted:string }> = {
+  observatory:{ground:'#e8e3d7',paper:'#f6f1e7',ink:'#384b4c',accent:'#b66f4e',muted:'#b6c0b5'},
+  evidence:{ground:'#e8dfd0',paper:'#f8f2e8',ink:'#454b49',accent:'#a65f45',muted:'#c5b59e'},
+  correlation:{ground:'#e2e7df',paper:'#f5f2e8',ink:'#40534e',accent:'#b47a53',muted:'#b9c8bf'},
+  instrument:{ground:'#e5dfd4',paper:'#f7f2e8',ink:'#3d4a50',accent:'#b66e4c',muted:'#b6c2c8'},
+  cosmos:{ground:'#e4e1e8',paper:'#f5f0e7',ink:'#495064',accent:'#b47755',muted:'#c5c1d0'},
+  study:{ground:'#e3e8e4',paper:'#f7f3e9',ink:'#43534a',accent:'#a96748',muted:'#bdc9bd'},
+  timeline:{ground:'#e9e2d6',paper:'#f7f1e7',ink:'#4d5554',accent:'#a96c4c',muted:'#cbbba4'},
+  fault:{ground:'#e4e3dc',paper:'#f7f2e8',ink:'#4c514d',accent:'#a95f4b',muted:'#c3c4b9'},
+  intervention:{ground:'#e7e1e6',paper:'#f7f1e8',ink:'#4a4d5a',accent:'#b07150',muted:'#c8bdc8'},
+  composition:{ground:'#e2e7df',paper:'#f6f2e8',ink:'#45514a',accent:'#b17150',muted:'#c2cbbb'},
+  runtime:{ground:'#e7e2d8',paper:'#f8f2e8',ink:'#4a514e',accent:'#a96a4a',muted:'#c7bda9'},
+  kernel:{ground:'#e3e3e8',paper:'#f6f1e8',ink:'#48505a',accent:'#ad7151',muted:'#c1c4ce'},
+  formal:{ground:'#e1e7e6',paper:'#f7f2e8',ink:'#485455',accent:'#a96b4b',muted:'#bdc9c8'},
+  memory:{ground:'#e8e0d6',paper:'#f7f1e8',ink:'#4e514d',accent:'#a96c4e',muted:'#c9bdad'}
+};
+
+function Scene({variant,ink,accent,muted}:{variant:ArtworkVariant;ink:string;accent:string;muted:string}) {
+  const line = {fill:'none' as const,stroke:ink,strokeWidth:1.4};
+  switch (variant) {
+    case 'observatory': return <g><path d="M170 315 C185 250 208 177 306 116 C397 170 426 247 445 315Z" fill={muted} stroke={ink}/><path d="M205 315 C221 250 249 193 306 157 C363 193 391 250 407 315 M306 116 V315 M190 258 H423 M226 205 H386 M258 164 H354" {...line}/><path d="M176 315 H438 M216 331 H398" stroke={accent} strokeWidth="5"/><circle cx="306" cy="232" r="37" fill={accent}/><circle cx="306" cy="232" r="17" fill="#f5efe4"/><path d="M306 182 V282 M256 232 H356 M271 197 L341 267 M341 197 L271 267" {...line}/></g>;
+    case 'evidence': return <g><g transform="rotate(-5 300 220)"><rect x="142" y="92" width="310" height="252" fill="#f8f3e9" stroke={ink}/><rect x="162" y="112" width="270" height="212" fill="none" stroke={muted}/><text x="180" y="142" fill={ink} fontSize="10" letterSpacing="2">SOURCE RECORD / 04</text>{[0,1,2,3,4,5].map(i=><g key={i}><path d={'M180 '+(171+i*23)+' H'+(390-(i%2)*32)} stroke={ink} strokeWidth="2" opacity=".55"/><path d={'M180 '+(178+i*23)+' H'+(300+(i%3)*18)} stroke={muted}/></g>)}<circle cx="372" cy="280" r="25" fill={accent}/><path d="M360 280 l9 9 17 -21" stroke="#f8f3e9" strokeWidth="3" fill="none"/></g><path d="M110 365 L238 300 L284 352 L404 286 L516 348" stroke={ink} fill="none" strokeWidth="1.5"/></g>;
+    case 'correlation': return <g><path d="M306 220 L175 125 M306 220 L440 125 M306 220 L168 322 M306 220 L446 322" stroke={ink} strokeWidth="2" fill="none"/><g fill={muted} stroke={ink} strokeWidth="1.5"><circle cx="306" cy="220" r="69"/><circle cx="175" cy="125" r="43"/><circle cx="440" cy="125" r="43"/><circle cx="168" cy="322" r="43"/><circle cx="446" cy="322" r="43"/></g><g fill={accent}><circle cx="306" cy="220" r="18"/><circle cx="175" cy="125" r="8"/><circle cx="440" cy="125" r="8"/><circle cx="168" cy="322" r="8"/><circle cx="446" cy="322" r="8"/></g><path d="M241 220 H371 M306 155 V285" stroke="#f6f1e8"/></g>;
+    case 'instrument': return <g><path d="M185 312 L306 94 L427 312Z" fill={muted} stroke={ink}/><path d="M185 312 H427 M306 94 V312 M238 218 H374" {...line}/><circle cx="306" cy="218" r="64" fill="#f7f2e8" stroke={ink}/><circle cx="306" cy="218" r="43" fill="none" stroke={accent} strokeWidth="8"/><circle cx="306" cy="218" r="12" fill={accent}/><path d="M306 154 V282 M242 218 H370 M261 173 L351 263 M351 173 L261 263" {...line}/></g>;
+    case 'cosmos': return <g><g fill="none" stroke={ink} opacity=".75"><ellipse cx="306" cy="220" rx="190" ry="77" transform="rotate(-28 306 220)"/><ellipse cx="306" cy="220" rx="190" ry="77" transform="rotate(31 306 220)"/><ellipse cx="306" cy="220" rx="190" ry="77" transform="rotate(88 306 220)"/><ellipse cx="306" cy="220" rx="124" ry="52" transform="rotate(12 306 220)"/></g><circle cx="306" cy="220" r="59" fill={muted} stroke={ink}/><circle cx="306" cy="220" r="27" fill={accent}/><g fill={ink}><circle cx="133" cy="130" r="5"/><circle cx="484" cy="139" r="4"/><circle cx="465" cy="330" r="6"/><circle cx="146" cy="322" r="4"/></g></g>;
+    case 'study': return <g><path d="M154 326 C179 246 210 135 306 112 C403 139 448 226 443 306 C390 353 234 372 154 326Z" fill={muted} stroke={ink}/><path d="M195 292 C242 255 229 194 287 164 C351 131 408 190 395 247 C382 299 320 323 271 289" {...line}/><path d="M218 279 C262 252 263 202 303 185 C346 168 378 207 367 243" stroke={accent} strokeWidth="8" fill="none"/><circle cx="306" cy="235" r="13" fill={accent}/></g>;
+    case 'timeline': return <g><path d="M102 222 H510" stroke={ink} strokeWidth="2"/><path d="M102 222 H510" stroke={muted} strokeWidth="12" opacity=".6"/>{[150,306,462].map((x,i)=><g key={x}><circle cx={x} cy="222" r={i===1?52:37} fill={i===1?muted:'#f6f1e8'} stroke={ink} strokeWidth="1.6"/><circle cx={x} cy="222" r={i===1?16:11} fill={accent}/><path d={'M'+x+' '+(i===1?168:185)+' V'+(i===1?115:137)} stroke={ink}/></g>)}</g>;
+    case 'fault': return <g><path d="M130 140 L274 220 L405 140 L500 224 L405 318 L274 220 L160 320" stroke={ink} strokeWidth="2" fill="none"/><g fill={muted} stroke={ink} strokeWidth="1.5"><circle cx="130" cy="140" r="34"/><circle cx="274" cy="220" r="48"/><circle cx="405" cy="140" r="34"/><circle cx="500" cy="224" r="34"/><circle cx="405" cy="318" r="34"/><circle cx="160" cy="320" r="34"/></g><path d="M302 190 L346 250 M346 190 L302 250" stroke={accent} strokeWidth="7"/><path d="M276 276 L276 340 L405 340" stroke={accent} strokeWidth="2" strokeDasharray="6 6" fill="none"/></g>;
+    case 'intervention': return <g><circle cx="306" cy="220" r="128" fill="none" stroke={ink}/><circle cx="306" cy="220" r="91" fill={muted} stroke={ink}/><circle cx="306" cy="220" r="43" fill={accent}/><path d="M306 92 V145 M434 220 H381 M306 348 V295 M178 220 H231" stroke={accent} strokeWidth="9"/><path d="M306 145 C360 145 381 166 381 220 C381 274 360 295 306 295 C252 295 231 274 231 220 C231 166 252 145 306 145Z" fill="none" stroke="#f7f2e8" strokeWidth="2"/><path d="M306 177 V263 M263 220 H349" {...line}/></g>;
+    case 'composition': return <g><g stroke={ink} strokeWidth="1.4"><rect x="146" y="122" width="112" height="112" fill={muted}/><rect x="270" y="122" width="112" height="112" fill="#f7f2e8"/><rect x="394" y="122" width="82" height="112" fill={muted}/><rect x="208" y="258" width="112" height="112" fill="#f7f2e8"/><rect x="332" y="258" width="112" height="112" fill={muted}/></g><path d="M202 178 H326 V314 H388" stroke={accent} strokeWidth="8" fill="none"/><circle cx="202" cy="178" r="9" fill={accent}/><circle cx="388" cy="314" r="9" fill={accent}/></g>;
+    case 'runtime': return <g><g fill="#f7f2e8" stroke={ink}><rect x="140" y="160" width="290" height="190"/><rect x="170" y="130" width="290" height="190"/><rect x="200" y="100" width="290" height="190"/></g><text x="224" y="130" fill={ink} fontSize="11" letterSpacing="2">EXPERIMENT / RUN 014</text>{[0,1,2,3].map(i=><path key={i} d={'M224 '+(160+i*27)+' H'+(420-(i%2)*38)} stroke={muted} strokeWidth="5"/>)}<circle cx="374" cy="305" r="28" fill={accent}/><path d="M360 305 l10 10 19 -23" stroke="#f7f2e8" strokeWidth="3" fill="none"/></g>;
+    case 'kernel': return <g><circle cx="306" cy="220" r="118" fill="none" stroke={ink}/><circle cx="306" cy="220" r="74" fill={muted} stroke={ink}/><path d="M306 102 V338 M188 220 H424 M223 137 L389 303 M389 137 L223 303" stroke={ink} fill="none"/><g fill="#f7f2e8" stroke={ink}><rect x="277" y="83" width="58" height="40"/><rect x="277" y="317" width="58" height="40"/><rect x="168" y="200" width="40" height="40"/><rect x="404" y="200" width="40" height="40"/></g><circle cx="306" cy="220" r="25" fill={accent}/></g>;
+    case 'formal': return <g><path d="M306 96 L178 220 H434Z" fill={muted} stroke={ink}/><path d="M178 220 L118 344 H258Z M434 220 L354 344 H494Z" fill="#f7f2e8" stroke={ink}/><path d="M306 96 V220 M178 220 V344 M434 220 V344" stroke={ink} fill="none"/><circle cx="306" cy="96" r="12" fill={accent}/><circle cx="178" cy="220" r="9" fill={accent}/><circle cx="434" cy="220" r="9" fill={accent}/></g>;
+    case 'memory': return <g><g transform="rotate(-8 280 220)"><rect x="135" y="110" width="280" height="220" fill="#f7f2e8" stroke={ink}/><text x="160" y="145" fill={ink} fontSize="10" letterSpacing="2">MEMORY INDEX / 08</text>{[0,1,2,3,4,5].map(i=><path key={i} d={'M160 '+(178+i*22)+' H'+(360-(i%2)*34)} stroke={muted} strokeWidth="4"/>)}</g><g transform="rotate(7 380 245)"><rect x="276" y="160" width="190" height="166" fill={muted} stroke={ink}/><path d="M300 197 H435 M300 224 H420 M300 251 H438 M300 278 H397" stroke={ink} strokeWidth="2" opacity=".6"/></g><circle cx="382" cy="311" r="24" fill={accent}/></g>;
+  }
+}
+
+export function ReferenceArtwork({variant='observatory',className='',showSources=true}:{variant?:ArtworkVariant;className?:string;showSources?:boolean}) {
+  const id = useId().replace(/:/g,'');
   const p = palettes[variant];
-  const uid = useId().replace(/:/g, '');
-  return <figure className={`vh-reference-artwork vh-reference-artwork--${variant} ${className}`} aria-label={captions[variant]}>
+  return <figure className={'vh-reference-artwork vh-reference-artwork--'+variant+' '+className} aria-label={captions[variant]}>
     <svg className="vh-artwork-canvas" viewBox="0 0 620 440" role="img" aria-label={captions[variant]} xmlns="http://www.w3.org/2000/svg">
       <defs>
-        <linearGradient id={`${uid}-paper`} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#f4f0e7"/><stop offset="1" stopColor="#e2e0d8"/></linearGradient>
-        <linearGradient id={`${uid}-stone`} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor={p[0]}/><stop offset=".55" stopColor={p[3]}/><stop offset="1" stopColor={p[0]}/></linearGradient>
-        <linearGradient id={`${uid}-copper`} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#d3a17b"/><stop offset=".52" stopColor={p[1]}/><stop offset="1" stopColor="#754a3a"/></linearGradient>
-        <linearGradient id={`${uid}-wash`} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor={p[2]}/><stop offset="1" stopColor="#d5d4cc"/></linearGradient>
-        <filter id={`${uid}-shadow`} x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur in="SourceAlpha" stdDeviation="9"/><feOffset dy="10"/><feComponentTransfer><feFuncA type="linear" slope=".22"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        <pattern id={id+'-grain'} width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="2" cy="3" r=".55" fill={p.ink} opacity=".2"/><circle cx="12" cy="11" r=".45" fill={p.ink} opacity=".16"/></pattern>
+        <linearGradient id={id+'-wash'} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor={p.paper}/><stop offset="1" stopColor={p.ground}/></linearGradient>
       </defs>
-      <rect width="620" height="440" fill={`url(#${uid}-paper)`}/>
-      <path d="M-30 365 C70 285 160 390 248 327 C354 250 422 320 650 254 V470 H-30Z" fill={`url(#${uid}-wash)`} opacity=".78"/>
-      <g fill="none" stroke={p[3]} opacity=".35"><path d="M-20 112 C112 12 198 150 318 72 S508 28 648 116" strokeWidth="1.1"/><path d="M-20 132 C112 32 198 170 318 92 S508 48 648 136" strokeWidth=".7"/><path d="M-40 390 C92 302 174 420 310 340 S516 274 650 336" strokeWidth=".8"/></g>
-      {variant === 'observatory' && <><path d="M208 294 C190 232 222 161 292 142 C350 126 403 161 414 219 C425 278 376 324 317 331 C267 337 224 324 208 294Z" fill={`url(#${uid}-stone)`}/><path d="M250 286 C232 246 250 194 289 177 C333 158 375 186 380 227 C386 270 350 300 310 305 C281 309 260 300 250 286Z" fill="none" stroke={p[3]} strokeWidth="2"/><path d="M314 169 V310 M241 239 H389 M266 190 L365 290 M365 190 L266 290" stroke={p[3]} opacity=".7"/><circle cx="314" cy="239" r="25" fill={`url(#${uid}-copper)`}/></>}
-      {variant === 'evidence' && <><g transform="rotate(-9 310 220)"><rect x="174" y="110" width="280" height="218" fill={`url(#${uid}-wash)`} stroke="#3b3b36"/><rect x="194" y="130" width="240" height="178" fill="none" stroke={p[3]}/><path d="M218 164 H408 M218 190 H386 M218 216 H399 M218 242 H348" stroke="#4a4a43" strokeWidth="3" opacity=".55"/><circle cx="365" cy="270" r="23" fill={`url(#${uid}-copper)`}/><path d="M352 270 L362 280 L380 258" fill="none" stroke="#f6f1e7" strokeWidth="2.5"/></g><path d="M130 326 L230 274 L275 330 L376 274 L494 340" fill="none" stroke={p[3]} strokeWidth="2"/></>}
-      {variant === 'correlation' && <><g fill={`url(#${uid}-stone)`} stroke={p[3]} strokeWidth="1.2"><circle cx="310" cy="220" r="62"/><circle cx="215" cy="160" r="39"/><circle cx="412" cy="152" r="39"/><circle cx="205" cy="294" r="42"/><circle cx="410" cy="294" r="42"/></g><g fill="none" stroke={p[1]} strokeWidth="3"><path d="M215 160 L310 220 L412 152 M310 220 L205 294 M310 220 L410 294"/></g><g fill={`url(#${uid}-copper)`}><circle cx="310" cy="220" r="9"/><circle cx="215" cy="160" r="5"/><circle cx="412" cy="152" r="5"/><circle cx="205" cy="294" r="5"/><circle cx="410" cy="294" r="5"/></g></>}
-      {variant === 'instrument' && <><path d="M168 298 L286 119 L412 298 Z" fill={`url(#${uid}-stone)`} stroke={p[3]} strokeWidth="1.3"/><path d="M286 119 V298 M168 298 H412 M220 220 H352" fill="none" stroke={p[3]}/><circle cx="286" cy="220" r="44" fill="none" stroke={p[1]} strokeWidth="8"/><circle cx="286" cy="220" r="13" fill={`url(#${uid}-copper)`}/><path d="M286 176 V264 M242 220 H330 M255 189 L317 251 M317 189 L255 251" stroke="#f5f1e8" strokeWidth="1.3"/></>}
-      {variant === 'cosmos' && <><g fill="none" stroke={p[3]} strokeWidth="1.1"><ellipse cx="310" cy="220" rx="175" ry="68" transform="rotate(-24 310 220)"/><ellipse cx="310" cy="220" rx="175" ry="68" transform="rotate(36 310 220)"/><ellipse cx="310" cy="220" rx="175" ry="68" transform="rotate(90 310 220)"/></g><circle cx="310" cy="220" r="56" fill={`url(#${uid}-stone)`}/><circle cx="310" cy="220" r="25" fill={`url(#${uid}-copper)`}/><g fill={p[3]}><circle cx="155" cy="139" r="5"/><circle cx="460" cy="112" r="4"/><circle cx="476" cy="302" r="6"/><circle cx="177" cy="324" r="4"/></g></>}
-      {variant === 'study' && <><path d="M142 316 C180 250 180 150 255 126 C334 100 429 155 452 232 C472 300 413 348 340 347 C256 346 196 361 142 316Z" fill={`url(#${uid}-stone)`}/><path d="M195 290 C240 270 242 195 293 180 C350 164 399 207 397 253 C394 294 345 316 294 303 C256 294 229 313 195 290Z" fill="none" stroke={p[3]} strokeWidth="2"/><path d="M215 242 C250 220 261 155 310 155 C362 155 381 205 373 245 C362 291 300 320 258 281" fill="none" stroke={p[1]} strokeWidth="7" opacity=".8"/><circle cx="310" cy="236" r="13" fill={`url(#${uid}-copper)`}/></>}
-      {variant === 'timeline' && <><path d="M112 220 H508" stroke={p[3]} strokeWidth="7" opacity=".35"/><path d="M112 220 H508" stroke={p[3]} strokeWidth="1.5"/><g fill={`url(#${uid}-stone)`} stroke={p[3]} strokeWidth="2"><circle cx="150" cy="220" r="31"/><circle cx="286" cy="220" r="43"/><circle cx="464" cy="220" r="31"/></g><g fill={`url(#${uid}-copper)`}><circle cx="150" cy="220" r="10"/><circle cx="286" cy="220" r="14"/><circle cx="464" cy="220" r="10"/></g><path d="M150 171 V127 M286 155 V105 M464 171 V127" stroke={p[3]} strokeWidth="1.5"/><path d="M137 127 H163 M273 105 H299 M451 127 H477" stroke={p[1]} strokeWidth="3"/></>}
-      {variant === 'fault' && <><path d="M150 145 L270 220 L390 145 M270 220 L390 300 L500 220" fill="none" stroke={p[3]} strokeWidth="3"/><path d="M270 220 L335 260" stroke={p[1]} strokeWidth="4" strokeDasharray="8 8"/><g fill={`url(#${uid}-stone)`} stroke={p[3]} strokeWidth="2"><circle cx="150" cy="145" r="30"/><circle cx="270" cy="220" r="43"/><circle cx="390" cy="145" r="30"/><circle cx="390" cy="300" r="30"/><circle cx="500" cy="220" r="30"/></g><path d="M320 196 L345 244 M345 196 L320 244" stroke={p[1]} strokeWidth="6"/></>}
-      {variant === 'intervention' && <><circle cx="310" cy="220" r="112" fill="none" stroke={p[3]} strokeWidth="2"/><circle cx="310" cy="220" r="78" fill={`url(#${uid}-stone)`} stroke={p[3]} strokeWidth="1.5"/><circle cx="310" cy="220" r="38" fill={`url(#${uid}-copper)`}/><path d="M310 108 V142 M422 220 H388 M310 332 V298 M198 220 H232" stroke={p[1]} strokeWidth="9"/><path d="M310 142 C370 142 388 178 388 220 C388 282 352 298 310 298 C248 298 232 262 232 220 C232 178 268 142 310 142Z" fill="none" stroke="#f7f3eb" strokeWidth="2"/></>}
-      {variant === 'composition' && <><g stroke={p[3]} strokeWidth="1.5"><rect x="150" y="150" width="105" height="105" fill={`url(#${uid}-stone)`}/><rect x="260" y="150" width="105" height="105" fill={`url(#${uid}-wash)`}/><rect x="370" y="150" width="105" height="105" fill={`url(#${uid}-stone)`}/><rect x="205" y="260" width="105" height="105" fill={`url(#${uid}-wash)`}/><rect x="315" y="260" width="105" height="105" fill={`url(#${uid}-stone)`}/></g><path d="M202 202 H312 V312 H367" fill="none" stroke={p[1]} strokeWidth="8"/><circle cx="202" cy="202" r="8" fill={`url(#${uid}-copper)`}/><circle cx="367" cy="312" r="8" fill={`url(#${uid}-copper)`}/></>}
-      {variant === 'runtime' && <><g fill={`url(#${uid}-stone)`} stroke={p[3]} strokeWidth="1.5"><path d="M170 150 H450 V315 H170Z"/><path d="M198 125 H478 V290 H198Z"/><path d="M226 100 H506 V265 H226Z"/></g><path d="M260 145 H468 M260 177 H440 M260 209 H462" stroke={p[3]} strokeWidth="3" opacity=".6"/><circle cx="366" cy="304" r="28" fill={`url(#${uid}-copper)`}/><path d="M352 304 L362 314 L382 291" fill="none" stroke="#f8f5ed" strokeWidth="3"/></>}
-      {variant === 'kernel' && <><g fill="none" stroke={p[3]} strokeWidth="2"><path d="M310 118 V322 M208 220 H412 M238 148 L382 292 M382 148 L238 292"/><circle cx="310" cy="220" r="106"/><circle cx="310" cy="220" r="66"/></g><g fill={`url(#${uid}-stone)`} stroke={p[3]} strokeWidth="1.5"><rect x="276" y="93" width="68" height="48"/><rect x="276" y="299" width="68" height="48"/><rect x="183" y="196" width="50" height="48"/><rect x="387" y="196" width="50" height="48"/></g><circle cx="310" cy="220" r="26" fill={`url(#${uid}-copper)`}/></>}
-      {variant === 'formal' && <><path d="M310 122 L205 214 H415Z" fill={`url(#${uid}-stone)`} stroke={p[3]} strokeWidth="1.5"/><path d="M205 214 L150 316 H260Z M415 214 L360 316 H470Z" fill={`url(#${uid}-wash)`} stroke={p[3]} strokeWidth="1.5"/><path d="M310 122 V214 M205 214 V316 M415 214 V316" stroke={p[3]} strokeWidth="1.5"/><circle cx="310" cy="122" r="11" fill={`url(#${uid}-copper)`}/><circle cx="205" cy="214" r="9" fill={`url(#${uid}-copper)`}/><circle cx="415" cy="214" r="9" fill={`url(#${uid}-copper)`}/></>}
-      {variant === 'memory' && <><g transform="rotate(-12 300 220)"><rect x="150" y="125" width="245" height="190" fill={`url(#${uid}-stone)`} stroke={p[3]} strokeWidth="1.5"/><path d="M180 165 H360 M180 195 H330 M180 225 H350" stroke={p[3]} strokeWidth="3" opacity=".55"/></g><g transform="rotate(9 360 235)"><rect x="250" y="150" width="220" height="175" fill={`url(#${uid}-wash)`} stroke={p[3]} strokeWidth="1.5"/><path d="M280 190 H440 M280 220 H420 M280 250 H435" stroke={p[3]} strokeWidth="3" opacity=".55"/></g><circle cx="360" cy="300" r="24" fill={`url(#${uid}-copper)`}/></>}
-      <g fill="none" stroke="#393a35" opacity=".5"><path d="M36 36 H110 M36 36 V110 M584 36 H510 M584 36 V110 M36 404 H110 M36 404 V330 M584 404 H510 M584 404 V330"/></g>
-      <text x="38" y="25" fill="#66645d" fontSize="9" letterSpacing="2.4">VISHN / RESEARCH PLATE</text><text x="582" y="423" textAnchor="end" fill="#66645d" fontSize="9" letterSpacing="2">{captions[variant]}</text>
+      <rect width="620" height="440" fill={'url(#'+id+'-wash)'}/><rect width="620" height="440" fill={'url(#'+id+'-grain)'}/>
+      <path d="M0 365 C90 315 140 402 250 345 S450 305 620 355 V440 H0Z" fill={p.muted} opacity=".38"/>
+      <g fill="none" stroke={p.ink} opacity=".22">{Array.from({length:18},(_,i)=><path key={i} d={'M'+(24+i*10)+' 0 C'+(90+i*8)+' 110 '+(150+i*4)+' 250 '+(220+i*3)+' 440'} strokeWidth=".7"/>)}</g>
+      <g transform="translate(14 5)"><Scene variant={variant} ink={p.ink} accent={p.accent} muted={p.muted}/></g>
+      <g fill="none" stroke={p.ink} opacity=".6"><path d="M36 36 H110 M36 36 V110 M584 36 H510 M584 36 V110 M36 404 H110 M36 404 V330 M584 404 H510 M584 404 V330"/></g>
+      <text x="38" y="25" fill={p.ink} fontSize="9" letterSpacing="2.4">VISHN / FIELD NOTES</text>
+      <text x="582" y="423" textAnchor="end" fill={p.ink} fontSize="9" letterSpacing="2">{captions[variant]}</text>
     </svg>
-    <figcaption><span>ORIGINAL VISHN RESEARCH ARTWORK</span>{showSources ? <span>{captions[variant]}</span> : null}</figcaption>
+    <figcaption><span>ORIGINAL VISHN RESEARCH ARTWORK</span>{showSources?<span>{captions[variant]}</span>:null}</figcaption>
   </figure>;
 }

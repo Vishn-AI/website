@@ -144,3 +144,28 @@ p{color:var(--muted)}
  .vh-footer-link-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:28px!important}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}}
+
+/* Editorial detail pages: operating sequence, contact and long-form rhythm. */
+.vh-system-cycle{list-style:none!important;padding:0!important;margin:28px 0 0!important;border-top:1px solid var(--rule)!important}
+.vh-system-cycle li{display:grid!important;grid-template-columns:48px minmax(0,1fr)!important;gap:18px!important;padding:17px 0!important;border-bottom:1px solid var(--rule)!important}
+.vh-system-cycle li>span{font:10px var(--mono)!important;color:var(--copper)!important;padding-top:4px!important}
+.vh-system-cycle strong{display:block!important;font-family:var(--serif)!important;font-size:20px!important;font-weight:500!important;color:var(--ink)!important}
+.vh-system-cycle p{margin:5px 0 0!important;font-size:13px!important;line-height:1.8!important;color:var(--soft)!important}
+.vh-reference-page-hero .vh-reference-page-grid{align-items:center!important}
+.vh-reference-page-art{min-width:0!important}
+.vh-reference-page-art .vh-reference-artwork{margin:0!important}
+.vh-reference-policy .vh-reference-policy-list article>span{font:11px var(--mono)!important;color:var(--copper)!important}
+.vh-reference-policy .vh-reference-policy-list h3{font-family:var(--serif)!important;font-weight:500!important;letter-spacing:-.025em!important}
+.vh-reference-company .vh-reference-company-columns article h3{font-family:var(--serif)!important;font-size:26px!important;font-weight:500!important}
+.vh-reference-company .vh-reference-company-columns article p{font-size:13px!important;line-height:1.9!important;color:var(--soft)!important}
+.vh-reference-systems .vh-reference-question-list article>span{font:11px var(--mono)!important;color:var(--copper)!important}
+.vh-reference-systems .vh-reference-question-list h3{font-family:var(--serif)!important;font-weight:500!important}
+.vh-reference-page .vh-reference-evidence a,.vh-reference-page .vh-reference-method a{display:inline-flex!important;align-items:center!important;gap:9px!important;margin-top:18px!important;color:var(--ink)!important;text-decoration:none!important;border-bottom:1px solid var(--copper)!important;padding-bottom:5px!important}
+.vh-header-inner{backdrop-filter:blur(18px) saturate(115%)!important;-webkit-backdrop-filter:blur(18px) saturate(115%)!important}
+.site-header.vh-header{background:rgba(248,243,232,.78)!important;border:1px solid rgba(76,62,45,.12)!important;box-shadow:0 8px 32px rgba(36,27,18,.055)!important}
+.vh-brand-word{letter-spacing:.19em!important}
+.vh-brand-logo{object-fit:contain!important}
+@media(max-width:700px){
+ .vh-system-cycle li{grid-template-columns:30px minmax(0,1fr)!important;gap:12px!important}
+ .vh-system-cycle strong{font-size:18px!important}
+}

@@ -240,3 +240,27 @@ a{transition:color .18s ease,border-color .18s ease,opacity .18s ease}
  .vh-footer-link-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
+
+/* Shared page templates: company, policy, systems, contact and public standards. */
+.vh-reference-page-hero{width:min(1200px,calc(100% - 88px));margin:0 auto;padding:44px 0 56px}
+.vh-reference-page-hero h1,.vh-reference-page h1{max-width:760px;color:var(--vishn-ink);font:400 clamp(40px,4.8vw,60px)/1.06 'Source Serif 4 Variable',Georgia,serif;letter-spacing:-.04em}
+.vh-reference-page-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(300px,.8fr);gap:clamp(36px,5vw,70px);align-items:center}
+.vh-reference-page-grid.text-only{grid-template-columns:minmax(0,760px)}
+.vh-reference-page-hero .vh-reference-deck{max-width:680px;color:#41473f;font:400 clamp(18px,1.7vw,21px)/1.5 'Source Serif 4 Variable',Georgia,serif}
+.vh-reference-page-hero .vh-reference-body{max-width:650px;color:#5d6259;font-size:13px;line-height:1.78}
+.vh-reference-page-art{max-width:430px;background:#e7e2d6}
+.vh-reference-page-art img{display:block;width:100%;height:100%;object-fit:cover}
+.vh-reference-question-section,.vh-reference-publications,.vh-reference-evidence,.vh-reference-method,.vh-reference-closing,.vh-reference-policy-list,.vh-reference-company-columns{width:min(1200px,calc(100% - 88px));margin-inline:auto;padding-top:52px;padding-bottom:54px;border-top:1px solid var(--vishn-line)}
+.vh-reference-section-head h2,.vh-reference-question-section h2,.vh-reference-publications h2,.vh-reference-evidence h2,.vh-reference-method h2,.vh-reference-closing h2{font:400 clamp(29px,3vw,39px)/1.14 'Source Serif 4 Variable',Georgia,serif;color:var(--vishn-ink)}
+.vh-reference-section-head p,.vh-reference-question-section p,.vh-reference-publications p,.vh-reference-evidence p,.vh-reference-method p,.vh-reference-closing p{color:#555b52;font-size:13px;line-height:1.78}
+.vh-reference-paper{border-color:var(--vishn-line)!important}
+.vh-reference-paper h3{font:400 22px/1.2 'Source Serif 4 Variable',Georgia,serif}
+.vh-reference-paper>p{font-size:12px;line-height:1.72;color:#555b52}
+.ic-hero,.ic-list,.ic-footer,.ic-principles,.ic-detail-grid{width:min(1200px,calc(100% - 88px));margin-inline:auto}
+.ic-hero h1{max-width:760px;font:400 clamp(40px,4.7vw,58px)/1.07 'Source Serif 4 Variable',Georgia,serif}
+.ic-hero p,.ic-item p,.ic-detail-grid p{font-size:13px;line-height:1.78;color:#555b52}
+.ic-item{border-color:var(--vishn-line)!important}
+.ic-item h2,.ic-item h3{font:400 25px/1.2 'Source Serif 4 Variable',Georgia,serif}
+.ic-overline,.ic-meta,.ic-principle{color:#8c694f!important}
+@media(max-width:900px){.vh-reference-page-grid{grid-template-columns:1fr 1fr;gap:28px}.ic-hero,.ic-list,.ic-footer,.ic-principles,.ic-detail-grid{width:calc(100% - 56px)}}
+@media(max-width:680px){.vh-reference-page-hero,.vh-reference-question-section,.vh-reference-publications,.vh-reference-evidence,.vh-reference-method,.vh-reference-closing,.vh-reference-policy-list,.vh-reference-company-columns{width:calc(100% - 40px)}.vh-reference-page-hero{padding:30px 0 42px}.vh-reference-page-hero h1,.vh-reference-page h1{font-size:40px}.vh-reference-page-grid{grid-template-columns:1fr}.vh-reference-page-art{max-width:100%}.ic-hero,.ic-list,.ic-footer,.ic-principles,.ic-detail-grid{width:calc(100% - 40px)}}

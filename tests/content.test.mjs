@@ -36,7 +36,7 @@ test('homepage has original motion artwork and a bounded research claim',()=>{
  assert.ok(home.includes('Intelligence is not one capability. It is a system of mechanisms.'));
  assert.ok(home.includes('RESEARCH BEFORE CLAIMS'));
  assert.ok(home.includes('ILLUSTRATIVE · NOT EXPERIMENTAL DATA'));
- assert.ok(home.includes('Six-second SVG motion study'));
+ assert.ok(home.includes('SIX-SECOND SVG MOTION STUDY'));
  assert.ok(css.includes('animation:field-turn 6s'));
  assert.ok(css.includes('prefers-reduced-motion:reduce'));
  assert.ok(!home.includes('frontier'));

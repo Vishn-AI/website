@@ -66,6 +66,6 @@ export function ReferenceArtwork({variant='observatory',className='',showSources
       <text x="38" y="25" fill={p.ink} fontSize="9" letterSpacing="2.4">VISHN / FIELD NOTES</text>
       <text x="582" y="423" textAnchor="end" fill={p.ink} fontSize="9" letterSpacing="2">{captions[variant]}</text>
     </svg>
-    <figcaption><span>VISHN / RESEARCH FIGURE</span>{showSources?<span>{captions[variant]}</span>:null}</figcaption>
+    <figcaption><span>ORIGINAL VISHN RESEARCH ARTWORK</span>{showSources?<span>{captions[variant]}</span>:null}</figcaption>
   </figure>;
 }

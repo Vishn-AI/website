@@ -374,3 +374,17 @@ body,.vishn-home,.vh-reference-page,.editorial-page,.research-paper-page{backgro
  .vishn-footer-principle p{font-size:21px}
  .vishn-footer-bottom{flex-wrap:wrap;line-height:1.6}
 }
+
+
+/* Footer refinement: preserve the centered navigation; strengthen the shared footer. */
+.vishn-footer{background:#2A4343!important;color:#F6F3E8!important}
+.vishn-footer-identity>p{color:#C0C29D!important}
+.vishn-footer-groups h2,.vishn-footer-principle>div>span{color:#F1D49A!important}
+.vishn-footer-groups a{color:#F6F3E8!important;font-size:15px!important;line-height:1.55!important}
+.vishn-footer-groups a:hover{color:#F1D49A!important}
+.vishn-footer-groups h2{font-size:11px!important}
+.vishn-footer-contact{font-size:14px!important}
+.vishn-footer-principle p{color:#F6F3E8!important;font-size:25px!important}
+.vishn-footer-mark{color:#F1D49A!important}
+.vishn-footer-bottom{color:#C0C29D!important;font-size:10px!important}
+@media(max-width:650px){.vishn-footer-groups a{font-size:14px!important}.vishn-footer-principle p{font-size:21px!important}}

@@ -1,4 +1,3 @@
-import { ReferenceArtwork } from './ReferenceArtwork';
 
 const Arrow = () => <span aria-hidden="true">↗</span>;
 const Eyebrow = ({ children }: { children: string }) => <p className="v2-eyebrow">{children}</p>;

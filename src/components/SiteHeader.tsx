@@ -3,11 +3,11 @@ import { useEffect, useRef, useState } from 'react';
 type Props = { menuOpen: boolean; setMenuOpen: (open: boolean) => void };
 const leftNavigation = [
   { href: '/research', label: 'Research' },
-  { href: '/systems', label: 'Systems' }
+  { href: '/policy', label: 'Policy' }
 ];
 const rightNavigation = [
-  { href: '/policy', label: 'Policy' },
-  { href: '/company', label: 'Company' }
+  { href: '/company', label: 'Company' },
+  { href: '/systems', label: 'Systems' }
 ];
 
 export function SiteHeader({ menuOpen, setMenuOpen }: Props) {

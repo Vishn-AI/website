@@ -38,7 +38,7 @@ test('public research catalogue contains exactly three selected papers',()=>{
 
 test('homepage leads with its research thesis and uses original model-formation artwork',()=>{
  const home=read('src/VishnHome.tsx'),css=read('src/styles/home-rebuild.css'),art=read('public/artwork/intelligence-atlas.svg');
- assert.ok(home.includes('Research into the systems that make intelligence possible'));
+ assert.ok(home.includes('Intelligence must do more than produce answers'));
  assert.ok(home.includes('represent the world'));
  assert.ok(home.includes('FORMAL QUESTIONS'));
  assert.ok(home.includes('CONCEPTUAL ARTWORK · NOT DATA'));
@@ -80,7 +80,7 @@ test('policy distinguishes a standard from certification',()=>{
 test('navigation and footer expose the intended public destinations',()=>{
  const header=read('src/components/SiteHeader.tsx'),footer=read('src/components/SiteFooter.tsx');
  const nav=[...header.matchAll(/label: '([^']+)'/g)].map(x=>x[1]);
- assert.deepEqual(nav,['Research','Systems','Policy','Company']);
+ assert.deepEqual(nav,['Research','Policy','Company','Systems']);
  assert.ok(header.includes('vishn-brand-centred'));
  assert.ok(header.includes('vishn-primary-nav-left'));
  assert.ok(header.includes('vishn-primary-nav-right'));

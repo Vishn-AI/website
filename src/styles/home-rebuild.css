@@ -72,3 +72,109 @@
     width:calc(100% - 40px)!important;
   }
 }
+
+
+/* Vishn editorial release tokens. Loaded last so every route shares one system. */
+:root {
+  --v-paper: #e8ddd1;
+  --v-paper-deep: #dccfb8;
+  --v-ink: #3a2a21;
+  --v-brown: #55443d;
+  --v-olive: #55604b;
+  --v-muted: #a7a08c;
+  --v-blue: #7A9CB3;
+  --v-gold: #F1D49A;
+  --v-copper: #AD7556;
+  --v-sage: #C0C29D;
+}
+html, body, .site-shell, .vishn-home, .vh-reference-page, .research-paper-page {
+  background: var(--v-paper);
+  color: var(--v-ink);
+}
+.vishn-header {
+  background: rgba(232, 221, 209, .75) !important;
+  border: 1px solid rgba(58, 42, 33, .10) !important;
+  backdrop-filter: blur(18px) saturate(112%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(112%) !important;
+}
+.vishn-header.is-compact {
+  background: rgba(232, 221, 209, .90) !important;
+  border-color: rgba(58, 42, 33, .14) !important;
+  backdrop-filter: blur(20px) saturate(118%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(118%) !important;
+}
+.vishn-brand span {
+  transition: max-width .28s ease, opacity .2s ease, transform .28s ease;
+}
+.vishn-home-detail, .vh-reference-body, .editorial-body,
+.rp-section p, .rp-section li, .rp-abstract {
+  color: var(--v-brown);
+}
+.vishn-home-kicker, .vh-reference-kicker, .rp-kicker, .rp-meta,
+.rp-section-no, .research-publication-meta, .vishn-study-meta {
+  color: var(--v-muted);
+}
+.vishn-eyebrow, .v2-eyebrow, .rp-equation, .rp-status strong {
+  color: var(--v-copper);
+}
+.vishn-button-primary {
+  background: var(--v-olive) !important;
+  color: var(--v-paper) !important;
+}
+.vishn-button-primary:hover {
+  background: var(--v-ink) !important;
+}
+.vh-reference-method, .vishn-thesis-band, .vishn-method-section,
+.rp-equation, .rp-hero-figure, .rp-status {
+  background: var(--v-paper-deep);
+}
+.rp-hero-figure, .rp-equation, .rp-status,
+.research-publication, .research-area-card {
+  border-color: rgba(192, 194, 157, .8);
+}
+.rp-section blockquote, .research-publication-read,
+.vishn-text-link:hover, .rp-back:hover {
+  color: var(--v-blue);
+}
+.rp-section blockquote {
+  border-left-color: var(--v-copper);
+}
+.vishn-footer {
+  background: var(--v-ink) !important;
+  color: var(--v-paper) !important;
+}
+.vishn-footer-identity > p {
+  color: var(--v-paper-deep) !important;
+  font-size: 23px !important;
+  line-height: 1.42 !important;
+}
+.vishn-footer-groups h2, .vishn-footer-principle > div > span,
+.vishn-footer-mark {
+  color: var(--v-gold) !important;
+}
+.vishn-footer-groups a {
+  color: var(--v-paper) !important;
+  font-size: 16px !important;
+  line-height: 1.65 !important;
+}
+.vishn-footer-groups h2 {
+  font-size: 12px !important;
+  letter-spacing: .12em !important;
+}
+.vishn-footer-groups a:hover { color: var(--v-gold) !important; }
+.vishn-footer-contact { font-size: 15px !important; }
+.vishn-footer-principle p {
+  color: var(--v-paper) !important;
+  font-size: 27px !important;
+  line-height: 1.32 !important;
+}
+.vishn-footer-bottom { color: var(--v-sage) !important; }
+@media (max-width: 760px) {
+  .vishn-header { background: rgba(232, 221, 209, .75) !important; }
+  .vishn-footer-groups a { font-size: 15px !important; }
+  .vishn-footer-identity > p { font-size: 21px !important; }
+  .vishn-footer-principle p { font-size: 22px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vishn-brand span { transition: none !important; }
+}

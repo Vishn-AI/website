@@ -6,12 +6,12 @@ const root=new URL('..',import.meta.url).pathname;
 const read=p=>readFileSync(join(root,p),'utf8');
 
 test('Vishn wordmark resolves to the supplied mark and compacts on scroll',()=>{
- const header=read('src/components/SiteHeader.tsx'),css=read('src/styles/vishn-institution.css');
+ const header=read('src/components/SiteHeader.tsx'),css=read('src/styles/anthropic-finish.css');
  assert.ok(header.includes('Vishn'));
  assert.ok(header.includes('/vishn-mark.svg'));
  assert.ok(header.includes('is-compact'));
- assert.ok(css.includes('.vishn-header.is-compact'));
- assert.ok(css.includes('backdrop-filter:blur(18px)'));
+ assert.ok(css.includes('.vh-header.site-header.is-compact'));
+ assert.ok(css.includes('backdrop-filter:blur(24px)'));
 });
 
 test('browser tab uses the supplied emblem image',()=>{
@@ -21,11 +21,11 @@ test('browser tab uses the supplied emblem image',()=>{
 });
 
 test('primary navigation contains four sections around a centered identity',()=>{
- const header=read('src/components/SiteHeader.tsx'),css=read('src/styles/home-rebuild.css');
+ const header=read('src/components/SiteHeader.tsx'),css=read('src/styles/anthropic-finish.css');
  const nav=[...header.matchAll(/label: '([^']+)'/g)].map(x=>x[1]);
- assert.deepEqual(nav,['Research','Systems','Policy','Company']);
- assert.ok(header.includes('vishn-brand-centred'));
- assert.ok(css.includes('grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)'));
+ assert.deepEqual(nav,['Research','Policy','Company','Systems']);
+ assert.ok(header.includes('className="vh-brand"'));
+ assert.ok(css.includes('grid-template-columns:1fr 1fr'));
  assert.ok(css.includes('left:50%'));
 });
 
@@ -42,7 +42,9 @@ test('systems page marks unfinished capabilities as unfinished',()=>{
 test('footer routes correspondence through public channels',()=>{
  const footer=read('src/components/SiteFooter.tsx');
  assert.ok(footer.includes('https://github.com/Vishn-AI/VishnAI'));
- assert.ok(footer.includes('https://github.com/Vishn-AI/VishnAI/issues'));
+ assert.ok(footer.includes('https://discord.gg/g2ZrucgvT'));
+ assert.ok(footer.includes("label: 'Email'"));
+ assert.ok(footer.includes("href: '/contact'"));
  assert.ok(footer.includes('src="/vishn-mark.svg"'));
- assert.ok(footer.includes('Research correspondence'));
+ assert.ok(!footer.includes('THE WORK'));
 });

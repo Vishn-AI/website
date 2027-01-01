@@ -7,7 +7,7 @@ const read=p=>readFileSync(join(root,p),'utf8');
 
 test('the public catalogue links the three core papers to dedicated routes',()=>{
  const app=read('src/App.tsx'),pre=read('scripts/prerender-routes.mjs'),index=read('src/ResearchPublicationIndex.tsx');
- for(const slug of ['exp-002','exp-004','exp-005']){
+ for(const slug of ['decision-validity','evidence-bound-decisions','correlated-evidence']){
   assert.ok(app.includes("'/research/"+slug+"'"),slug+' client route');
   assert.ok(pre.includes('/research/'+slug),slug+' prerender route');
   assert.ok(index.includes("href: '/research/"+slug+"'"),slug+' catalogue link');

@@ -70,7 +70,7 @@ export function ResearchPublicationIndex() {
     </div>
     <p className="research-publication-count">{filtered.length} of 3 research papers</p>
     <div className="research-publication-list vishn-publication-list">
-      {filtered.map((item, index) => <article className="research-publication vishn-publication" key={item.code}>
+      {filtered.map(item => <article className="research-publication vishn-publication" key={item.code}>
         <a className="research-publication-art" href={item.href}><img src={item.image} alt={item.alt}/></a>
         <div className="research-publication-meta"><span>{item.code}</span><span>{item.kind}</span><span>{item.area}</span></div>
         <div className="research-publication-copy">

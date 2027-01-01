@@ -35,7 +35,7 @@ test('public research catalogue contains exactly three selected papers',()=>{
 test('homepage leads with its research thesis and uses original model-formation artwork',()=>{
  const home=read('src/VishnHome.tsx'),css=read('src/styles/home-rebuild.css'),art=read('public/artwork/intelligence-emergence.svg');
  assert.ok(home.includes('Intelligence is more than a model. It is the system that learns, reasons and acts.'));
- assert.ok(home.includes('form models'));
+ assert.ok(home.includes('represent the world'));
  assert.ok(home.includes('FORMAL QUESTIONS'));
  assert.ok(home.includes('CONCEPTUAL ARTWORK · NOT DATA'));
  assert.ok(home.includes('/artwork/intelligence-emergence.svg'));

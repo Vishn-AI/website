@@ -1,3 +1,4 @@
+import { ReferenceArtwork } from './ReferenceArtwork';
 const Arrow = () => <span aria-hidden="true">↗</span>;
 const principles = [
   ['Start with the question', 'Define the problem before selecting a method. Make assumptions, competing explanations and failure conditions explicit.'],
@@ -14,7 +15,7 @@ export function CompanyPage() {
           <p className="editorial-deck">Vishn is an independent research and engineering effort focused on the foundations of intelligent systems.</p>
           <p className="editorial-body">The long-term aim is to build systems that can develop useful capabilities, investigate problems and act with increasing independence. The work is early. We publish the questions, implementations and evidence we have—not the achievements we hope to reach.</p>
           <a className="editorial-link" href="/research">Explore the research <Arrow /></a></div>
-        <figure className="editorial-figure"><img src="/artwork/vishn-institution-field.svg" alt="An original geometric study of connected structures and relationships."/><figcaption><span>VISHN / RESEARCH PLATE</span><span>STRUCTURE AND RELATION</span></figcaption></figure>
+        <ReferenceArtwork variant="observatory" className="editorial-figure"/>
       </div>
     </section>
     <section className="editorial-band"><div className="editorial-wrap editorial-two-col">

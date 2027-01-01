@@ -28,7 +28,7 @@ export function AnthropicStyleHome() {
           <p className="vh-reference-body">We develop formal models, build systems that can be examined, and design experiments to find out where their capabilities hold—and where they fail.</p>
           <div className="vh-reference-actions"><a className="vh-reference-primary-link" href="/research">Explore the research <Arrow/></a><a href="/company">About Vishn <Arrow/></a></div>
         </div>
-        <ReferenceArtwork variant="observatory" className="vh-home-artwork"/>
+        <figure className="vh-home-artwork vishn-photo-figure"><img src="https://images.unsplash.com/photo-1773178102669-19f1b173c2b8?fm=jpg&q=85&w=1800&fit=crop" alt="A telescope in an observatory, photographed in natural light."/><figcaption>Observational instruments · Al Butler, via Unsplash</figcaption></figure>
       </div>
     </section>
 

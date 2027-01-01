@@ -25,7 +25,7 @@ const publications: Publication[] = [
     type: 'CONTROLLED SIMULATION',
     area: 'EVIDENCE AND PROVENANCE',
     title: 'Evidence-bound decisions under delayed correction',
-    abstract: 'A controlled simulation of evidence that arrives late, conflicts with earlier records or is later corrected. It compares decision policies across false authorisation, false blocking and execution cost, while making the simulator's authority assumptions explicit.',
+    abstract: 'A controlled simulation of evidence that arrives late, conflicts with earlier records or is later corrected. It compares decision policies across false authorisation, false blocking and execution cost, while making the simulator\'s authority assumptions explicit.',
     status: 'Synthetic evaluation · Results conditional on the declared generator',
     href: '/research/exp-002',
     image: '/artwork/evidence-revision-plate.svg',

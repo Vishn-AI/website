@@ -22,7 +22,7 @@ const publications: Publication[] = [
 ];
 
 function PublicationCard({ paper, featured = false }: { paper: Publication; featured?: boolean }) {
-  return <article className={\`research-publication-card \${featured ? 'is-featured' : ''}\`}>
+  return <article className={`research-publication-card ${featured ? 'is-featured' : ''}`}>
     <a className="research-publication-visual" href={paper.href} aria-label={paper.title}><ReferenceArtwork variant={paper.variant} showSources={false}/></a>
     <div className="research-publication-content">
       <div className="research-publication-meta"><span>{paper.id}</span><span>{paper.type}</span><span>{paper.date}</span></div>

@@ -1,5 +1,3 @@
-import { ReferenceArtwork } from './ReferenceArtwork';
-
 const studies = [
   {
     code: 'WORKING PAPER 01',

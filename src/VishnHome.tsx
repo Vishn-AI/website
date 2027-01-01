@@ -30,9 +30,9 @@ export function VishnHome() {
       <div className="vishn-home-hero-grid">
         <div className="vishn-home-copy">
           <p className="vishn-eyebrow">VISHN</p>
-          <h1>Intelligence is more than a model. It is the system that learns, reasons and acts.</h1>
-          <p className="vishn-home-deck">Vishn is an independent research effort investigating the mechanisms behind intelligent behaviour—and the principles that make those mechanisms dependable.</p>
-          <p className="vishn-home-detail">We work across mathematics, computer science and experimental systems to understand how machines represent the world, learn from evidence, transfer knowledge and act under changing conditions. We develop formal accounts, build working systems and test specific claims. The aim is not to make intelligence look convincing. It is to understand what makes it work.</p>
+          <h1>Intelligence is more than a model.</h1>
+          <p className="vishn-home-deck">Vishn is an independent research effort studying the systems that let machines represent the world, learn from evidence, reason across problems and act reliably.</p>
+          <p className="vishn-home-detail">We work across mathematics, computer science and experimental systems. We develop formal accounts, build working systems and test specific claims. The aim is to understand which mechanisms produce intelligent behaviour—and which conditions make them reliable.</p>
           <div className="vishn-home-actions">
             <a className="vishn-button-primary" href="/research">Explore the research <span aria-hidden="true">↗</span></a>
             <a className="vishn-text-link" href="/company">About Vishn</a>

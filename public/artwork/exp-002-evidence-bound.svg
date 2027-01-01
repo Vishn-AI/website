@@ -1,25 +1,25 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" role="img" aria-labelledby="t d">
 <title id="t">Evidence and the decision boundary</title><desc id="d">An editorial scientific collage of an engraved architectural arch, layered evidence sheets and a copper seal, connected by a precise temporal construction.</desc>
 <defs>
- <pattern id="paper" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M0 4H26M0 18H26" stroke="#8e806c" stroke-opacity=".09" stroke-width=".7"/><circle cx="5" cy="11" r=".7" fill="#746550" opacity=".16"/><circle cx="20" cy="23" r=".6" fill="#746550" opacity=".12"/></pattern>
- <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0V7" stroke="#342c25" stroke-opacity=".34" stroke-width="1"/></pattern>
- <linearGradient id="stone" x2="1" y2="1"><stop stop-color="#e6ddcd"/><stop offset="1" stop-color="#a99d89"/></linearGradient>
+ <pattern id="paper" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M0 4H26M0 18H26" stroke="#646756" stroke-opacity=".09" stroke-width=".7"/><circle cx="5" cy="11" r=".7" fill="#746550" opacity=".16"/><circle cx="20" cy="23" r=".6" fill="#746550" opacity=".12"/></pattern>
+ <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0V7" stroke="#2A4343" stroke-opacity=".34" stroke-width="1"/></pattern>
+ <linearGradient id="stone" x2="1" y2="1"><stop stop-color="#C0C29D"/><stop offset="1" stop-color="#C0C29D"/></linearGradient>
  <clipPath id="arch"><path d="M112 660V300Q112 92 316 92Q520 92 520 300V660Z"/></clipPath>
 </defs>
-<rect width="1200" height="760" fill="#f2eadb"/><rect width="1200" height="760" fill="url(#paper)"/>
-<path d="M0 660H1200" stroke="#453a30" stroke-width="1.2"/>
-<rect x="58" y="78" width="490" height="582" fill="#d8cbb6" opacity=".34"/>
+<rect width="1200" height="760" fill="#F6F3E8"/><rect width="1200" height="760" fill="url(#paper)"/>
+<path d="M0 660H1200" stroke="#2A4343" stroke-width="1.2"/>
+<rect x="58" y="78" width="490" height="582" fill="#C0C29D" opacity=".34"/>
 <g clip-path="url(#arch)">
  <path d="M110 650V298Q110 88 316 88Q522 88 522 298V650Z" fill="url(#stone)"/>
- <path d="M146 650V302Q146 124 316 124Q486 124 486 302V650" fill="none" stroke="#4b443a" stroke-width="2"/>
+ <path d="M146 650V302Q146 124 316 124Q486 124 486 302V650" fill="none" stroke="#416B66" stroke-width="2"/>
  <path d="M164 650V305Q164 143 316 143Q468 143 468 305V650" fill="none" stroke="#6f6251" stroke-width="1"/>
  <path d="M184 650V307Q184 163 316 163Q448 163 448 307V650" fill="none" stroke="#6f6251" stroke-width="1"/>
- <path d="M112 380H520M112 418H520M112 456H520M112 494H520M112 532H520M112 570H520" stroke="#5b5044" stroke-opacity=".34"/>
+ <path d="M112 380H520M112 418H520M112 456H520M112 494H520M112 532H520M112 570H520" stroke="#416B66" stroke-opacity=".34"/>
  <path d="M205 650V310Q205 185 316 185Q427 185 427 310V650" fill="url(#hatch)" opacity=".5"/>
- <path d="M260 650V340Q260 235 316 235Q372 235 372 340V650" fill="#b8aa95" opacity=".34"/>
- <path d="M110 660L160 600L190 660M520 660L470 600L440 660" fill="#8e806c" opacity=".55"/>
+ <path d="M260 650V340Q260 235 316 235Q372 235 372 340V650" fill="#C0C29D" opacity=".34"/>
+ <path d="M110 660L160 600L190 660M520 660L470 600L440 660" fill="#646756" opacity=".55"/>
 </g>
-<g fill="none" stroke="#342d26">
+<g fill="none" stroke="#2A4343">
  <path d="M575 148H1125M575 164H1125" stroke-width="1"/>
  <path d="M610 245H1080" stroke-width="1.2"/>
  <path d="M610 245V540M1080 245V540" stroke-opacity=".42"/>
@@ -27,21 +27,21 @@
  <path d="M640 245V540M690 245V540M740 245V540M790 245V540M840 245V540M890 245V540M940 245V540M990 245V540M1040 245V540" stroke-opacity=".14"/>
 </g>
 <g>
- <rect x="624" y="196" width="208" height="108" rx="2" fill="#e8dfd0" stroke="#4a4137"/>
- <rect x="646" y="218" width="165" height="6" fill="#5a5146" opacity=".62"/><rect x="646" y="237" width="137" height="4" fill="#7d7060" opacity=".45"/><rect x="646" y="253" width="152" height="4" fill="#7d7060" opacity=".45"/><rect x="646" y="269" width="111" height="4" fill="#7d7060" opacity=".45"/>
- <rect x="845" y="196" width="208" height="108" rx="2" fill="#e8dfd0" stroke="#4a4137"/>
- <rect x="867" y="218" width="165" height="6" fill="#5a5146" opacity=".62"/><rect x="867" y="237" width="137" height="4" fill="#7d7060" opacity=".45"/><rect x="867" y="253" width="152" height="4" fill="#7d7060" opacity=".45"/><rect x="867" y="269" width="111" height="4" fill="#7d7060" opacity=".45"/>
- <path d="M832 250H845" stroke="#a45f3c" stroke-width="3"/>
- <circle cx="846" cy="395" r="70" fill="#b46f4b" stroke="#6f4431" stroke-width="2"/>
- <circle cx="846" cy="395" r="56" fill="none" stroke="#e4c7a7" stroke-width="1.5"/>
- <circle cx="846" cy="395" r="41" fill="none" stroke="#6f4431" stroke-width="1"/>
- <path d="M846 340V450M791 395H901M807 356L885 434M885 356L807 434" stroke="#6f4431" stroke-width="1" opacity=".7"/>
- <circle cx="846" cy="395" r="8" fill="#eee2d0"/>
+ <rect x="624" y="196" width="208" height="108" rx="2" fill="#F1D49A" stroke="#2A4343"/>
+ <rect x="646" y="218" width="165" height="6" fill="#416B66" opacity=".62"/><rect x="646" y="237" width="137" height="4" fill="#7d7060" opacity=".45"/><rect x="646" y="253" width="152" height="4" fill="#7d7060" opacity=".45"/><rect x="646" y="269" width="111" height="4" fill="#7d7060" opacity=".45"/>
+ <rect x="845" y="196" width="208" height="108" rx="2" fill="#F1D49A" stroke="#2A4343"/>
+ <rect x="867" y="218" width="165" height="6" fill="#416B66" opacity=".62"/><rect x="867" y="237" width="137" height="4" fill="#7d7060" opacity=".45"/><rect x="867" y="253" width="152" height="4" fill="#7d7060" opacity=".45"/><rect x="867" y="269" width="111" height="4" fill="#7d7060" opacity=".45"/>
+ <path d="M832 250H845" stroke="#D35E36" stroke-width="3"/>
+ <circle cx="846" cy="395" r="70" fill="#D35E36" stroke="#416B66" stroke-width="2"/>
+ <circle cx="846" cy="395" r="56" fill="none" stroke="#F1D49A" stroke-width="1.5"/>
+ <circle cx="846" cy="395" r="41" fill="none" stroke="#416B66" stroke-width="1"/>
+ <path d="M846 340V450M791 395H901M807 356L885 434M885 356L807 434" stroke="#416B66" stroke-width="1" opacity=".7"/>
+ <circle cx="846" cy="395" r="8" fill="#F1D49A"/>
 </g>
-<g stroke="#28384a" fill="none" stroke-width="1.6">
+<g stroke="#2A4343" fill="none" stroke-width="1.6">
  <path d="M626 575H1055"/><path d="M626 565V585M1055 565V585"/>
  <path d="M626 575L664 548M1055 575L1017 548" stroke-dasharray="3 5"/>
 </g>
-<g fill="#3c342c" font-family="Georgia,serif"><text x="58" y="48" font-size="15" letter-spacing="3">VISHN RESEARCH / EXP-002</text><text x="575" y="124" font-size="24">Evidence is not a timestamp.</text><text x="575" y="604" font-size="15" font-style="italic">decision</text><text x="1028" y="604" font-size="15" font-style="italic">effect</text><text x="620" y="225" font-size="12" fill="#8b573d">t₀</text><text x="842" y="482" font-size="12" fill="#8b573d">tᵥ</text><text x="1044" y="225" font-size="12" fill="#8b573d">tₗ</text></g>
-<path d="M575 635H1125" stroke="#a45f3c" stroke-width="2"/><text x="575" y="680" fill="#62574a" font-family="Arial,sans-serif" font-size="11" letter-spacing="2">VALIDITY · AUTHORITY · EFFECT</text>
+<g fill="#3c342c" font-family="Georgia,serif"><text x="58" y="48" font-size="15" letter-spacing="3">VISHN RESEARCH / EXP-002</text><text x="575" y="124" font-size="24">Evidence is not a timestamp.</text><text x="575" y="604" font-size="15" font-style="italic">decision</text><text x="1028" y="604" font-size="15" font-style="italic">effect</text><text x="620" y="225" font-size="12" fill="#D35E36">t₀</text><text x="842" y="482" font-size="12" fill="#D35E36">tᵥ</text><text x="1044" y="225" font-size="12" fill="#D35E36">tₗ</text></g>
+<path d="M575 635H1125" stroke="#D35E36" stroke-width="2"/><text x="575" y="680" fill="#62574a" font-family="Arial,sans-serif" font-size="11" letter-spacing="2">VALIDITY · AUTHORITY · EFFECT</text>
 </svg>

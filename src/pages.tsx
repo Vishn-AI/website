@@ -23,7 +23,7 @@ export function ResearchPage() {
           <p className="vh-reference-body">The work spans mathematical analysis, software systems and controlled experiments. Each record identifies its question, method, evidence and unresolved limitations.</p>
           <div className="research-index-hero-links"><a href="#publications">Read the research <Arrow/></a><a href="/policy">How we evaluate <Arrow/></a></div>
         </div>
-        <figure className="research-index-hero-art vishn-photo-figure"><img src="https://images.unsplash.com/photo-1778867127717-8e55e8e9dea4?fm=jpg&q=85&w=1800&fit=crop" alt="Historic scientific laboratory with instruments arranged across work tables."/><figcaption>Electricity Laboratory · Smithsonian, via Unsplash</figcaption></figure>
+        <ReferenceArtwork variant="study" className="research-index-hero-art" />
       </div>
     </header>
 

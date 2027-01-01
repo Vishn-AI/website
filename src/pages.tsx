@@ -23,7 +23,7 @@ export function ResearchPage() {
           <p className="vh-reference-body">Our research connects mathematical analysis, computational models and controlled experiments. Each publication sets out its question, assumptions, method, results and limitations. The aim is not to make a claim difficult to question; it is to make the question precise enough that the claim can be tested.</p>
           <div className="research-index-hero-links"><a href="#publications">Read the research <Arrow/></a><a href="/policy">How we evaluate <Arrow/></a></div>
         </div>
-        <figure className="research-index-hero-art editorial-image-plate"><img src="/artwork/vishn-research-plate.svg" alt="An original geometric research plate showing interacting systems, measured relations and state transitions."/><figcaption><span>FIG. 02</span><span>GEOMETRY OF INTERDEPENDENT SYSTEMS</span></figcaption></figure>
+        <figure className="research-index-hero-art editorial-image-plate"><img src="/artwork/intelligence-atlas.svg" alt="An original geometric research plate showing interacting systems, measured relations and state transitions."/><figcaption><span>FIG. 02</span><span>GEOMETRY OF INTERDEPENDENT SYSTEMS</span></figcaption></figure>
       </div>
     </header>
 

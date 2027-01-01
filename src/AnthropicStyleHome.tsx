@@ -24,7 +24,7 @@ export function AnthropicStyleHome() {
         <div className="vh-reference-hero-copy">
           <Label>RESEARCH · MATHEMATICS · COMPUTATION</Label>
           <h1>What does it take for a system to reason about a world that keeps changing?</h1>
-          <p className="vh-reference-deck">Vishn investigates the foundations of intelligence: representation, reasoning, memory, learning and action. We build formal models and working systems, then test what they can actually do.</p>
+          <p className="vh-reference-deck">Vishn investigates how intelligent systems represent what they observe, revise what they know, learn new methods and act under changing conditions. Our research examines the foundations of intelligence: representation, reasoning, memory, learning and action.</p>
           <p className="vh-reference-body">The aim is not to make a system sound intelligent. It is to make its capabilities measurable, its reasoning inspectable and its failures useful for the next experiment.</p>
           <div className="vh-reference-actions"><a className="vh-reference-primary-link" href="/research">Explore the research <Arrow/></a><a href="/company">About Vishn <Arrow/></a></div>
         </div>

@@ -3,11 +3,11 @@ import { useEffect, useRef, useState } from 'react';
 type Props = { menuOpen: boolean; setMenuOpen: (open: boolean) => void };
 const leftNavigation = [
   { href: '/research', label: 'Research' },
-  { href: '/systems', label: 'Systems' }
+  { href: '/policy', label: 'Policy' }
 ];
 const rightNavigation = [
-  { href: '/policy', label: 'Policy' },
-  { href: '/company', label: 'Company' }
+  { href: '/company', label: 'Company' },
+  { href: '/systems', label: 'Systems' }
 ];
 
 export function SiteHeader({ menuOpen, setMenuOpen }: Props) {
@@ -48,13 +48,11 @@ export function SiteHeader({ menuOpen, setMenuOpen }: Props) {
       </a>
       <nav className="vishn-primary-nav vishn-primary-nav-right" aria-label="Secondary navigation">
         {rightNavigation.map(link => <a key={link.href} href={link.href}>{link.label}</a>)}
-        <a className="vishn-header-action" href="/research">Read our research <span aria-hidden="true">↗</span></a>
       </nav>
       <button className="vishn-menu-toggle" type="button" aria-expanded={menuOpen} aria-controls="vishn-mobile-navigation" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? 'Close' : 'Menu'}</button>
     </div>
     {menuOpen && <nav className="vishn-mobile-nav" id="vishn-mobile-navigation" aria-label="Mobile navigation">
       {[...leftNavigation, ...rightNavigation].map(link => <a key={link.href} href={link.href} onClick={() => setMenuOpen(false)}>{link.label}<span aria-hidden="true">↗</span></a>)}
-      <a href="/research" onClick={() => setMenuOpen(false)}>Read our research <span aria-hidden="true">↗</span></a>
     </nav>}
   </header>;
 }

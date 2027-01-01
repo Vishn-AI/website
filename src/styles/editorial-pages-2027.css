@@ -837,3 +837,7 @@ body { font-family: var(--vr-sans); -webkit-font-smoothing: antialiased; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
+
+/* Captions belong to the figure; keep them outside the clipped artwork frame. */
+.vh-reference-artwork { overflow: visible !important; }
+.vh-reference-artwork .vh-artwork-canvas { overflow: hidden; }

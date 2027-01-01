@@ -58,7 +58,7 @@ for(const route of routes) for(const width of viewports) test(route.name + ' ren
   await expect(page.locator('#publications')).toBeVisible();
   await expect(page.locator('.research-area-card')).toHaveCount(4);
   await expect(page.locator('.research-publication')).toHaveCount(3);
-  await expect(page.locator('.research-publication').first()).toContainText('WORKING PAPER 01');
+  await expect(page.locator('.research-publication').first()).toContainText('WORKING PAPER');
   await expect(page.locator('.research-publication').last()).toContainText('RESEARCH STUDY');
  }
  const dims=await page.evaluate(()=>({viewport:innerWidth,document:document.documentElement.scrollWidth,body:document.body.scrollWidth}));

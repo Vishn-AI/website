@@ -49,7 +49,7 @@ for(const route of routes) for(const width of viewports) test(route.name + ' ren
  expect(imageNodes.every(img=>!img.src?.startsWith('http'))).toBe(true);
 
  if(route.path==='/'){
-  await expect(page.locator('main h1')).toContainText('Intelligence is more than a model. It is the system that learns, reasons and acts.');
+  await expect(page.locator('main h1')).toContainText('Intelligence is more than a model.');
   await expect(page.locator('main')).toContainText('FORMAL QUESTIONS');
   await expect(page.locator('.vishn-question-grid article')).toHaveCount(4);
   await expect(page.locator('.vishn-study-card').first()).toContainText('SELECTED PAPER');

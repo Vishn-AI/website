@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" role="img" aria-labelledby="title desc">
+<title id="title">False authorisation and execution rate by policy</title>
+<desc id="desc">Grouped bars for three synthetic policies. Latest-arrival has 22.740 percent false authorisation and 50.102 percent execution. Authority-only has 13.690 percent false authorisation and 45.278 percent execution. Evidence-bound has zero false authorisation and 31.588 percent execution under the simulator's known-correct authority register.</desc>
+<rect width="1200" height="700" fill="#f8f3e8"/>
+<text x="72" y="64" fill="#6c5039" font-family="monospace" font-size="15" letter-spacing="3">VISHN RESEARCH / EXP-002</text>
+<text x="72" y="118" fill="#211b16" font-family="Georgia,serif" font-size="36">Conservative control changes the operating point.</text>
+<text x="72" y="151" fill="#766d61" font-family="Arial,sans-serif" font-size="15">Mean rates across 50 seeds · 50,000 synthetic cases</text>
+<g stroke="#d8cdbb" stroke-width="1">
+<path d="M170 220H1080M170 270H1080M170 320H1080M170 370H1080M170 420H1080M170 470H1080M170 520H1080"/>
+</g>
+<g fill="#766d61" font-family="monospace" font-size="13" text-anchor="end">
+<text x="145" y="525">0%</text><text x="145" y="475">10%</text><text x="145" y="425">20%</text><text x="145" y="375">30%</text><text x="145" y="325">40%</text><text x="145" y="275">50%</text><text x="145" y="225">60%</text>
+</g>
+<g>
+<rect x="270" y="406.3" width="78" height="113.7" fill="#a56a43"/>
+<rect x="358" y="269.49" width="78" height="250.51" fill="#6c5039"/>
+<rect x="560" y="451.55" width="78" height="68.45" fill="#a56a43"/>
+<rect x="648" y="293.61" width="78" height="226.39" fill="#6c5039"/>
+<rect x="850" y="520" width="78" height="0" fill="#a56a43"/>
+<rect x="938" y="362.06" width="78" height="157.94" fill="#6c5039"/>
+</g>
+<g fill="#211b16" font-family="monospace" font-size="13" text-anchor="middle">
+<text x="309" y="393">22.740%</text><text x="397" y="256">50.102%</text>
+<text x="599" y="438">13.690%</text><text x="687" y="280">45.278%</text>
+<text x="889" y="501">0.000%</text><text x="977" y="349">31.588%</text>
+</g>
+<g fill="#6c5039" font-family="monospace" font-size="12" text-anchor="middle">
+<text x="353" y="558">LATEST ARRIVAL</text><text x="643" y="558">AUTHORITY ONLY</text><text x="933" y="558">EVIDENCE BOUND</text>
+</g>
+<g font-family="Arial,sans-serif" font-size="14">
+<rect x="300" y="608" width="16" height="16" fill="#a56a43"/><text x="326" y="621" fill="#211b16">False authorisation</text>
+<rect x="545" y="608" width="16" height="16" fill="#6c5039"/><text x="571" y="621" fill="#211b16">Execution rate</text>
+</g>
+<text x="1080" y="680" fill="#8b7c68" font-family="monospace" font-size="10" text-anchor="end">ZERO FALSE AUTHORISATION IS CONDITIONAL ON THE SYNTHETIC AUTHORITY REGISTER</text>
+</svg>

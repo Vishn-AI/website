@@ -3,9 +3,9 @@ import { useEffect, useRef, useState } from 'react';
 type Props = { menuOpen: boolean; setMenuOpen: (open: boolean) => void };
 const navigation = [
   { href: '/research', label: 'Research' },
-  { href: '/policy', label: 'Policy' },
-  { href: '/company', label: 'Company' },
   { href: '/systems', label: 'Systems' },
+  { href: '/conjectures', label: 'Conjectures' },
+  { href: '/company', label: 'Company' },
 ];
 
 export function SiteHeader({ menuOpen, setMenuOpen }: Props) {

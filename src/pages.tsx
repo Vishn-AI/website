@@ -17,9 +17,9 @@ export function ResearchPage() {
       <div className="research-index-hero-grid">
         <div className="research-index-hero-copy">
           <Label>THE RESEARCH PROGRAMME</Label>
-          <h1>How intelligent systems form knowledge—and act on it.</h1>
-          <p className="vh-reference-deck">We investigate the mechanisms that let systems build representations, revise knowledge, transfer methods and act under uncertainty.</p>
-          <p className="vh-reference-body">Each paper makes its question, assumptions, method, results and limitations inspectable. Formal analysis is distinguished from simulation; implementation is distinguished from validation. We publish what the evidence supports, not what a stronger headline would imply.</p>
+          <h1>The foundations of intelligence, from representation to reliable action.</h1>
+          <p className="vh-reference-deck">We study how intelligent systems construct representations, preserve evidence, revise beliefs, transfer methods and act when the world changes.</p>
+          <p className="vh-reference-body">Our work moves between formal models, implemented mechanisms and controlled experiments. Each paper states its assumptions, protocol, baselines, results and limitations. A simulation is not a deployment study; a formal implication is not an empirical finding.</p>
           <div className="research-index-hero-links"><a href="#publications">Read the research <Arrow/></a><a href="/policy">How we evaluate <Arrow/></a></div>
         </div>
         <figure className="research-index-hero-art editorial-image-plate"><img src="/artwork/vishn-research-field.svg" alt="An original geometric research plate showing interacting systems, measured relations and state transitions."/><figcaption><span>FIG. 02</span><span>GEOMETRY OF INTERDEPENDENT SYSTEMS</span></figcaption></figure>
@@ -28,7 +28,7 @@ export function ResearchPage() {
 
     <section className="research-area-section">
       <div className="research-section-heading">
-        <div><Label>AREAS OF INVESTIGATION</Label><h2>The questions beneath the capabilities.</h2></div>
+        <div><Label>AREAS OF INVESTIGATION</Label><h2>Four problems that shape reliable intelligence.</h2></div>
         <p>These questions overlap. A system cannot reason well from information it cannot interpret, learn reliably from evidence it cannot assess, or act safely without knowing whether its assumptions still hold.</p>
       </div>
       <div className="research-area-grid">
@@ -41,17 +41,17 @@ export function ResearchPage() {
 
     <section className="research-publications-section" id="publications">
       <div className="research-section-heading research-publications-heading">
-        <div><Label>THREE CORE RESEARCH PAPERS</Label><h2>Three investigations. Three standards of evidence.</h2></div>
-        <p>The public catalogue brings together three investigations. They differ in method and evidential status; each makes those boundaries explicit and identifies the work still needed.</p>
+        <div><Label>THREE CORE RESEARCH PAPERS</Label><h2>Three primary investigations.</h2></div>
+        <p>The papers address decision validity, evidence revision and source dependence. They are deliberately bounded studies, not claims of solved general intelligence. Each identifies what its method establishes—and what remains untested.</p>
       </div>
       <ResearchPublicationIndex/>
     </section>
 
     <section className="research-method-section">
-      <div><Label>READING THE RECORD</Label><h2>What has been shown—and what has not.</h2></div>
+      <div><Label>READING THE RECORD</Label><h2>Evidence before assertion.</h2></div>
       <div className="research-method-copy">
-        <p>A formal result establishes what follows from stated assumptions. A synthetic experiment describes behaviour in a defined simulation. An engineering record documents an implementation. Each can be useful; none should be mistaken for the others.</p>
-        <p>We report the scope of each test, the baselines used, the limitations observed and the work still required. Where the evidence does not settle a question, we leave it open.</p>
+        <p>A formal result establishes what follows from stated assumptions. A synthetic experiment describes behaviour inside a specified generator. An implementation record shows what has been built. These forms of evidence answer different questions and cannot be substituted for one another.</p>
+        <p>We report the scope of each test, the strength of its baselines, uncertainty in its measurements and the failure cases it does not cover. Where the evidence does not settle a question, we leave it open.</p>
         <a href="/policy">Read the research and evaluation standard <Arrow/></a>
       </div>
     </section>

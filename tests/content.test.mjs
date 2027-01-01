@@ -41,16 +41,17 @@ test('public research catalogue contains exactly three selected papers',()=>{
 });
 
 test('homepage leads with its research thesis and uses original model-formation artwork',()=>{
- const home=read('src/VishnHome.tsx'),css=read('src/styles/editorial-release.css'),art=read('public/artwork/vishn-research-field.svg');
- assert.ok(home.includes('Intelligence is a system, not a single capability.'));
+ const home=read('src/VishnHome.tsx'),css=read('src/styles/editorial-system-2027.css'),art=read('public/artwork/vishn-research-field.svg');
+ assert.ok(home.includes('Research for intelligence that can reason, learn and act reliably.'));
  assert.ok(home.includes('represent the world'));
  assert.ok(home.includes('FORMAL QUESTIONS'));
  assert.ok(home.includes('CONCEPTUAL ARTWORK · NOT DATA') || home.includes('CONCEPTUAL RESEARCH PLATE'));
  assert.ok(home.includes('/artwork/vishn-research-field.svg'));
- assert.ok(art.includes('A field model of intelligence'));
- assert.ok(art.includes('REPRESENTATION'));
+ assert.ok(art.includes('A study in evidence, relation and state'));
+ assert.ok(art.includes('OBSERVATION FIELD'));
  assert.ok(css.includes('prefers-reduced-motion:reduce'));
- assert.ok(css.includes('--vr-paper:#e8ddd1'));
+ assert.ok(css.includes('--vishn-paper:#f3f0e7'));
+ assert.ok(css.includes('--vishn-copper:#c58a64'));
  assert.ok(!home.includes('frontier'));
  assert.ok(!home.includes('groundbreaking'));
 });

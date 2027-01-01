@@ -20,7 +20,7 @@ export function SiteFooter() {
             <img src="/vishn-mark.svg" alt="" width="34" height="34" />
             <span>Vishn</span>
           </a>
-          <p>An independent effort to understand how intelligent systems represent, learn, reason and act.</p>
+          <p>An independent research initiative developing the mathematical and computational foundations of intelligent systems.</p>
           <div className="vh-footer-social" aria-label="Contact Vishn">
             {contacts.map(({ label, href, icon }) => (
               <a key={label} href={href} target={href.startsWith('http') ? '_blank' : undefined} rel={href.startsWith('http') ? 'noreferrer' : undefined} aria-label={label} title={label}>

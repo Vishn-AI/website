@@ -14,7 +14,7 @@ type Publication = {
 
 const publications: Publication[] = [
   {
-    code: 'FORMAL ANALYSIS',
+    code: 'WORKING PAPER',
     type: 'FORMAL WORKING PAPER',
     area: 'AGENCY & CONTROL',
     title: 'Decision validity at the boundary of action',
@@ -25,7 +25,7 @@ const publications: Publication[] = [
     alt: 'Formal diagram of a decision crossing a conditional effect boundary.'
   },
   {
-    code: 'SYNTHETIC EVALUATION',
+    code: 'RESEARCH STUDY',
     type: 'SYNTHETIC EXPERIMENT',
     area: 'EVIDENCE & PROVENANCE',
     title: 'Evidence-bound decisions under delayed correction',
@@ -36,7 +36,7 @@ const publications: Publication[] = [
     alt: 'Layered evidence records with provenance and a revision boundary.'
   },
   {
-    code: 'SYNTHETIC STUDY',
+    code: 'RESEARCH STUDY',
     type: 'SYNTHETIC MECHANISM STUDY',
     area: 'EVIDENCE & PROVENANCE',
     title: 'Correlated evidence and false independence',

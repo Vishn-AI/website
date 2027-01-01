@@ -37,9 +37,9 @@ function route(path: string) {
 }
 type PageMetadata = { title: string; description: string; image: string; type?: string; publishedTime?: string };
 const pageMetadata: Record<string, PageMetadata> = {
-  '/': { title: 'Home / Vishn', description: 'Vishn studies how intelligent systems represent the world, reason from evidence, learn and act.', image: 'https://vishn.pages.dev/vishn-logo.webp' },
-  '/systems': { title: 'Systems / Vishn', description: 'The current engineering foundation and its documented capability boundaries.', image: 'https://vishn.pages.dev/vishn-logo.webp' },
-  '/research': { title: 'Research / Vishn', description: 'Research on evidence, learning, decision validity and reliable action.', image: 'https://vishn.pages.dev/vishn-logo.webp' },
+  '/': { title: 'Home / Vishn', description: 'Independent research into how intelligent systems represent information, acquire capabilities, reason from evidence and act in changing environments.', image: 'https://vishn.pages.dev/vishn-logo.webp' },
+  '/systems': { title: 'Systems / Vishn', description: 'The engineering foundation for persistent research execution, evidence records and verified action, including current limitations.', image: 'https://vishn.pages.dev/vishn-logo.webp' },
+  '/research': { title: 'Research / Vishn', description: 'Research papers, experiments and technical records on representation, evidence, learning, decision validity and reliable action.', image: 'https://vishn.pages.dev/vishn-logo.webp' },
   '/research/general-intelligence': { title: 'General intelligence / Vishn', description: 'A research agenda for representation, reasoning, memory, learning, planning and scientific discovery.', image: 'https://vishn.pages.dev/vishn-logo.webp', type: 'article' },
   '/research/exp-003': { title: 'EXP-003 / Vishn', description: 'A six-history semantic counterexample study of valid time, transaction time and authority-ranked evidence.', image: 'https://vishn.pages.dev/vishn-logo.webp', type: 'article', publishedTime: '2026-12-21' },
   '/research/exp-006': { title: 'EXP-006 / Vishn', description: 'A synthetic pilot and negative result for provenance-aware temporal state under operational faults.', image: 'https://vishn.pages.dev/vishn-logo.webp', type: 'article', publishedTime: '2026-12-24' },

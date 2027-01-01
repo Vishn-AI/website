@@ -17,7 +17,7 @@ const captions: Record<ArtworkVariant, string> = {
 };
 export function ReferenceArtwork({ variant = 'observatory', className = '', showSources = true }: { variant?: ArtworkVariant; className?: string; showSources?: boolean }) {
   const p = palettes[variant];
-  return <figure className={\`vh-reference-artwork vh-reference-artwork--\${variant} \${className}\`} aria-label={captions[variant]}>
+  return <figure className={`vh-reference-artwork vh-reference-artwork--${variant} ${className}`} aria-label={captions[variant]}>
     <svg className="vh-artwork-canvas" viewBox="0 0 620 440" role="img" aria-label={captions[variant]} xmlns="http://www.w3.org/2000/svg">
       <rect width="620" height="440" fill="#eeeae1"/>
       <path d="M0 336 C110 285 154 371 258 320 S430 270 620 330 V440 H0Z" fill={p[2]} opacity=".8"/>

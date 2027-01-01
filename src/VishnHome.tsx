@@ -1,7 +1,7 @@
 const studies = [
-  { area:'AGENCY & CONTROL', title:'Decision validity at the boundary of action', summary:'A formal account of the gap between checking an operation and the moment it takes effect. It separates validity, conditional commit, duplicate suppression and independent verification.', status:'Formal model · Confirmatory evaluation not yet completed', href:'/research/exp-005', image:'/artwork/exp-005-validity-boundary.svg', alt:'A formal illustration of a decision moving through validation, conditional commit and independent verification.' },
-  { area:'EVIDENCE & PROVENANCE', title:'Evidence-bound decisions under delayed correction', summary:'A controlled simulation of decisions whose supporting records may arrive late, be corrected or be superseded. It examines the trade-off between false authorisation and conservative blocking.', status:'Synthetic experiment · Conclusions limited to the stated generator', href:'/research/exp-002', image:'/artwork/exp-002-evidence-bound.svg', alt:'A layered evidence record showing provenance, revision and a decision boundary.' },
-  { area:'EVIDENCE & PROVENANCE', title:'When many reports are only one source', summary:'A synthetic study of correlated evidence. It tests how copied reports distort aggregation, and when provenance-aware grouping better reflects the number of genuinely independent observations.', status:'Synthetic study · 100 seeds · 300,000 generated cases', href:'/research/exp-004', image:'/artwork/exp-004-correlated-evidence.svg', alt:'Evidence reports grouped by shared upstream origins.' }
+  { area:'AGENCY & CONTROL', title:'Decision validity at the boundary of action', summary:'A formal account of the gap between checking an operation and the moment it takes effect. It separates validity, conditional commit, duplicate suppression and independent verification.', status:'Formal model · Confirmatory evaluation not yet completed', href:'/research/exp-005', image:'/artwork/decision-validity-plate.svg', alt:'A formal illustration of a decision moving through validation, conditional commit and independent verification.' },
+  { area:'EVIDENCE & PROVENANCE', title:'Evidence-bound decisions under delayed correction', summary:'A controlled simulation of decisions whose supporting records may arrive late, be corrected or be superseded. It examines the trade-off between false authorisation and conservative blocking.', status:'Synthetic experiment · Conclusions limited to the stated generator', href:'/research/exp-002', image:'/artwork/evidence-revision-plate.svg', alt:'A layered evidence record showing provenance, revision and a decision boundary.' },
+  { area:'EVIDENCE & PROVENANCE', title:'When many reports are only one source', summary:'A synthetic study of correlated evidence. It tests how copied reports distort aggregation, and when provenance-aware grouping better reflects the number of genuinely independent observations.', status:'Synthetic study · 100 seeds · 300,000 generated cases', href:'/research/exp-004', image:'/artwork/correlated-evidence-plate.svg', alt:'Evidence reports grouped by shared upstream origins.' }
 ];
 const questions = [
   ['Representation','How can a system build useful models of the world, preserve relationships and recognise when its assumptions no longer fit?'],
@@ -19,7 +19,7 @@ const cycle = [
 ];
 function FieldPlate() {
   return <figure className="vishn-field-plate">
-    <img src="/artwork/intelligence-emergence.svg" alt="Original scientific artwork: separate observations resolving into a structured model."/>
+    <img src="/artwork/intelligence-atlas.svg" alt="Original scientific artwork: separate observations resolving into a structured model."/>
     <figcaption className="vishn-field-caption"><span>VISHN / INTELLIGENCE AS A SYSTEM</span><span>CONCEPTUAL ARTWORK · NOT DATA</span></figcaption>
   </figure>;
 }

@@ -43,7 +43,7 @@ for(const route of routes) for(const width of viewports) test(`${route.name} ren
  expect((await heading.innerText()).trim().length).toBeGreaterThan(8);
  const visual=page.locator('main .vh-artwork-canvas, main img').first();
  await expect(visual).toBeVisible();
- const externalImages=await page.locator('main img').evaluateAll(images=>images.map(img=>img.getAttribute('src')).filter(src=>src&&/^https?:///.test(src)));
+ const externalImages=await page.locator('main img').evaluateAll(images=>images.map(img=>img.getAttribute('src')).filter(src=>src&&src.startsWith('http')));
  expect(externalImages).toEqual([]);
 
  if(route.path==='/'){

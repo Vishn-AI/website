@@ -7,7 +7,7 @@ export function HomePageEditorial() {
       <p className="vh-home-introduction">Vishn is an independent research initiative studying the mathematical and computational foundations of intelligent systems. We investigate how systems represent the world, reason from evidence, learn reusable methods and act—and build working systems to test those ideas.</p>
     </header>
     <figure className="vh-home-image">
-      <img src="/artwork/classical-study.svg" alt="An original study of mathematical form and connected structures."/>
+      <img src="/artwork/armillary-state.svg" alt="An original scientific engraving of nested state spaces and intersecting orbital planes."/>
       <figcaption><span>VISHN / RESEARCH</span><span>MATHEMATICS · COMPUTATION · INTELLIGENCE</span></figcaption>
     </figure>
     <section className="vh-home-statement"><div className="vh-home-statement-label">OUR APPROACH</div><div className="vh-home-statement-copy"><h2>Understand the mechanism. Build the system. Test what it can do.</h2><p>We move between mathematical analysis, computational models and controlled experiments. We make ideas concrete in working systems, then test their behaviour against explicit evidence, meaningful baselines and stated limitations.</p></div></section>

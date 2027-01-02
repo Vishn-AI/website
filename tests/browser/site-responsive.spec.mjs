@@ -1,11 +1,12 @@
 import {test,expect} from '@playwright/test';
 const baseURL=process.env.BASE_URL||'https://vishn.pages.dev';
 const release=process.env.RELEASE_ID||'local';
-const viewports=[1440,768,390];
+const viewports=[1440,1280,768,390,360];
 const routes=[
  {path:'/',name:'home',title:'Home / Vishn'},
  {path:'/systems',name:'systems',title:'Systems / Vishn'},
  {path:'/research',name:'research',title:'Research / Vishn'},
+ {path:'/research/decision-validity',name:'decision-validity',title:'Decision validity / Vishn'},
  {path:'/research/exp-002',name:'exp-002',title:'Evidence-bound decisions / Vishn'},
  {path:'/research/exp-003',name:'exp-003',title:'Bitemporal authority selection / Vishn'},
  {path:'/research/exp-004',name:'exp-004',title:'Correlated evidence / Vishn'},
@@ -23,9 +24,9 @@ const routes=[
  {path:'/policy',name:'policy',title:'Policy / Vishn'},
  {path:'/contact',name:'contact',title:'Contact / Vishn'}
 ];
-const primary=['Research','Systems','Policy','Company'];
+const primary=['Research','Policy','Company','Systems'];
 
-test('browser favicon is the supplied emblem image',async({page,request})=>{
+test('browser tab uses the official Vishn emblem',async({page,request})=>{
  const response=await request.get(new URL('/vishn-logo.webp',baseURL).toString());
  expect(response.status()).toBe(200);
  expect(response.headers()['content-type']).toContain('image/webp');
@@ -33,7 +34,7 @@ test('browser favicon is the supplied emblem image',async({page,request})=>{
  await expect(page.locator('link[rel="icon"]')).toHaveAttribute('href','/vishn-logo.webp');
 });
 
-for(const route of routes) for(const width of viewports) test(route.name + ' renders at ' + width + 'px without overflow',async({page})=>{
+for(const route of routes) for(const width of viewports) test(route.name+' renders at '+width+'px without overflow',async({page})=>{
  await page.setViewportSize({width,height:1000});
  const url=new URL(route.path,baseURL);url.searchParams.set('release',release);
  const response=await page.goto(url.toString(),{waitUntil:'domcontentloaded'});
@@ -42,52 +43,55 @@ for(const route of routes) for(const width of viewports) test(route.name + ' ren
  const heading=page.locator('main h1').first();
  await expect(heading).toBeVisible();
  expect((await heading.innerText()).trim().length).toBeGreaterThan(8);
- const visual=page.locator('main .vh-artwork-canvas, main img').first();
- await expect(visual).toBeVisible();
- const imageNodes=await page.locator('main img').evaluateAll(images=>images.map(img=>({alt:img.getAttribute('alt'),src:img.getAttribute('src')})));
- expect(imageNodes.every(img=>Boolean(img.alt?.trim()))).toBe(true);
- expect(imageNodes.every(img=>!img.src?.startsWith('http'))).toBe(true);
 
- if(route.path==='/'){
-  await expect(page.locator('main h1')).toContainText('Research into the systems that make intelligence possible');
-  await expect(page.locator('main')).toContainText('FORMAL QUESTIONS');
-  await expect(page.locator('.vishn-question-grid article')).toHaveCount(4);
-  await expect(page.locator('.vishn-study-card').first()).toContainText('SELECTED PAPER');
- }
- if(route.path==='/research'){
-  await expect(page.locator('#publications')).toBeVisible();
-  await expect(page.locator('.research-area-card')).toHaveCount(4);
-  await expect(page.locator('.research-publication')).toHaveCount(3);
-  await expect(page.locator('.research-publication').first()).toContainText('FORMAL ANALYSIS');
-  await expect(page.locator('.research-publication').last()).toContainText('SYNTHETIC STUDY');
- }
+ const imageNodes=await page.locator('main img').evaluateAll(images=>images.map(img=>({alt:img.getAttribute('alt'),src:img.getAttribute('src'),complete:img.complete,naturalWidth:img.naturalWidth})));
+ expect(imageNodes.every(img=>Boolean(img.alt?.trim()))).toBe(true);
+ expect(imageNodes.every(img=>Boolean(img.src?.startsWith('/')))).toBe(true);
+ expect(imageNodes.every(img=>img.complete&&img.naturalWidth>0)).toBe(true);
+
  const dims=await page.evaluate(()=>({viewport:innerWidth,document:document.documentElement.scrollWidth,body:document.body.scrollWidth}));
  expect(dims.document).toBeLessThanOrEqual(width);
  expect(dims.body).toBeLessThanOrEqual(width);
- const brand=page.locator('.vishn-brand');
+
+ const header=page.locator('.vh-header');
+ await expect(header).toBeVisible();
+ const brand=page.locator('.vh-brand');
  await expect(brand).toBeVisible();
- await expect(brand.locator('span')).toHaveText('Vishn');
- await expect(brand.locator('img')).toHaveAttribute('src','/vishn-mark.svg');
- await expect(page.locator('.vishn-footer')).toBeVisible();
- await expect(page.locator('.vishn-footer-contact')).toHaveAttribute('href','https://github.com/Vishn-AI/VishnAI/issues');
- if(width>900){
-  const navLabels=await page.locator('.vishn-primary-nav a').allTextContents();
+ await expect(brand.locator('.vh-brand-word')).toHaveText('V/SHN');
+ await expect(brand.locator('.vh-brand-logo')).toHaveAttribute('src','/vishn-mark.svg');
+ await expect(page.locator('.site-footer')).toBeVisible();
+ for(const label of ['GitHub','Discord','Email']) await expect(page.locator('.vh-footer-social a[aria-label="'+label+'"]')).toBeVisible();
+ expect(await page.getByText('Skip to content',{exact:false}).count()).toBe(0);
+
+ if(width>680){
+  const navLabels=await page.locator('.vh-nav a').allTextContents();
   expect(navLabels).toEqual(primary);
  }else{
-  const menu=page.getByRole('button',{name:'Menu'});
-  await expect(menu).toBeVisible();
-  await menu.click();
-  const nav=page.locator('#vishn-mobile-navigation');
-  await expect(nav).toBeVisible();
-  for(const label of primary) await expect(nav.getByRole('link',{name:new RegExp(label)})).toBeVisible();
-  await page.getByRole('button',{name:'Close'}).click();
-  await expect(nav).toHaveCount(0);
+  await expect(page.locator('.vh-nav').first()).toBeHidden();
+  await expect(page.locator('.vh-nav-right')).toBeHidden();
  }
- if(route.path==='/'||route.path==='/research'){
+
+ if(route.path==='/'){
+  await expect(heading).toContainText('An answer is only useful if it still holds when the world changes.');
+  await expect(page.locator('.ar-publication')).toHaveCount(3);
+ }
+ if(route.path==='/research'){
+  await expect(heading).toContainText('Research into the mechanisms of intelligence.');
+  await expect(page.locator('.ar-area-list article')).toHaveCount(4);
+  await expect(page.locator('.ar-publication')).toHaveCount(3);
+  await expect(page.locator('main input, main [type="search"]')).toHaveCount(0);
+  await expect(page.locator('main')).not.toContainText('Search the papers');
+ }
+ if(route.path==='/research/decision-validity'||route.path.startsWith('/research/exp-')||route.path.startsWith('/research/genesis-')||route.path.startsWith('/research/vsk-')||route.path.startsWith('/research/ced-')){
+  await expect(page.locator('.rp-header h1')).toBeVisible();
+  await expect(page.locator('.ar-article-image img')).toBeVisible();
+  await expect(page.locator('.rp-reading-layout')).toBeVisible();
+ }
+ if(route.path==='/'||route.path==='/research'||route.path==='/company'||route.path==='/systems'){
   await page.evaluate(()=>scrollTo(0,120));
-  await expect.poll(()=>page.locator('.vishn-header').getAttribute('class')).toContain('is-compact');
+  await expect.poll(()=>header.getAttribute('class')).toContain('is-compact');
   await page.evaluate(()=>scrollTo(0,0));
  }
- if(['/','/research','/systems','/company','/policy'].includes(route.path)&&(width===1440||width===390))
-  await page.screenshot({path:'artifacts/' + route.name + '-' + width + '.png',fullPage:false,animations:'disabled'});
+ if((route.path==='/'||route.path==='/research'||route.path==='/company'||route.path==='/systems')&&(width===1440||width===390))
+  await page.screenshot({path:'artifacts/'+route.name+'-'+width+'.png',fullPage:false,animations:'disabled'});
 });

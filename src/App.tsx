@@ -41,7 +41,7 @@ function route(path: string) {
 }
 type PageMetadata = { title: string; description: string; image: string; type?: string; publishedTime?: string };
 const pageMetadata: Record<string, PageMetadata> = {
-  '/': { title: 'Home / Vishn', description: 'Vishn studies how intelligent systems preserve evidence, recheck decisions and verify outcomes as the world changes.', image: 'https://vishn.pages.dev/artwork/home-evidence-still-life.svg' },
+  '/': { title: 'Home / Vishn', description: 'Vishn develops the foundations of reliable intelligent systems: representation, evidence, reasoning, learning and verified action.', image: 'https://vishn.pages.dev/artwork/home-evidence-still-life.svg' },
   '/contact': { title: 'Contact / Vishn', description: 'Research correspondence and technical enquiries for Vishn.', image: 'https://vishn.pages.dev/editorial/intelligence-field.svg' },
   '/systems': { title: 'Systems / Vishn', description: 'The engineering foundations for persistent research execution, evidence records and verified action.', image: 'https://vishn.pages.dev/editorial/decision-boundary.svg' },
   '/research': { title: 'Research / Vishn', description: 'Research into temporal evidence, decision validity and source dependence in systems that reason and act.', image: 'https://vishn.pages.dev/editorial/intelligence-field.svg' },
@@ -62,7 +62,7 @@ const pageMetadata: Record<string, PageMetadata> = {
   '/research/evidence-bound-decisions': { title: 'Evidence-bound decisions under delayed correction / Vishn', description: 'A synthetic study of evidence identity, delayed corrections, false authorisation and the cost of blocking.', image: 'https://vishn.pages.dev/artwork/evidence-revision-plate.svg', type: 'article', publishedTime: '2026-12-24' },
   '/research/correlated-evidence': { title: 'When many reports are only one source / Vishn', description: 'A synthetic study of source dependence, copying and false corroboration in aggregated reports.', image: 'https://vishn.pages.dev/artwork/correlated-evidence-plate.svg', type: 'article', publishedTime: '2026-12-23' },
   '/research/exp-005': { title: 'Decision validity / Vishn', description: 'A formal model of decision validity when delegated actions cross a changing state boundary.', image: 'https://vishn.pages.dev/editorial/decision-boundary.svg', type: 'article', publishedTime: '2026-12-30' },
-  '/company': { title: 'Company / Vishn', description: 'An independent research initiative developing the mathematical and computational foundations of intelligent systems.', image: 'https://vishn.pages.dev/editorial/clouds.svg' },
+  '/company': { title: 'Company / Vishn', description: 'Research into how intelligent systems represent the world, preserve evidence, revise decisions and verify outcomes.', image: 'https://vishn.pages.dev/editorial/clouds.svg' },
   '/policy': { title: 'Policy / Vishn', description: 'The principles governing research, evaluation, engineering and public claims at Vishn.', image: 'https://vishn.pages.dev/editorial/intelligence-field.svg' },
 };
 function setMeta(attribute: 'name' | 'property', key: string, value: string) {

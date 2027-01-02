@@ -153,7 +153,7 @@ function R001() {
 
 function EvidenceGatedEvolution() {
   return <ArticleFrame title="Evidence-gated evolution of operational decision policies"
-    image="/artwork/evolution-gate.svg" imageAlt="Verified outcomes feed bounded candidate search, holdout evaluation and a separate authorised promotion decision."
+    image="/artwork/editorial-decision.svg" imageAlt="Verified outcomes feed bounded candidate search, holdout evaluation and a separate authorised promotion decision."
     figureCaption="PROPOSED CONTROL FLOW · NOT AN AUTONOMOUS DEPLOYMENT"
     date="30 DECEMBER 2026"
     abstract="This engineering research note describes a bounded prototype for proposing policy-threshold changes from verified operational outcomes. It separates candidate search from live-policy promotion and identifies the evaluation needed before any improvement claim is justified."

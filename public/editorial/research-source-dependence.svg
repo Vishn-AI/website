@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 720" fill="none"><defs>
+<linearGradient id="bg" x2="1" y2="1"><stop stop-color="#e4ddd1"/><stop offset="1" stop-color="#c8c3b7"/></linearGradient>
+<radialGradient id="orb" cx="28%" cy="22%"><stop stop-color="#fff7e8"/><stop offset=".25" stop-color="#d5c7b4"/><stop offset=".68" stop-color="#9c8f7e"/><stop offset="1" stop-color="#5f6258"/></radialGradient>
+<linearGradient id="ribbon" x2="1" y2="1"><stop stop-color="#708574" stop-opacity=".9"/><stop offset=".5" stop-color="#d2b49a" stop-opacity=".75"/><stop offset="1" stop-color="#a66d4c" stop-opacity=".9"/></linearGradient>
+<pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" stroke="#526052" stroke-opacity=".12"/></pattern>
+<filter id="shadow"><feGaussianBlur stdDeviation="22"/></filter><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2"/><feComponentTransfer><feFuncA type="table" tableValues="0 .05"/></feComponentTransfer></filter>
+</defs>
+<path fill="url(#bg)" d="M0 0h1440v720H0z"/><path fill="url(#grid)" d="M0 0h1440v720H0z"/>
+<ellipse cx="720" cy="590" rx="500" ry="48" fill="#514a40" opacity=".2" filter="url(#shadow)"/>
+<g opacity=".85"><path d="M170 370C320 80 520 70 720 360S1120 650 1270 360" stroke="url(#ribbon)" stroke-width="52" opacity=".45"/><path d="M170 370C320 650 520 650 720 360S1120 70 1270 360" stroke="#f6efe4" stroke-width="3"/><path d="M170 370C320 80 520 70 720 360S1120 650 1270 360" stroke="#667969" stroke-width="2.5"/><path d="M170 370C320 650 520 650 720 360S1120 70 1270 360" stroke="#a46e4d" stroke-width="2.5"/></g>
+<g fill="url(#orb)" stroke="#f8f0e4" stroke-width="5"><circle cx="170" cy="370" r="40"/><circle cx="420" cy="185" r="30"/><circle cx="720" cy="360" r="112"/><circle cx="1020" cy="535" r="30"/><circle cx="1270" cy="360" r="40"/></g>
+<circle cx="720" cy="360" r="75" stroke="#f6efe4" stroke-width="2" opacity=".7"/><circle cx="720" cy="360" r="45" stroke="#6d796d" stroke-width="1.5" opacity=".8"/>
+<path d="M420 185L720 360L1020 535M420 535L720 360L1020 185" stroke="#f7f0e5" stroke-opacity=".6" stroke-width="2"/>
+<g fill="#a66f4d"><circle cx="420" cy="535" r="8"/><circle cx="1020" cy="185" r="8"/></g>
+<rect width="1440" height="720" filter="url(#grain)" opacity=".28"/>
+</svg>

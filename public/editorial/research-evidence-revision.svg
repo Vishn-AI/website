@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 720" fill="none"><defs>
+<linearGradient id="bg" x2="1" y2="1"><stop stop-color="#eee7dc"/><stop offset="1" stop-color="#cfc5b6"/></linearGradient>
+<linearGradient id="sheet" x2="1" y2="1"><stop stop-color="#fffaf0"/><stop offset=".6" stop-color="#e2d7c6"/><stop offset="1" stop-color="#b6a995"/></linearGradient>
+<linearGradient id="copper" x2="0" y2="1"><stop stop-color="#d6a47d"/><stop offset="1" stop-color="#8a5b41"/></linearGradient>
+<radialGradient id="glass" cx="30%" cy="24%"><stop stop-color="#fef8ec" stop-opacity=".95"/><stop offset=".4" stop-color="#8da091" stop-opacity=".8"/><stop offset="1" stop-color="#53685c" stop-opacity=".9"/></radialGradient>
+<filter id="shadow"><feGaussianBlur stdDeviation="18"/></filter>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="table" tableValues="0 .06"/></feComponentTransfer></filter>
+</defs>
+<path fill="url(#bg)" d="M0 0h1440v720H0z"/><path d="M0 590C280 540 480 610 720 572s430-100 720-44v192H0z" fill="#bdb3a4" opacity=".35"/>
+<ellipse cx="700" cy="600" rx="470" ry="42" fill="#554b40" opacity=".2" filter="url(#shadow)"/>
+<g transform="translate(250 100) rotate(-8 260 230)">
+<rect x="30" y="25" width="490" height="470" rx="5" fill="#7d7265" opacity=".2"/>
+<rect x="0" y="0" width="490" height="470" rx="4" fill="url(#sheet)" stroke="#9d9181" stroke-width="2"/>
+<path d="M42 82H440M42 128H440M42 174H440M42 220H440M42 266H440M42 312H440M42 358H440M42 404H440" stroke="#94897b" stroke-opacity=".28"/>
+<path d="M55 360C120 334 140 230 218 252s95 117 160 58 45-102 78-150" stroke="#65786b" stroke-width="4"/>
+<path d="M55 360C120 334 140 230 218 252s95 117 160 58 45-102 78-150" stroke="#f8f0e4" stroke-width="1.4" stroke-dasharray="4 8"/>
+<circle cx="218" cy="252" r="13" fill="url(#copper)" stroke="#f8f0e4" stroke-width="4"/>
+<circle cx="378" cy="310" r="13" fill="#637a6b" stroke="#f8f0e4" stroke-width="4"/>
+<path d="M405 32l55 50-55 50-55-50z" fill="#b9aa96" stroke="#8e8375"/>
+</g>
+<g transform="translate(835 120)">
+<path d="M60 60C180-10 330 30 390 150s30 250-90 300-260 20-320-100S-60 130 60 60Z" fill="url(#glass)" opacity=".84" stroke="#f7f0e4" stroke-width="3"/>
+<path d="M38 210C110 130 190 105 260 150s115 120 185 65" stroke="#f7f0e4" stroke-width="3" opacity=".9"/>
+<path d="M12 280C95 210 180 185 255 225s120 95 205 35" stroke="#a76f4f" stroke-width="4"/>
+<path d="M65 345C150 285 210 280 280 315s110 45 155 5" stroke="#42584a" stroke-width="2" opacity=".8"/>
+<circle cx="260" cy="150" r="15" fill="#b77d58" stroke="#f8f0e4" stroke-width="4"/>
+<circle cx="465" cy="215" r="12" fill="#f7efe3" stroke="#627668" stroke-width="3"/>
+</g>
+<path d="M90 560C300 500 400 530 520 570M920 590C1090 540 1210 520 1370 540" stroke="#9b6c4f" stroke-width="2" opacity=".5"/>
+<rect width="1440" height="720" filter="url(#grain)" opacity=".3"/>
+</svg>

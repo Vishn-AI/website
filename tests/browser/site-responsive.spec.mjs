@@ -89,11 +89,11 @@ for(const route of routes) for(const width of viewports) test(route.name+' rende
  }
 
  if(route.path==='/'){
-  await expect(heading).toContainText('An answer is only useful if it still holds when the world changes.');
+  await expect(heading).toContainText('Beyond the answer: the foundations of intelligence that can reason, learn and act.');
   await expect(page.locator('.ar-publication')).toHaveCount(3);
  }
  if(route.path==='/research'){
-  await expect(heading).toContainText('Research into the mechanisms of intelligence.');
+  await expect(heading).toContainText('How can an intelligent system know, learn and act reliably?');
   await expect(page.locator('.ar-area-list article')).toHaveCount(4);
   await expect(page.locator('.ar-publication')).toHaveCount(3);
   await expect(page.locator('main input, main [type="search"]')).toHaveCount(0);

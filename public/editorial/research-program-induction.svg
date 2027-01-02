@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 720" fill="none"><defs>
+<linearGradient id="bg" x2="1" y2="1"><stop stop-color="#eee6d9"/><stop offset="1" stop-color="#c9c4b8"/></linearGradient>
+<linearGradient id="stone" x2="1" y2="1"><stop stop-color="#f9f3e8"/><stop offset=".55" stop-color="#b9ae9d"/><stop offset="1" stop-color="#77776b"/></linearGradient>
+<linearGradient id="green" x2="0" y2="1"><stop stop-color="#8a9a88"/><stop offset="1" stop-color="#43594a"/></linearGradient>
+<filter id="shadow"><feGaussianBlur stdDeviation="18"/></filter><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="2"/><feComponentTransfer><feFuncA type="table" tableValues="0 .05"/></feComponentTransfer></filter>
+</defs>
+<path fill="url(#bg)" d="M0 0h1440v720H0z"/><path d="M0 550C300 480 510 570 730 530s450-70 710-15v205H0z" fill="#b9ae9e" opacity=".28"/>
+<ellipse cx="700" cy="590" rx="480" ry="50" fill="#50483f" opacity=".22" filter="url(#shadow)"/>
+<g transform="translate(150 110)">
+<path d="M180 0C280 80 300 210 180 380 60 210 80 80 180 0Z" fill="url(#stone)" stroke="#8d8274" stroke-width="2"/>
+<path d="M180 25V355M108 150H252M95 245H265" stroke="#f9f2e6" stroke-opacity=".75" stroke-width="2"/>
+<path d="M180 25C125 120 120 260 180 355" stroke="#667869" stroke-width="3"/>
+<path d="M180 25C235 120 240 260 180 355" stroke="#a36d4d" stroke-width="3"/>
+</g>
+<g transform="translate(570 130)">
+<path d="M0 95L150 0l150 95v185H0z" fill="url(#stone)" stroke="#8e8375" stroke-width="2"/>
+<path d="M150 0v280M0 95h300M75 48v232M225 48v232" stroke="#8e8375" stroke-opacity=".55" stroke-width="2"/>
+<path d="M300 95L450 0l150 95v185H300z" fill="#d4c8b7" stroke="#8e8375" stroke-width="2"/>
+<path d="M450 0v280M300 95h300" stroke="#8e8375" stroke-opacity=".55" stroke-width="2"/>
+<path d="M600 95L750 0l150 95v185H600z" fill="url(#green)" stroke="#68776b" stroke-width="2"/>
+<path d="M750 0v280M600 95h300" stroke="#f5eee2" stroke-opacity=".55" stroke-width="2"/>
+<path d="M150 280C240 350 360 350 450 280s210-70 300 0" stroke="#a66e4c" stroke-width="4"/>
+<g fill="#f8f1e5" stroke="#a66e4c" stroke-width="3"><circle cx="150" cy="280" r="13"/><circle cx="450" cy="280" r="13"/><circle cx="750" cy="280" r="13"/></g>
+</g>
+<path d="M110 580C280 520 410 530 540 570M1020 570C1150 520 1270 530 1360 560" stroke="#667869" stroke-width="2" opacity=".6"/>
+<rect width="1440" height="720" filter="url(#grain)" opacity=".25"/>
+</svg>

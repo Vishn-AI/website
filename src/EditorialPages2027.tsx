@@ -7,9 +7,9 @@ const Action = ({href,children,primary=false}:LinkProps) => <a className={primar
 
 type Paper = {category:string; title:string; summary:string; date:string; href:string; image:string; alt:string};
 const papers:Paper[] = [
- {category:'FORMAL ANALYSIS',title:'The validation-to-effect gap in delegated action',summary:'A formal model of the interval between validating an operation and its effect, and of the conditions a target must enforce when the operation commits.',date:'30 DECEMBER 2026',href:'/research/decision-validity',image:'/editorial/decision-boundary.svg',alt:'A curved trajectory crosses a dark grid through four highlighted states.'},
- {category:'CONTROLLED SIMULATION',title:'Evidence-bound decisions under delayed correction',summary:'A synthetic evaluation of decisions made from records that arrive late, conflict with earlier observations or are later corrected.',date:'24 DECEMBER 2026',href:'/research/evidence-bound-decisions',image:'/editorial/evidence-revision.svg',alt:'A rising curve crosses a gridded landscape of changing contours.'},
- {category:'SYNTHETIC STUDY',title:'When many reports are only one source',summary:'A study of shared origins in apparently independent reports, and of how source dependence changes the strength of aggregated evidence.',date:'23 DECEMBER 2026',href:'/research/correlated-evidence',image:'/editorial/source-dependence.svg',alt:'A continuous wave crosses a two-tone field of intersecting geometric arcs.'}
+ {category:'FORMAL ANALYSIS',title:'The validation-to-effect gap in delegated action',summary:'A formal account of what must still be true when an operation takes effect—not merely when it was approved.',date:'30 DECEMBER 2026',href:'/research/decision-validity',image:'/editorial/research-decision-validity.svg',alt:'A formal structure connects a sequence of changing states.'},
+ {category:'CONTROLLED SIMULATION',title:'Evidence-bound decisions under delayed correction',summary:'A controlled study of how delayed corrections alter the evidence behind an operational decision.',date:'24 DECEMBER 2026',href:'/research/evidence-bound-decisions',image:'/editorial/research-evidence-revision.svg',alt:'A sequence of evidence records changes as new information arrives.'},
+ {category:'SYNTHETIC STUDY',title:'When many reports are only one source',summary:'An examination of how shared origins change the weight that can reasonably be given to multiple reports.',date:'23 DECEMBER 2026',href:'/research/correlated-evidence',image:'/editorial/research-source-dependence.svg',alt:'Several reports trace back to a shared underlying source.'}
 ];
 
 const areas = [
@@ -37,8 +37,8 @@ export function HomePage2027(){
  return <div className="ar-page ar-home">
   <header className="ar-home-hero ar-wrap">
    <Eyebrow>VISHN / RESEARCH AND ENGINEERING</Eyebrow>
-   <h1>An answer is only useful if it still holds when the world changes.</h1>
-   <p className="ar-lede">Vishn studies the mathematical and computational foundations of intelligent systems: how they represent a changing world, reason from evidence, acquire reusable methods and act with verifiable results.</p>
+   <h1>Beyond the answer: the foundations of intelligence that can reason, learn and act.</h1>
+   <p className="ar-lede">Vishn is an independent research initiative studying how intelligent systems represent the world, form and revise beliefs, learn reusable methods and act under changing conditions.</p>
    <div className="ar-actions"><Action href="/research" primary>Explore our research</Action><Action href="/systems">Explore our systems</Action></div>
   </header>
   <figure className="ar-home-visual ar-wrap"><img src="/editorial/intelligence-field.svg" alt="A collage of classical sculpture, architectural forms, botanical structures and geometric study." /></figure>
@@ -46,12 +46,12 @@ export function HomePage2027(){
   <section className="ar-home-purpose">
    <div className="ar-wrap ar-purpose-inner">
     <Eyebrow>THE QUESTION</Eyebrow>
-    <div><h2>What makes intelligence dependable beyond a single answer?</h2><p>A system must do more than produce a plausible response. It must keep track of what it knows, revise its conclusions when evidence changes, carry methods into unfamiliar situations and establish whether its actions had the intended effect.</p></div>
+    <div><h2>Intelligence is more than producing a plausible answer.</h2><p>It must maintain a useful account of the world, distinguish observation from inference, revise conclusions when the evidence changes, and establish whether an action had the intended effect. These are connected problems. We study the mechanisms that make them tractable.</p></div>
    </div>
   </section>
 
   <section className="ar-wrap ar-home-research">
-   <div className="ar-section-heading"><div><Eyebrow>SELECTED RESEARCH</Eyebrow><h2>Questions made precise. Results open to examination.</h2></div><p>Our current publications examine decision validity, evidence revision and the dependence between apparently separate sources.</p></div>
+   <div className="ar-section-heading"><div><Eyebrow>SELECTED RESEARCH</Eyebrow><h2>The questions are specific. The evidence is available to inspect.</h2></div><p>Our current publications examine decision validity, evidence revision and the dependence between apparently separate sources.</p></div>
    <PublicationGrid/>
    <div className="ar-section-end"><Action href="/research">View all research</Action></div>
   </section>
@@ -72,20 +72,20 @@ export function ResearchPage2027(){
  return <div className="ar-page ar-research">
   <header className="ar-page-hero ar-wrap">
    <Eyebrow>VISHN / RESEARCH</Eyebrow>
-   <h1>Research into the mechanisms of intelligence.</h1>
-   <p className="ar-lede">We investigate how intelligent systems represent the world, reason from evidence, learn beyond experience and act under changing conditions.</p>
-   <p className="ar-intro">The work moves between mathematical analysis, computational models and controlled experiments. Each publication identifies the question, method, evidence and limits of its conclusions.</p>
+   <h1>How can an intelligent system know, learn and act reliably?</h1>
+   <p className="ar-lede">We study the mechanisms behind representation, reasoning, memory, learning and action—and the conditions under which each can be trusted.</p>
+   <p className="ar-intro">Our work moves between mathematical analysis, executable models and controlled experiments. Each paper sets out its assumptions, methods, results and unresolved questions.</p>
   </header>
 
   <section className="ar-research-areas">
    <div className="ar-wrap">
-    <div className="ar-section-heading"><div><Eyebrow>AREAS OF RESEARCH</Eyebrow><h2>Capabilities and their dependencies.</h2></div><p>These areas organise the programme. They are not independent: reasoning depends on representation, learning depends on evidence, and action depends on a valid account of the world.</p></div>
+    <div className="ar-section-heading"><div><Eyebrow>AREAS OF RESEARCH</Eyebrow><h2>Four connected problems.</h2></div><p>These areas organise the programme. They are not independent: reasoning depends on representation, learning depends on evidence, and action depends on a valid account of the world.</p></div>
     <AreaList/>
    </div>
   </section>
 
   <section className="ar-wrap ar-publications">
-   <div className="ar-section-heading"><div><Eyebrow>PUBLICATIONS</Eyebrow><h2>Research and working papers.</h2></div><p>Three current studies examine different parts of the same problem: how an intelligent system can know what to believe, when to revise it and when it is justified in acting.</p></div>
+   <div className="ar-section-heading"><div><Eyebrow>PUBLICATIONS</Eyebrow><h2>Current research.</h2></div><p>These studies examine evidence, decision-making and the conditions that make an action valid. Each addresses a distinct mechanism; none is presented as a general solution.</p></div>
    <PublicationGrid/>
   </section>
 

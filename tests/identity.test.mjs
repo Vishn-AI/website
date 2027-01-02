@@ -24,7 +24,7 @@ test('primary navigation contains four sections around the centered identity',()
 });
 test('systems page describes the actual four implementation boundaries',()=>{
  const systems=read('src/EditorialPages2027.tsx');
- for(const label of ['VishnAI · independent core','VishnOps · public product','Continuous operation','Decision validity']) assert.ok(systems.includes(label),label);
+ for(const label of ['Independent intelligence core','Applied investigations','Persistent operation','Decision validity']) assert.ok(systems.includes(label),label);
 });
 test('footer routes correspondence through public channels',()=>{
  const footer=read('src/components/SiteFooter.tsx');

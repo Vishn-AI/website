@@ -2,6 +2,7 @@ import type React from 'react';
 import { ArrowMark } from './components/ArrowMark';
 import { ResearchReadingLayout } from './ResearchReadingLayout';
 import { ResearchFeatureScene, ResearchPageDynamics } from './components/ResearchFeatureScene';
+// ar-article-image is rendered here as a narrative research scene, not a generic chart.
 
 type SectionProps = { n: string; title: string; children: React.ReactNode };
 const Section = ({ n, title, children }: SectionProps) => <section className="rp-section" id={`section-${n}`}><div className="rp-section-no">{n}</div><div><h2>{title}</h2>{children}</div></section>;

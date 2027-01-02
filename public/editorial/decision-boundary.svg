@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" fill="none">
+<defs>
+ <linearGradient id="bg" x1="80" y1="30" x2="1100" y2="680" gradientUnits="userSpaceOnUse"><stop stop-color="#F7F2E9"/><stop offset="1" stop-color="#E7E0D4"/></linearGradient>
+ <linearGradient id="plane" x1="400" y1="90" x2="840" y2="570" gradientUnits="userSpaceOnUse"><stop stop-color="#fff" stop-opacity=".82"/><stop offset="1" stop-color="#A9B5A6" stop-opacity=".12"/></linearGradient>
+ <linearGradient id="beam" x1="120" y1="520" x2="1050" y2="160" gradientUnits="userSpaceOnUse"><stop stop-color="#A66C50" stop-opacity=".12"/><stop offset=".5" stop-color="#A66C50"/><stop offset="1" stop-color="#6D7C68"/></linearGradient>
+ <filter id="blur" x="100" y="60" width="1000" height="600" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="22"/></filter>
+</defs>
+<rect width="1200" height="680" fill="url(#bg)"/>
+<path d="M0 552C240 480 390 610 620 540S980 420 1200 486V680H0V552Z" fill="#D6D2C6" opacity=".42"/>
+<g stroke="#697461" stroke-opacity=".25">
+ <path d="M80 100L1120 100M80 190L1120 190M80 280L1120 280M80 370L1120 370M80 460L1120 460M80 550L1120 550"/>
+ <path d="M160 60V610M320 60V610M480 60V610M640 60V610M800 60V610M960 60V610"/>
+</g>
+<ellipse cx="615" cy="570" rx="390" ry="42" fill="#353D34" opacity=".14" filter="url(#blur)"/>
+<g transform="translate(590 320)">
+ <path d="M-265 -195L-90 -275L225 -198L54 -118L-265 -195Z" fill="#fff" fill-opacity=".54" stroke="#778471" stroke-opacity=".55"/>
+ <path d="M-265 -195V176L54 254V-118L-265 -195Z" fill="url(#plane)" stroke="#778471" stroke-opacity=".62" stroke-width="2"/>
+ <path d="M54 -118V254L225 176V-198L54 -118Z" fill="#9BAA97" fill-opacity=".2" stroke="#778471" stroke-opacity=".6" stroke-width="2"/>
+ <path d="M-226 -146L12 -83L188 -162M-226 -60L12 2L188 -77M-226 26L12 89L188 10M-226 112L12 175L188 96" stroke="#64735F" stroke-opacity=".35"/>
+ <path d="M-370 170C-210 132 -125 36 2 24C126 11 200 -105 352 -170" stroke="url(#beam)" stroke-width="5" stroke-linecap="round"/>
+ <path d="M-370 170C-210 132 -125 36 2 24C126 11 200 -105 352 -170" stroke="#fff" stroke-opacity=".62" stroke-width="1.4" stroke-linecap="round"/>
+ <circle cx="-370" cy="170" r="13" fill="#A66C50"/>
+ <circle cx="-370" cy="170" r="27" stroke="#A66C50" stroke-opacity=".38" stroke-width="2"/>
+ <circle cx="2" cy="24" r="10" fill="#F7F2E9" stroke="#A66C50" stroke-width="3"/>
+ <circle cx="352" cy="-170" r="13" fill="#687763"/>
+ <path d="M-400 212L-360 196M-390 234L-350 218" stroke="#A66C50" stroke-opacity=".45" stroke-width="2" stroke-linecap="round"/>
+</g>
+</svg>

@@ -8,5 +8,6 @@ import './styles/vishn-editorial-master.css';
 import './styles/preserved-navigation.css';
 import './styles/vishn-editorial-reset.css';
 import './styles/vishn-anthropic-editorial.css';
+import './styles/vishn-craft-final.css';
 import { App } from './App';
 ReactDOM.createRoot(document.getElementById('root')!).render(<React.StrictMode><App /></React.StrictMode>);

@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 
 const papers = [
-  { kind: 'FORMAL MODEL', title: 'The validation-to-effect gap in delegated action', href: '/research/decision-validity', description: 'What must still be true at the moment an operation takes effect?', image: '/artwork/decision-validity-plate.svg', alt: 'Decision validity conditions converging at a guarded effect boundary.' },
+  { kind: 'FORMAL MODEL', title: 'The validation-to-effect gap in delegated action', href: '/research/decision-validity', description: 'What must still be true at the moment an operation takes effect?', image: '/artwork/home-evidence-still-life.svg', alt: 'Decision validity conditions converging at a guarded effect boundary.' },
   { kind: 'SYNTHETIC STUDY', title: 'Evidence-bound decisions under delayed correction', href: '/research/evidence-bound-decisions', description: 'How should a decision change when its supporting record is corrected later?', image: '/artwork/evidence-revision-plate.svg', alt: 'A timeline showing an evidence record arriving, changing and being revalidated.' },
   { kind: 'SYNTHETIC STUDY', title: 'When many reports are only one source', href: '/research/correlated-evidence', description: 'When does apparent agreement conceal a shared origin?', image: '/artwork/correlated-evidence-plate.svg', alt: 'Multiple reports connected to a single upstream source.' }
 ];
@@ -65,7 +65,7 @@ export function HomePageEditorial() {
     </header>
 
     <figure className="vh-home-image">
-      <img src="/artwork/decision-validity-plate.svg" alt="A technical research plate showing evidence, authority and state meeting at a guarded operation boundary, followed by verification." loading="eager" decoding="async" />
+      <img src="/artwork/decision-validity-plate.svg" alt="An editorial still life of layered research folios, translucent evidence panels and a brass instrument, set against fine contour lines." loading="eager" decoding="async" />
       <figcaption><span>RESEARCH FIGURE 01</span><span>Conditions that must remain valid when an operation takes effect.</span></figcaption>
     </figure>
 

@@ -8,7 +8,7 @@ export function ResearchIndexEditorial() {
   <header className="ve-research-hero">
    <p className="ve-research-eyebrow">VISHN / RESEARCH</p>
    <h1 className="ve-research-truth">What would it take for an intelligence to know when it is wrong?</h1>
-   <p className="ve-research-introduction">Our long-term objective is increasingly general machine intelligence. The current public programme examines one prerequisite: epistemic reliability in systems that act. We study how evidence is represented, how its history changes, how independent it really is, and whether the justification for an action still holds when the action is applied. The papers below are narrow investigations, not evidence that the larger objective has been achieved.</p>
+   <p className="ve-research-introduction">The current public programme examines a concrete requirement for dependable intelligent systems: preserving the validity of decisions as evidence and authority change. We study how evidence is represented, how its history changes, how independent it really is, and whether the justification for an action still holds when the action is applied. The papers below are focused investigations, each with a stated scope and limits.</p>
   </header>
   <section className="ve-research-areas">
    <p className="ve-kicker">A CONNECTED RESEARCH QUESTION</p>

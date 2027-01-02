@@ -97,5 +97,5 @@ export function App() {
     else if (published) published.remove();
     window.scrollTo({ top: 0, behavior: 'instant' });
   }, [path]);
-  return <div className="site-shell"><a className="skip-link" href="#main">Skip to content</a><SiteHeader menuOpen={menuOpen} setMenuOpen={setMenuOpen}/><main id="main" tabIndex={-1}>{route(path)}</main><SiteFooter/></div>;
+  return <div className="site-shell"><SiteHeader menuOpen={menuOpen} setMenuOpen={setMenuOpen}/><main id="main" tabIndex={-1}>{route(path)}</main><SiteFooter/></div>;
 }

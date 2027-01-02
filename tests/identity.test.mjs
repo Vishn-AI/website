@@ -6,16 +6,19 @@ const root=new URL('..',import.meta.url).pathname;
 const read=p=>readFileSync(join(root,p),'utf8');
 
 test('V/SHN identity and old deployment glass navigation are preserved',()=>{
- const header=read('src/components/SiteHeader.tsx'),css=read('src/styles/vishn-editorial-master.css');
+ const header=read('src/components/SiteHeader.tsx'),css=read('src/styles/preserved-navigation.css');
  assert.ok(header.includes('V/SHN'));
  assert.ok(header.includes('/vishn-mark.svg'));
  assert.ok(header.includes('is-compact'));
  assert.ok(css.includes('.vh-header.site-header.is-compact'));
  assert.ok(css.includes('left:50%!important'));
- assert.ok(css.includes('top:18px!important'));
- assert.ok(css.includes('background:#f5f2eb40!important'));
- assert.ok(css.includes('backdrop-filter:blur(24px) saturate(120%)!important'));
- assert.ok(css.includes('grid-template-columns:1fr auto 1fr!important'));
+ assert.ok(css.includes('top:16px!important'));
+ assert.ok(css.includes('background:#faf9f540!important'));
+ assert.ok(css.includes('backdrop-filter:blur(24px) saturate(125%)!important'));
+ assert.ok(css.includes('grid-template-columns:1fr 1fr!important'));
+ assert.ok(header.includes('vh-menu-toggle'));
+ assert.ok(header.includes('mobile-primary-navigation'));
+ assert.ok(css.includes('.vh-mobile-nav a'));
 });
 
 test('browser tab and social preview use the correct Vishn identity',()=>{

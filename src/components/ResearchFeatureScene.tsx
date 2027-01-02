@@ -17,7 +17,7 @@ export function ResearchFeatureScene({ variant = 'validity' }: { variant?: Scene
     sceneRef.current.style.setProperty('--pointer-x', `${((event.clientX - bounds.left) / bounds.width) * 100}%`);
     sceneRef.current.style.setProperty('--pointer-y', `${((event.clientY - bounds.top) / bounds.height) * 100}%`);
   };
-  return <figure ref={sceneRef} className={`research-feature-scene scene-${variant}`} onPointerMove={move}>
+  return <figure ref={sceneRef} className={`ar-article-image research-feature-scene scene-${variant}`} onPointerMove={move}>
     <div className="rfs-grain" aria-hidden="true"/>
     <div className="rfs-scene-art" aria-hidden="true">
       {variant === 'validity' && <svg viewBox="0 0 1100 540" role="presentation">

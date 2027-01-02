@@ -24,7 +24,7 @@ test('reported results retain their synthetic scope and counterevidence',()=>{
  assert.ok(formal.includes('Verification does not imply prevention'));
 });
 
-test('research discovery uses credited archival imagery and contains no search or filter controls',()=>{
+test('research discovery uses paper-specific local figures and contains no search or filter controls',()=>{
  const index=read('src/ResearchIndexEditorial.tsx'),css=read('src/styles/vishn-anthropic-editorial-system.css');
  assert.ok(index.includes('ve-publication-art'));
  assert.ok(index.includes('ve-publication-list'));
@@ -34,7 +34,7 @@ test('research discovery uses credited archival imagery and contains no search o
  assert.ok(!index.includes('<input'));
  assert.ok(!index.includes('type="search"'));
  assert.ok(!index.includes('setFilter'));
- assert.ok(css.includes('.ve-publication-art img'));
+ assert.ok(css.includes('.ve-publication-art img'));\n assert.ok(css.includes('.rp-toc-links a.is-active'));
 });
 
 test('each publication exposes its kind, date, summary, route and image description',()=>{

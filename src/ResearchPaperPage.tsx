@@ -7,7 +7,7 @@ const Ref = ({href,children}:{href:string;children:React.ReactNode}) => <a href=
 export function ResearchPaperPage(){
  return <article className="research-paper-page"><title>Decision validity / Vishn</title>
   <header className="rp-header">
-   <a className="rp-back" href="/research">← Research index</a>
+   <a className="rp-back" href="/research">Back to research</a>
    <p className="rp-kicker">VISHN RESEARCH / FORMAL ANALYSIS</p>
    <h1>The validation-to-effect gap in delegated action</h1>
    <p className="rp-abstract">An agent can validate an operation and still execute it under a different state. This paper formalises that interval, specifies a decision-validity contract, and separates the guarantees supplied by conditional commit, fencing, idempotency and postcondition verification. The result is a conditional formal model; confirmatory implementation and evaluation remain outstanding.</p>
@@ -28,6 +28,6 @@ export function ResearchPaperPage(){
    <Section n="10" title="Conclusion"><p>The interval between checking an operation and applying it is a distinct correctness boundary. A successful read establishes a fact about the observed state, not about every later state. The formal model makes the missing assumption explicit: validity at effect requires enforcement at the effect boundary, or a weaker claim that acknowledges the residual race.</p><p>Conditional commit, fencing, idempotency and postcondition verification address different failure modes. An agent runtime should report which guarantees its provider actually supplies, preserve unknown outcomes, and avoid presenting a completed API call as proof of a valid outcome. The proposed envelope is a candidate specification for study—not a demonstrated universal solution.</p></Section>
    <Section n="11" title="Reproducibility and source"><p>The development simulator and its assumptions are maintained in the public research repository. The current simulator is a design harness, not the confirmatory implementation described above.</p><p><Ref href="https://github.com/Vishn-AI/research/tree/main/exp-005-dve">Research source, model assumptions and simulator</Ref></p><p><Ref href="https://github.com/Vishn-AI/research/blob/main/exp-005-dve/MODEL-ASSUMPTIONS.md">Model assumptions and limitations</Ref></p><p><Ref href="https://github.com/Vishn-AI/research/blob/main/exp-005-dve/simulator.test.mjs">Simulator tests</Ref></p></Section>
   </ResearchReadingLayout>
-  <footer className="rp-footer"><span>VISHN RESEARCH / FORMAL ANALYSIS / VERSION 0.2</span><a href="/research">Return to research index →</a><a href="https://github.com/Vishn-AI/research/tree/main/exp-005-dve" target="_blank" rel="noreferrer">Inspect source and assumptions ↗</a></footer>
+  <footer className="rp-footer"><span>VISHN RESEARCH / FORMAL ANALYSIS / VERSION 0.2</span><a href="/research">Return to research index</a><a href="https://github.com/Vishn-AI/research/tree/main/exp-005-dve" target="_blank" rel="noreferrer">Inspect source and assumptions</a></footer>
  </article>;
 }

@@ -1,9 +1,10 @@
 import type React from 'react';
 import { ArrowMark } from './components/ArrowMark';
+import { ResearchReadingLayout } from './ResearchReadingLayout';
 
 type SectionProps = { n: string; title: string; id?: string; children: React.ReactNode };
 const Section = ({ n, title, id, children }: SectionProps) => (
-  <section className="rp-section" id={id}>
+  <section className="rp-section" id={id || `section-${n}`}>
     <div className="rp-section-no">{n}</div>
     <div><h2>{title}</h2>{children}</div>
   </section>
@@ -26,7 +27,7 @@ function ArticleFrame({ title, abstract, date, status, children }: {
     </header>
     <figure className="ar-article-image"><img src={title.toLowerCase().includes('compositional') ? '/editorial/research-program-induction.svg' : title.toLowerCase().includes('evidence-gated') ? '/editorial/research-verified-correction.svg' : '/editorial/research-decision-validity.svg'} alt="An original editorial illustration of formal structure and reusable operations." /></figure>
     <div className="rp-status"><strong>Research status</strong><span>{status}</span></div>
-    <div className="rp-body">{children}</div>
+    <ResearchReadingLayout>{children}</ResearchReadingLayout>
     <footer className="rp-footer">
       <span>VISHN RESEARCH / RESEARCH NOTE / VERSION 0.1</span>
       <a href="/research">Return to research index</a>

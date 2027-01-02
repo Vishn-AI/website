@@ -24,25 +24,25 @@ export function HomePageEditorial() {
     </section>
 
     <section className="vh-home-research-engineering">
-      <div className="vh-re-heading">
-        <p className="vh-home-label">RESEARCH AND ENGINEERING</p>
-        <h2>Two disciplines. One continuous effort.</h2>
-      </div>
+      <p className="vh-home-label">RESEARCH AND ENGINEERING</p>
       <div className="vh-re-grid">
         <article>
           <span className="vh-re-number">01</span>
-          <h3>Research the foundations.</h3>
-          <p>We investigate the mathematical and computational questions beneath intelligent behaviour. We formalise assumptions, construct experiments and publish results with their limitations.</p>
-          <a href="/research">Explore research <Arrow/></a>
+          <div>
+            <h2>Understand the mechanisms.</h2>
+            <p>We formulate research questions, develop mathematical models and test specific claims through controlled experiments.</p>
+            <a href="/research">Research at Vishn <Arrow/></a>
+          </div>
         </article>
         <article>
           <span className="vh-re-number">02</span>
-          <h3>Engineer the mechanisms.</h3>
-          <p>We turn selected ideas into working systems. Each implementation is built to be inspected, tested and improved against explicit requirements and observable outcomes.</p>
-          <a href="/systems">Explore systems <Arrow/></a>
+          <div>
+            <h2>Build systems that can be examined.</h2>
+            <p>We develop computational systems around explicit state, bounded execution, evidence records and independent verification.</p>
+            <a href="/systems">Systems at Vishn <Arrow/></a>
+          </div>
         </article>
       </div>
-      <p className="vh-re-footnote">FROM FIRST PRINCIPLES TO TESTABLE SYSTEMS</p>
     </section>
   </div>;
 }

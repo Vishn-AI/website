@@ -19,24 +19,26 @@ test('the research index has no search interface and lists exactly three feature
 });
 test('the homepage presents the research programme, Hokusai artwork and the approved footer description',()=>{
  const home=read('src/HomePageEditorial.tsx'),footer=read('src/components/SiteFooter.tsx');
- assert.ok(home.includes('Research and engineering for intelligent systems.'));
+ assert.ok(home.includes('Building intelligent systems from mathematical and computational foundations.'));
  assert.ok(home.includes('The Great Wave off Kanagawa'));
  assert.ok(home.includes('function WaveArtwork()'));
  assert.ok(!home.includes('DecisionCheck'));
  assert.ok(!home.includes('AN INTERACTIVE EXAMPLE'));
- assert.ok(footer.includes('Independent research in mathematics, computation and intelligent systems.'));
+ assert.ok(footer.includes('An independent research initiative developing the mathematical and computational foundations of intelligent systems.'));
 });
 test('home and research use paper-specific local figures, not unrelated archival photography',()=>{
  const home=read('src/HomePageEditorial.tsx'),index=read('src/ResearchIndexEditorial.tsx'),feature=read('src/components/ResearchFeatureScene.tsx'),css=read('src/styles/vishn-anthropic-editorial-system.css');
  assert.ok(home.includes('The_Great_Wave_off_Kanagawa.png'));
- assert.ok(home.includes('/editorial/clouds.svg'));
+ assert.ok(home.includes('John_Constable_-_Cloud_Study') && home.includes('Cloud Study'));
+ assert.ok(read('src/styles/site-release-overrides.css').includes('Armillary_sphere.png'));
  for(const asset of ['decision-boundary-study.svg','temporal-evidence-study.svg','source-dependence-study.svg']){assert.ok(index.includes(asset),asset+' index figure');assert.ok(feature.includes(asset),asset+' article figure');}
  assert.ok(css.includes('.ar-page.ar-company .ar-company-visual'));assert.ok(css.includes('.editorial-page .editorial-figure'));
 });
 test('every public institutional page has a dedicated editorial implementation',()=>{
  const app=read('src/App.tsx'),pages=read('src/EditorialPages2027.tsx');
  for(const route of ["'/'","'/research'","'/company'","'/policy'","'/systems'","'/contact'","'/conjectures'"]) assert.ok(app.includes(route),route);
- for(const name of ['HomePage2027','ResearchPage2027','CompanyPage2027','PolicyPage2027','SystemsPage2027','ContactPage2027']) assert.ok(pages.includes('export function '+name),name);
+ for(const name of ['CompanyPage2027','PolicyPage2027','SystemsPage2027','ContactPage2027']) assert.ok(pages.includes('export function '+name),name);
+ assert.ok(app.includes('HomePageEditorial') && app.includes('ResearchIndexEditorial') && app.includes('ConjecturesPage'));
 });
 test('all long-form research pages share a consistent reading system',()=>{
  const formal=read('src/ResearchPaperPage.tsx'),studies=read('src/ResearchStudies.tsx'),articles=read('src/ResearchArticles.tsx'),infra=read('src/ResearchInfrastructurePages.tsx'),programme=read('src/GeneralIntelligenceProgrammePage.tsx'),layout=read('src/ResearchReadingLayout.tsx'),css=read('src/styles/vishn-anthropic-editorial-system.css');

@@ -5,7 +5,7 @@ const papers = [
     title: 'The validation-to-effect gap in delegated action',
     summary: 'What must remain true between approving an operation and the moment it changes an external system?',
     href: '/research/decision-validity',
-    image: 'https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&fit=crop&w=1200&q=85',
+    image: '/editorial/research-architecture.svg',
     alt: 'Sculptural modern architecture seen from below.'
   },
   {
@@ -14,7 +14,7 @@ const papers = [
     title: 'Evidence-bound decisions under delayed correction',
     summary: 'How should a decision change when the information supporting it arrives late or is revised?',
     href: '/research/evidence-bound-decisions',
-    image: 'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=85',
+    image: '/editorial/research-landscape.svg',
     alt: 'A wide, quiet landscape beneath a changing sky.'
   },
   {
@@ -23,7 +23,7 @@ const papers = [
     title: 'When many reports are only one source',
     summary: 'When does apparent agreement conceal a shared origin?',
     href: '/research/correlated-evidence',
-    image: 'https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=1200&q=85',
+    image: '/editorial/research-ocean.svg',
     alt: 'Ocean waves and the layered movement of water.'
   }
 ];
@@ -54,7 +54,7 @@ export function HomePageEditorial() {
         <div className="vh-home-proofline"><span>MATHEMATICS</span><span>COMPUTATION</span><span>EXPERIMENT</span></div>
       </div>
       <figure className="vh-home-hero-image">
-        <img src="https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?auto=format&fit=crop&w=1800&q=90" alt="A quiet museum gallery with classical paintings and warm natural light." fetchPriority="high" />
+        <img src="/editorial/home-gallery.svg" alt="A quiet museum gallery with classical paintings and warm natural light." fetchPriority="high" />
         <figcaption><span>FORM AND INQUIRY</span><span>Research begins with what can be examined.</span></figcaption>
       </figure>
     </section>

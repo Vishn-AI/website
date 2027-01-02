@@ -9,18 +9,18 @@ const routes = {
   systems: {
     file: "systems.html", path: "/systems", title: "Systems / Vishn",
     description: "The current engineering foundation and its documented capability boundaries.",
-    image: "/artwork/vishn-research-field.svg"
+    image: "/artwork/intelligence-field-plate.svg"
   },
   research: {
     file: "research.html", path: "/research", title: "Research / Vishn",
-    description: "Three connected studies of evidence dependence, delayed corrections and decision validity at the boundary of action.",
-    image: "/artwork/vishn-research-field.svg"
+    description: "A research programme examining representation, evidence, learning and reliable action through formal models, controlled experiments and technical work.",
+    image: "/artwork/intelligence-field-plate.svg"
   },
   "research/general-intelligence": {
     file: "research/general-intelligence/index.html", path: "/research/general-intelligence",
     title: "General intelligence / Vishn",
     description: "A research agenda for representation, reasoning, memory, learning, planning, scientific discovery and broad capability evaluation.",
-    image: "/artwork/vishn-research-field.svg"
+    image: "/artwork/intelligence-field-plate.svg"
   },
   "research/exp-002": {
     file: "research/exp-002/index.html", path: "/research/exp-002",
@@ -50,7 +50,7 @@ const routes = {
     file: "research/vishn-r001/index.html", path: "/research/vishn-r001",
     title: "Verified intervention learning / Vishn",
     description: "A bounded synthetic evaluation of postcondition-verified intervention learning in a finite control environment.",
-    image: "/artwork/vishn-research-field.svg", type: "article", publishedTime: "2026-12-26"
+    image: "/artwork/intelligence-field-plate.svg", type: "article", publishedTime: "2026-12-26"
   },
   policy: {
     file: "policy.html", path: "/policy", title: "Policy / Vishn",
@@ -64,8 +64,8 @@ const routes = {
   },
   company: {
     file: "company.html", path: "/company", title: "Company / Vishn",
-    description: "Vishn is an independent research effort investigating how intelligent systems learn, reason, remember and act.",
-    image: "/artwork/vishn-research-field.svg"
+    description: "Vishn investigates the principles that let intelligent systems form useful models, learn from evidence and act reliably.",
+    image: "/artwork/intelligence-field-plate.svg"
   },
   "research/decision-validity": {
     file: "research/decision-validity/index.html", path: "/research/decision-validity",
@@ -89,10 +89,10 @@ const routes = {
     file: "research/exp-005/index.html", path: "/research/exp-005",
     title: "Decision validity / Vishn",
     description: "A formal working paper on the validation-to-effect gap in delegated software agents.",
-    image: "/artwork/vishn-research-field.svg", type: "article", publishedTime: "2026-12-30"
+    image: "/artwork/intelligence-field-plate.svg", type: "article", publishedTime: "2026-12-30"
   },
-  "research/genesis-001": { file: "research/genesis-001/index.html", path: "/research/genesis-001", title: "Research execution runtime / Vishn", description: "A technical record of the evidence-gated experiment runtime and its current limits.", image: "/artwork/vishn-research-field.svg", type: "article", publishedTime: "2026-12-24" },
-  "research/vsk-001": { file: "research/vsk-001/index.html", path: "/research/vsk-001", title: "Bounded task execution kernel / Vishn", description: "A technical record of the bounded task-execution kernel and its current limits.", image: "/artwork/vishn-research-field.svg", type: "article", publishedTime: "2026-12-24" },
+  "research/genesis-001": { file: "research/genesis-001/index.html", path: "/research/genesis-001", title: "Research execution runtime / Vishn", description: "A technical record of the evidence-gated experiment runtime and its current limits.", image: "/artwork/intelligence-field-plate.svg", type: "article", publishedTime: "2026-12-24" },
+  "research/vsk-001": { file: "research/vsk-001/index.html", path: "/research/vsk-001", title: "Bounded task execution kernel / Vishn", description: "A technical record of the bounded task-execution kernel and its current limits.", image: "/artwork/intelligence-field-plate.svg", type: "article", publishedTime: "2026-12-24" },
   "research/ced-001": { file: "research/ced-001/index.html", path: "/research/ced-001", title: "Declarative state model / Vishn", description: "A technical record of a finite declarative formalism for typed entities, state, guarded transitions and invariants.", image: "/artwork/evidence-revision-editorial.svg", type: "article", publishedTime: "2026-12-24" },
   "research/comp-001": {
     file: "research/comp-001/index.html", path: "/research/comp-001",
@@ -104,7 +104,7 @@ const routes = {
     file: "research/evidence-gated-evolution/index.html", path: "/research/evidence-gated-evolution",
     title: "Evidence-gated evolution / Vishn",
     description: "An engineering research note on bounded candidate search, holdout evaluation and authorised policy promotion.",
-    image: "/artwork/vishn-research-field.svg", type: "article", publishedTime: "2026-12-30"
+    image: "/artwork/intelligence-field-plate.svg", type: "article", publishedTime: "2026-12-30"
   }
 };
 

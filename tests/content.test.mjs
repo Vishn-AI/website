@@ -36,8 +36,8 @@ test('the research index has no search interface and lists the three primary pap
 
 test('the homepage opens with the approved thesis and retains the institutional footer description',()=>{
  const home=read('src/EditorialPages2027.tsx'),footer=read('src/components/SiteFooter.tsx');
- assert.ok(home.includes('An answer is only useful if it still holds when the world changes.'));
- assert.ok(home.includes('Vishn studies the mathematical and computational foundations of intelligent systems'));
+ assert.ok(home.includes('Beyond the answer: the foundations of intelligence that can reason, learn and act.'));
+ assert.ok(home.includes('Vishn is an independent research initiative studying how intelligent systems represent the world'));
  assert.ok(footer.includes('An independent research initiative developing the mathematical and computational foundations of intelligent systems.'));
  assert.ok(!home.includes('To build intelligent systems, first understand what intelligence requires.'));
  assert.ok(!home.includes('How can intelligent systems reason, learn and act reliably?'));
@@ -45,21 +45,21 @@ test('the homepage opens with the approved thesis and retains the institutional 
 });
 
 test('original research artwork contains no embedded text and is used at editorial card proportions',()=>{
- const pages=read('src/EditorialPages2027.tsx'),css=read('src/styles/anthropic-anatomy-2027.css');
+ const pages=read('src/EditorialPages2027.tsx'),css=read('src/styles/vishn-editorial-master.css');
  for(const path of ['public/editorial/intelligence-field.svg','public/editorial/decision-boundary.svg','public/editorial/evidence-revision.svg','public/editorial/source-dependence.svg','public/editorial/clouds.svg','public/editorial/spiral.svg']){
   const svg=read(path);
   assert.ok(svg.startsWith('<svg'),path);
   assert.ok(!/<text[\s>]/i.test(svg),path+' contains embedded text');
   assert.ok(!/foreignObject/i.test(svg),path+' contains embedded HTML');
  }
- for(const image of ['/editorial/decision-boundary.svg','/editorial/evidence-revision.svg','/editorial/source-dependence.svg']) assert.ok(pages.includes(image),image);
+ for(const image of ['/editorial/research-decision-validity.svg','/editorial/research-evidence-revision.svg','/editorial/research-source-dependence.svg']) assert.ok(pages.includes(image),image);
  assert.ok(pages.includes('ar-home-visual'));
  assert.ok(pages.includes('ar-company-visual'));
  assert.ok(read('src/GeneralIntelligenceProgrammePage.tsx').includes('/editorial/spiral.svg'));
  assert.ok(css.includes('.ar-home-visual'));
  assert.ok(css.includes('.ar-publication-image'));
- assert.ok(css.includes('aspect-ratio:1.62/1'));
- assert.ok(css.includes('max-height:190px'));
+ assert.ok(css.includes('aspect-ratio:1.62/1') || css.includes('aspect-ratio:1.62 / 1'));
+ assert.ok(css.includes('height:clamp(300px,37vw,475px)'));
 });
 
 test('every public institutional page has a dedicated editorial implementation',()=>{
@@ -71,13 +71,13 @@ test('every public institutional page has a dedicated editorial implementation',
  assert.ok(!pages.includes('Vishn does not claim'));
 });
 
-test('all long-form research pages share one narrow editorial reading column',()=>{
- const formal=read('src/ResearchPaperPage.tsx'),studies=read('src/ResearchStudies.tsx'),articles=read('src/ResearchArticles.tsx'),infra=read('src/ResearchInfrastructurePages.tsx'),programme=read('src/GeneralIntelligenceProgrammePage.tsx'),layout=read('src/ResearchReadingLayout.tsx'),css=read('src/styles/anthropic-anatomy-2027.css');
+test('all long-form research pages share a spacious editorial reading system',()=>{
+ const formal=read('src/ResearchPaperPage.tsx'),studies=read('src/ResearchStudies.tsx'),articles=read('src/ResearchArticles.tsx'),infra=read('src/ResearchInfrastructurePages.tsx'),programme=read('src/GeneralIntelligenceProgrammePage.tsx'),layout=read('src/ResearchReadingLayout.tsx'),css=read('src/styles/vishn-editorial-master.css');
  for(const source of [formal,studies,articles,infra,programme]) assert.ok(source.includes('ar-article-image'));
  assert.ok(layout.includes('rp-reading-main'));
- assert.ok(!layout.includes('rp-toc'));
+ assert.ok(layout.includes('rp-toc'));
  assert.ok(css.includes('.rp-reading-layout'));
- assert.ok(css.includes('max-width:760px'));
+ assert.ok(css.includes('minmax(0,880px)'));
  assert.ok(css.includes('.ar-article-image'));
 });
 

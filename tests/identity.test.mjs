@@ -16,9 +16,9 @@ test('V/SHN identity and old deployment glass navigation are preserved',()=>{
  assert.ok(css.includes('background:#faf9f540!important'));
  assert.ok(css.includes('backdrop-filter:blur(24px) saturate(125%)!important'));
  assert.ok(css.includes('grid-template-columns:1fr 1fr!important'));
- assert.ok(header.includes('vh-menu-toggle'));
- assert.ok(header.includes('mobile-primary-navigation'));
- assert.ok(css.includes('.vh-mobile-nav a'));
+ assert.ok(!header.includes('vh-menu-toggle'));
+ assert.ok(!header.includes('mobile-primary-navigation'));
+ assert.ok(!header.includes('vh-mobile-nav'));
 });
 
 test('browser tab and social preview use the correct Vishn identity',()=>{

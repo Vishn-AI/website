@@ -1,3 +1,2 @@
 import { ArrowMark } from './components/ArrowMark';
-const Arrow = () => <ArrowMark/>;
-export function NotFoundPage(){return <section className="a27-page a27-not-found"><header className="a27-page-head a27-wrap"><div className="a27-topline"><span>VISHN</span><span>PAGE NOT FOUND</span></div><h1>This page is not available.</h1><p className="a27-lede">The address may have changed or the page may no longer be published.</p><a className="a27-text-link" href="/">Return to Vishn <Arrow/></a></header></section>;}
+export function NotFoundPage(){return <section className="an-page an-not-found"><header className="an-page-hero an-wrap"><p className="an-eyebrow">VISHN / PAGE NOT FOUND</p><h1>This page is not available.</h1><p className="an-hero-deck">The address may have changed or the page may no longer be published.</p><a className="an-action" href="/">Return to Vishn <ArrowMark/></a></header></section>;}

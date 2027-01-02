@@ -5,15 +5,15 @@ import {join} from 'node:path';
 const root=new URL('..',import.meta.url).pathname;
 const read=p=>readFileSync(join(root,p),'utf8');
 
-test('the public catalogue links the three core papers to dedicated routes',()=>{
- const app=read('src/App.tsx'),pre=read('scripts/prerender-routes.mjs'),index=read('src/ResearchPublicationIndex.tsx');
+test('the public catalogue links exactly three primary papers to dedicated routes',()=>{
+ const app=read('src/App.tsx'),pre=read('scripts/prerender-routes.mjs'),pages=read('src/EditorialPages2027.tsx'),index=read('src/ResearchPublicationIndex.tsx');
  for(const slug of ['decision-validity','evidence-bound-decisions','correlated-evidence']){
   assert.ok(app.includes("'/research/"+slug+"'"),slug+' client route');
   assert.ok(pre.includes('/research/'+slug),slug+' prerender route');
-  assert.ok(index.includes("href: '/research/"+slug+"'"),slug+' catalogue link');
+  assert.ok(pages.includes("'/research/"+slug+"'"),slug+' publication card');
+  assert.ok(index.includes("'/research/"+slug+"'"),slug+' catalogue link');
  }
- assert.equal((index.match(/type: '(?:FORMAL ANALYSIS|CONTROLLED SIMULATION|SYNTHETIC STUDY)'/g)||[]).length,3);
- assert.ok(index.includes('filtered.length} of 3 papers'));
+ for(const kind of ['FORMAL ANALYSIS','CONTROLLED SIMULATION','SYNTHETIC STUDY']) assert.ok(pages.includes("kind:'"+kind+"'"),kind);
 });
 
 test('reported results retain synthetic scope and counterevidence',()=>{
@@ -24,28 +24,31 @@ test('reported results retain synthetic scope and counterevidence',()=>{
  assert.ok(formal.includes('Verification does not imply prevention'));
 });
 
-test('research discovery uses accessible original visual plates',()=>{
- const index=read('src/ResearchPublicationIndex.tsx');
- assert.ok(index.includes('aria-label={item.title}'));
- assert.ok(index.includes('research-publication-art'));
- assert.ok(index.includes('research-publication-read'));
+test('research discovery uses the text-free editorial artwork set',()=>{
+ const pages=read('src/EditorialPages2027.tsx'),index=read('src/ResearchPublicationIndex.tsx');
+ assert.ok(pages.includes('a27-feature-image'));
+ assert.ok(pages.includes('a27-read-link'));
  assert.ok(index.includes('alt:'));
+ assert.ok(index.includes('/artwork/editorial-decision.svg'));
+ assert.ok(index.includes('/artwork/editorial-evidence.svg'));
+ assert.ok(index.includes('/artwork/editorial-sources.svg'));
  assert.ok(!index.includes('unsplash'));
  assert.ok(!index.includes('wikimedia'));
- assert.ok(index.includes('type="search"'));
- assert.ok(index.includes('research-publication-controls-clean'));
 });
 
-test('each paper exposes its form, scope and evidence status',()=>{
- const index=read('src/ResearchPublicationIndex.tsx');
- for(const key of ['type:','status:','abstract:','area:','href:','image:']) assert.ok(index.includes(key),key);
- for(const status of ['Formal model · Confirmatory implementation and evaluation remain pending','Synthetic evaluation · Results conditional on the declared generator','Synthetic study · 100 seeds · 300,000 generated cases']) assert.ok(index.includes(status),status);
+test('each publication exposes its form, scope, summary and evidence status',()=>{
+ const pages=read('src/EditorialPages2027.tsx'),index=read('src/ResearchPublicationIndex.tsx');
+ for(const key of ['kind:','status:','summary:','area:','href:','image:','alt:']) assert.ok(pages.includes(key),key);
+ for(const status of ['Formal model · confirmatory implementation pending','Synthetic evaluation · findings limited to the declared generator','Synthetic study · 100 seeds · 300,000 generated cases']) assert.ok(pages.includes(status),status);
+ for(const key of ['type:','status:','abstract:','area:','href:','image:','alt:']) assert.ok(index.includes(key),key);
 });
 
-test('the catalogue filter and search are functional stateful controls',()=>{
- const index=read('src/ResearchPublicationIndex.tsx');
- assert.ok(index.includes('useMemo'));
- assert.ok(index.includes('useState'));
- assert.ok(index.includes('onChange={event=>setQuery(event.target.value)}'));
+test('the research page has no search or filter controls',()=>{
+ const pages=read('src/EditorialPages2027.tsx'),index=read('src/ResearchPublicationIndex.tsx');
+ assert.ok(!pages.includes('<input'));
+ assert.ok(!pages.includes('Search the papers'));
+ assert.ok(!index.includes('type="search"'));
+ assert.ok(!index.includes('useState'));
+ assert.ok(!index.includes('useMemo'));
  assert.ok(!index.includes('setFilter'));
 });

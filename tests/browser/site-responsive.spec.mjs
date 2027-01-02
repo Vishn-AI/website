@@ -25,7 +25,7 @@ const routes=[
  {path:'/contact',name:'contact',title:'Contact / Vishn'}
 ];
 const primary=['Research','Policy','Company','Systems'];
-const imageHosts=['commons.wikimedia.org','iiif.qdl.qa','old.maa.org'];
+const imageHosts=[];
 
 test('browser tab uses the official Vishn emblem',async({page,request})=>{
  const response=await request.get(new URL('/vishn-logo.webp',baseURL).toString());
@@ -104,9 +104,9 @@ for(const route of routes) for(const width of viewports) test(route.name+' rende
   await expect(page.locator('.vh-home-image-panel')).toHaveCount(3);
  }
  if(route.path==='/research'){
-  await expect(heading).toContainText('We study how intelligent systems represent, reason and act.');
+  await expect(heading).toContainText('What would it take for an intelligence to know when it is wrong?');
   await expect(page.locator('.ve-publication')).toHaveCount(3);
-  await expect(page.locator('.ve-publication-list .ve-publication')).toHaveCount(3);
+  await expect(page.locator('.ve-publication-list .ve-publication')).toHaveCount(3);\n  await expect(page.locator('.ve-publication-art img').first()).toHaveAttribute('src','/artwork/decision-validity-plate.svg');
   await expect(page.locator('main input, main [type="search"]')).toHaveCount(0);
   await expect(page.locator('main')).not.toContainText('Search the papers');
  }
@@ -114,7 +114,7 @@ for(const route of routes) for(const width of viewports) test(route.name+' rende
   await expect(page.locator('.rp-header h1')).toBeVisible();
   await expect(page.locator('.research-feature-scene, .ar-article-image').first()).toBeVisible();
   await expect(page.locator('.research-feature-scene img, .ar-article-image img').first()).toBeVisible();
-  await expect(page.locator('.rp-reading-layout, .rp-body').first()).toBeVisible();
+  await expect(page.locator('.rp-reading-layout, .rp-body').first()).toBeVisible();\n  await expect(page.locator('.rp-toc')).toBeVisible();
  }
  if(route.path==='/'||route.path==='/research'||route.path==='/company'||route.path==='/systems'){
   await page.evaluate(()=>scrollTo(0,120));

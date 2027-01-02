@@ -29,15 +29,18 @@ test('browser tab and social preview use the correct Vishn identity',()=>{
 });
 
 test('primary navigation contains four sections around the centered identity',()=>{
- const header=read('src/components/SiteHeader.tsx'),css=read('src/styles/vishn-editorial-master.css');
+ const header=read('src/components/SiteHeader.tsx'),css=read('src/styles/preserved-navigation.css');
  const nav=[...header.matchAll(/label: '([^']+)'/g)].map(x=>x[1]);
  assert.deepEqual(nav,['Research','Policy','Company','Systems']);
  assert.ok(header.includes('className="vh-brand"'));
- assert.ok(css.includes('grid-template-columns:1fr auto 1fr'));
+ assert.ok(css.includes('grid-template-columns:1fr 1fr!important'));
  assert.ok(css.includes('.vh-brand-word'));
  assert.ok(css.includes('.vh-brand-logo'));
+ assert.ok(header.includes('aria-controls="mobile-primary-navigation"'));
+ assert.ok(header.includes('aria-expanded={menuOpen}'));
+ assert.ok(css.includes('.vh-menu-toggle'));
+ assert.ok(css.includes('.vh-mobile-nav'));
 });
-
 test('systems page explains the four engineering foundations',()=>{
  const systems=read('src/EditorialPages2027.tsx');
  for(const label of ['Persistent state','Research execution','Evidence and memory','Verification and control']) assert.ok(systems.includes(label),label);

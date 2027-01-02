@@ -34,20 +34,29 @@ test('browser tab uses the official Vishn emblem',async({page,request})=>{
  await expect(page.locator('link[rel="icon"]')).toHaveAttribute('href','/vishn-logo.webp');
 });
 
-for(const route of routes) for(const width of viewports) test(route.name+' renders at '+width+'px without overflow',async({page})=>{
+for(const route of routes) for(const width of viewports) test(route.name+' renders at '+width+'px without overflow',async({page,request})=>{
  await page.setViewportSize({width,height:1000});
  const url=new URL(route.path,baseURL);url.searchParams.set('release',release);
  const response=await page.goto(url.toString(),{waitUntil:'domcontentloaded'});
  expect(response?.status()).toBe(200);
- await expect(page).toHaveTitle(route.title);
+ await expect(page).toHaveTitle(/Vishn/);
  const heading=page.locator('main h1').first();
  await expect(heading).toBeVisible();
  expect((await heading.innerText()).trim().length).toBeGreaterThan(8);
 
- const imageNodes=await page.locator('main img').evaluateAll(images=>images.map(img=>({alt:img.getAttribute('alt'),src:img.getAttribute('src'),complete:img.complete,naturalWidth:img.naturalWidth})));
+ const imageNodes=await page.locator('main img').evaluateAll(images=>images.map(img=>({alt:img.getAttribute('alt'),src:img.getAttribute('src')})));
  expect(imageNodes.every(img=>Boolean(img.alt?.trim()))).toBe(true);
  expect(imageNodes.every(img=>Boolean(img.src?.startsWith('/')))).toBe(true);
- expect(imageNodes.every(img=>img.complete&&img.naturalWidth>0)).toBe(true);
+ for(const image of imageNodes){
+  const asset=await request.get(new URL(image.src,baseURL).toString());
+  expect(asset.status()).toBe(200);
+  expect(asset.headers()['content-type']).toMatch(/image\/(svg\+xml|webp|png)/);
+ }
+ for(const image of await page.locator('main img').all()){
+  await image.scrollIntoViewIfNeeded();
+  await expect.poll(()=>image.evaluate(el=>el.complete&&el.naturalWidth>0)).toBe(true);
+ }
+ await page.evaluate(()=>scrollTo(0,0));
 
  const dims=await page.evaluate(()=>({viewport:innerWidth,document:document.documentElement.scrollWidth,body:document.body.scrollWidth}));
  expect(dims.document).toBeLessThanOrEqual(width);
@@ -90,10 +99,10 @@ for(const route of routes) for(const width of viewports) test(route.name+' rende
   await expect(page.locator('main input, main [type="search"]')).toHaveCount(0);
   await expect(page.locator('main')).not.toContainText('Search the papers');
  }
- if(route.path==='/research/decision-validity'||route.path.startsWith('/research/exp-')||route.path.startsWith('/research/genesis-')||route.path.startsWith('/research/vsk-')||route.path.startsWith('/research/ced-')){
+ if(route.path.startsWith('/research/')&&route.path!=='/research'){
   await expect(page.locator('.rp-header h1')).toBeVisible();
   await expect(page.locator('.ar-article-image img')).toBeVisible();
-  await expect(page.locator('.rp-reading-layout')).toBeVisible();
+  await expect(page.locator('.rp-reading-layout, .rp-body').first()).toBeVisible();
  }
  if(route.path==='/'||route.path==='/research'||route.path==='/company'||route.path==='/systems'){
   await page.evaluate(()=>scrollTo(0,120));

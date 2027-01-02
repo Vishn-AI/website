@@ -57,3 +57,8 @@
  .research-paper-page .rfs-image,.rfs-image,.ar-article-image img{height:78px!important;max-height:78px!important}
  .site-footer .vh-footer-brand span{font-size:34px!important}
 }
+
+.ve-research-feature{display:block!important;width:min(880px,calc(100% - 2*var(--ve-gutter)))!important;max-width:880px!important;margin:7px auto 18px!important;overflow:hidden!important;background:var(--ve-paper-2)!important}
+.ve-research-feature img{display:block!important;width:100%!important;height:104px!important;max-height:104px!important;aspect-ratio:8.45/1!important;object-fit:cover!important;object-position:center 46%!important}
+.ve-research-feature figcaption{display:flex!important;justify-content:space-between!important;gap:12px!important;padding:6px 0!important;border-bottom:1px solid var(--ve-line)!important;color:var(--ve-soft)!important;font:8px/1.5 var(--ve-mono)!important;letter-spacing:.06em!important}
+@media(max-width:760px){.ve-research-feature img{height:82px!important;max-height:82px!important;aspect-ratio:3.8/1!important}}

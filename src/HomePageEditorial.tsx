@@ -5,15 +5,14 @@ const Arrow = () => <svg className="vh-arrow-mark" viewBox="0 0 18 14" aria-hidd
 function WaveArtwork() {
   useEffect(() => {
     const stage = document.querySelector<HTMLElement>('.vh-wave-stage');
-    const image = stage?.querySelector<HTMLElement>('.vh-wave-image');
-    if (!stage || !image) return;
+    if (!stage) return;
     let frame = 0;
     const update = () => {
       if (frame) cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => {
         const bounds = stage.getBoundingClientRect();
-        const travel = Math.max(-1, Math.min(1, (window.innerHeight - bounds.top) / (window.innerHeight + bounds.height)));
-        stage.style.setProperty('--wave-lift', (travel * 54).toFixed(1) + 'px');
+        const progress = Math.max(0, Math.min(1, (window.innerHeight - bounds.top) / (window.innerHeight + bounds.height)));
+        stage.style.setProperty('--wave-lift', `${(progress * 76).toFixed(1)}px`);
       });
     };
     update();
@@ -29,12 +28,7 @@ function WaveArtwork() {
 
   return <figure className="vh-wave-stage" aria-label="The Great Wave off Kanagawa">
     <div className="vh-wave-image">
-      <img
-        src="https://upload.wikimedia.org/wikipedia/commons/1/15/The_Great_Wave_off_Kanagawa.png"
-        alt="The Great Wave off Kanagawa by Katsushika Hokusai, with Mount Fuji in the distance."
-        fetchPriority="high"
-        decoding="async"
-      />
+      <img src="https://upload.wikimedia.org/wikipedia/commons/1/15/The_Great_Wave_off_Kanagawa.png" alt="The Great Wave off Kanagawa by Katsushika Hokusai, with Mount Fuji in the distance." fetchPriority="high" decoding="async"/>
     </div>
     <figcaption>
       <span>KATSUSHIKA HOKUSAI</span>
@@ -47,9 +41,9 @@ export function HomePageEditorial() {
   return <div className="vh-home-rebuilt">
     <header className="vh-home-opening">
       <div className="vh-home-opening-copy">
-        <p className="vh-home-eyebrow">VISHN <span>—</span> RESEARCH & ENGINEERING</p>
-        <h1>Research and engineering for intelligent systems.</h1>
-        <p className="vh-home-opening-deck">Vishn is an independent company developing intelligent systems through foundational research, software and applied work.</p>
+        <p className="vh-home-eyebrow">VISHN <span>—</span> INDEPENDENT RESEARCH & ENGINEERING</p>
+        <h1>Building intelligent systems from mathematical and computational foundations.</h1>
+        <p>Vishn is an independent research and engineering company developing the ideas, methods and software behind intelligent systems.</p>
         <div className="vh-home-actions">
           <a className="vh-home-primary" href="/systems">Explore our systems <Arrow/></a>
           <a className="vh-home-secondary" href="/company">About Vishn <Arrow/></a>
@@ -61,42 +55,53 @@ export function HomePageEditorial() {
 
     <section className="vh-home-institute">
       <div className="vh-home-section-label">
-        <p className="vh-home-label">01 / THE INSTITUTE</p>
-        <span>Research · Engineering</span>
+        <p className="vh-home-label">THE INSTITUTE</p>
+        <span>Mathematics · Computation · Engineering</span>
       </div>
       <div className="vh-home-institute-copy">
-        <h2>Ideas from mathematics and computer science, developed into working systems.</h2>
-        <p>Vishn brings foundational investigation and software engineering under one roof. The work ranges from formal models and computational experiments to the design of systems that can reason, retain context and carry out defined tasks.</p>
+        <h2>Ideas are only the beginning. The work is to make them precise, testable and useful.</h2>
+        <p>Vishn brings mathematical investigation, computational experiments and software engineering into one programme. We develop foundations, build on them, and carry the strongest results into working systems.</p>
         <a className="vh-home-text-link" href="/company">The company and its purpose <Arrow/></a>
       </div>
     </section>
 
     <section className="vh-home-systems">
       <div className="vh-home-systems-art">
-        <img src="/editorial/clouds.svg" alt="Layered clouds in late-afternoon light, an original atmospheric study." loading="lazy" decoding="async"/>
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/John_Constable_-_Cloud_Study_-_Google_Art_Project.jpg?width=1800" alt="Cloud Study, an oil study of the sky by John Constable, circa 1822." loading="lazy" decoding="async"/>
+        <span className="vh-home-art-credit">JOHN CONSTABLE · CLOUD STUDY · c. 1822</span>
       </div>
       <div className="vh-home-systems-copy">
-        <p className="vh-home-label">02 / THE SYSTEMS</p>
-        <h2>Building an independent foundation for intelligent work.</h2>
-        <p>Our engineering programme develops the core runtime, persistent state, specialist workflows and verification mechanisms. The current release is deliberately bounded; its implemented capabilities and operating limits are documented in the systems record.</p>
-        <a className="vh-home-text-link" href="/systems">Read the engineering record <Arrow/></a>
+        <p className="vh-home-label">THE SYSTEMS</p>
+        <h2>From foundational work to systems that do useful work.</h2>
+        <p>Our engineering programme brings together persistent state, task execution, specialist workflows and verification. The systems record describes what is implemented today, how it is evaluated and what remains in development.</p>
+        <a className="vh-home-text-link" href="/systems">Explore the engineering programme <Arrow/></a>
       </div>
     </section>
 
     <section className="vh-home-principles">
       <div>
-        <p className="vh-home-label">03 / THE PRINCIPLES</p>
-        <h2>Rigour in research. Responsibility in engineering.</h2>
+        <p className="vh-home-label">THE VISHN STANDARD</p>
+        <h2>Care in the claim. Rigour in the method. Responsibility in the result.</h2>
       </div>
       <div>
-        <p>We publish methods and results with their assumptions and limitations. We distinguish a proposal from an implementation, and an implementation from an evaluated result. Access, authority and the scope of an action must be defined before a system acts.</p>
-        <a className="vh-home-text-link" href="/policy">Read the principles <Arrow/></a>
+        <p>We define the question, assumptions and evaluation before drawing conclusions. We distinguish a proposal from a working implementation, and a working implementation from a result established by testing. Access and oversight are part of system design, not additions made after deployment.</p>
+        <a className="vh-home-text-link" href="/policy">Read our principles <Arrow/></a>
+      </div>
+    </section>
+
+    <section className="vh-home-responsibility">
+      <div className="vh-home-responsibility-art" role="img" aria-label="A classical astronomical engraving showing instruments used to observe and measure the natural world." />
+      <div className="vh-home-responsibility-copy">
+        <p className="vh-home-label">RESPONSIBLE DEVELOPMENT</p>
+        <h2>Capability should grow with evidence.</h2>
+        <p>As systems take on more consequential work, evaluation, permissions and human oversight must become more demanding. We develop within defined limits and expand those limits only when the relevant tests support it.</p>
+        <a className="vh-home-text-link" href="/policy">How we approach responsibility <Arrow/></a>
       </div>
     </section>
 
     <section className="vh-home-closing">
       <p className="vh-home-label">VISHN</p>
-      <h2>A long-term undertaking in research, engineering and the making of intelligent systems.</h2>
+      <h2>A research and engineering company working toward more capable, dependable intelligent systems.</h2>
       <a className="vh-home-text-link" href="/contact">Correspond with Vishn <Arrow/></a>
     </section>
   </div>;

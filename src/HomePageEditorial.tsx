@@ -1,4 +1,5 @@
-const Arrow = () => <span aria-hidden="true" className="v-arrow">↗</span>;
+import { ArrowMark } from './components/ArrowMark';
+const Arrow = () => <ArrowMark/>;
 
 export function HomePageEditorial() {
   return <div className="v-editorial-page v-home-editorial">
@@ -35,28 +36,27 @@ export function HomePageEditorial() {
       </div>
     </section>
 
-    <section className="ve-research-engineering ve-reference-directions">
-      <div className="ve-re-section-head">
-        <p className="ve-kicker">RESEARCH AND ENGINEERING</p>
-        <span className="ve-reference-rule" aria-hidden="true"></span>
-      </div>
-      <div className="ve-re-grid">
-        <article className="ve-re-card">
-          <span className="ve-reference-number">01</span>
-          <div>
-            <h2>Understand the mechanisms.</h2>
-            <p>We formulate research questions, develop mathematical models and test specific claims through controlled experiments.</p>
-            <a className="ve-card-link" href="/research">Research at Vishn <Arrow/></a>
-          </div>
-        </article>
-        <article className="ve-re-card">
-          <span className="ve-reference-number">02</span>
-          <div>
-            <h2>Build systems that can be examined.</h2>
-            <p>We develop computational systems around explicit state, bounded execution, evidence records and independent verification.</p>
-            <a className="ve-card-link" href="/systems">Systems at Vishn <Arrow/></a>
-          </div>
-        </article>
+    <section className="ar-home-directions">
+      <div className="ar-wrap">
+        <p className="ar-eyebrow">RESEARCH AND ENGINEERING</p>
+        <div className="ar-direction-list">
+          <article>
+            <span>01</span>
+            <div>
+              <h2>Understand the mechanisms.</h2>
+              <p>We formulate research questions, develop mathematical models and test specific claims through controlled experiments.</p>
+              <a className="ar-action" href="/research">Research at Vishn <Arrow/></a>
+            </div>
+          </article>
+          <article>
+            <span>02</span>
+            <div>
+              <h2>Build systems that can be examined.</h2>
+              <p>We develop computational systems around explicit state, bounded execution, evidence records and independent verification.</p>
+              <a className="ar-action" href="/systems">Systems at Vishn <Arrow/></a>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
   </div>;

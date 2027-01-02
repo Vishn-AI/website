@@ -71,9 +71,8 @@ function setMeta(attribute: 'name' | 'property', key: string, value: string) {
 }
 export function App() {
   const [path, setPath] = useState(window.location.pathname);
-  const [menuOpen, setMenuOpen] = useState(false);
   useEffect(() => {
-    const onPop = () => { setPath(window.location.pathname); setMenuOpen(false); };
+    const onPop = () => { setPath(window.location.pathname); };
     window.addEventListener('popstate', onPop); return () => window.removeEventListener('popstate', onPop);
   }, []);
   useLayoutEffect(() => {
@@ -95,5 +94,5 @@ export function App() {
     else if (published) published.remove();
     window.scrollTo({ top: 0, behavior: 'instant' });
   }, [path]);
-  return <div className="site-shell"><SiteHeader menuOpen={menuOpen} setMenuOpen={setMenuOpen}/><main id="main" tabIndex={-1}>{route(path)}</main><SiteFooter/></div>;
+  return <div className="site-shell"><SiteHeader/><main id="main" tabIndex={-1}>{route(path)}</main><SiteFooter/></div>;
 }

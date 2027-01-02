@@ -11,7 +11,7 @@ test('official identity and original research artwork exist',()=>{
  assert.equal(logo.subarray(8,12).toString('ascii'),'WEBP');
  for(const p of [
   'public/vishn-mark.svg',
-  'public/artwork/vishn-research-plate.svg',
+  'public/artwork/vishn-research-plate.svg',\n  'public/artwork/intelligence-field-plate.svg',\n  'public/artwork/decision-boundary.svg',\n  'public/artwork/evidence-history.svg',\n  'public/artwork/source-dependence.svg',
   'public/artwork/intelligence-emergence.svg',
   'public/artwork/intelligence-atlas.svg',
   'public/artwork/decision-validity-plate.svg',
@@ -53,6 +53,10 @@ test('homepage leads with a clear research thesis and original editorial artwork
  assert.ok(!home.includes('How can intelligent systems reason, learn and act reliably?'));
  assert.ok(!home.includes('We study the foundations of intelligence—and what it takes to make intelligent systems reliable.'));
  assert.ok(!home.includes('groundbreaking'));
+ const app=read('src/App.tsx'),research=read('src/pages.tsx');
+ assert.ok(!app.includes('Skip to content'));
+ assert.ok(!app.includes('className="skip-link"'));
+ assert.ok(!research.includes('How can intelligent systems reason, learn and act reliably?'));
 });
 
 test('research pages preserve formal and synthetic evidence boundaries',()=>{

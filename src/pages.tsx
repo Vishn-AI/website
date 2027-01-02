@@ -1,2 +1,11 @@
 import { ArrowMark } from './components/ArrowMark';
-export function NotFoundPage(){return <section className="an-page an-not-found"><header className="an-page-hero an-wrap"><p className="an-eyebrow">VISHN / PAGE NOT FOUND</p><h1>This page is not available.</h1><p className="an-hero-deck">The address may have changed or the page may no longer be published.</p><a className="an-action" href="/">Return to Vishn <ArrowMark/></a></header></section>;}
+export function NotFoundPage(){
+ return <section className="ar-page ar-not-found">
+  <header className="ar-page-hero ar-wrap">
+   <p className="ar-eyebrow">VISHN / PAGE NOT FOUND</p>
+   <h1>This page is not available.</h1>
+   <p className="ar-lede">The address may have changed or the page may no longer be published.</p>
+   <a className="ar-action" href="/">Return to Vishn <ArrowMark/></a>
+  </header>
+ </section>;
+}

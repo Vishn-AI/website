@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 560" role="img" aria-labelledby="title desc">
+<title id="title">An instrument for examining decisions</title>
+<desc id="desc">An editorial still life of layered research folios, translucent evidence panels and a brass instrument, set against fine contour lines.</desc>
+<defs>
+<linearGradient id="paper" x2="1" y2="1"><stop stop-color="#f0e7d8"/><stop offset="1" stop-color="#d8cbb7"/></linearGradient>
+<linearGradient id="folio" x2="1" y2="1"><stop stop-color="#fffaf0"/><stop offset="1" stop-color="#e6dac8"/></linearGradient>
+<linearGradient id="glass" x2="1" y2="1"><stop stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#9eacaa" stop-opacity=".12"/></linearGradient>
+<linearGradient id="brass" x2="1" y2="1"><stop stop-color="#e0c69a"/><stop offset=".48" stop-color="#9b7850"/><stop offset="1" stop-color="#ead7ad"/></linearGradient>
+<filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur in="SourceAlpha" stdDeviation="13"/><feOffset dy="13"/><feComponentTransfer><feFuncA type="linear" slope=".18"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".72" numOctaves="2" seed="9"/><feColorMatrix values="0 0 0 0 .5 0 0 0 0 .43 0 0 0 0 .32 0 0 0 .08 0"/></filter>
+</defs>
+<rect width="1440" height="560" fill="url(#paper)"/>
+<g fill="none" stroke="#907d65" stroke-opacity=".18">
+<path d="M-40 110C130 25 240 18 360 92s250 94 380 15 220-110 370-45 220 68 380-8M-40 128C130 43 240 36 360 110s250 94 380 15 220-110 370-45 220 68 380-8M-40 146C130 61 240 54 360 128s250 94 380 15 220-110 370-45 220 68 380-8M-40 390C130 305 240 298 360 372s250 94 380 15 220-110 370-45 220 68 380-8M-40 408C130 323 240 316 360 390s250 94 380 15 220-110 370-45 220 68 380-8M-40 426C130 341 240 334 360 408s250 94 380 15 220-110 370-45 220 68 380-8" stroke-width="1"/>
+</g>
+<g filter="url(#shadow)">
+<g transform="translate(240 78) rotate(-7 260 190)"><rect width="520" height="370" rx="3" fill="#c6b59d"/><rect x="12" y="12" width="496" height="346" fill="url(#folio)" stroke="#b9a78e"/><text x="46" y="48" fill="#8a684b" font-family="Arial,sans-serif" font-size="11" letter-spacing="3">FIELD NOTES / 014</text><path d="M46 64H245M46 78H220M46 119H455M46 132H435M46 145H410" stroke="#9c8d79" stroke-opacity=".45"/><g fill="none" stroke="#82735f" stroke-width="1.4"><path d="M60 205C115 165 160 165 205 205s90 40 135 0 90-40 135 0M60 222C115 182 160 182 205 222s90 40 135 0 90-40 135 0M60 239C115 199 160 199 205 239s90 40 135 0 90-40 135 0M60 256H455M60 270H380M60 284H430"/></g><circle cx="382" cy="95" r="42" fill="none" stroke="#a47d50" stroke-width="2"/><circle cx="382" cy="95" r="31" fill="none" stroke="#a47d50" stroke-opacity=".55"/><path d="M382 58V132M345 95H419M356 69L408 121M408 69L356 121" stroke="#a47d50" stroke-opacity=".7"/></g>
+<g transform="translate(690 115) rotate(6 170 160)"><rect width="330" height="340" rx="3" fill="url(#glass)" stroke="#fdf8ed" stroke-opacity=".85"/><rect x="17" y="17" width="296" height="306" fill="none" stroke="#9d927f" stroke-opacity=".45"/><text x="38" y="55" fill="#76634e" font-family="Arial,sans-serif" font-size="10" letter-spacing="2">DECISION RECORD</text><path d="M38 82H280M38 96H255M38 144H280M38 158H260M38 206H280M38 220H236" stroke="#8d806d" stroke-opacity=".5"/><circle cx="72" cy="270" r="20" fill="none" stroke="#a57c50" stroke-width="1.6"/><path d="M63 270l7 7 13-16" fill="none" stroke="#66715d" stroke-width="2.2"/></g>
+<g transform="translate(980 190)"><circle cx="120" cy="120" r="112" fill="none" stroke="url(#brass)" stroke-width="8"/><circle cx="120" cy="120" r="88" fill="none" stroke="#a77e50" stroke-opacity=".7" stroke-width="1.5"/><circle cx="120" cy="120" r="62" fill="none" stroke="#a77e50" stroke-opacity=".48"/><path d="M120 0V36M120 204V240M0 120H36M204 120H240M35 35L60 60M180 180L205 205M205 35L180 60M60 180L35 205" stroke="#a77e50" stroke-width="3"/><path d="M120 120L168 72" stroke="#7a654b" stroke-width="3"/><circle cx="120" cy="120" r="7" fill="#8c6a46"/></g>
+</g>
+<g fill="#685b4b" font-family="Arial,sans-serif" font-size="10" letter-spacing="2"><text x="78" y="510">OBSERVATION</text><text x="690" y="510">RECORD</text><text x="1100" y="510">VERIFICATION</text></g>
+<rect width="1440" height="560" filter="url(#grain)" opacity=".18"/>
+</svg>

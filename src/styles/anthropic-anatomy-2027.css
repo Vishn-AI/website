@@ -176,7 +176,6 @@ body{font-family:var(--an-sans)!important;font-size:15px;line-height:1.68;-webki
 .rp-table td{padding:11px 9px!important;border-bottom:1px solid var(--an-line)!important;vertical-align:top!important;color:var(--an-muted)!important}
 .rp-footer{width:min(850px,calc(100% - 48px))!important;margin:28px auto 0!important;padding:19px 0 0!important;border-top:1px solid var(--an-line)!important;display:flex!important;flex-wrap:wrap!important;gap:12px 22px!important;justify-content:space-between!important;font:9px var(--an-mono)!important;color:var(--an-soft)!important}
 .rp-footer a{color:var(--an-muted)!important;text-decoration:underline!important;text-decoration-color:var(--an-line)!important;text-underline-offset:4px!important}
-.rp-hero-figure,.rp-inline-figure{display:none!important}
 .research-paper-page a{color:var(--an-ink)!important;text-decoration-color:var(--an-line)!important;text-underline-offset:4px!important}
 .research-paper-page a:hover{color:var(--an-accent)!important;text-decoration-color:var(--an-accent)!important}
 .research-paper-page .rp-back{color:var(--an-muted)!important}

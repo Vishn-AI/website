@@ -1,15 +1,26 @@
 import React, { type ReactNode } from 'react';
 
-type SectionProps = { n?: string; title?: string; id?: string };
+type SectionProps = { n?: string; title?: string; id?: string; children?: ReactNode };
 type SectionInfo = { id: string; number: string; title: string };
 
-export function ResearchReadingLayout({ children }: { children: ReactNode }) {
-  const sections: SectionInfo[] = React.Children.toArray(children).flatMap(child => {
-    if (!React.isValidElement<SectionProps>(child)) return [];
-    const { n, title, id } = child.props;
-    if (!title) return [];
-    return [{ id: id || `section-${n || 'section'}`, number: n || '', title }];
+function collectSections(nodes: ReactNode): SectionInfo[] {
+  return React.Children.toArray(nodes).flatMap(node => {
+    if (!React.isValidElement(node)) return [];
+    if (node.type === React.Fragment) {
+      return collectSections((node.props as { children?: ReactNode }).children);
+    }
+    const props = node.props as SectionProps;
+    if (!props.title) return [];
+    return [{
+      id: props.id || `section-${props.n || 'section'}`,
+      number: props.n || '',
+      title: props.title
+    }];
   });
+}
+
+export function ResearchReadingLayout({ children }: { children: ReactNode }) {
+  const sections = collectSections(children);
 
   return <div className="rp-reading-layout">
     {sections.length > 2 && <aside className="rp-toc" aria-label="On this page">

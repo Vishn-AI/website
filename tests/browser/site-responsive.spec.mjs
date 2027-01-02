@@ -89,14 +89,14 @@ for(const route of routes) for(const width of viewports) test(route.name+' rende
  }
 
  if(route.path==='/'){
-  await expect(heading).toContainText('Building a deeper account of intelligence.');
-  await expect(page.locator('.ar-home-directions .ar-direction-list article')).toHaveCount(2);
+  await expect(heading).toContainText('Research and engineering for the foundations of intelligence.');
+  await expect(page.locator('.vh-re-grid article')).toHaveCount(2);
   await expect(page.locator('.ve-publication')).toHaveCount(0);
  }
  if(route.path==='/research'){
   await expect(heading).toContainText('Questions about intelligence, studied at the level of their mechanisms.');
-  await expect(page.locator('.ve-publication')).toHaveCount(4);
-  await expect(page.locator('.ve-publication-list .ve-publication')).toHaveCount(4);
+  await expect(page.locator('.ve-publication')).toHaveCount(12);
+  await expect(page.locator('.ve-publication-list .ve-publication')).toHaveCount(12);
   await expect(page.locator('main input, main [type="search"]')).toHaveCount(0);
   await expect(page.locator('main')).not.toContainText('Search the papers');
  }

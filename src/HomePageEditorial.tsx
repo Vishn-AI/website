@@ -1,70 +1,48 @@
-const archivalStudies = [
-  {
-    src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Euclid_Lueneburg_ms_13r.jpg?width=1400',
-    alt: 'A medieval manuscript page of Euclid’s Elements, with geometric constructions and handwritten notes.',
-    label: 'EUCLID / ELEMENTS',
-    note: 'Lüneburg manuscript, thirteenth century'
-  },
-  {
-    src: 'https://iiif.qdl.qa/iiif/images/81055/vdc_100022599883.0x000001/Add%20MS%2023387_0107.jp2/full/%2C1200/0/default.jpg',
-    alt: 'A page from a historical Arabic commentary on Euclid, with geometric diagrams.',
-    label: 'GEOMETRIC COMMENTARY',
-    note: 'Qatar Digital Library'
-  },
-  {
-    src: 'https://old.maa.org/sites/default/files/images/upload_library/46/Swetz_2012_Math_Treasures/British-Library/download-MS1.png',
-    alt: 'A medieval manuscript page containing written mathematical arguments and geometric diagrams.',
-    label: 'PRACTICA GEOMETRIAE',
-    note: 'British Library manuscript'
-  }
+const papers = [
+  { kind: 'FORMAL MODEL', title: 'The validation-to-effect gap in delegated action', href: '/research/decision-validity', description: 'When does an operation remain justified at the instant it takes effect?' },
+  { kind: 'SYNTHETIC STUDY', title: 'Evidence-bound decisions under delayed correction', href: '/research/evidence-bound-decisions', description: 'What changes when the evidence supporting a decision is corrected later?' },
+  { kind: 'SYNTHETIC STUDY', title: 'When many reports are only one source', href: '/research/correlated-evidence', description: 'How should a system reason when apparent corroboration shares one origin?' }
 ];
 
 export function HomePageEditorial() {
   return <div className="vh-home-rebuilt">
     <header className="vh-home-hero">
-      <p className="vh-home-eyebrow">VISHN / INDEPENDENT RESEARCH</p>
-      <h1 className="vh-home-truth">Intelligent systems are built on ideas we can examine.</h1>
-      <p className="vh-home-introduction">Intelligence is often judged by what a system produces. We study the structures beneath those results: how a system represents the world, reasons from evidence, learns reusable methods and acts under changing conditions.</p>
-      <p className="vh-home-introduction vh-home-institution">Vishn is an independent research initiative developing the mathematical and computational foundations of intelligent systems.</p>
+      <p className="vh-home-eyebrow">VISHN / RESEARCH AND ENGINEERING</p>
+      <h1 className="vh-home-truth">An intelligence must know when the grounds for its decisions have changed.</h1>
+      <p className="vh-home-introduction">Vishn's long-term purpose is to develop the mathematical and computational foundations of increasingly general intelligence. The work we can demonstrate today is narrower: representing changing state, tracing the evidence behind a decision, detecting when that evidence is no longer sufficient, and checking what happened after an action.</p>
+      <p className="vh-home-introduction vh-home-institution">We have not built superintelligence. We are building and testing specific capabilities that more capable systems will need—and publishing the limits of what each result establishes.</p>
     </header>
 
-    <figure className="vh-home-image" aria-label="Historical mathematical manuscripts">
-      <div className="vh-home-image-grid">
-        {archivalStudies.map((item) => <figure className="vh-home-image-panel" key={item.label}>
-          <img src={item.src} alt={item.alt} loading="eager" decoding="async" />
-          <figcaption><span>{item.label}</span><span>{item.note}</span></figcaption>
-        </figure>)}
-      </div>
-      <p className="vh-home-image-credit">HISTORICAL MATHEMATICAL SOURCES · VISUAL REFERENCES, NOT VISHN RESEARCH RESULTS</p>
+    <figure className="vh-home-image">
+      <img src="/artwork/research-kernel-loop.svg" alt="A technical illustration of an intelligence research loop connecting observation, memory, reasoning, action and independent verification." loading="eager" decoding="async" />
+      <figcaption><span>THE RESEARCH PROBLEM</span><span>From observation to action—and back to verified evidence.</span></figcaption>
     </figure>
 
     <section className="vh-home-statement">
-      <p className="vh-home-statement-label">THE QUESTION</p>
+      <p className="vh-home-statement-label">THE PROBLEM</p>
       <div className="vh-home-statement-copy">
-        <h2>What must a system understand, preserve and verify to act reliably?</h2>
-        <p>A useful answer is not enough. A system must form a representation that captures the relevant structure, distinguish evidence from assumption, revise its conclusions when facts change and establish what happened after an action.</p>
+        <h2>Today's systems can produce an answer. Can they keep its justification intact?</h2>
+        <p>A system may act on a record that has since changed, rely on several reports copied from one source, or treat an attempted action as a successful outcome. These are not abstract concerns. They are failures of state, evidence and verification. Vishn studies them as computational problems.</p>
       </div>
     </section>
 
     <section className="vh-home-research-engineering">
-      <p className="vh-home-label">RESEARCH AND ENGINEERING</p>
+      <p className="vh-home-label">THE CURRENT RESEARCH PROGRAMME</p>
       <div className="vh-re-grid">
-        <article><span className="vh-re-number">01</span><div><h2>Study the foundations.</h2><p>We investigate representation, reasoning, evidence, memory, learning and agency through mathematical models and controlled experiments.</p><a href="/research">Explore the research <span aria-hidden="true">↗</span></a></div></article>
-        <article><span className="vh-re-number">02</span><div><h2>Build to test the ideas.</h2><p>We implement bounded systems and research tools so that assumptions, behaviour and failure can be inspected rather than inferred from a description.</p><a href="/systems">Explore the systems <span aria-hidden="true">↗</span></a></div></article>
+        <article><span className="vh-re-number">01</span><div><h2>Preserve the basis of a decision.</h2><p>Bind actions to versioned evidence, authority, policy and preconditions. Recheck them at the point where an operation takes effect.</p><a href="/research/decision-validity">Read the formal model <span aria-hidden="true">↗</span></a></div></article>
+        <article><span className="vh-re-number">02</span><div><h2>Know when evidence is not independent.</h2><p>Track corrections, source histories and shared origins so repeated reports are not mistaken for independent confirmation.</p><a href="/research">Read the studies <span aria-hidden="true">↗</span></a></div></article>
       </div>
     </section>
 
     <section className="vh-home-latest">
-      <div className="vh-home-latest-heading"><p className="vh-home-label">CURRENT RESEARCH</p><a href="/research">All research <span aria-hidden="true">↗</span></a></div>
-      <a className="vh-home-latest-item" href="/research/decision-validity"><span>FORMAL MODEL · DECEMBER 2026</span><strong>The validation-to-effect gap in delegated action</strong><span>Read paper ↗</span></a>
-      <a className="vh-home-latest-item" href="/research/evidence-bound-decisions"><span>SYNTHETIC STUDY · DECEMBER 2026</span><strong>Evidence-bound decisions under delayed correction</strong><span>Read paper ↗</span></a>
-      <a className="vh-home-latest-item" href="/research/correlated-evidence"><span>SYNTHETIC STUDY · DECEMBER 2026</span><strong>When many reports are only one source</strong><span>Read paper ↗</span></a>
+      <div className="vh-home-latest-heading"><p className="vh-home-label">THREE CURRENT PAPERS</p><a href="/research">All research <span aria-hidden="true">↗</span></a></div>
+      {papers.map((paper,index)=><a className="vh-home-latest-item" href={paper.href} key={paper.href}><span>{String(index+1).padStart(2,'0')} · {paper.kind}</span><strong>{paper.title}</strong><span>Read paper ↗</span></a>)}
     </section>
 
     <section className="vh-home-standard">
-      <p className="vh-home-label">A NOTE ON EVIDENCE</p>
-      <p>We distinguish a formal implication from an experimental observation, and both from a working implementation. Our current public studies are narrow. Their limitations are part of the record, not footnotes to be hidden.</p>
-      <a href="/policy">Read the research standard <span aria-hidden="true">↗</span></a>
+      <p className="vh-home-label">THE LONG-TERM QUESTION</p>
+      <p>Superintelligence is not a slogan or a capability we claim to possess. It is the long-horizon research objective. Progress toward it requires systems that can represent the world, discover and test abstractions, learn beyond fixed examples, correct their own errors and act under constraints. Our present studies address only a small part of that programme.</p>
+      <a href="/research">See what we have actually studied <span aria-hidden="true">↗</span></a>
     </section>
   </div>;
 }

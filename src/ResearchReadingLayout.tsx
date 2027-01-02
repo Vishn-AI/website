@@ -1,16 +1,15 @@
 import React, { type ReactNode } from 'react';
 
+type SectionProps = { n?: string; title?: string; id?: string };
 type SectionInfo = { id: string; number: string; title: string };
 
 export function ResearchReadingLayout({ children }: { children: ReactNode }) {
-  const sections: SectionInfo[] = React.Children.toArray(children)
-    .filter((child): child is React.ReactElement<{ n?: string; title?: string; id?: string }> =>
-      React.isValidElement(child) && Boolean(child.props.title))
-    .map(child => ({
-      id: child.props.id || `section-${child.props.n || 'section'}`,
-      number: child.props.n || '',
-      title: child.props.title || ''
-    }));
+  const sections: SectionInfo[] = React.Children.toArray(children).flatMap(child => {
+    if (!React.isValidElement<SectionProps>(child)) return [];
+    const { n, title, id } = child.props;
+    if (!title) return [];
+    return [{ id: id || `section-${n || 'section'}`, number: n || '', title }];
+  });
 
   return <div className="rp-reading-layout">
     {sections.length > 2 && <aside className="rp-toc" aria-label="On this page">

@@ -11,7 +11,7 @@ const areas = [
   ['Agency and control', 'What must remain true when reasoning becomes action, and how can the resulting state be independently established?']
 ];
 export function AnthropicStyleHome() {
- return <main className="vishn-site vishn-home">
+ return <div className="vishn-site vishn-home">
   <section className="v-home-hero v-container">
    <div className="v-kicker"><span>VISHN</span><span>INDEPENDENT RESEARCH IN INTELLIGENCE</span></div>
    <div className="v-hero-grid">
@@ -45,5 +45,5 @@ export function AnthropicStyleHome() {
    <div><p className="v-eyebrow">HOW WE WORK</p><h2>Make the question precise. Make the result inspectable.</h2></div>
    <div className="v-prose"><p>We state the claim before the test. We define assumptions, compare against credible baselines, preserve the protocol and report negative results. A proof, a synthetic experiment and a deployed system answer different questions; we do not present one as another.</p><a className="v-underlink" href="/policy">Read our research standard <Arrow/></a></div>
   </section>
- </main>;
+ </div>;
 }

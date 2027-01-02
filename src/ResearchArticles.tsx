@@ -1,6 +1,7 @@
 import type React from 'react';
 import { ArrowMark } from './components/ArrowMark';
 import { ResearchReadingLayout } from './ResearchReadingLayout';
+import { ResearchFeatureScene, ResearchPageDynamics } from './components/ResearchFeatureScene';
 
 type SectionProps = { n: string; title: string; id?: string; children: React.ReactNode };
 const Section = ({ n, title, id, children }: SectionProps) => (
@@ -25,7 +26,7 @@ function ArticleFrame({ title, abstract, date, status, children }: {
       <p className="rp-abstract">{abstract}</p>
       <div className="rp-meta"><span>VERSION 0.1</span><span>PUBLISHED {date}</span><span>RESEARCH NOTE</span><span>VISHN / RESEARCH</span></div>
     </header>
-    <figure className="ar-article-image"><img src={title.toLowerCase().includes('compositional') ? '/editorial/research-program-induction.svg' : title.toLowerCase().includes('evidence-gated') ? '/editorial/research-verified-correction.svg' : '/editorial/research-decision-validity.svg'} alt="An original editorial illustration of formal structure and reusable operations." /></figure>
+    <ResearchFeatureScene variant={title.toLowerCase().includes('compositional') ? 'composition' : title.toLowerCase().includes('evidence') ? 'evidence' : 'validity'}/><ResearchPageDynamics/>
     <div className="rp-status"><strong>Research status</strong><span>{status}</span></div>
     <ResearchReadingLayout>{children}</ResearchReadingLayout>
     <footer className="rp-footer">

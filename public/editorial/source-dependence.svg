@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" fill="none">
+<defs>
+ <linearGradient id="bg" x1="120" y1="0" x2="1080" y2="680" gradientUnits="userSpaceOnUse"><stop stop-color="#F6F1E8"/><stop offset="1" stop-color="#E5E0D5"/></linearGradient>
+ <linearGradient id="flow" x1="230" y1="340" x2="970" y2="340" gradientUnits="userSpaceOnUse"><stop stop-color="#687763"/><stop offset=".52" stop-color="#A66C50"/><stop offset="1" stop-color="#687763"/></linearGradient>
+ <radialGradient id="core" cx="0" cy="0" r="1" gradientTransform="matrix(80 0 0 80 600 340)" gradientUnits="userSpaceOnUse"><stop stop-color="#fff"/><stop offset="1" stop-color="#B7C0B1"/></radialGradient>
+ <filter id="shadow" x="80" y="60" width="1040" height="570" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="18"/></filter>
+</defs>
+<rect width="1200" height="680" fill="url(#bg)"/>
+<g stroke="#707C6B" stroke-opacity=".16">
+ <path d="M80 170H1120M80 255H1120M80 340H1120M80 425H1120M80 510H1120"/>
+ <path d="M180 90V590M390 90V590M600 90V590M810 90V590M1020 90V590"/>
+</g>
+<ellipse cx="600" cy="520" rx="410" ry="36" fill="#353D34" opacity=".12" filter="url(#shadow)"/>
+<g stroke="url(#flow)" stroke-width="5" stroke-linecap="round">
+ <path d="M120 150C300 150 350 205 500 340"/>
+ <path d="M120 245C295 245 370 270 500 340"/>
+ <path d="M120 435C295 435 370 410 500 340"/>
+ <path d="M120 530C300 530 350 475 500 340"/>
+ <path d="M700 340C835 205 905 150 1080 150"/>
+ <path d="M700 340C835 270 910 245 1080 245"/>
+ <path d="M700 340C835 410 910 435 1080 435"/>
+ <path d="M700 340C835 475 905 530 1080 530"/>
+</g>
+<g stroke="#F9F5ED" stroke-width="1.5" stroke-linecap="round" opacity=".8">
+ <path d="M120 150C300 150 350 205 500 340"/>
+ <path d="M120 245C295 245 370 270 500 340"/>
+ <path d="M120 435C295 435 370 410 500 340"/>
+ <path d="M120 530C300 530 350 475 500 340"/>
+ <path d="M700 340C835 205 905 150 1080 150"/>
+ <path d="M700 340C835 270 910 245 1080 245"/>
+ <path d="M700 340C835 410 910 435 1080 435"/>
+ <path d="M700 340C835 475 905 530 1080 530"/>
+</g>
+<g>
+ <circle cx="600" cy="340" r="112" fill="#A66C50" fill-opacity=".08" stroke="#A66C50" stroke-opacity=".38" stroke-width="2"/>
+ <circle cx="600" cy="340" r="76" fill="url(#core)" stroke="#6D7967" stroke-width="2"/>
+ <circle cx="600" cy="340" r="35" fill="#A66C50" fill-opacity=".78"/>
+ <circle cx="600" cy="340" r="12" fill="#F8F3E9"/>
+</g>
+<g fill="#F7F2E9" stroke="#697662" stroke-width="3">
+ <circle cx="120" cy="150" r="12"/><circle cx="120" cy="245" r="12"/><circle cx="120" cy="435" r="12"/><circle cx="120" cy="530" r="12"/>
+ <circle cx="1080" cy="150" r="12"/><circle cx="1080" cy="245" r="12"/><circle cx="1080" cy="435" r="12"/><circle cx="1080" cy="530" r="12"/>
+</g>
+</svg>

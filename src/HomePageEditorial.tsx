@@ -68,7 +68,7 @@ function WaveArtwork() {
   return <figure className="vh-wave-stage">
     <div className="vh-wave-image">
       <img
-        src="https://commons.wikimedia.org/wiki/Special:FilePath/The_Great_Wave_off_Kanagawa.png"
+        src="https://upload.wikimedia.org/wikipedia/commons/1/15/The_Great_Wave_off_Kanagawa.png"
         alt="Katsushika Hokusai's Great Wave off Kanagawa, with Mount Fuji beyond the breaking sea."
         fetchPriority="high"
         decoding="async"

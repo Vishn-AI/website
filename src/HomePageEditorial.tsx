@@ -4,7 +4,7 @@ export function HomePageEditorial() {
   return <div className="v-editorial-page v-home-editorial">
     <header className="ve-home-hero">
       <div className="ve-home-copy">
-        <p className="ve-kicker">VISHN / RESEARCH AND ENGINEERING</p>
+        <p className="ve-kicker">VISHN / INTELLIGENCE</p>
         <h1>Building a deeper account of intelligence.</h1>
         <p className="ve-deck">We study how intelligent systems represent the world, reason from evidence, learn from experience and act with care.</p>
         <p className="ve-body">Vishn is an independent research and engineering initiative. We move between mathematical ideas, working systems and experiments designed to show what holds—and what does not.</p>

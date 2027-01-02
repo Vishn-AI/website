@@ -37,7 +37,7 @@ test('homepage artwork is original image-only SVG with no embedded typography',(
  for(const asset of ['vishn-editorial-still-life.svg','study-boundary.svg','study-evidence.svg','study-sources.svg']){
   const svg=read('public/artwork/'+asset);
   assert.ok(svg.startsWith('<svg'),asset+' is an SVG image');
-  assert.ok(!/<text[\\s>]/i.test(svg),asset+' must not contain text');
+  assert.ok(!/<text(?:\\s|>)/i.test(svg),asset+' must not contain text');
  }
  for(const asset of ['study-boundary.svg','study-evidence.svg','study-sources.svg']) assert.ok(home.includes(asset),asset+' is used on the homepage');
 });

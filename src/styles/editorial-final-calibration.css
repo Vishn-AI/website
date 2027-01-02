@@ -1,0 +1,96 @@
+/* Final editorial calibration. Deliberately excludes the shared SiteHeader and SiteFooter. */
+:root{
+  --v-content-max:1160px;
+  --v-content-gutter:clamp(22px,4.2vw,64px);
+}
+.site-shell main{font-size:14px;line-height:1.65}
+.site-shell main :is(p,li){font-size:14px;line-height:1.72}
+.site-shell main :is(h1,h2,h3){font-weight:450;letter-spacing:-.035em}
+.site-shell main :is(section){scroll-margin-top:96px}
+.site-shell main :is(.v-editorial-page,.ar-page,.institutional-page,.research-paper-page){padding-bottom:48px!important}
+.site-shell main .v-editorial-page{max-width:none}
+.site-shell main .ve-home-hero{width:min(var(--v-content-max),calc(100% - 2*var(--v-content-gutter)));margin-inline:auto;padding:54px 0 58px;gap:clamp(28px,4vw,54px)}
+.site-shell main .ve-home-copy h1{max-width:720px;font-size:clamp(40px,4.2vw,54px);line-height:1.07;margin:0 0 17px}
+.site-shell main .ve-deck{max-width:690px;font-size:19px;line-height:1.52;margin:0 0 13px}
+.site-shell main .ve-body{max-width:680px;font-size:14px;line-height:1.72;margin:0}
+.site-shell main .ve-actions{margin-top:22px;gap:22px}
+.site-shell main .ve-hero-figure{margin:0}
+.site-shell main .ve-hero-figure img{display:block;width:100%;height:100%;object-fit:cover}
+.site-shell main .ve-introduction{width:min(850px,calc(100% - 2*var(--v-content-gutter)));margin:0 auto;padding:38px 0 42px;gap:28px}
+.site-shell main .ve-introduction-copy h2{font-size:clamp(27px,2.7vw,34px);line-height:1.16;margin:0 0 14px}
+.site-shell main .ve-introduction-copy p{max-width:720px;font-size:14px;line-height:1.78;margin:0 0 11px}
+.site-shell main .ve-foundations{width:min(850px,calc(100% - 2*var(--v-content-gutter)));margin:0 auto;padding:38px 0 44px}
+.site-shell main .ve-foundations-heading{margin:0 0 20px}
+.site-shell main .ve-foundations-heading h2{font-size:30px;line-height:1.16;margin:0}
+.site-shell main .ve-foundation-list article{padding:17px 0;gap:18px}
+.site-shell main .ve-foundation-list h3{font-size:21px;line-height:1.22;margin:0 0 6px}
+.site-shell main .ve-foundation-list p{font-size:13px;line-height:1.7;margin:0;max-width:680px}
+.site-shell main .ar-home-directions{padding:42px 0 48px}
+.site-shell main .ar-home-directions .ar-wrap{width:min(850px,calc(100% - 2*var(--v-content-gutter)))}
+.site-shell main .ar-home-directions .ar-eyebrow{margin-bottom:13px!important}
+.site-shell main .ar-direction-list article{grid-template-columns:42px minmax(0,1fr);gap:16px;padding:19px 0 21px}
+.site-shell main .ar-direction-list h2{font-size:clamp(24px,2.5vw,30px)!important;line-height:1.16!important;margin:0 0 7px!important}
+.site-shell main .ar-direction-list p{max-width:680px;font-size:13px;line-height:1.7;margin:0 0 11px}
+.site-shell main .ar-direction-list article>span{font-size:9px}
+.site-shell main .ar-action{font-size:12px;gap:9px}
+.site-shell main .ar-page{padding-bottom:40px!important}
+.site-shell main .ar-page-hero{padding-top:38px;padding-bottom:42px}
+.site-shell main .ar-page h1{font-size:clamp(38px,4vw,50px)!important;line-height:1.08!important;margin-bottom:15px!important}
+.site-shell main .ar-page h2{font-size:clamp(27px,2.8vw,34px)!important;line-height:1.16!important;margin-bottom:11px!important}
+.site-shell main .ar-page h3{font-size:20px!important;line-height:1.23!important}
+.site-shell main .ar-lede{font-size:18px!important;line-height:1.52!important}
+.site-shell main .ar-intro,.site-shell main .ar-section-heading>p{font-size:13px!important;line-height:1.72!important}
+.site-shell main .ar-home-research,.site-shell main .ar-publications{padding-top:42px;padding-bottom:44px}
+.site-shell main .ar-home-purpose,.site-shell main .ar-research-areas,.site-shell main .ar-research-method,.site-shell main .ar-company-method,.site-shell main .ar-policy-intro,.site-shell main .ar-policy-end,.site-shell main .ar-system-foundations,.site-shell main .ar-system-end,.site-shell main .ar-home-directions{padding-top:40px;padding-bottom:44px}
+.site-shell main .ar-publication-grid{gap:22px;padding-top:18px}
+.site-shell main .ar-publication-image{margin-bottom:12px}
+.site-shell main .ar-publication>p{font-size:12px;line-height:1.68;min-height:0}
+.site-shell main .ar-area-list article{padding-top:16px;padding-bottom:17px}
+.site-shell main .ar-area-list p,.site-shell main .ar-system-list p,.site-shell main .ar-policy-list p{font-size:12px;line-height:1.7}
+.site-shell main .ar-system-list article,.site-shell main .ar-policy-list article{padding-top:16px;padding-bottom:18px}
+.site-shell main .research-paper-page{max-width:var(--v-content-max);padding:34px var(--v-content-gutter) 52px!important}
+.site-shell main .rp-header{padding-bottom:20px!important}
+.site-shell main .rp-back{margin-bottom:23px!important}
+.site-shell main .rp-header h1,.site-shell main .research-paper-page h1{font-size:clamp(36px,3.8vw,48px)!important;line-height:1.08!important;margin-bottom:14px!important}
+.site-shell main .rp-abstract{font-size:18px!important;line-height:1.52!important}
+.site-shell main .rp-meta{margin-top:18px!important;padding-top:10px!important}
+.site-shell main .rp-status{margin-bottom:26px!important;padding:10px 0!important}
+.site-shell main .rp-section{grid-template-columns:34px minmax(0,1fr)!important;gap:15px!important;padding:21px 0 24px!important}
+.site-shell main .rp-section h2{font-size:26px!important;line-height:1.18!important;margin-bottom:11px!important}
+.site-shell main .rp-section p,.site-shell main .rp-section li{font-size:13px!important;line-height:1.76!important}
+.site-shell main .rp-section p{margin-bottom:12px!important}
+.site-shell main .rp-section ul,.site-shell main .rp-section ol{margin:9px 0 14px!important}
+.site-shell main .rp-equation{margin:14px 0!important;padding:13px 15px!important;font-size:12px!important}
+.site-shell main .rp-table-wrap{margin:14px 0 17px!important}
+.site-shell main .rp-footer{margin-top:32px!important}
+.site-shell main .institutional-page .ic-hero{padding-top:35px!important;padding-bottom:38px!important}
+.site-shell main .institutional-page .ic-overline{margin-bottom:25px!important}
+.site-shell main .institutional-page .ic-hero h1{font-size:clamp(36px,3.8vw,48px)!important;line-height:1.08!important}
+.site-shell main .institutional-page .ic-deck{font-size:18px!important;line-height:1.52!important}
+.site-shell main .institutional-page .ic-intro,.site-shell main .institutional-page .ic-footer{padding:27px 0 31px!important}
+.site-shell main .institutional-page .ic-intro h2,.site-shell main .institutional-page .ic-footer h2{font-size:27px!important}
+.site-shell main .institutional-page .ic-intro>p,.site-shell main .institutional-page .ic-footer>div:last-child>p{font-size:13px!important;line-height:1.75!important}
+.site-shell main .institutional-page .ic-item{grid-template-columns:125px minmax(0,1fr)!important;gap:24px!important;padding:19px 0 23px!important}
+.site-shell main .institutional-page .ic-content h2{font-size:22px!important}
+.site-shell main .institutional-page .ic-claim{font-size:15px!important;line-height:1.58!important;margin-bottom:15px!important}
+.site-shell main .institutional-page .ic-detail-grid{gap:14px 22px!important}
+.site-shell main .institutional-page .ic-detail-grid p{font-size:11px!important;line-height:1.7!important}
+.site-shell main .ar-article-image{margin-bottom:24px!important;max-height:340px!important}
+@media(max-width:760px){
+ .site-shell main .ve-home-hero{padding:35px 0 39px;gap:25px}
+ .site-shell main .ve-home-copy h1{font-size:39px}
+ .site-shell main .ve-deck{font-size:17px}
+ .site-shell main .ve-introduction{padding:28px 0 32px;display:block}
+ .site-shell main .ve-foundations{padding:28px 0 34px}
+ .site-shell main .ar-home-directions{padding:30px 0 35px}
+ .site-shell main .ar-direction-list article{grid-template-columns:28px minmax(0,1fr);gap:11px}
+ .site-shell main .ar-publication-grid{grid-template-columns:1fr}
+ .site-shell main .ar-area-list{grid-template-columns:1fr}
+ .site-shell main .ar-area-list article:nth-child(2n){padding-left:0;border-left:0}
+ .site-shell main .institutional-page .ic-item{grid-template-columns:1fr!important;gap:10px!important}
+ .site-shell main .institutional-page .ic-detail-grid{grid-template-columns:1fr!important}
+ .site-shell main .rp-section{grid-template-columns:26px minmax(0,1fr)!important;gap:11px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .site-shell main *{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}

@@ -1,0 +1,55 @@
+/* Accessible, complete light/dark palettes. The switch changes foregrounds, surfaces, borders and controls together. */
+:root{
+  color-scheme:light;
+  --v-paper:#f8f3e8;--v-paper-2:#eee7d9;--v-ink:#211b16;--v-muted:#62594f;--v-soft:#84796d;--v-line:#d9cfbf;--v-copper:#a56a43;
+  --v-surface:#f1eadf;--v-surface-raised:#fffaf1;--v-nav-bg:rgba(250,249,245,.78);--v-nav-line:rgba(95,88,76,.2);
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --v-paper:#171715;--v-paper-2:#22211e;--v-ink:#eee9df;--v-muted:#c2b9ab;--v-soft:#9b9286;--v-line:#403c35;--v-copper:#d49a6b;
+  --v-surface:#201f1c;--v-surface-raised:#292722;--v-nav-bg:rgba(27,27,25,.82);--v-nav-line:rgba(221,211,193,.17);
+}
+html,body,#root,.site-shell{background:var(--v-paper);color:var(--v-ink);min-height:100%}
+body{transition:background-color .25s ease,color .25s ease}
+.site-shell>main{background:var(--v-paper);color:var(--v-ink)}
+.site-shell>main>div,.vh-home-rebuilt,.v-research-editorial,.research-paper-page,.ar-page,.editorial-page,.conjectures-page{background-color:var(--v-paper)!important;color:var(--v-ink)!important}
+.site-shell :where(h1,h2,h3,h4,h5,p,li,dt,dd,blockquote,strong,small,figcaption,label,span){color:inherit}
+.site-shell :where(p,li,dd){color:var(--v-muted)}
+.site-shell :where(a){color:inherit}
+.site-shell :where(a:hover){color:var(--v-copper)}
+.site-shell :where(hr){border-color:var(--v-line)}
+.site-shell :where(input,textarea,select,button){font:inherit}
+:root[data-theme="dark"] .site-shell :where(input,textarea,select){background:#252420;color:var(--v-ink);border-color:var(--v-line)}
+:root[data-theme="dark"] .site-shell :where(button){color:var(--v-ink)}
+:root[data-theme="dark"] .vh-header.site-header{background:var(--v-nav-bg)!important;border-color:var(--v-nav-line)!important;box-shadow:0 8px 30px rgba(0,0,0,.25)!important}
+:root[data-theme="dark"] .vh-nav a,:root[data-theme="dark"] .vh-brand,:root[data-theme="dark"] .vh-menu-toggle{color:var(--v-ink)!important}
+:root[data-theme="dark"] .vh-menu-toggle{background:rgba(255,255,255,.06)!important;border-color:var(--v-nav-line)!important}
+:root[data-theme="dark"] .vh-mobile-nav{background:rgba(31,30,27,.97)!important;border-color:var(--v-line)!important}
+:root[data-theme="dark"] .vh-mobile-nav a{color:var(--v-ink)!important;border-color:var(--v-line)!important}
+:root[data-theme="dark"] .vh-footer-reference,:root[data-theme="dark"] .site-footer,:root[data-theme="dark"] .vh-reference-footer{background:#111110!important;color:var(--v-ink)!important;border-color:var(--v-line)!important}
+:root[data-theme="dark"] .vh-footer-group a,:root[data-theme="dark"] .vh-footer-identity p,:root[data-theme="dark"] .vh-footer-bottom{color:var(--v-muted)!important}
+:root[data-theme="dark"] .vh-home-image,:root[data-theme="dark"] .vh-home-paper-image,:root[data-theme="dark"] .ve-publication-art,:root[data-theme="dark"] .ar-article-image{background:var(--v-paper-2)!important}
+:root[data-theme="dark"] .vh-home-introduction,:root[data-theme="dark"] .vh-home-statement-copy p,:root[data-theme="dark"] .vh-home-paper p,:root[data-theme="dark"] .ve-research-introduction{color:var(--v-muted)!important}
+:root[data-theme="dark"] .vh-home-proofline,:root[data-theme="dark"] .vh-home-paper-meta,:root[data-theme="dark"] .vh-home-image figcaption{color:var(--v-soft)!important}
+:root[data-theme="dark"] .vh-home-statement,:root[data-theme="dark"] .vh-home-research-engineering,:root[data-theme="dark"] .vh-home-method,:root[data-theme="dark"] .vh-home-closing,:root[data-theme="dark"] .vh-home-paper,:root[data-theme="dark"] .vh-home-method-grid article{border-color:var(--v-line)!important}
+:root[data-theme="dark"] .vh-home-primary{background:#e6d8c2!important;color:#211b16!important}
+:root[data-theme="dark"] .vh-home-secondary{border-color:var(--v-line)!important;color:var(--v-ink)!important}
+:root[data-theme="dark"] .vh-decision-demo{background:#1d1c19!important;border-color:var(--v-line)!important;color:var(--v-ink)!important}
+:root[data-theme="dark"] .vh-demo-record,:root[data-theme="dark"] .vh-demo-result{background:#252420!important;border-color:var(--v-line)!important;color:var(--v-ink)!important}
+:root[data-theme="dark"] .vh-demo-record-head,:root[data-theme="dark"] .vh-demo-condition{border-color:var(--v-line)!important}
+:root[data-theme="dark"] .vh-demo-condition span,:root[data-theme="dark"] .vh-demo-result p,:root[data-theme="dark"] .vh-demo-result small{color:var(--v-muted)!important}
+:root[data-theme="dark"] .vh-demo-toggle,:root[data-theme="dark"] .vh-demo-reset{background:#302e29!important;border-color:#575044!important;color:var(--v-ink)!important}
+:root[data-theme="dark"] .vh-demo-run{background:#e6d8c2!important;color:#211b16!important}
+:root[data-theme="dark"] .ar-page-hero .ar-intro,:root[data-theme="dark"] .ar-page-hero .ar-lede,:root[data-theme="dark"] .ar-page p{color:var(--v-muted)}
+:root[data-theme="dark"] .ar-page :where(article,section,.ar-policy-intro,.ar-system-foundations,.ar-system-end,.ar-contact-list){border-color:var(--v-line)}
+:root[data-theme="dark"] .ar-page :where(.ar-system-list article,.ar-policy-list article,.ar-contact-list article){border-color:var(--v-line)!important}
+:root[data-theme="dark"] .rp-toc a,:root[data-theme="dark"] .rp-meta,:root[data-theme="dark"] .rfs-caption{color:var(--v-muted)!important;border-color:var(--v-line)!important}
+:root[data-theme="dark"] .rp-body :where(code,pre),:root[data-theme="dark"] .rp-reading-main :where(blockquote,table){background:var(--v-surface)!important;color:var(--v-ink)!important;border-color:var(--v-line)!important}
+.vh-theme-switch{position:absolute;right:23px;top:50%;transform:translateY(-50%);display:inline-grid;place-items:center;width:38px;height:38px;padding:0;border:1px solid var(--v-nav-line);border-radius:50%;background:transparent;color:var(--v-ink);cursor:pointer;transition:background .2s ease,border-color .2s ease,transform .2s ease}
+.vh-theme-switch:hover{background:rgba(165,106,67,.1);border-color:var(--v-copper)}
+.vh-theme-switch:focus-visible{outline:2px solid var(--v-copper);outline-offset:3px}
+.vh-theme-switch svg{width:18px;height:18px}
+.vh-header .vh-nav-right{padding-right:54px}
+@media(max-width:900px){.vh-theme-switch{right:17px;width:34px;height:34px}.vh-header .vh-nav-right{padding-right:47px}}
+@media(max-width:680px){.vh-theme-switch{right:65px;width:34px;height:34px}.vh-header .vh-menu-toggle{margin-left:0}.vh-header-inner{padding-right:12px!important}}
+@media(prefers-reduced-motion:reduce){body,.vh-theme-switch{transition:none}}

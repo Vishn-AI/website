@@ -21,7 +21,7 @@ export function ResearchIndexEditorial() {
   </section>
   <section className="ve-publications" id="publications">
    <div className="ve-publications-heading"><div><p className="ve-kicker">PUBLICATIONS / THREE PAPERS</p><h2>Evidence, decisions and change</h2></div><p>Each paper states its question, assumptions, method, result and limitations. The visual figures below are specific to the problem each paper studies; they are not decorative illustrations or experimental evidence in themselves.</p></div>
-   <div className="ve-publication-list">{papers.map((paper,index)=><article className="ve-publication" key={paper.href}>
+   <div className="ve-publication-list">{papers.map(paper=><article className="ve-publication" key={paper.href}>
     <a className="ve-publication-art" href={paper.href}><img src={paper.image} alt={paper.alt} loading="lazy" decoding="async"/></a>
     <div className="ve-publication-copy"><div className="ve-publication-meta"><span>{paper.kind}</span><time>{paper.date}</time></div><h3><a href={paper.href}>{paper.title}</a></h3><p>{paper.summary}</p><a className="ve-card-link" href={paper.href}>Read the paper <span aria-hidden="true">↗</span></a></div>
    </article>)}</div>

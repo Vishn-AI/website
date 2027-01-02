@@ -4,7 +4,7 @@ const Arrow = () => <ArrowMark/>;
 export function HomePageEditorial() {
   return <div className="vh-home-rebuilt">
     <header className="vh-home-hero">
-      <p className="vh-home-truth"><strong>Research and engineering for the foundations of intelligence.</strong> Vishn is an independent research initiative studying how intelligent systems represent the world, reason, learn and act—and how those capabilities can be understood and tested.</p>
+      <h1 className="vh-home-truth"><strong>Research and engineering for the foundations of intelligence.</strong> Vishn is an independent research initiative studying how intelligent systems represent the world, reason, learn and act—and how those capabilities can be understood and tested.</h1>
     </header>
     <figure className="vh-home-image">
       <img src="/artwork/editorial-intelligence.svg" alt="An original editorial composition bringing mathematical geometry, architectural form and natural structures into one study."/>

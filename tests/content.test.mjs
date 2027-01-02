@@ -6,7 +6,7 @@ const root=new URL('..',import.meta.url).pathname;
 const read=p=>readFileSync(join(root,p),'utf8');
 
 test('the preserved deployment navigation remains untouched',()=>{
- const header=read('src/components/SiteHeader.tsx'),css=read('src/styles/vishn-editorial-master.css');
+ const header=read('src/components/SiteHeader.tsx'),css=read('src/styles/preserved-navigation.css');
  assert.deepEqual([...header.matchAll(/label: '([^']+)'/g)].map(m=>m[1]),['Research','Policy','Company','Systems']);
  assert.ok(header.includes('className="vh-brand"'));
  assert.ok(header.includes('V/SHN'));

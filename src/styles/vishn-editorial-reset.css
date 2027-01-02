@@ -327,3 +327,47 @@ body,#root,.site-shell{background:var(--ve-paper)!important;color:var(--ve-ink)!
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+
+/* Image scale correction: editorial images support the page; they do not dominate it. */
+.vh-home-image,.ve-research-feature,.ar-company-visual{
+  width:min(900px,calc(100% - 2*var(--ve-gutter)))!important;
+  max-width:900px!important;
+  margin:18px auto 0!important;
+}
+.vh-home-image img,.ve-research-feature img,.ar-company-visual img{
+  width:100%!important;
+  height:auto!important;
+  aspect-ratio:2.65/1!important;
+  max-height:340px!important;
+  object-fit:cover!important;
+}
+.ve-publication-list,.ar-publication-grid{
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  gap:28px 22px!important;
+}
+.ve-publication-art,.ar-publication-image{
+  aspect-ratio:1.9/1!important;
+  max-height:165px!important;
+  margin:10px 0 12px!important;
+}
+.ve-publication-art img,.ar-publication-image img{
+  width:100%!important;height:100%!important;object-fit:cover!important;
+}
+.research-paper-page .research-feature-scene,.research-paper-page .ar-article-image{
+  width:min(820px,calc(100% - 2*var(--ve-gutter)))!important;
+  max-width:820px!important;
+  margin:18px auto 22px!important;
+}
+.research-paper-page .rfs-image,.research-paper-page .ar-article-image img{
+  aspect-ratio:2.45/1!important;
+  max-height:310px!important;
+  object-fit:cover!important;
+}
+@media(max-width:680px){
+  .vh-home-image,.ve-research-feature,.ar-company-visual{width:calc(100% - 2*var(--ve-gutter))!important}
+  .vh-home-image img,.ve-research-feature img,.ar-company-visual img{aspect-ratio:2/1!important;max-height:190px!important}
+  .ve-publication-list,.ar-publication-grid{grid-template-columns:1fr!important}
+  .ve-publication-art,.ar-publication-image{max-height:190px!important}
+  .research-paper-page .rfs-image,.research-paper-page .ar-article-image img{aspect-ratio:2/1!important;max-height:190px!important}
+}

@@ -5,7 +5,7 @@ import {join} from 'node:path';
 const root=new URL('..',import.meta.url).pathname;
 const read=p=>readFileSync(join(root,p),'utf8');
 
-test('the preserved deployment navigation remains untouched',()=>{
+test('the shared navigation matches the preserved deployment',()=>{
  const header=read('src/components/SiteHeader.tsx'),css=read('src/styles/preserved-navigation.css');
  assert.deepEqual([...header.matchAll(/label: '([^']+)'/g)].map(m=>m[1]),['Research','Policy','Company','Systems']);
  assert.ok(header.includes('className="vh-brand"'));
@@ -15,6 +15,13 @@ test('the preserved deployment navigation remains untouched',()=>{
  assert.ok(css.includes('.vh-header.site-header'));
  assert.ok(css.includes('.vh-header.is-compact .vh-brand-word'));
  assert.ok(css.includes('backdrop-filter:blur(24px)'));
+ assert.ok(header.includes('vh-menu-toggle'));
+ assert.ok(header.includes('mobile-primary-navigation'));
+ assert.ok(header.includes('vh-mobile-nav'));
+ assert.ok(css.includes('.vh-mobile-nav a'));
+ assert.ok(css.includes('background:#faf9f540!important'));
+ assert.ok(css.includes('top:16px!important'));
+ assert.ok(css.includes('top:9px!important'));
 });
 
 test('the research index has no search interface and lists the three primary papers',()=>{

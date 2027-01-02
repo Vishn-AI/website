@@ -2,24 +2,27 @@ import { ArrowMark } from './components/ArrowMark';
 const Arrow = () => <ArrowMark/>;
 
 export function HomePageEditorial() {
-  return <div className="v-editorial-page vh-home-rebuilt">
+  return <div className="vh-home-rebuilt">
     <header className="vh-home-hero">
-      <div className="vh-home-hero-inner">
-        <p className="vh-home-kicker">VISHN / INDEPENDENT RESEARCH AND ENGINEERING</p>
-        <h1>Understanding intelligence. Building the systems that follow.</h1>
-        <p className="vh-home-deck">We study the principles that let intelligent systems form useful models, reason from evidence, learn beyond experience and act reliably in a changing world.</p>
-        <div className="vh-home-actions">
-          <a className="vh-home-primary" href="/research">Explore research <Arrow/></a>
-          <a className="vh-home-secondary" href="/systems">Explore systems <Arrow/></a>
-        </div>
+      <p className="vh-home-kicker">VISHN / INDEPENDENT RESEARCH</p>
+      <h1>Understanding intelligence from first principles.</h1>
+      <p className="vh-home-deck">Vishn is an independent research and engineering initiative studying the mechanisms behind intelligent systems: how they represent the world, reason from evidence, learn reusable methods and act reliably.</p>
+      <div className="vh-home-actions">
+        <a className="vh-home-primary" href="/research">Explore our research <Arrow/></a>
+        <a className="vh-home-secondary" href="/company">About Vishn <Arrow/></a>
       </div>
     </header>
 
+    <figure className="vh-home-image">
+      <img src="/artwork/editorial-intelligence.svg" alt="An original editorial composition bringing together architecture, sculpture, botanical forms and geometric study."/>
+      <figcaption><span>VISHN</span><span>MATHEMATICS · COMPUTATION · INTELLIGENCE</span></figcaption>
+    </figure>
+
     <section className="vh-home-statement">
-      <p className="vh-home-label">THE PURPOSE</p>
-      <div>
-        <h2>Progress is measured in what a system can establish, not what it can say.</h2>
-        <p>Intelligence is a problem of representation, reasoning, memory, learning and action. Vishn approaches it as an engineering and scientific discipline: define the problem, build the mechanism, test the result and preserve the evidence.</p>
+      <div className="vh-home-statement-label">THE RESEARCH QUESTION</div>
+      <div className="vh-home-statement-copy">
+        <h2>What makes an intelligent system dependable beyond the conditions it was built for?</h2>
+        <p>Answering that question requires more than a capable model. It requires representations that preserve what matters, reasoning that can be examined, memory that can be corrected, learning that transfers, and actions whose outcomes can be established.</p>
       </div>
     </section>
 
@@ -29,17 +32,17 @@ export function HomePageEditorial() {
         <article>
           <span className="vh-re-number">01</span>
           <div>
-            <h2>Understand the mechanisms.</h2>
-            <p>We formulate research questions, develop mathematical models and test specific claims through controlled experiments.</p>
-            <a href="/research">Research at Vishn <Arrow/></a>
+            <h2>Investigate the underlying mechanisms.</h2>
+            <p>We formulate precise questions, examine prior work and test hypotheses through mathematical analysis and controlled experiments.</p>
+            <a href="/research">Explore research <Arrow/></a>
           </div>
         </article>
         <article>
           <span className="vh-re-number">02</span>
           <div>
-            <h2>Build systems that can be examined.</h2>
-            <p>We develop computational systems around explicit state, bounded execution, evidence records and independent verification.</p>
-            <a href="/systems">Systems at Vishn <Arrow/></a>
+            <h2>Build what can be examined.</h2>
+            <p>We translate selected ideas into computational systems with explicit state, bounded execution, inspectable records and independent verification.</p>
+            <a href="/systems">Explore systems <Arrow/></a>
           </div>
         </article>
       </div>

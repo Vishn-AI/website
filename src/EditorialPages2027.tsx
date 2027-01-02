@@ -22,7 +22,7 @@ export function HomePage2027(){
    <div className="a27-topline"><span>VISHN</span><span>INDEPENDENT RESEARCH IN INTELLIGENCE</span></div>
    <Eyebrow>MATHEMATICS · COMPUTATION · INTELLIGENCE</Eyebrow>
    <h1>The foundations of intelligence.</h1>
-   <p className="a27-lede">An independent research initiative developing the mathematical and computational foundations of intelligent systems.</p>
+   <p className="a27-lede">We investigate how intelligent systems build models, learn from evidence and act in changing environments.</p>
    <div className="a27-actions"><a className="a27-button" href="/research">Explore our research <Arrow/></a><a className="a27-text-link" href="/company">About Vishn <Arrow/></a></div>
   </section>
   <figure className="a27-home-image a27-wrap-wide"><img src="/artwork/editorial-intelligence.svg" alt="A classical marble bust, an architectural column, botanical foliage and an astronomical field arranged as a paper collage."/></figure>

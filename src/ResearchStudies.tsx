@@ -1,13 +1,14 @@
 import type React from 'react';
 import { ArrowMark } from './components/ArrowMark';
 import { ResearchReadingLayout } from './ResearchReadingLayout';
+import { ResearchFeatureScene, ResearchPageDynamics } from './components/ResearchFeatureScene';
 
 type SectionProps = { n: string; title: string; children: React.ReactNode };
 const Section = ({ n, title, children }: SectionProps) => <section className="rp-section" id={`section-${n}`}><div className="rp-section-no">{n}</div><div><h2>{title}</h2>{children}</div></section>;
 const Repo = ({ path, children }: { path: string; children: React.ReactNode }) => <a href={`https://github.com/Vishn-AI/research/blob/main/${path}`} target="_blank" rel="noreferrer">{children} <ArrowMark/></a>;
 const Frame = ({ title, date, status, abstract, documentTitle, children }: { title: string; date: string; status: string; abstract: string; documentTitle?: string; children: React.ReactNode }) => <article className="research-paper-page"><title>{documentTitle ?? `${title} / Vishn`}</title>
   <header className="rp-header"><a className="rp-back" href="/research">Back to research</a><p className="rp-kicker">VISHN RESEARCH / SYNTHETIC EVALUATION</p><h1>{title}</h1><p className="rp-abstract">{abstract}</p><div className="rp-meta"><span>RESEARCH REPORT</span><span>{date}</span><span>SYNTHETIC EVALUATION</span><span>VERSION 0.1</span></div></header>
-  <figure className="ar-article-image"><img src={title.toLowerCase().includes('correlated') || title.toLowerCase().includes('source') ? '/editorial/research-source-dependence.svg' : title.toLowerCase().includes('evidence-bound') ? '/editorial/research-evidence-revision.svg' : title.toLowerCase().includes('bitemporal') || title.toLowerCase().includes('temporal') || title.toLowerCase().includes('provenance') ? '/editorial/research-temporal-records.svg' : title.toLowerCase().includes('verified intervention') || title.toLowerCase().includes('self-correction') ? '/editorial/research-verified-correction.svg' : '/editorial/research-decision-validity.svg'} alt="An original editorial study of connected states, evidence and changing conditions." /></figure>
+  <ResearchFeatureScene variant={title.toLowerCase().includes('correlated') || title.toLowerCase().includes('source') ? 'provenance' : title.toLowerCase().includes('evidence-bound') || title.toLowerCase().includes('temporal') || title.toLowerCase().includes('provenance') ? 'evidence' : 'validity'}/><ResearchPageDynamics/>
   <div className="rp-status"><strong>Research status</strong><span>{status}</span></div>
   <ResearchReadingLayout>{children}</ResearchReadingLayout>
   <footer className="rp-footer"><span>VISHN RESEARCH / RESEARCH REPORT</span><a href="/research">Return to research index</a><a href="https://github.com/Vishn-AI/research" target="_blank" rel="noreferrer">Inspect research repository</a></footer>

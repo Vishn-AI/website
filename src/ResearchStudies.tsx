@@ -8,10 +8,13 @@ type SectionProps = { n: string; title: string; children: React.ReactNode };
 const Section = ({ n, title, children }: SectionProps) => <section className="rp-section" id={`section-${n}`}><div className="rp-section-no">{n}</div><div><h2>{title}</h2>{children}</div></section>;
 const Repo = ({ path, children }: { path: string; children: React.ReactNode }) => <a href={`https://github.com/Vishn-AI/research/blob/main/${path}`} target="_blank" rel="noreferrer">{children} <ArrowMark/></a>;
 const Frame = ({ title, date, status, abstract, documentTitle, children }: { title: string; date: string; status: string; abstract: string; documentTitle?: string; children: React.ReactNode }) => <article className="research-paper-page"><title>{documentTitle ?? `${title} / Vishn`}</title>
-  <header className="rp-header"><a className="rp-back" href="/research">Back to research</a><p className="rp-kicker">VISHN RESEARCH / SYNTHETIC EVALUATION</p><h1>{title}</h1><p className="rp-abstract">{abstract}</p><div className="rp-meta"><span>RESEARCH REPORT</span><span>{date}</span><span>SYNTHETIC EVALUATION</span><span>VERSION 0.1</span></div></header>
-  <ResearchFeatureScene variant={title.toLowerCase().includes('correlated') || title.toLowerCase().includes('source') ? 'provenance' : title.toLowerCase().includes('evidence-bound') || title.toLowerCase().includes('temporal') || title.toLowerCase().includes('provenance') ? 'evidence' : 'validity'}/><ResearchPageDynamics/>
-  <div className="rp-status"><strong>Research status</strong><span>{status}</span></div>
-  <ResearchReadingLayout>{children}</ResearchReadingLayout>
+  <header className="rp-header"><a className="rp-back" href="/research">Back to research</a><p className="rp-kicker">VISHN RESEARCH / SYNTHETIC EVALUATION</p><h1>{title}</h1><p className="rp-abstract">{abstract}</p></header>
+  <ResearchReadingLayout>
+    <ResearchFeatureScene variant={title.toLowerCase().includes('correlated') || title.toLowerCase().includes('source') ? 'provenance' : title.toLowerCase().includes('evidence-bound') || title.toLowerCase().includes('temporal') || title.toLowerCase().includes('provenance') ? 'evidence' : 'validity'}/><ResearchPageDynamics/>
+    <div className="rp-meta"><span>RESEARCH REPORT</span><span>{date}</span><span>SYNTHETIC EVALUATION</span><span>VERSION 0.1</span></div>
+    <div className="rp-status"><strong>Research status</strong><span>{status}</span></div>
+    {children}
+  </ResearchReadingLayout>
   <footer className="rp-footer"><span>VISHN RESEARCH / RESEARCH REPORT</span><a href="/research">Return to research index</a><a href="https://github.com/Vishn-AI/research" target="_blank" rel="noreferrer">Inspect research repository</a></footer>
 </article>;
 

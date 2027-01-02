@@ -1,138 +1,180 @@
-import { useMemo, useState } from 'react';
+import { useEffect } from 'react';
 
 const papers = [
   {
-    type: 'FORMAL MODEL',
-    title: 'The validation-to-effect gap',
-    summary: 'What must remain true between approving an operation and the moment it changes the world?',
+    category: 'FORMAL ANALYSIS',
+    title: 'The validation-to-effect gap in delegated action',
+    summary: 'A formal account of the conditions that must remain valid between approval and execution.',
+    date: '30 DECEMBER 2026',
     href: '/research/decision-validity',
-    image: '/artwork/decision-boundary-study.svg',
-    alt: 'A brass ring suspended across translucent architectural planes.'
+    image: '/editorial/research-decision-validity.svg',
+    alt: 'A study of changing states and the conditions that connect them.'
   },
   {
-    type: 'SYNTHETIC STUDY',
-    title: 'Decisions under delayed correction',
-    summary: 'How should a system respond when the record behind a decision changes?',
+    category: 'CONTROLLED SIMULATION',
+    title: 'Evidence-bound decisions under delayed correction',
+    summary: 'A controlled study of decisions made from records that may later be revised.',
+    date: '24 DECEMBER 2026',
     href: '/research/evidence-bound-decisions',
-    image: '/artwork/temporal-evidence-study.svg',
-    alt: 'Layers of translucent paper and glass arranged along a fine temporal arc.'
+    image: '/editorial/research-evidence-revision.svg',
+    alt: 'A visual study of evidence records changing over time.'
   },
   {
-    type: 'SYNTHETIC STUDY',
-    title: 'When many reports are one source',
-    summary: 'How can a system distinguish independent evidence from repeated information?',
+    category: 'SYNTHETIC STUDY',
+    title: 'When many reports are only one source',
+    summary: 'An examination of shared origins and the false confidence of repeated information.',
+    date: '23 DECEMBER 2026',
     href: '/research/correlated-evidence',
-    image: '/artwork/source-dependence-study.svg',
-    alt: 'Several fine paths converging into a single illuminated source.'
+    image: '/editorial/research-source-dependence.svg',
+    alt: 'Several reports traced to one underlying source.'
   }
+];
+
+const questions = [
+  ['01', 'Representation and reasoning', 'How can a system form useful models, preserve important relationships and reason beyond the examples it has seen?'],
+  ['02', 'Memory and evidence', 'How should information retain its origin, timing, authority and uncertainty as a system learns and makes decisions?'],
+  ['03', 'Learning and generalisation', 'How can a system turn experience into reusable methods and demonstrate that those methods transfer to unfamiliar problems?'],
+  ['04', 'Agency and control', 'How can a system plan and carry out work while keeping its actions within scope and checking the resulting state?']
 ];
 
 function Arrow() {
   return <svg className="vh-arrow-mark" viewBox="0 0 18 14" aria-hidden="true"><path d="M1 7h14M10 2l5 5-5 5" fill="none" stroke="currentColor" strokeWidth="1.35" strokeLinecap="round" strokeLinejoin="round"/></svg>;
 }
 
-function DecisionCheck() {
-  const [evidenceCurrent, setEvidenceCurrent] = useState(true);
-  const [authorityCurrent, setAuthorityCurrent] = useState(true);
-  const [checked, setChecked] = useState(true);
-  const canProceed = evidenceCurrent && authorityCurrent;
-  const result = useMemo(() => {
-    if (!evidenceCurrent) return { title: 'Review required', detail: 'The evidence has changed. The decision must be evaluated against the revised record.', code: 'EVIDENCE VERSION CHANGED' };
-    if (!authorityCurrent) return { title: 'Approval is no longer valid', detail: 'The authority has been withdrawn. The operation must not rely on the earlier approval.', code: 'AUTHORITY WITHDRAWN' };
-    return { title: 'Recorded conditions still hold', detail: 'The evidence version and approval match the decision record. A real system must still enforce these conditions at the point of commit.', code: 'LOCAL CHECK PASSED' };
-  }, [evidenceCurrent, authorityCurrent]);
-  const reset = () => { setEvidenceCurrent(true); setAuthorityCurrent(true); setChecked(true); };
-  return <section className="vh-decision-demo" aria-labelledby="vh-demo-title">
-    <div className="vh-demo-heading">
-      <p className="vh-home-label">AN INTERACTIVE EXAMPLE</p>
-      <h2 id="vh-demo-title">Approval is a condition, not a blank cheque.</h2>
-      <p>Change the evidence or withdraw approval. Then recheck the decision against the state that exists now.</p>
+function WaveArtwork() {
+  useEffect(() => {
+    const stage = document.querySelector<HTMLElement>('.vh-wave-stage');
+    if (!stage) return;
+    let frame = 0;
+    const update = () => {
+      if (frame) cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const bounds = stage.getBoundingClientRect();
+        const progress = Math.max(0, Math.min(1, (window.innerHeight - bounds.top) / (window.innerHeight + bounds.height)));
+        stage.style.setProperty('--wave-lift', (progress * 76).toFixed(1) + 'px');
+      });
+    };
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    return () => {
+      if (frame) cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', update);
+      window.removeEventListener('resize', update);
+      stage.style.removeProperty('--wave-lift');
+    };
+  }, []);
+
+  return <figure className="vh-wave-stage">
+    <div className="vh-wave-image">
+      <img
+        src="https://commons.wikimedia.org/wiki/Special:FilePath/The_Great_Wave_off_Kanagawa.png"
+        alt="Katsushika Hokusai's Great Wave off Kanagawa, with Mount Fuji beyond the breaking sea."
+        fetchPriority="high"
+        decoding="async"
+      />
     </div>
-    <div className="vh-demo-console">
-      <div className="vh-demo-record">
-        <div className="vh-demo-record-head"><span>ILLUSTRATIVE DECISION · OP-014</span><span className="vh-demo-live"><i/> LOCAL CHECK</span></div>
-        <div className="vh-demo-decision"><span>Requested operation</span><strong>Release an approved order</strong></div>
-        <div className="vh-demo-condition">
-          <div><span>Evidence record</span><strong>{evidenceCurrent ? 'Revision 08 · current' : 'Revision 09 · changed'}</strong></div>
-          <button type="button" className={evidenceCurrent ? 'vh-demo-toggle is-current' : 'vh-demo-toggle is-changed'} onClick={() => { setEvidenceCurrent(v => !v); setChecked(false); }} aria-pressed={!evidenceCurrent}>{evidenceCurrent ? 'Change evidence' : 'Restore evidence'}</button>
-        </div>
-        <div className="vh-demo-condition">
-          <div><span>Approval</span><strong>{authorityCurrent ? 'Active' : 'Withdrawn'}</strong></div>
-          <button type="button" className={authorityCurrent ? 'vh-demo-toggle is-current' : 'vh-demo-toggle is-changed'} onClick={() => { setAuthorityCurrent(v => !v); setChecked(false); }} aria-pressed={!authorityCurrent}>{authorityCurrent ? 'Withdraw approval' : 'Restore approval'}</button>
-        </div>
-        <div className="vh-demo-actions"><button type="button" className="vh-demo-run" onClick={() => setChecked(true)}>Recheck decision <Arrow/></button><button type="button" className="vh-demo-reset" onClick={reset}>Reset example</button></div>
-      </div>
-      <div className={checked ? (canProceed ? 'vh-demo-result is-valid' : 'vh-demo-result is-blocked') : 'vh-demo-result is-pending'} aria-live="polite">
-        <span className="vh-demo-result-label">{checked ? result.code : 'STATE CHANGED · CHECK REQUIRED'}</span>
-        <div className="vh-demo-result-symbol" aria-hidden="true">{checked ? (canProceed ? '✓' : '×') : '…'}</div>
-        <h3>{checked ? result.title : 'The decision has not been rechecked'}</h3>
-        <p>{checked ? result.detail : 'The state changed after the original decision. Run the check again before relying on it.'}</p>
-        <small>This is a local illustration of a decision rule. It does not connect to or change an external system.</small>
-      </div>
-    </div>
-  </section>;
+    <figcaption>
+      <span>KATSUSHIKA HOKUSAI</span>
+      <span><a href="https://commons.wikimedia.org/wiki/File:The_Great_Wave_off_Kanagawa.png" target="_blank" rel="noreferrer">The Great Wave off Kanagawa · c. 1831</a></span>
+    </figcaption>
+  </figure>;
 }
 
 export function HomePageEditorial() {
   return <div className="vh-home-rebuilt">
-    <header className="vh-home-hero">
-      <div className="vh-home-hero-copy">
-        <p className="vh-home-eyebrow">VISHN <span>—</span> INDEPENDENT RESEARCH AND ENGINEERING</p>
-        <h1 className="vh-home-truth">Intelligence must answer to the world it acts in.</h1>
-        <p className="vh-home-introduction">Vishn is an independent research and engineering initiative developing the foundations of reliable intelligent systems. We study how systems build a picture of the world, preserve the evidence behind a decision, revise what they believe and establish whether an action had the intended effect.</p>
+    <header className="vh-home-opening">
+      <div className="vh-home-opening-copy">
+        <p className="vh-home-eyebrow">VISHN <span>—</span> RESEARCH AND ENGINEERING</p>
+        <h1>Research and engineering for intelligent systems.</h1>
+        <p>Vishn is an independent research initiative working across mathematics, computation and the design of intelligent systems. Our programme spans representation, reasoning, memory, learning and action.</p>
         <div className="vh-home-actions">
           <a className="vh-home-primary" href="/research">Explore the research <Arrow/></a>
-          <a className="vh-home-secondary" href="/systems">See what exists today <Arrow/></a>
+          <a className="vh-home-secondary" href="/company">About Vishn <Arrow/></a>
         </div>
-        <div className="vh-home-proofline"><span>MATHEMATICAL MODELS</span><span>WORKING SYSTEMS</span><span>REPRODUCIBLE EVALUATION</span></div>
       </div>
-      <figure className="vh-home-image">
-        <img src="/artwork/vishn-hero-field.svg" alt="An abstract still life of a translucent glass form, a brass arc and layered stone planes in warm natural light." fetchPriority="high" decoding="async"/>
-        <figcaption><span>VISHN / RESEARCH</span><span>Representation, evidence and state</span></figcaption>
-      </figure>
     </header>
 
-    <section className="vh-home-statement">
-      <div><p className="vh-home-label">THE QUESTION</p><span className="vh-home-index">01 / 03</span></div>
-      <div className="vh-home-statement-copy">
-        <h2>A system can give a convincing answer and still misunderstand the situation.</h2>
-        <p>It can rely on an outdated record, mistake repeated reports for independent evidence or carry an old approval into a changed situation. The problem is not only whether a system can reason. It is whether its reasoning remains connected to reality as information and circumstances change.</p>
+    <WaveArtwork/>
+
+    <section className="vh-home-institute">
+      <div className="vh-home-section-label">
+        <p className="vh-home-label">THE RESEARCH PROGRAMME</p>
+        <span>01 — 04</span>
+      </div>
+      <div className="vh-home-institute-copy">
+        <h2>Intelligence brings several disciplines into one field of study.</h2>
+        <p>It draws on mathematics, computer science, cognitive science and the study of complex systems. Vishn works at the points where these fields meet: how information becomes a model, how a model supports a decision, how experience changes a method, and how a system can act on what it has learned.</p>
       </div>
     </section>
 
-    <DecisionCheck/>
+    <section className="vh-home-questions">
+      <div className="vh-home-section-heading">
+        <div>
+          <p className="vh-home-label">AREAS OF STUDY</p>
+          <h2>Four connected lines of inquiry.</h2>
+        </div>
+        <p>Each line addresses a different part of the same problem: building systems that can form, revise and use knowledge.</p>
+      </div>
+      <div className="vh-home-question-list">
+        {questions.map(([number, title, copy]) => <article key={number}>
+          <span>{number}</span>
+          <h3>{title}</h3>
+          <p>{copy}</p>
+        </article>)}
+      </div>
+      <a className="vh-home-text-link" href="/research">Read about the research programme <Arrow/></a>
+    </section>
 
-    <section className="vh-home-research-engineering">
-      <div className="vh-home-section-head">
-        <div><p className="vh-home-label">SELECTED RESEARCH</p><h2>Specific questions. Public methods. Inspectable results.</h2></div>
-        <p>Our current work examines evidence, decision validity and the conditions under which an operation can be trusted. Each publication separates its method, findings and limitations.</p>
+    <section className="vh-home-publications">
+      <div className="vh-home-section-heading">
+        <div>
+          <p className="vh-home-label">SELECTED RESEARCH</p>
+          <h2>Work in progress, published in detail.</h2>
+        </div>
+        <p>The current public record examines decision validity, changing evidence and source dependence. The papers include their methods, results and scope.</p>
       </div>
       <div className="vh-home-paper-grid">
         {papers.map((paper, index) => <article className="vh-home-paper" key={paper.href}>
-          <a className="vh-home-paper-image" href={paper.href}><img src={paper.image} alt={paper.alt} loading="lazy" decoding="async"/></a>
-          <div className="vh-home-paper-meta"><span>0{index + 1} / {paper.type}</span><span>RESEARCH NOTE</span></div>
+          <a className="vh-home-paper-image" href={paper.href}>
+            <img src={paper.image} alt={paper.alt} loading="lazy" decoding="async"/>
+          </a>
+          <div className="vh-home-paper-meta"><span>0{index + 1} / {paper.category}</span><time>{paper.date}</time></div>
           <h3><a href={paper.href}>{paper.title}</a></h3>
           <p>{paper.summary}</p>
-          <a className="vh-home-paper-link" href={paper.href}>Read the research <Arrow/></a>
+          <a className="vh-home-paper-link" href={paper.href}>Read the paper <Arrow/></a>
         </article>)}
       </div>
-      <a className="vh-home-all-research" href="/research">Browse the research programme <Arrow/></a>
+      <a className="vh-home-text-link" href="/research">View all research <Arrow/></a>
     </section>
 
-    <section className="vh-home-method">
-      <div><p className="vh-home-label">HOW WE WORK</p><h2>Build carefully. Test honestly. Publish the record.</h2></div>
-      <div className="vh-home-method-grid">
-        <article><span>01</span><h3>Define</h3><p>State the question, assumptions and conditions that would count against the claim.</p></article>
-        <article><span>02</span><h3>Build</h3><p>Implement a bounded mechanism with explicit inputs, observable state and recoverable behaviour.</p></article>
-        <article><span>03</span><h3>Test</h3><p>Compare against relevant baselines, examine failure cases and preserve the evidence.</p></article>
+    <section className="vh-home-systems">
+      <div className="vh-home-systems-art">
+        <img src="/editorial/clouds.svg" alt="A quiet study of layered clouds and changing light." loading="lazy" decoding="async"/>
+      </div>
+      <div className="vh-home-systems-copy">
+        <p className="vh-home-label">ENGINEERING</p>
+        <h2>From mathematical ideas to working systems.</h2>
+        <p>Alongside theoretical work, Vishn develops software for structured reasoning, persistent state, controlled execution and research evaluation. The systems record describes the architecture, implemented mechanisms and current boundaries of that work.</p>
+        <a className="vh-home-text-link" href="/systems">Explore the systems <Arrow/></a>
+      </div>
+    </section>
+
+    <section className="vh-home-principles">
+      <div>
+        <p className="vh-home-label">RESEARCH PRINCIPLES</p>
+        <h2>Precision in the question. Care in the method.</h2>
+      </div>
+      <div>
+        <p>We draw a clear line between a mathematical proposal, a working implementation and an evaluated result. Research notes identify their assumptions and methods; technical records make the engineering available for inspection.</p>
+        <a className="vh-home-text-link" href="/policy">Read the principles that guide our work <Arrow/></a>
       </div>
     </section>
 
     <section className="vh-home-closing">
-      <p className="vh-home-label">THE STANDARD</p>
-      <h2>Show what works. Say what does not.</h2>
-      <p>A prototype is not a proven capability. A synthetic result is not evidence from a customer environment. A process that runs repeatedly is not, by itself, independent intelligence. We keep those distinctions visible because the work should be judged by what can be examined.</p>
-      <a href="/systems">Read the systems record <Arrow/></a>
+      <p className="vh-home-label">VISHN</p>
+      <h2>A long-term research programme, built one question at a time.</h2>
+      <a className="vh-home-text-link" href="/contact">Contact Vishn <Arrow/></a>
     </section>
   </div>;
 }

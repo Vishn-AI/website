@@ -31,7 +31,8 @@ test('home and research use paper-specific local figures, not unrelated archival
  assert.ok(home.includes('The_Great_Wave_off_Kanagawa.png'));
  assert.ok(home.includes('John_Constable_-_Cloud_Study') && home.includes('Cloud Study'));
  assert.ok(read('src/styles/site-release-overrides.css').includes('Armillary_sphere.png'));
- for(const asset of ['decision-boundary-study.svg','temporal-evidence-study.svg','source-dependence-study.svg']){assert.ok(index.includes(asset),asset+' index figure');assert.ok(feature.includes(asset),asset+' article figure');}
+ for(const asset of ['classical-study.svg','home-evidence-still-life.svg','editorial-intelligence.svg']) assert.ok(index.includes(asset),asset+' publication artwork');
+ for(const asset of ['decision-boundary-study.svg','temporal-evidence-study.svg','source-dependence-study.svg']) assert.ok(feature.includes(asset),asset+' article figure');
  assert.ok(css.includes('.ar-page.ar-company .ar-company-visual'));assert.ok(css.includes('.editorial-page .editorial-figure'));
 });
 test('every public institutional page has a dedicated editorial implementation',()=>{
@@ -51,6 +52,6 @@ test('the site does not use generic external stock-image URLs for page artwork',
 });
 test('the footer preserves its approved description and public contact routes',()=>{
  const footer=read('src/components/SiteFooter.tsx');
- for(const value of ['GitHub','Discord','Email','Independent research in mathematics, computation and intelligent systems.']) assert.ok(footer.includes(value),value);
+ for(const value of ['GitHub','Discord','Email','An independent research initiative developing the mathematical and computational foundations of intelligent systems.']) assert.ok(footer.includes(value),value);
  assert.ok(!footer.includes('THE WORK'));
 });

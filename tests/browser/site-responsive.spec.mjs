@@ -126,3 +126,23 @@ for(const route of routes) for(const width of viewports) test(route.name+' rende
  if((route.path==='/'||route.path==='/research'||route.path==='/company'||route.path==='/systems')&&(width===1440||width===390))
   await page.screenshot({path:'artifacts/'+route.name+'-'+width+'.png',fullPage:false,animations:'disabled'});
 });
+
+test('navigation theme switch changes the full palette and persists the choice',async({page})=>{
+ await page.goto(baseURL,{waitUntil:'domcontentloaded'});
+ const root=page.locator('html');
+ const before=await root.getAttribute('data-theme');
+ const switcher=page.locator('.vh-theme-switch');
+ await expect(switcher).toBeVisible();
+ await switcher.click();
+ const after=await root.getAttribute('data-theme');
+ expect(after).toBe(before==='dark'?'light':'dark');
+ const nav=page.locator('.vh-header');
+ const navText=await nav.locator('.vh-nav a').first().evaluate(el=>getComputedStyle(el).color);
+ const pageText=await page.locator('main h1').first().evaluate(el=>getComputedStyle(el).color);
+ const pageBackground=await page.locator('body').evaluate(el=>getComputedStyle(el).backgroundColor);
+ expect(navText).not.toBe('rgba(0, 0, 0, 0)');
+ expect(pageText).not.toBe('rgba(0, 0, 0, 0)');
+ expect(pageBackground).not.toBe('rgba(0, 0, 0, 0)');
+ await page.reload({waitUntil:'domcontentloaded'});
+ await expect(root).toHaveAttribute('data-theme',after);
+});

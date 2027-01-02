@@ -35,16 +35,27 @@ export function HomePageEditorial() {
       </div>
     </section>
 
-    <section className="ve-research-engineering">
-      <div className="ve-re-section-head"><p className="ve-kicker">RESEARCH AND ENGINEERING</p><h2>Understand the mechanisms. Build what can be tested.</h2><p>Ideas become useful when their assumptions are explicit, their behaviour can be inspected and their limits are known.</p></div>
+    <section className="ve-research-engineering ve-reference-directions">
+      <div className="ve-re-section-head">
+        <p className="ve-kicker">RESEARCH AND ENGINEERING</p>
+        <span className="ve-reference-rule" aria-hidden="true"></span>
+      </div>
       <div className="ve-re-grid">
         <article className="ve-re-card">
-          <a href="/research" className="ve-re-image"><img src="/editorial/research-program-induction.svg" alt="An original visual study accompanying the research programme."/></a>
-          <p className="ve-card-label">RESEARCH</p><h3>Questions before claims.</h3><p>We formulate precise problems, examine prior work and develop models and experiments that make claims open to scrutiny.</p><a className="ve-card-link" href="/research">Explore research <Arrow/></a>
+          <span className="ve-reference-number">01</span>
+          <div>
+            <h2>Understand the mechanisms.</h2>
+            <p>We formulate research questions, develop mathematical models and test specific claims through controlled experiments.</p>
+            <a className="ve-card-link" href="/research">Research at Vishn <Arrow/></a>
+          </div>
         </article>
         <article className="ve-re-card">
-          <a href="/systems" className="ve-re-image"><img src="/editorial/decision-boundary.svg" alt="An original visual study of a system boundary and changing state."/></a>
-          <p className="ve-card-label">ENGINEERING</p><h3>Systems before spectacle.</h3><p>We build computational foundations for persistent state, controlled execution, evidence and independent verification.</p><a className="ve-card-link" href="/systems">Explore systems <Arrow/></a>
+          <span className="ve-reference-number">02</span>
+          <div>
+            <h2>Build systems that can be examined.</h2>
+            <p>We develop computational systems around explicit state, bounded execution, evidence records and independent verification.</p>
+            <a className="ve-card-link" href="/systems">Systems at Vishn <Arrow/></a>
+          </div>
         </article>
       </div>
     </section>

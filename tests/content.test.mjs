@@ -26,7 +26,7 @@ test('the homepage states the actual research aim and preserves the approved foo
 });
 test('home and research use paper-specific local figures, not unrelated archival photography',()=>{
  const home=read('src/HomePageEditorial.tsx'),index=read('src/ResearchIndexEditorial.tsx'),feature=read('src/components/ResearchFeatureScene.tsx'),css=read('src/styles/vishn-anthropic-editorial-system.css');
- assert.ok(home.includes('/artwork/research-kernel-loop.svg'));
+ assert.ok(home.includes('/artwork/decision-validity-plate.svg'));
  for(const asset of ['decision-validity-plate.svg','evidence-revision-plate.svg','correlated-evidence-plate.svg']){assert.ok(index.includes(asset),asset+' index figure');assert.ok(feature.includes(asset),asset+' article figure');}
  assert.ok(css.includes('.ar-page.ar-company .ar-company-visual'));assert.ok(css.includes('.editorial-page .editorial-figure'));
 });

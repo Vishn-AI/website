@@ -104,16 +104,16 @@ export function CompanyPage2027(){
  return <div className="ar-page ar-company">
   <header className="ar-page-hero ar-wrap">
    <Eyebrow>VISHN / COMPANY</Eyebrow>
-   <h1>Build toward more general intelligence by solving concrete problems.</h1>
+   <h1>Build dependable systems by solving concrete problems.</h1>
    <p className="ar-lede">An independent research initiative developing the mathematical and computational foundations of intelligent systems.</p>
-   <p className="ar-intro">Our long-term aim is to understand and build increasingly capable intelligent systems. Our current work is narrower: preserve the evidence behind a decision as the world changes, detect when its justification expires, and verify what happened after an action.</p>
+   <p className="ar-intro">Our current research asks how a system can preserve the basis of a decision while evidence, authority and operational state change. We formalise the conditions, implement bounded mechanisms and test them against counterexamples. The public record is early; each paper describes what its method can establish and where it stops.</p>
   </header>
   <figure className="ar-company-visual ar-wrap"><img src="/editorial/research-program-induction.svg" alt="An editorial plate examining a mathematical structure and its relationships." /></figure>
   <section className="ar-company-purpose">
    <div className="ar-wrap">
     <Eyebrow>OUR PURPOSE</Eyebrow>
-    <h2>Make progress by turning difficult questions into testable capabilities.</h2>
-    <p>We study how an intelligent system represents changing state, preserves provenance, distinguishes independent evidence from repeated reports, and checks that the grounds for an action still hold when it takes effect. These are small problems compared with general intelligence. They are concrete enough to formalise, implement and test.</p>
+    <h2>Turn difficult questions into mechanisms that can be tested.</h2>
+    <p>A system should be able to show what it relied on, what it was permitted to do, and whether the world matched the expected result. Our first work examines evidence identity, changing authority, source dependence and verification at the point an operation takes effect. These are bounded questions with clear failure conditions.</p>
     <p>A research direction is not a product claim. We will describe a capability as established only when an implementation and an independent evaluation support that description.</p>
    </div>
   </section>
@@ -122,9 +122,9 @@ export function CompanyPage2027(){
     <Eyebrow>HOW WE WORK</Eyebrow>
     <h2>Ask a precise question. Build the mechanism. Try to break it.</h2>
     <div className="ar-three-columns">
-     <article><span>01</span><h3>Research</h3><p>Formulate questions, examine prior work, identify assumptions and develop models that make the problem precise.</p></article>
-     <article><span>02</span><h3>Engineering</h3><p>Build computational systems whose state, interfaces and behaviour can be inspected.</p></article>
-     <article><span>03</span><h3>Evaluation</h3><p>Compare against meaningful baselines, test under changed conditions and report failures alongside successful results.</p></article>
+     <article><span>01</span><h3>Research</h3><p>Start with prior work. Define assumptions, competing explanations and the observation that would disprove the claim.</p></article>
+     <article><span>02</span><h3>Engineering</h3><p>Implement the mechanism with explicit state, narrow interfaces and records that can be inspected.</p></article>
+     <article><span>03</span><h3>Evaluation</h3><p>Compare against credible baselines, test unseen conditions and publish negative results as carefully as positive ones.</p></article>
     </div>
    </div>
   </section>
@@ -178,9 +178,9 @@ export function SystemsPage2027(){
  return <div className="ar-page ar-systems">
   <header className="ar-page-hero ar-wrap">
    <Eyebrow>VISHN / SYSTEMS</Eyebrow>
-   <h1>A narrow intelligence foundation, with explicit limits.</h1>
+   <h1>A working foundation, with its boundaries in view.</h1>
    <p className="ar-lede">VishnAI develops the independent core. VishnOps applies it to bounded business operations.</p>
-   <p className="ar-intro">The present system is not a general-purpose autonomous agent. It combines model-free reasoning over structured records, registered specialist workflows, persistent operational state and evidence-backed verification. Its current commercial workflows are read-only investigations and draft outputs; external actions still require human approval.</p>
+   <p className="ar-intro">The present system is not a general-purpose autonomous agent. It combines structured decision logic, registered specialist workflows, persistent operational state and evidence checks. The public product currently supports read-only investigations and review-ready outputs; live integrations and unattended external actions are not established.</p>
   </header>
   <section className="ar-system-foundations">
    <div className="ar-wrap"><Eyebrow>ENGINEERING FOUNDATIONS</Eyebrow><h2>What exists today—and what it does not establish.</h2>
@@ -191,7 +191,7 @@ export function SystemsPage2027(){
    <Eyebrow>OPERATING MODEL</Eyebrow><h2>From observation to a checked result.</h2>
    <ol>{[['Observe','Collect relevant state and preserve its source.'],['Interpret','Resolve context and compare explanations.'],['Plan','Choose bounded work with explicit preconditions.'],['Execute','Act only within granted authority.'],['Verify','Check the resulting state independently.'],['Evaluate','Compare the outcome with the stated objective.']].map(([title,copy],index)=><li key={title}><span>0{index+1}</span><div><h3>{title}</h3><p>{copy}</p></div></li>)}</ol>
   </section>
-  <section className="ar-system-end"><div className="ar-wrap"><h2>A running process is not the same as a capable intelligence.</h2><p>The next milestone is a repeatable, independently evaluated capability on a real operational problem, followed by evidence that it transfers beyond the initial cases. The current foundation does not independently manage a company, acquire customers, deploy its own releases or improve itself without bounds.</p><Action href="https://github.com/Vishn-AI/VishnAI" primary>Inspect the engineering repository</Action></div></section>
+  <section className="ar-system-end"><div className="ar-wrap"><h2>Continuous operation is useful only when the work is bounded, recoverable and checked.</h2><p>The next milestone is one real operational workflow that can be repeated, survive interruption, preserve its evidence and pass independent checks. The current foundation does not independently run a company, acquire customers, deploy its own releases or rewrite its own safeguards.</p><Action href="https://github.com/Vishn-AI/VishnAI" primary>Inspect the engineering repository</Action></div></section>
  </div>;
 }
 

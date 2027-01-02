@@ -8,7 +8,7 @@ const origin = "https://vishn.pages.dev";
 const routes = {
   systems: {
     file: "systems.html", path: "/systems", title: "Systems / Vishn",
-    description: "The current engineering foundation and its documented capability boundaries.",
+    description: "The engineering foundations for persistent research execution, evidence records and verified action.",
     image: "/artwork/editorial-intelligence.svg"
   },
   research: {
@@ -54,7 +54,7 @@ const routes = {
   },
   policy: {
     file: "policy.html", path: "/policy", title: "Policy / Vishn",
-    description: "The standards Vishn intends its research, engineering, public claims, data practices and controlled execution to meet.",
+    description: "The principles governing research, evaluation, engineering and public claims at Vishn.",
     image: "/artwork/editorial-sources.svg"
   },
   conjectures: {
@@ -64,7 +64,7 @@ const routes = {
   },
   company: {
     file: "company.html", path: "/company", title: "Company / Vishn",
-    description: "Vishn investigates the principles that let intelligent systems form useful models, learn from evidence and act reliably.",
+    description: "An independent research initiative developing the mathematical and computational foundations of intelligent systems.",
     image: "/artwork/editorial-intelligence.svg"
   },
   "research/decision-validity": {

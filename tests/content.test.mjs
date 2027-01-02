@@ -46,13 +46,17 @@ test('the homepage opens with the approved thesis and retains the institutional 
 
 test('original research artwork contains no embedded text and is used at editorial card proportions',()=>{
  const pages=read('src/EditorialPages2027.tsx'),css=read('src/styles/anthropic-anatomy-2027.css');
- for(const path of ['public/editorial/intelligence-field.svg','public/editorial/decision-boundary.svg','public/editorial/evidence-revision.svg','public/editorial/source-dependence.svg']){
+ for(const path of ['public/editorial/intelligence-field.svg','public/editorial/decision-boundary.svg','public/editorial/evidence-revision.svg','public/editorial/source-dependence.svg','public/editorial/clouds.svg','public/editorial/spiral.svg']){
   const svg=read(path);
   assert.ok(svg.startsWith('<svg'),path);
   assert.ok(!/<text[\s>]/i.test(svg),path+' contains embedded text');
   assert.ok(!/foreignObject/i.test(svg),path+' contains embedded HTML');
  }
  for(const image of ['/editorial/decision-boundary.svg','/editorial/evidence-revision.svg','/editorial/source-dependence.svg']) assert.ok(pages.includes(image),image);
+ assert.ok(pages.includes('ar-home-visual'));
+ assert.ok(pages.includes('ar-company-visual'));
+ assert.ok(read('src/GeneralIntelligenceProgrammePage.tsx').includes('/editorial/spiral.svg'));
+ assert.ok(css.includes('.ar-home-visual'));
  assert.ok(css.includes('.ar-publication-image'));
  assert.ok(css.includes('aspect-ratio:1.62/1'));
  assert.ok(css.includes('max-height:190px'));

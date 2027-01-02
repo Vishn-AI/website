@@ -5,18 +5,17 @@ import {join} from 'node:path';
 const root=new URL('..',import.meta.url).pathname;
 const read=p=>readFileSync(join(root,p),'utf8');
 
-test('the public catalogue links exactly three primary papers to dedicated routes',()=>{
- const app=read('src/App.tsx'),pre=read('scripts/prerender-routes.mjs'),pages=read('src/EditorialPages2027.tsx'),index=read('src/ResearchPublicationIndex.tsx');
+test('the public research catalogue links exactly three primary papers to dedicated routes',()=>{
+ const app=read('src/App.tsx'),pre=read('scripts/prerender-routes.mjs'),pages=read('src/EditorialPages2027.tsx');
  for(const slug of ['decision-validity','evidence-bound-decisions','correlated-evidence']){
   assert.ok(app.includes("'/research/"+slug+"'"),slug+' client route');
   assert.ok(pre.includes('/research/'+slug),slug+' prerender route');
-  assert.ok(pages.includes("'/research/"+slug+"'"),slug+' publication card');
-  assert.ok(index.includes("'/research/"+slug+"'"),slug+' catalogue link');
+  assert.ok(pages.includes("'/research/"+slug+"'"),slug+' publication link');
  }
- for(const kind of ['FORMAL ANALYSIS','CONTROLLED SIMULATION','SYNTHETIC STUDY']) assert.ok(pages.includes("kind:'"+kind+"'"),kind);
+ for(const category of ['FORMAL ANALYSIS','CONTROLLED SIMULATION','SYNTHETIC STUDY']) assert.ok(pages.includes("category:'"+category+"'"),category);
 });
 
-test('reported results retain synthetic scope and counterevidence',()=>{
+test('reported results retain their synthetic scope and counterevidence',()=>{
  const studies=read('src/ResearchStudies.tsx'),formal=read('src/ResearchPaperPage.tsx');
  for(const phrase of ['54.462%','22.740%','31.588%','97.168%','87.602%','77.912%','300,000 generated cases','Group labels are supplied perfectly']) assert.ok(studies.includes(phrase),phrase);
  assert.ok(formal.includes('Conditional-commit validity'));
@@ -24,31 +23,27 @@ test('reported results retain synthetic scope and counterevidence',()=>{
  assert.ok(formal.includes('Verification does not imply prevention'));
 });
 
-test('research discovery uses the text-free editorial artwork set',()=>{
- const pages=read('src/EditorialPages2027.tsx'),index=read('src/ResearchPublicationIndex.tsx');
- assert.ok(pages.includes('a27-feature-image'));
- assert.ok(pages.includes('a27-read-link'));
- assert.ok(index.includes('alt:'));
- assert.ok(index.includes('/artwork/editorial-decision.svg'));
- assert.ok(index.includes('/artwork/editorial-evidence.svg'));
- assert.ok(index.includes('/artwork/editorial-sources.svg'));
- assert.ok(!index.includes('unsplash'));
- assert.ok(!index.includes('wikimedia'));
-});
-
-test('each publication exposes its form, scope, summary and evidence status',()=>{
- const pages=read('src/EditorialPages2027.tsx'),index=read('src/ResearchPublicationIndex.tsx');
- for(const key of ['kind:','status:','summary:','area:','href:','image:','alt:']) assert.ok(pages.includes(key),key);
- for(const status of ['Formal model · confirmatory implementation pending','Synthetic evaluation · findings limited to the declared generator','Synthetic study · 100 seeds · 300,000 generated cases']) assert.ok(pages.includes(status),status);
- for(const key of ['type:','status:','abstract:','area:','href:','image:','alt:']) assert.ok(index.includes(key),key);
-});
-
-test('the research page has no search or filter controls',()=>{
- const pages=read('src/EditorialPages2027.tsx'),index=read('src/ResearchPublicationIndex.tsx');
+test('research discovery uses photography and contains no search or filter controls',()=>{
+ const pages=read('src/EditorialPages2027.tsx');
+ assert.ok(pages.includes('an-featured-photo'));
+ assert.ok(pages.includes('an-paper-thumb'));
+ assert.ok(pages.includes('PhotoCredit'));
  assert.ok(!pages.includes('<input'));
- assert.ok(!pages.includes('Search the papers'));
- assert.ok(!index.includes('type="search"'));
- assert.ok(!index.includes('useState'));
- assert.ok(!index.includes('useMemo'));
- assert.ok(!index.includes('setFilter'));
+ assert.ok(!pages.includes('type="search"'));
+ assert.ok(!pages.includes('setFilter'));
+ assert.ok(!pages.includes('/artwork/'));
+});
+
+test('each publication exposes its form, evidence status and summary',()=>{
+ const pages=read('src/EditorialPages2027.tsx');
+ for(const key of ['category:','status:','summary:','area:','href:','image:','alt:']) assert.ok(pages.includes(key),key);
+ for(const status of ['Formal model · confirmatory implementation pending','50,000 generated cases · synthetic evaluation','100 seeds · 300,000 generated cases · synthetic evaluation']) assert.ok(pages.includes(status),status);
+});
+
+test('article pages use a consistent long-form reading system and the custom link mark',()=>{
+ const css=read('src/styles/anthropic-anatomy-2027.css');
+ const arrow=read('src/components/ArrowMark.tsx');
+ for(const token of ['.rp-header','.rp-reading-layout','.rp-toc','.rp-section','.rp-footer']) assert.ok(css.includes(token),token);
+ assert.ok(arrow.includes('<svg'));
+ for(const path of ['src/ResearchPaperPage.tsx','src/ResearchStudies.tsx','src/ResearchArticles.tsx','src/GeneralIntelligenceProgrammePage.tsx','src/ConjecturesPage.tsx']) assert.ok(read(path).includes('ArrowMark'),path);
 });

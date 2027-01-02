@@ -54,7 +54,7 @@ html,body,#root,.site-shell,.site-shell>main {background:var(--v-paper)!importan
 .vh-home-systems-copy h2{font-size:clamp(30px,3.4vw,44px)!important}
 .vh-home-principles{width:min(1100px,calc(100% - 64px));margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:80px;padding:88px 0;border-bottom:1px solid var(--v-line)}
 .vh-home-responsibility{display:grid;grid-template-columns:1fr 1fr;min-height:410px;background:var(--v-paper-2)!important}
-.vh-home-responsibility-art{min-height:410px;background:linear-gradient(90deg,rgba(23,20,17,.04),rgba(23,20,17,.12)),url("https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Armillary_sphere_engraving.jpg/1280px-Armillary_sphere_engraving.jpg") center 48%/cover no-repeat;filter:sepia(.12) saturate(.72)}
+.vh-home-responsibility-art{min-height:410px;background:linear-gradient(90deg,rgba(23,20,17,.04),rgba(23,20,17,.12)),url("https://commons.wikimedia.org/wiki/Special:FilePath/Armillary_sphere.png") center 48%/cover no-repeat;filter:sepia(.12) saturate(.72)}
 .vh-home-responsibility-copy{align-self:center;max-width:640px;padding:66px clamp(32px,6vw,88px)}
 .vh-home-responsibility-copy h2{font-size:clamp(30px,3.4vw,44px)!important}
 .vh-home-closing{width:min(1100px,calc(100% - 64px));margin:0 auto;padding:78px 0 96px}

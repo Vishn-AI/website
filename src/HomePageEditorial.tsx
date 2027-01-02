@@ -1,16 +1,17 @@
 import { ArrowMark } from './components/ArrowMark';
 const Arrow = () => <ArrowMark/>;
+
 export function HomePageEditorial() {
   return <div className="vh-home-rebuilt">
     <header className="vh-home-hero">
-      <h1 className="vh-home-truth">Research into intelligence, and the systems that make it possible.</h1>
-      <p className="vh-home-introduction">Vishn is an independent research initiative studying the mathematical and computational foundations of intelligent systems. We investigate how systems represent the world, reason from evidence, learn reusable methods and act—and build working systems to test those ideas.</p>
+      <h1 className="vh-home-truth">Intelligence will shape how the world is understood and changed. Its foundations deserve rigorous study—and the systems built from them must be examined in practice.</h1>
+      <p className="vh-home-introduction">Vishn is an independent research initiative studying the mathematical and computational foundations of intelligent systems. We investigate how systems represent the world, reason from evidence, acquire reusable methods and act. We build to test those ideas, and publish what the evidence supports.</p>
     </header>
     <figure className="vh-home-image">
-      <img src="/artwork/armillary-state.svg" alt="An original scientific engraving of nested state spaces and intersecting orbital planes."/>
+      <img src="/artwork/armillary-state.svg" alt="An engraved study of nested representations and intersecting state spaces."/>
       <figcaption><span>VISHN / RESEARCH</span><span>MATHEMATICS · COMPUTATION · INTELLIGENCE</span></figcaption>
     </figure>
-    <section className="vh-home-statement"><div className="vh-home-statement-label">OUR APPROACH</div><div className="vh-home-statement-copy"><h2>Understand the mechanism. Build the system. Test what it can do.</h2><p>We move between mathematical analysis, computational models and controlled experiments. We make ideas concrete in working systems, then test their behaviour against explicit evidence, meaningful baselines and stated limitations.</p></div></section>
+    <section className="vh-home-statement"><div className="vh-home-statement-label">OUR APPROACH</div><div className="vh-home-statement-copy"><h2>Understand the mechanism. Build the system. Test what it can do.</h2><p>We move between mathematical analysis, computational models and controlled experiments. Ideas become working systems; systems are tested against explicit evidence, meaningful baselines and stated limitations.</p></div></section>
     <section className="vh-home-research-engineering"><p className="vh-home-label">RESEARCH AND ENGINEERING</p><div className="vh-re-grid">
       <article><span className="vh-re-number">01</span><div><h2>Study the mechanisms of intelligence.</h2><p>Investigate representation, reasoning, memory, learning and agency through precise questions and reproducible work.</p><a href="/research">Explore research <Arrow/></a></div></article>
       <article><span className="vh-re-number">02</span><div><h2>Build systems that can be examined.</h2><p>Develop computational systems with explicit state, bounded execution, inspectable records and independent verification.</p><a href="/systems">Explore systems <Arrow/></a></div></article>

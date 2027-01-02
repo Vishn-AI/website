@@ -5,24 +5,19 @@ export function HomePageEditorial() {
   return <div className="vh-home-rebuilt">
     <header className="vh-home-hero">
       <p className="vh-home-kicker">VISHN / INDEPENDENT RESEARCH</p>
-      <h1>Understanding intelligence from first principles.</h1>
-      <p className="vh-home-deck">Vishn is an independent research and engineering initiative studying the mechanisms behind intelligent systems: how they represent the world, reason from evidence, learn reusable methods and act reliably.</p>
-      <div className="vh-home-actions">
-        <a className="vh-home-primary" href="/research">Explore our research <Arrow/></a>
-        <a className="vh-home-secondary" href="/company">About Vishn <Arrow/></a>
-      </div>
+      <p className="vh-home-truth">Intelligence will shape the world. Vishn is an independent research and engineering initiative working to understand how intelligent systems learn, reason, and act—and how those capabilities can be made more reliable.</p>
     </header>
 
     <figure className="vh-home-image">
-      <img src="/artwork/editorial-intelligence.svg" alt="An original editorial composition bringing together architecture, sculpture, botanical forms and geometric study."/>
+      <img src="/artwork/editorial-intelligence.svg" alt="An original editorial study of mathematical structures, architecture and natural forms."/>
       <figcaption><span>VISHN</span><span>MATHEMATICS · COMPUTATION · INTELLIGENCE</span></figcaption>
     </figure>
 
     <section className="vh-home-statement">
-      <div className="vh-home-statement-label">THE RESEARCH QUESTION</div>
+      <div className="vh-home-statement-label">OUR APPROACH</div>
       <div className="vh-home-statement-copy">
-        <h2>What makes an intelligent system dependable beyond the conditions it was built for?</h2>
-        <p>Answering that question requires more than a capable model. It requires representations that preserve what matters, reasoning that can be examined, memory that can be corrected, learning that transfers, and actions whose outcomes can be established.</p>
+        <h2>Understand the mechanism. Build the system. Test what it can do.</h2>
+        <p>We study the foundations of intelligence through mathematical analysis, computational models and controlled experiments. We build systems to make those ideas concrete, then examine their behaviour against explicit evidence and limitations.</p>
       </div>
     </section>
 
@@ -32,20 +27,37 @@ export function HomePageEditorial() {
         <article>
           <span className="vh-re-number">01</span>
           <div>
-            <h2>Investigate the underlying mechanisms.</h2>
-            <p>We formulate precise questions, examine prior work and test hypotheses through mathematical analysis and controlled experiments.</p>
+            <h2>Research the foundations of intelligence.</h2>
+            <p>Investigate representation, reasoning, memory, learning and agency through precise questions and reproducible work.</p>
             <a href="/research">Explore research <Arrow/></a>
           </div>
         </article>
         <article>
           <span className="vh-re-number">02</span>
           <div>
-            <h2>Build what can be examined.</h2>
-            <p>We translate selected ideas into computational systems with explicit state, bounded execution, inspectable records and independent verification.</p>
+            <h2>Turn ideas into working systems.</h2>
+            <p>Develop computational systems with explicit state, bounded execution, inspectable records and independent verification.</p>
             <a href="/systems">Explore systems <Arrow/></a>
           </div>
         </article>
       </div>
+    </section>
+
+    <section className="vh-home-latest">
+      <div className="vh-home-latest-heading">
+        <p className="vh-home-label">SELECTED RESEARCH</p>
+        <a href="/research">View all research <Arrow/></a>
+      </div>
+      <a className="vh-home-latest-item" href="/research/decision-validity">
+        <span>FORMAL ANALYSIS · 30 DECEMBER 2026</span>
+        <strong>The validation-to-effect gap in delegated action</strong>
+        <span>Read paper <Arrow/></span>
+      </a>
+      <a className="vh-home-latest-item" href="/research/vishn-r001">
+        <span>BOUNDED EVALUATION · 26 DECEMBER 2026</span>
+        <strong>Temporal outcome verification under incomplete evidence</strong>
+        <span>Read study <Arrow/></span>
+      </a>
     </section>
   </div>;
 }

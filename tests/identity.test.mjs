@@ -11,7 +11,8 @@ test('Vishn wordmark resolves to the supplied mark and compacts on scroll',()=>{
  assert.ok(header.includes('/vishn-mark.svg'));
  assert.ok(header.includes('is-compact'));
  assert.ok(css.includes('.vh-header.site-header.is-compact'));
- assert.ok(css.includes('backdrop-filter:blur(24px)'));\n assert.ok(css.includes('background:rgba(243,240,231,.75)'));
+ assert.ok(css.includes('backdrop-filter:blur(24px)'));
+ assert.ok(css.includes('background:rgba(243,240,231,.75)'));
 });
 
 test('browser tab uses the supplied emblem image',()=>{

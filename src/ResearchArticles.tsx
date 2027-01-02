@@ -24,7 +24,7 @@ function ArticleFrame({ title, abstract, date, status, children }: {
       <p className="rp-abstract">{abstract}</p>
       <div className="rp-meta"><span>VERSION 0.1</span><span>PUBLISHED {date}</span><span>RESEARCH NOTE</span><span>VISHN / RESEARCH</span></div>
     </header>
-    <figure className="ar-article-image"><img src={['temporal','evidence-gated'].some(term=>title.toLowerCase().includes(term)) ? '/editorial/evidence-revision.svg' : '/editorial/intelligence-field.svg'} alt={['temporal','evidence-gated'].some(term=>title.toLowerCase().includes(term)) ? 'A rising curve crosses a gridded landscape of changing contours.' : 'A collage brings together classical sculpture, architecture, botanical forms and geometric study.'} /></figure>
+    <figure className="ar-article-image"><img src={title.toLowerCase().includes('compositional') ? '/editorial/research-program-induction.svg' : title.toLowerCase().includes('evidence-gated') ? '/editorial/research-verified-correction.svg' : '/editorial/research-decision-validity.svg'} alt="An original editorial illustration of formal structure and reusable operations." /></figure>
     <div className="rp-status"><strong>Research status</strong><span>{status}</span></div>
     <div className="rp-body">{children}</div>
     <footer className="rp-footer">

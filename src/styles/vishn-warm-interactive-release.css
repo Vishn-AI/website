@@ -153,3 +153,19 @@ body{background-color:var(--v-paper)!important}
  .vh-reference-footer .vh-footer-brand span{font-size:20px!important}
 }
 @media(prefers-reduced-motion:reduce){.vh-home-hero:before{animation:none!important}.vh-home-paper-image img{transition:none!important}}
+
+/* Research index uses the same compact, warm reading rhythm. */
+.ve-research-hero{padding-top:27px!important;padding-bottom:25px!important}
+.ve-research-truth{max-width:900px!important;font-size:clamp(39px,4.6vw,58px)!important;line-height:1.075!important}
+.ve-research-introduction{max-width:850px!important;font-size:14px!important;line-height:1.8!important}
+.ve-research-areas,.ve-publications,.ve-research-method{padding-top:30px!important;padding-bottom:35px!important}
+.ve-publications-heading{margin-bottom:18px!important}
+.ve-publication-art{background:#e8dfd0!important;border:1px solid var(--v-line)!important}
+.ve-publication-art img{object-fit:contain!important}
+.ve-arrow-mark{display:inline-block;width:14px!important;height:11px!important;max-width:14px!important;max-height:11px!important;vertical-align:middle!important}
+@media(max-width:620px){
+ .ve-research-hero{padding-top:22px!important;padding-bottom:20px!important}
+ .ve-research-truth{font-size:clamp(36px,9vw,47px)!important}
+ .ve-research-introduction{font-size:13px!important}
+ .ve-research-areas,.ve-publications,.ve-research-method{padding-top:24px!important;padding-bottom:28px!important}
+}

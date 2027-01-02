@@ -70,7 +70,14 @@ test('research papers use a narrow article reading layout without generic hero a
  assert.ok(infra.includes('TECHNICAL RECORD'));
  assert.ok(css.includes('.rp-reading-layout'));
  assert.ok(css.includes('.rp-toc'));
- assert.ok(css.includes('.rp-hero-figure,.rp-inline-figure{display:none!important}'));
+ assert.ok(!formal.includes('/artwork/'));
+ assert.ok(!studies.includes('/artwork/'));
+ assert.ok(!articles.includes('/artwork/'));
+ assert.ok(!infra.includes('/artwork/'));
+ assert.ok(!formal.includes('rp-hero-figure'));
+ assert.ok(!studies.includes('rp-hero-figure'));
+ assert.ok(!articles.includes('rp-hero-figure'));
+ assert.ok(!infra.includes('rp-hero-figure'));
 });
 
 test('the footer preserves all public contact routes and the approved description',()=>{

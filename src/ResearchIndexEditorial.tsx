@@ -28,7 +28,7 @@ export function ResearchIndexEditorial() {
   </section>
   <section className="ve-research-method" id="programme">
    <p className="ve-kicker">THE LONG-TERM PROGRAMME</p>
-   <div><h2>Reliability is a foundation, not the destination.</h2><p>More general intelligence will require much more than reliable record handling: abstraction, compositional reasoning, continual learning, scientific discovery, planning and the ability to revise internal models. This public programme begins with a testable slice of that larger problem. We will expand the claims only when the evidence warrants it.</p><a href="/systems">See the implemented systems <span aria-hidden="true">↗</span></a></div>
+   <div><h2>Reliability is a foundation, not the destination.</h2><p>More capable systems will require much more than reliable record handling: abstraction, compositional reasoning, continual learning, scientific discovery, planning and the ability to revise internal models. This public programme begins with one testable part of that work. We will expand the claims only when the evidence warrants it.</p><a href="/systems">See the implemented systems <span aria-hidden="true">↗</span></a></div>
   </section>
  </div>;
 }

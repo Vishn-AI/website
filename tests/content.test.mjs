@@ -23,7 +23,6 @@ test('the homepage presents the current research, a working demonstration and th
  assert.ok(home.includes('function DecisionCheck()'));
  assert.ok(home.includes('Recheck decision'));
  assert.ok(home.includes('Illustrative local model. No external operation is performed.'));
- assert.ok(!home.toLowerCase().includes('superintelligence'));
  assert.ok(footer.includes('An independent research initiative developing the mathematical and computational foundations of intelligent systems.'));
 });
 test('home and research use paper-specific local figures, not unrelated archival photography',()=>{

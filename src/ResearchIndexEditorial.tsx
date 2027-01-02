@@ -9,28 +9,28 @@ export function ResearchIndexEditorial() {
  return <div className="v-research-editorial">
   <header className="ve-research-hero">
    <p className="ve-research-eyebrow">VISHN / RESEARCH</p>
-   <h1 className="ve-research-truth">What would it take for an intelligence to know when it is wrong?</h1>
-   <p className="ve-research-introduction">The public programme begins with a practical question: what must a system remember and recheck before it acts? We examine how evidence is represented, how its history changes, whether apparently separate reports are truly independent, and whether a decision remains justified when an operation is carried out. Each paper isolates one mechanism and states the conditions it does not address.</p>
+   <h1 className="ve-research-truth">Research into the foundations of intelligent systems.</h1>
+   <p className="ve-research-introduction">The programme studies how systems represent their environment, reason from evidence, learn methods that transfer and carry decisions into action. Current publications focus on the history of evidence and the validity of operational decisions.</p>
   </header>
   <section className="ve-research-areas">
-   <p className="ve-kicker">A CONNECTED RESEARCH QUESTION</p>
+   <p className="ve-kicker">RESEARCH AREAS</p>
    <div className="ve-research-area-list">
     <a href="#publications"><span>01</span><strong>Decision validity</strong><span>Does the basis for an action still hold when it takes effect?</span></a>
     <a href="#publications"><span>02</span><strong>Temporal evidence</strong><span>How should decisions respond to late or revised information?</span></a>
     <a href="#publications"><span>03</span><strong>Source dependence</strong><span>When do multiple reports represent only one underlying observation?</span></a>
-    <a href="#programme"><span>04</span><strong>Beyond the current work</strong><span>How these problems relate to memory, learning and generalisation.</span></a>
+    <a href="#programme"><span>04</span><strong>Beyond the current work</strong><span>How evidence and experience support learning.</span></a>
    </div>
   </section>
   <section className="ve-publications" id="publications">
-   <div className="ve-publications-heading"><div><p className="ve-kicker">PUBLICATIONS / THREE PAPERS</p><h2>Evidence, decisions and change</h2></div><p>Each paper states its question, assumptions, method, result and limitations. Each figure explains the structure examined in its paper. The diagrams are conceptual aids; the reported results come from the methods and records described in the text.</p></div>
+   <div className="ve-publications-heading"><div><p className="ve-kicker">PUBLICATIONS / THREE PAPERS</p><h2>Decision validity and the history of evidence</h2></div><p>The papers below set out the problem studied, the method used and the results obtained. Their figures illustrate the structures examined in each study.</p></div>
    <div className="ve-publication-list">{papers.map(paper=><article className="ve-publication" key={paper.href}>
     <a className="ve-publication-art" href={paper.href}><img src={paper.image} alt={paper.alt} loading="lazy" decoding="async"/></a>
     <div className="ve-publication-copy"><div className="ve-publication-meta"><span>{paper.kind}</span><time>{paper.date}</time></div><h3><a href={paper.href}>{paper.title}</a></h3><p>{paper.summary}</p><a className="ve-card-link" href={paper.href}>Read the paper <ArrowMark/></a></div>
    </article>)}</div>
   </section>
   <section className="ve-research-method" id="programme">
-   <p className="ve-kicker">THE LONG-TERM PROGRAMME</p>
-   <div><h2>Reliability is a foundation, not the destination.</h2><p>More capable systems will require much more than reliable record handling: abstraction, compositional reasoning, continual learning, scientific discovery, planning and the ability to revise internal models. This public programme begins with one testable part of that work. We will expand the claims only when the evidence warrants it.</p><a href="/systems">See the implemented systems <ArrowMark/></a></div>
+   <p className="ve-kicker">FURTHER RESEARCH</p>
+   <div><h2>The programme extends beyond the current publications.</h2><p>The wider programme includes abstraction, compositional reasoning, learning, scientific discovery, planning and the revision of internal models. The current papers address a narrower set of questions. The research catalogue will grow as further work is formulated and evaluated.</p><a href="/systems">See the implemented systems <ArrowMark/></a></div>
   </section>
  </div>;
 }

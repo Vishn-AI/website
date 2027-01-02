@@ -53,7 +53,7 @@ test('homepage leads with a clear research thesis and original editorial artwork
  assert.ok(art.includes('The structure of an intelligent system'));
  assert.ok(art.includes('MODEL REVISION'));
  assert.ok(css.includes('prefers-reduced-motion:reduce'));
- assert.ok(css.includes('background:rgba(243,240,231,.75)'));
+ assert.ok(css.includes('background:rgba(243,240,231,.28)'));
  assert.ok(!home.includes('How can intelligent systems reason, learn and act reliably?'));
  assert.ok(!home.includes('We study the foundations of intelligence—and what it takes to make intelligent systems reliable.'));
  assert.ok(!home.includes('groundbreaking'));

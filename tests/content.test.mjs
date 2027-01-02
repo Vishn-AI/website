@@ -15,10 +15,10 @@ test('the shared navigation matches the preserved deployment',()=>{
  assert.ok(css.includes('.vh-header.site-header'));
  assert.ok(css.includes('.vh-header.is-compact .vh-brand-word'));
  assert.ok(css.includes('backdrop-filter:blur(24px)'));
- assert.ok(!header.includes('vh-menu-toggle'));
- assert.ok(!header.includes('mobile-primary-navigation'));
- assert.ok(!header.includes('vh-mobile-nav'));
- assert.ok(css.includes('vh-nav a'));
+ assert.ok(header.includes('vh-menu-toggle'));
+ assert.ok(header.includes('mobile-primary-navigation'));
+ assert.ok(header.includes('vh-mobile-nav'));
+ assert.ok(css.includes('.vh-mobile-nav a'));
  assert.ok(css.includes('background:#faf9f540!important'));
  assert.ok(css.includes('top:16px!important'));
  assert.ok(css.includes('top:9px!important'));

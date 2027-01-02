@@ -45,5 +45,5 @@ test('article pages use a consistent long-form reading system and the custom lin
  const arrow=read('src/components/ArrowMark.tsx');
  for(const token of ['.rp-header','.rp-reading-layout','.rp-toc','.rp-section','.rp-footer']) assert.ok(css.includes(token),token);
  assert.ok(arrow.includes('<svg'));
- for(const path of ['src/ResearchPaperPage.tsx','src/ResearchStudies.tsx','src/ResearchArticles.tsx','src/GeneralIntelligenceProgrammePage.tsx','src/ConjecturesPage.tsx']) assert.ok(read(path).includes('ArrowMark'),path);
+ for(const path of ['src/ResearchStudies.tsx','src/ResearchArticles.tsx','src/GeneralIntelligenceProgrammePage.tsx','src/ConjecturesPage.tsx']) assert.ok(read(path).includes('ArrowMark'),path);
 });

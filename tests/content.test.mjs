@@ -24,7 +24,7 @@ test('the homepage presents the research programme, Hokusai artwork and the appr
  assert.ok(home.includes('function WaveArtwork()'));
  assert.ok(!home.includes('DecisionCheck'));
  assert.ok(!home.includes('AN INTERACTIVE EXAMPLE'));
- assert.ok(footer.includes('An independent research initiative developing the mathematical and computational foundations of intelligent systems.'));
+ assert.ok(footer.includes('Independent research in mathematics, computation and intelligent systems.'));
 });
 test('home and research use paper-specific local figures, not unrelated archival photography',()=>{
  const home=read('src/HomePageEditorial.tsx'),index=read('src/ResearchIndexEditorial.tsx'),feature=read('src/components/ResearchFeatureScene.tsx'),css=read('src/styles/vishn-anthropic-editorial-system.css');

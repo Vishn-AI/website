@@ -36,14 +36,14 @@ test('the research index has no search interface and lists three primary papers'
 
 test('the homepage opens with the new thesis and retains the institutional footer description',()=>{
  const home=read('src/HomePageEditorial.tsx'),footer=read('src/components/SiteFooter.tsx');
- assert.ok(home.includes('Intelligent systems are built on ideas we can examine.'));
- assert.ok(home.includes('Vishn is an independent research initiative developing the mathematical and computational foundations of intelligent systems.'));
+ assert.ok(home.includes('An intelligence must know when the grounds for its decisions have changed.'));
+ assert.ok(home.includes('Vishn's long-term purpose is to develop the mathematical and computational foundations of increasingly general intelligence.'));
  assert.ok(footer.includes('An independent research initiative developing the mathematical and computational foundations of intelligent systems.'));
- assert.ok(home.includes('THE QUESTION'));
- assert.ok(home.includes('RESEARCH AND ENGINEERING'));
+ assert.ok(home.includes('THE PROBLEM'));
+ assert.ok(home.includes('THE CURRENT RESEARCH PROGRAMME'));
 });
 
-test('home and research use credited archival images; other pages do not use editorial photography',()=>{
+test('home and research use paper-specific local research figures; other pages do not use editorial photography',()=>{
  const home=read('src/HomePageEditorial.tsx'),index=read('src/ResearchIndexEditorial.tsx'),feature=read('src/components/ResearchFeatureScene.tsx'),css=read('src/styles/vishn-anthropic-editorial-system.css');
  for(const host of ['commons.wikimedia.org','iiif.qdl.qa','old.maa.org']){
   assert.ok(home.includes(host),host+' homepage source');

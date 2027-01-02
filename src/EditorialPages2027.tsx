@@ -104,23 +104,23 @@ export function CompanyPage2027(){
  return <div className="ar-page ar-company">
   <header className="ar-page-hero ar-wrap">
    <Eyebrow>VISHN / COMPANY</Eyebrow>
-   <h1>An independent research initiative.</h1>
-   <p className="ar-lede">Developing the mathematical and computational foundations of intelligent systems.</p>
-   <p className="ar-intro">Vishn brings together questions from mathematics, computer science and experimental engineering to study how intelligent systems work—and how their capabilities can be examined.</p>
+   <h1>Build toward more general intelligence by solving concrete problems.</h1>
+   <p className="ar-lede">An independent research initiative developing the mathematical and computational foundations of intelligent systems.</p>
+   <p className="ar-intro">Our long-term objective is increasingly general machine intelligence, including the foundations needed for systems of far greater capability. We have not built superintelligence. Our current work is narrower: preserve the evidence behind a decision as the world changes, detect when its justification expires, and verify what happened after an action.</p>
   </header>
   <figure className="ar-company-visual ar-wrap"><img src="/editorial/research-program-induction.svg" alt="An editorial plate examining a mathematical structure and its relationships." /></figure>
   <section className="ar-company-purpose">
    <div className="ar-wrap">
     <Eyebrow>OUR PURPOSE</Eyebrow>
-    <h2>Understand intelligence at the level of its mechanisms.</h2>
-    <p>We investigate how a system forms an account of the world, updates that account as evidence changes, acquires methods that transfer and acts in ways that remain accountable to the conditions behind its decisions.</p>
-    <p>Mathematical statements, executable systems and experiments each have a place in the programme. Each is judged by the evidence appropriate to it.</p>
+    <h2>Make progress by turning difficult questions into testable capabilities.</h2>
+    <p>We study how an intelligent system represents changing state, preserves provenance, distinguishes independent evidence from repeated reports, and checks that the grounds for an action still hold when it takes effect. These are small problems compared with general intelligence. They are concrete enough to formalise, implement and test.</p>
+    <p>Superintelligence is a research direction, not a product claim. We will describe a capability as established only when an implementation and an independent evaluation support that description.</p>
    </div>
   </section>
   <section className="ar-company-method">
    <div className="ar-wrap">
     <Eyebrow>HOW WE WORK</Eyebrow>
-    <h2>Research, engineering and evaluation.</h2>
+    <h2>Ask a precise question. Build the mechanism. Try to break it.</h2>
     <div className="ar-three-columns">
      <article><span>01</span><h3>Research</h3><p>Formulate questions, examine prior work, identify assumptions and develop models that make the problem precise.</p></article>
      <article><span>02</span><h3>Engineering</h3><p>Build computational systems whose state, interfaces and behaviour can be inspected.</p></article>
@@ -168,30 +168,30 @@ export function PolicyPage2027(){
 }
 
 const systemParts=[
- ['01','Persistent state','Objectives, evidence, work items and execution history must survive sessions and restarts. Recovery must preserve the distinction between a completed operation and an uncertain one.'],
- ['02','Research execution','An experiment needs a versioned protocol, controlled inputs, bounded execution, retained outputs and a reproducible record of what ran.'],
- ['03','Evidence and memory','Information retains source identity, valid time, receipt time, revision history and uncertainty. Relevance alone does not establish truth.'],
- ['04','Verification and control','Independent checks establish the resulting state. External actions require explicit authority, scoped permissions, safe stopping and a recovery path.']
+ ['01','VishnAI · independent core','A model-free runtime for structured operational reasoning, specialist orchestration, persistent memory, permission checks and evidence-backed verification. It is a bounded deterministic system, not a general language model.'],
+ ['02','VishnOps · public product','Read-only business investigations over public website information and user-supplied operational records, including receivables, freight disputes and order exceptions. It produces reports and human-review drafts; live business-system integrations and autonomous external writes are not established.'],
+ ['03','Continuous operation','Local schedulers and the private research runtime can resume bounded work while their host or scheduled runner is active. A running loop is not unrestricted autonomy: budgets, task scopes, approvals and stop conditions remain explicit.'],
+ ['04','Decision validity','The core can bind an operation to evidence versions, authority, policy, preconditions, scope and expiry. The product is beginning to enforce fresh revalidation at opted-in external-effect boundaries; this is not yet a universal guarantee across every connector.']
 ];
 
 export function SystemsPage2027(){
  return <div className="ar-page ar-systems">
   <header className="ar-page-hero ar-wrap">
    <Eyebrow>VISHN / SYSTEMS</Eyebrow>
-   <h1>Systems that carry decisions into action.</h1>
-   <p className="ar-lede">The engineering foundations for persistent research, controlled execution and verifiable outcomes.</p>
-   <p className="ar-intro">A capable system must preserve the context behind its decisions, make its actions inspectable and establish what happened after execution.</p>
+   <h1>A narrow intelligence foundation, with explicit limits.</h1>
+   <p className="ar-lede">VishnAI develops the independent core. VishnOps applies it to bounded business operations.</p>
+   <p className="ar-intro">The present system is not a general-purpose autonomous agent. It combines model-free reasoning over structured records, registered specialist workflows, persistent operational state and evidence-backed verification. Its current commercial workflows are read-only investigations and draft outputs; external actions still require human approval.</p>
   </header>
   <section className="ar-system-foundations">
-   <div className="ar-wrap"><Eyebrow>ENGINEERING FOUNDATIONS</Eyebrow><h2>Four requirements shape the architecture.</h2>
+   <div className="ar-wrap"><Eyebrow>ENGINEERING FOUNDATIONS</Eyebrow><h2>What exists today—and what it does not establish.</h2>
     <div className="ar-system-list">{systemParts.map(([number,title,copy])=><article key={number}><span>{number}</span><div><h3>{title}</h3><p>{copy}</p></div></article>)}</div>
    </div>
   </section>
   <section className="ar-wrap ar-system-cycle">
-   <Eyebrow>OPERATING MODEL</Eyebrow><h2>From observation to evaluation.</h2>
+   <Eyebrow>OPERATING MODEL</Eyebrow><h2>From observation to a checked result.</h2>
    <ol>{[['Observe','Collect relevant state and preserve its source.'],['Interpret','Resolve context and compare explanations.'],['Plan','Choose bounded work with explicit preconditions.'],['Execute','Act only within granted authority.'],['Verify','Check the resulting state independently.'],['Evaluate','Compare the outcome with the stated objective.']].map(([title,copy],index)=><li key={title}><span>0{index+1}</span><div><h3>{title}</h3><p>{copy}</p></div></li>)}</ol>
   </section>
-  <section className="ar-system-end"><div className="ar-wrap"><h2>Implementation is measured by what can be demonstrated.</h2><p>Source code, tests and engineering records provide the basis for examining the current system.</p><Action href="https://github.com/Vishn-AI/VishnAI" primary>Inspect the engineering repository</Action></div></section>
+  <section className="ar-system-end"><div className="ar-wrap"><h2>A running process is not the same as a capable intelligence.</h2><p>The next milestone is a repeatable, independently evaluated capability on a real operational problem, followed by evidence that it transfers beyond the initial cases. The current foundation does not independently manage a company, acquire customers, deploy its own releases or improve itself without bounds.</p><Action href="https://github.com/Vishn-AI/VishnAI" primary>Inspect the engineering repository</Action></div></section>
  </div>;
 }
 

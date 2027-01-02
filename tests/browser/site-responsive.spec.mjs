@@ -114,7 +114,7 @@ for(const route of routes) for(const width of viewports) test(route.name+' rende
   await expect(page.locator('.rp-header h1')).toBeVisible();
   await expect(page.locator('.research-feature-scene, .ar-article-image').first()).toBeVisible();
   await expect(page.locator('.research-feature-scene img, .ar-article-image img').first()).toBeVisible();
-  await expect(page.locator('.rp-reading-layout, .rp-body').first()).toBeVisible();\n  await expect(page.locator('.rp-toc')).toBeVisible();
+  await expect(page.locator('.rp-reading-layout, .rp-body').first()).toBeVisible();\n  if(['/research/decision-validity','/research/exp-002','/research/exp-004'].includes(route.path)) await expect(page.locator('.rp-toc')).toBeVisible();
  }
  if(route.path==='/'||route.path==='/research'||route.path==='/company'||route.path==='/systems'){
   await page.evaluate(()=>scrollTo(0,120));

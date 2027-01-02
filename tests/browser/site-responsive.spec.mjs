@@ -99,9 +99,9 @@ for(const route of routes) for(const width of viewports) test(route.name+' rende
  }
 
  if(route.path==='/'){
-  await expect(heading).toContainText('Intelligent systems are built on ideas we can examine.');
+  await expect(heading).toContainText('An intelligence must know when the grounds for its decisions have changed.');
   await expect(page.locator('.vh-re-grid article')).toHaveCount(2);
-  await expect(page.locator('.vh-home-image-panel')).toHaveCount(3);
+  await expect(page.locator('.vh-home-image img')).toHaveAttribute('src','/artwork/research-kernel-loop.svg');
  }
  if(route.path==='/research'){
   await expect(heading).toContainText('What would it take for an intelligence to know when it is wrong?');

@@ -1,7 +1,7 @@
 import type React from 'react';
 import { ResearchReadingLayout } from './ResearchReadingLayout';
 
-const Section = ({n,title,children}:{n:string;title:string;children:React.ReactNode}) => <section className="rp-section"><div className="rp-section-no">{n}</div><div><h2>{title}</h2>{children}</div></section>;
+const Section = ({n,title,children}:{n:string;title:string;children:React.ReactNode}) => <section className="rp-section" id={`section-${n}`}><div className="rp-section-no">{n}</div><div><h2>{title}</h2>{children}</div></section>;
 const Ref = ({href,children}:{href:string;children:React.ReactNode}) => <a href={href} target="_blank" rel="noreferrer">{children}</a>;
 
 export function ResearchPaperPage(){
@@ -10,7 +10,7 @@ export function ResearchPaperPage(){
    <a className="rp-back" href="/research">Back to research</a>
    <p className="rp-kicker">VISHN RESEARCH / FORMAL ANALYSIS</p>
    <h1>The validation-to-effect gap in delegated action</h1>
-   <p className="rp-abstract">An agent can validate an operation and still execute it under a different state. This paper formalises that interval, specifies a decision-validity contract, and separates the guarantees supplied by conditional commit, fencing, idempotency and postcondition verification. The result is a conditional formal model; confirmatory implementation and evaluation remain outstanding.</p>
+   <p className="rp-abstract">A decision is not secured merely because its supporting checks once passed. Between validation and the effect itself, evidence can change, authority can be withdrawn and the target state can move. This paper defines the conditions under which an operation remains justified at the instant it takes effect, and distinguishes that guarantee from duplicate suppression and outcome verification.</p>
    <div className="rp-meta"><span>VISHN RESEARCH</span><span>30 DECEMBER 2026</span><span>FORMAL WORKING PAPER · VERSION 0.2</span><span>FORMAL MODEL</span></div>
   </header>
   <figure className="ar-article-image"><img src="/editorial/decision-boundary.svg" alt="A curved trajectory crosses a dark grid through four highlighted states." /></figure><div className="rp-status"><strong>Research status</strong><span>Formal specification. The paper defines the validity predicate, target-side commit contract and assumptions required for the guarantee. An implementation study is the next step.</span></div>

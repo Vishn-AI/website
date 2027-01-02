@@ -25,11 +25,13 @@ function ArticleFrame({ title, abstract, date, status, children }: {
       <p className="rp-kicker">VISHN RESEARCH / RESEARCH NOTE</p>
       <h1>{title}</h1>
       <p className="rp-abstract">{abstract}</p>
-      <div className="rp-meta"><span>VERSION 0.1</span><span>PUBLISHED {date}</span><span>RESEARCH NOTE</span><span>VISHN / RESEARCH</span></div>
     </header>
-    <ResearchFeatureScene variant={title.toLowerCase().includes('compositional') ? 'composition' : title.toLowerCase().includes('evidence') ? 'evidence' : 'validity'}/><ResearchPageDynamics/>
-    <div className="rp-status"><strong>Research status</strong><span>{status}</span></div>
-    <ResearchReadingLayout>{children}</ResearchReadingLayout>
+    <ResearchReadingLayout>
+      <ResearchFeatureScene variant={title.toLowerCase().includes('compositional') ? 'composition' : title.toLowerCase().includes('evidence') ? 'evidence' : 'validity'}/><ResearchPageDynamics/>
+      <div className="rp-meta"><span>VERSION 0.1</span><span>PUBLISHED {date}</span><span>RESEARCH NOTE</span><span>VISHN / RESEARCH</span></div>
+      <div className="rp-status"><strong>Research status</strong><span>{status}</span></div>
+      {children}
+    </ResearchReadingLayout>
     <footer className="rp-footer">
       <span>VISHN RESEARCH / RESEARCH NOTE / VERSION 0.1</span>
       <a href="/research">Return to research index</a>

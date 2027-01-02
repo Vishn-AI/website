@@ -97,8 +97,8 @@ const routes = {
     image: "/editorial/intelligence-field.svg", type: "article", publishedTime: "2026-12-30"
   },
   "research/genesis-001": { file: "research/genesis-001/index.html", path: "/research/genesis-001", title: "Research execution runtime / Vishn", description: "A technical record of the evidence-gated experiment runtime and its current limits.", image: "/editorial/intelligence-field.svg", type: "article", publishedTime: "2026-12-24" },
-  "research/vsk-001": { file: "research/vsk-001/index.html", path: "/research/vsk-001", title: "Bounded task execution kernel / Vishn", description: "A technical record of the bounded task-execution kernel and its current limits.", image: "/editorial/intelligence-field.svg", type: "article", publishedTime: "2026-12-24" },
-  "research/ced-001": { file: "research/ced-001/index.html", path: "/research/ced-001", title: "Declarative state model / Vishn", description: "A technical record of a finite declarative formalism for typed entities, state, guarded transitions and invariants.", image: "/editorial/intelligence-field.svg", type: "article", publishedTime: "2026-12-24" },
+  "research/vsk-001": { file: "research/vsk-001/index.html", path: "/research/vsk-001", title: "Bounded task execution kernel / Vishn", description: "A technical record of the bounded task-execution kernel and its current limits.", image: "/editorial/decision-boundary.svg", type: "article", publishedTime: "2026-12-24" },
+  "research/ced-001": { file: "research/ced-001/index.html", path: "/research/ced-001", title: "Declarative state model / Vishn", description: "A technical record of a finite declarative formalism for typed entities, state, guarded transitions and invariants.", image: "/editorial/evidence-revision.svg", type: "article", publishedTime: "2026-12-24" },
   "research/comp-001": {
     file: "research/comp-001/index.html", path: "/research/comp-001",
     title: "Compositional program induction / Vishn",

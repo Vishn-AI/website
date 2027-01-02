@@ -2,9 +2,9 @@ import { useState } from 'react';
 
 type SceneVariant = 'validity' | 'evidence' | 'provenance' | 'composition';
 const figures: Record<SceneVariant,{src:string;alt:string;caption:string;note:string}> = {
-  validity:{src:'/artwork/editorial-decision.svg',alt:'A classical architectural composition with a central threshold and intersecting paths.',caption:'THE VALIDATION-TO-EFFECT BOUNDARY',note:'The illustration represents the distinction between approving an operation and establishing that its preconditions still hold when it takes effect.'},
-  evidence:{src:'/artwork/editorial-evidence.svg',alt:'An archival composition of overlapping paper records, annotations and a continuous line.',caption:'TEMPORAL EVIDENCE AND REVISION',note:'Records can arrive at different times and describe different periods. A valid decision must preserve both the content and the temporal context of its evidence.'},
-  provenance:{src:'/artwork/editorial-sources.svg',alt:'Several archival records connected by a branching provenance structure.',caption:'SOURCE LINEAGE AND DEPENDENCE',note:'Multiple reports do not constitute independent corroboration when they descend from the same upstream observation.'},
+  validity:{src:'/artwork/decision-validity-timeline.svg',alt:'A classical architectural composition with a central threshold and intersecting paths.',caption:'THE VALIDATION-TO-EFFECT BOUNDARY',note:'The illustration represents the distinction between approving an operation and establishing that its preconditions still hold when it takes effect.'},
+  evidence:{src:'/artwork/evidence-correction-timeline.svg',alt:'An archival composition of overlapping paper records, annotations and a continuous line.',caption:'TEMPORAL EVIDENCE AND REVISION',note:'Records can arrive at different times and describe different periods. A valid decision must preserve both the content and the temporal context of its evidence.'},
+  provenance:{src:'/artwork/correlated-source-map.svg',alt:'Several archival records connected by a branching provenance structure.',caption:'SOURCE LINEAGE AND DEPENDENCE',note:'Multiple reports do not constitute independent corroboration when they descend from the same upstream observation.'},
   composition:{src:'/artwork/editorial-representation.svg',alt:'A brass and glass geometric instrument with nested circular structures.',caption:'REPRESENTATION AND COMPOSITION',note:'The instrument represents how simple relations can be preserved and recombined into more complex structures.'}
 };
 

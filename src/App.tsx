@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useState } from 'react';
 import { SiteHeader } from './components/SiteHeader';
 import { SiteFooter } from './components/SiteFooter';
 import { NotFoundPage } from './pages';
-import { HomePage2027, ResearchPage2027, CompanyPage2027, PolicyPage2027, SystemsPage2027, ContactPage2027 } from './EditorialPages2027';
+import { HomePageAnatomy, ResearchIndexAnatomy, CompanyAnatomy, PolicyAnatomy, SystemsAnatomy, ContactAnatomy, GeneralIntelligenceAnatomy } from './AnthropicAnatomy2027';
 import { ResearchPaperPage } from './ResearchPaperPage';
 import { ResearchArticlePage } from './ResearchArticles';
 import { ResearchStudyPage } from './ResearchStudies';
@@ -12,10 +12,10 @@ import { ResearchInfrastructurePage } from './ResearchInfrastructurePages';
 
 function route(path: string) {
   const clean = path.replace(/\/$/, '') || '/';
-  if (clean === '/') return <HomePage2027 />;
-  if (clean === '/systems') return <SystemsPage2027 />;
-  if (clean === '/research') return <ResearchPage2027 />;
-  if (clean === '/research/general-intelligence') return <GeneralIntelligenceProgrammePage />;
+  if (clean === '/') return <HomePageAnatomy />;
+  if (clean === '/systems') return <SystemsAnatomy />;
+  if (clean === '/research') return <ResearchIndexAnatomy />;
+  if (clean === '/research/general-intelligence') return <GeneralIntelligenceAnatomy />;
   if (clean === '/research/exp-002') return <ResearchStudyPage slug="exp-002" />;
   if (clean === '/research/exp-003') return <ResearchStudyPage slug="exp-003" />;
   if (clean === '/research/exp-004') return <ResearchStudyPage slug="exp-004" />;
@@ -31,18 +31,18 @@ function route(path: string) {
   if (clean === '/research/ced-001') return <ResearchInfrastructurePage slug="ced-001" />;
   if (clean === '/research/r001') return <ResearchStudyPage slug="vishn-r001" />;
   if (clean === '/research/evidence-gated-evolution') return <ResearchArticlePage slug="evidence-gated-evolution" />;
-  if (clean === '/policy') return <PolicyPage2027 />;
+  if (clean === '/policy') return <PolicyAnatomy />;
   if (clean === '/conjectures') return <ConjecturesPage />;
-  if (clean === '/company') return <CompanyPage2027 />;
-  if (clean === '/contact') return <ContactPage2027 />;
+  if (clean === '/company') return <CompanyAnatomy />;
+  if (clean === '/contact') return <ContactAnatomy />;
   return <NotFoundPage />;
 }
 type PageMetadata = { title: string; description: string; image: string; type?: string; publishedTime?: string };
 const pageMetadata: Record<string, PageMetadata> = {
-  '/': { title: 'Home / Vishn', description: 'An independent research initiative developing the mathematical and computational foundations of intelligent systems.', image: 'https://vishn.pages.dev/artwork/editorial-intelligence.svg' },
+  '/': { title: 'Home / Vishn', description: 'An independent research initiative developing the mathematical and computational foundations of intelligent systems.', image: 'https://vishn.pages.dev/images/vishn-intelligence-study.webp' },
   '/contact': { title: 'Contact / Vishn', description: 'Research correspondence and technical enquiries for Vishn.', image: 'https://vishn.pages.dev/artwork/editorial-intelligence.svg' },
   '/systems': { title: 'Systems / Vishn', description: 'The engineering foundations for persistent research execution, evidence records and verified action.', image: 'https://vishn.pages.dev/artwork/editorial-decision.svg' },
-  '/research': { title: 'Research / Vishn', description: 'Research into the mathematical and computational foundations of intelligent systems.', image: 'https://vishn.pages.dev/artwork/editorial-intelligence.svg' },
+  '/research': { title: 'Research / Vishn', description: 'Research into the mathematical and computational foundations of intelligent systems.', image: 'https://vishn.pages.dev/images/vishn-decision-boundary.webp' },
   '/research/general-intelligence': { title: 'General intelligence / Vishn', description: 'A research agenda for representation, reasoning, memory, learning, planning and scientific discovery.', image: 'https://vishn.pages.dev/artwork/editorial-intelligence.svg', type: 'article' },
   '/research/exp-003': { title: 'Bitemporal authority selection / Vishn', description: 'A six-history semantic counterexample study of valid time, transaction time and authority-ranked evidence.', image: 'https://vishn.pages.dev/artwork/editorial-intelligence.svg', type: 'article', publishedTime: '2026-12-21' },
   '/research/exp-006': { title: 'Provenance-aware operational state / Vishn', description: 'A synthetic pilot and negative result for provenance-aware temporal state under operational faults.', image: 'https://vishn.pages.dev/artwork/editorial-intelligence.svg', type: 'article', publishedTime: '2026-12-24' },
@@ -60,7 +60,7 @@ const pageMetadata: Record<string, PageMetadata> = {
   '/research/evidence-bound-decisions': { title: 'Evidence-bound decisions / Vishn', description: 'A controlled simulation of decisions under delayed evidence correction, including the cost of conservative blocking.', image: 'https://vishn.pages.dev/artwork/editorial-evidence.svg', type: 'article', publishedTime: '2026-12-24' },
   '/research/correlated-evidence': { title: 'Correlated evidence / Vishn', description: 'A synthetic study of source dependence and false corroboration in aggregated reports.', image: 'https://vishn.pages.dev/artwork/editorial-sources.svg', type: 'article', publishedTime: '2026-12-23' },
   '/research/exp-005': { title: 'The validation-to-effect gap / Vishn', description: 'A formal model of decision validity when delegated actions cross a changing state boundary.', image: 'https://vishn.pages.dev/artwork/editorial-intelligence.svg', type: 'article', publishedTime: '2026-12-30' },
-  '/company': { title: 'Company / Vishn', description: 'An independent research initiative developing the mathematical and computational foundations of intelligent systems.', image: 'https://vishn.pages.dev/artwork/editorial-institution.svg' },
+  '/company': { title: 'Company / Vishn', description: 'An independent research initiative developing the mathematical and computational foundations of intelligent systems.', image: 'https://vishn.pages.dev/images/vishn-institution.webp' },
   '/policy': { title: 'Policy / Vishn', description: 'The principles governing research, evaluation, engineering and public claims at Vishn.', image: 'https://vishn.pages.dev/artwork/editorial-institution.svg' },
 };
 function setMeta(attribute: 'name' | 'property', key: string, value: string) {

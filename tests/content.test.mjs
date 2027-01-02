@@ -32,7 +32,7 @@ test('the research index contains three papers and no search control',()=>{
 test('homepage uses restrained editorial hierarchy and the approved institutional description',()=>{
  const home=read('src/EditorialPages2027.tsx'),footer=read('src/components/SiteFooter.tsx'),css=read('src/styles/vishn-editorial-master.css');
  assert.ok(home.includes('The foundations of intelligence.'));
- assert.ok(home.includes('An independent research initiative developing the mathematical and computational foundations of intelligent systems.'));
+ assert.ok(home.includes('We investigate how intelligent systems build models, learn from evidence and act in changing environments.'));
  assert.ok(footer.includes('An independent research initiative developing the mathematical and computational foundations of intelligent systems.'));
  assert.ok(!home.includes('To build intelligent systems, first understand what intelligence requires.'));
  assert.ok(!home.includes('How can intelligent systems reason, learn and act reliably?'));

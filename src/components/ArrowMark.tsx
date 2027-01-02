@@ -1,1 +1,1 @@
-export function ArrowMark(){return <span className="an-arrow-mark" aria-hidden="true">↗</span>;}
+export function ArrowMark(){return <span className="an-link-mark" aria-hidden="true">·</span>;}

@@ -108,7 +108,7 @@ export function CompanyPage2027(){
    <p className="ar-lede">Developing the mathematical and computational foundations of intelligent systems.</p>
    <p className="ar-intro">Vishn brings together questions from mathematics, computer science and experimental engineering to study how intelligent systems work—and how their capabilities can be examined.</p>
   </header>
-  <figure className="ar-company-visual ar-wrap"><img src="/artwork/plate-memory.svg" alt="A botanical plate studying branching structure and repeated forms." /></figure>
+  <figure className="ar-company-visual ar-wrap"><img src="/editorial/research-program-induction.svg" alt="An editorial plate examining a mathematical structure and its relationships." /></figure>
   <section className="ar-company-purpose">
    <div className="ar-wrap">
     <Eyebrow>OUR PURPOSE</Eyebrow>

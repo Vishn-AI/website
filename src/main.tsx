@@ -9,5 +9,6 @@ import './styles/anthropic-anatomy-2027.css';
 import './styles/preserved-navigation.css';
 import './styles/research-editorial-release.css';
 import './styles/full-site-editorial-release.css';
+import './styles/research-anthropic-editorial.css';
 import { App } from './App';
 ReactDOM.createRoot(document.getElementById('root')!).render(<React.StrictMode><App /></React.StrictMode>);

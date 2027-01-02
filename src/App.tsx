@@ -41,7 +41,7 @@ function route(path: string) {
 }
 type PageMetadata = { title: string; description: string; image: string; type?: string; publishedTime?: string };
 const pageMetadata: Record<string, PageMetadata> = {
-  '/': { title: 'Home / Vishn', description: 'Vishn studies how intelligent systems preserve evidence and decision validity as the world changes. Its long-term objective is increasingly general intelligence; current work is narrow and explicitly bounded.', image: 'https://vishn.pages.dev/artwork/research-kernel-loop.svg' },
+  '/': { title: 'Home / Vishn', description: 'Vishn studies how intelligent systems preserve evidence and decision validity as the world changes. Its long-term objective is increasingly general intelligence; current work is narrow and explicitly bounded.', image: 'https://vishn.pages.dev/artwork/decision-validity-plate.svg' },
   '/contact': { title: 'Contact / Vishn', description: 'Research correspondence and technical enquiries for Vishn.', image: 'https://vishn.pages.dev/editorial/intelligence-field.svg' },
   '/systems': { title: 'Systems / Vishn', description: 'The engineering foundations for persistent research execution, evidence records and verified action.', image: 'https://vishn.pages.dev/editorial/decision-boundary.svg' },
   '/research': { title: 'Research / Vishn', description: 'Research into temporal evidence, decision validity and source dependence as foundations for more general intelligent systems.', image: 'https://vishn.pages.dev/editorial/intelligence-field.svg' },

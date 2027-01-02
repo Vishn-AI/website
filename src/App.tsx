@@ -29,7 +29,7 @@ function route(path: string) {
   if (clean === '/research/genesis-001') return <ResearchInfrastructurePage slug="genesis-001" />;
   if (clean === '/research/vsk-001') return <ResearchInfrastructurePage slug="vsk-001" />;
   if (clean === '/research/ced-001') return <ResearchInfrastructurePage slug="ced-001" />;
-  if (clean === '/research/r001') return <ResearchPage />;
+  if (clean === '/research/r001') return <ResearchStudyPage slug="vishn-r001" />;
   if (clean === '/research/evidence-gated-evolution') return <ResearchArticlePage slug="evidence-gated-evolution" />;
   if (clean === '/policy') return <PolicyPage2027 />;
   if (clean === '/conjectures') return <ConjecturesPage />;

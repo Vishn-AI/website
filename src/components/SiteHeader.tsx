@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 
 const navigation = [
   { href: '/research', label: 'Research' },
-  { href: '/policy', label: 'Principles' },
+  { href: '/policy', label: 'Policy' },
   { href: '/company', label: 'Company' },
   { href: '/systems', label: 'Systems' },
 ];
@@ -49,8 +49,8 @@ export function SiteHeader() {
       <nav className="vh-nav" aria-label="Primary navigation">
         {navigation.slice(0, 2).map(link => <a key={link.href} href={link.href}>{link.label}</a>)}
       </nav>
-      <a className="vh-brand" href="/" aria-label="Vishn home">
-        <span className="vh-brand-word" aria-label="Vishn">V<span className="vh-brand-bend">/</span>SHN</span>
+      <a className="vh-brand" href="/" aria-label="V/SHN home">
+        <span className="vh-brand-word" aria-label="V/SHN">V<span className="vh-brand-bend">/</span>SHN</span>
         <img className="vh-brand-logo" src="/vishn-mark.svg" alt="" width="28" height="28" />
       </a>
       <nav className="vh-nav vh-nav-right" aria-label="Primary navigation">

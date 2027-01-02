@@ -421,3 +421,18 @@ body,#root,.site-shell{background:var(--ve-paper)!important;color:var(--ve-ink)!
  .ve-publication-list{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 }
 @media(max-width:520px){.ve-publication-list{grid-template-columns:1fr!important}.vh-home-image img{aspect-ratio:1.8/1!important;max-height:220px!important}}
+
+
+/* Research article: contents first, compact hero, then publication details and body. */
+.research-paper-page .rp-reading-layout{display:block!important;width:min(940px,calc(100% - 2*var(--ve-gutter)))!important;max-width:940px!important;margin:0 auto!important}
+.research-paper-page .rp-toc{position:static!important;max-height:none!important;overflow:visible!important;display:block!important;margin:0 0 22px!important;padding:0 0 14px!important;border-bottom:1px solid var(--ve-line)}
+.research-paper-page .rp-toc>p{margin:0 0 10px!important}
+.research-paper-page .rp-toc-links{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:3px 18px!important}
+.research-paper-page .rp-toc-links a{grid-template-columns:22px minmax(0,1fr)!important;padding:5px 0!important;font-size:10px!important}
+.research-paper-page .rp-reading-main{max-width:900px!important;margin:0 auto!important}
+.research-paper-page .rp-reading-main>.rp-section{max-width:740px!important;margin-left:auto!important;margin-right:auto!important}
+.research-paper-page .rp-reading-main>.rp-status,.research-paper-page .rp-reading-main>.rp-meta{width:min(850px,100%)!important;max-width:850px!important;margin-left:auto!important;margin-right:auto!important}
+.research-paper-page .rp-reading-main>.research-feature-scene{width:min(900px,100%)!important;max-width:900px!important;margin:0 auto 18px!important}
+.research-paper-page .rp-reading-main>.rp-meta{display:flex!important;flex-wrap:wrap;gap:8px 18px;margin-bottom:18px!important;padding:10px 0!important;border-top:1px solid var(--ve-line);border-bottom:1px solid var(--ve-line);font:9px/1.5 var(--ve-mono)!important;color:var(--ve-soft)!important}
+.site-shell>main img{max-height:300px}
+@media(max-width:720px){.research-paper-page .rp-toc-links{grid-template-columns:repeat(2,minmax(0,1fr))!important}}

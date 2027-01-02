@@ -67,6 +67,11 @@ const routes = {
     description: "An independent research initiative developing the mathematical and computational foundations of intelligent systems.",
     image: "https://images.unsplash.com/photo-1795595378621-3d3fbf224c3e?auto=format&fit=crop&w=1800&q=85"
   },
+  contact: {
+    file: "contact.html", path: "/contact", title: "Contact / Vishn",
+    description: "Research correspondence and technical enquiries for Vishn.",
+    image: "https://images.unsplash.com/photo-1764728671460-34931d8261f5?auto=format&fit=crop&w=1800&q=85"
+  },
   "research/decision-validity": {
     file: "research/decision-validity/index.html", path: "/research/decision-validity",
     title: "The validation-to-effect gap / Vishn",

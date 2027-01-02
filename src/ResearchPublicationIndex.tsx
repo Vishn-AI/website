@@ -9,6 +9,6 @@ export function ResearchPublicationIndex(){
   <a className="a27-feature-image" href={item.href}><img src={item.image} alt={item.alt}/></a>
   <div className="a27-card-meta"><span>{item.type}</span><span>{item.area}</span></div>
   <h3><a href={item.href}>{item.title}</a></h3><p>{item.abstract}</p><div className="a27-card-status">{item.status}</div>
-  <a className="a27-read-link" href={item.href}>Read the paper <span aria-hidden="true">↗</span></a>
+  <a className="a27-read-link" href={item.href}>Read the paper <span className="an-arrow-mark" aria-hidden="true"><svg viewBox="0 0 20 12"><path d="M1 6h16M11 1l6 5-6 5" fill="none" stroke="currentColor" strokeWidth="1.35" strokeLinecap="round" strokeLinejoin="round"/></svg></span></a>
  </article>)}</div>;
 }

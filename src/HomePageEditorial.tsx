@@ -14,8 +14,8 @@ export function HomePageEditorial() {
     </header>
 
     <figure className="vh-home-image">
-      <img src="/artwork/research-kernel-loop.svg" alt="A technical illustration of an intelligence research loop connecting observation, memory, reasoning, action and independent verification." loading="eager" decoding="async" />
-      <figcaption><span>THE RESEARCH PROBLEM</span><span>From observation to action—and back to verified evidence.</span></figcaption>
+      <img src="/artwork/decision-validity-plate.svg" alt="A research figure showing evidence, authority and resource state converging on a conditional commit boundary, followed by independent verification." loading="eager" decoding="async" />
+      <figcaption><span>THE VALIDITY BOUNDARY</span><span>Evidence, authority and state must still agree when an action takes effect.</span></figcaption>
     </figure>
 
     <section className="vh-home-statement">

@@ -5,5 +5,6 @@ import '@fontsource-variable/source-serif-4/index.css';
 import '@fontsource/dm-mono/400.css';
 import '@fontsource/dm-mono/500.css';
 import './styles/vishn-editorial-master.css';
+import './styles/anthropic-anatomy-2027.css';
 import { App } from './App';
 ReactDOM.createRoot(document.getElementById('root')!).render(<React.StrictMode><App /></React.StrictMode>);

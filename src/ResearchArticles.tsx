@@ -1,4 +1,5 @@
 import type React from 'react';
+import { ArrowMark } from './components/ArrowMark';
 
 type SectionProps = { n: string; title: string; id?: string; children: React.ReactNode };
 const Section = ({ n, title, id, children }: SectionProps) => (
@@ -7,28 +8,27 @@ const Section = ({ n, title, id, children }: SectionProps) => (
     <div><h2>{title}</h2>{children}</div>
   </section>
 );
-const Arrow = () => <span aria-hidden="true">↗</span>;
+const Arrow = () => <ArrowMark/>;
 const RepoLink = ({ path, children }: { path: string; children: React.ReactNode }) => (
   <a href={`https://github.com/Vishn-AI/research/blob/main/${path}`} target="_blank" rel="noreferrer">{children} <Arrow/></a>
 );
 
-function ArticleFrame({ title, abstract, date, status, image, imageAlt, figureCaption, children }: {
-  title: string; abstract: string; date: string; status: string; image: string; imageAlt: string; figureCaption: string; children: React.ReactNode
+function ArticleFrame({ title, abstract, date, status, children }: {
+  title: string; abstract: string; date: string; status: string; children: React.ReactNode
 }) {
   return <article className="research-paper-page"><title>{title} / Vishn</title>
     <header className="rp-header">
-      <a className="rp-back" href="/research">← Research index</a>
+      <a className="rp-back" href="/research">Back to research</a>
       <p className="rp-kicker">VISHN RESEARCH / RESEARCH NOTE</p>
       <h1>{title}</h1>
       <p className="rp-abstract">{abstract}</p>
       <div className="rp-meta"><span>VERSION 0.1</span><span>PUBLISHED {date}</span><span>RESEARCH NOTE</span><span>VISHN / RESEARCH</span></div>
     </header>
-    <figure className="rp-hero-figure"><img src={image} alt={imageAlt}/><figcaption><span>FIGURE 01</span><span>{figureCaption}</span></figcaption></figure>
     <div className="rp-status"><strong>Evidence status</strong><span>{status}</span></div>
     <div className="rp-body">{children}</div>
     <footer className="rp-footer">
       <span>VISHN RESEARCH / RESEARCH NOTE / VERSION 0.1</span>
-      <a href="/research">Return to research index →</a>
+      <a href="/research">Return to research index</a>
       <a href="https://github.com/Vishn-AI/research" target="_blank" rel="noreferrer">Inspect source repository</a>
     </footer>
   </article>;
@@ -36,7 +36,6 @@ function ArticleFrame({ title, abstract, date, status, image, imageAlt, figureCa
 
 function Comp001() {
   return <ArticleFrame title="Compositional program induction in a finite transformation language"
-    image="/artwork/editorial-representation.svg" imageAlt="An antique brass astrolabe-inspired instrument with concentric rings and translucent glass." figureCaption="EDITORIAL ILLUSTRATION · NOT EXPERIMENTAL DATA"
     date="30 DECEMBER 2026"
     abstract="A bounded experiment asks whether a learner can identify hidden primitive transformations from labelled demonstrations and compose them into correct programs on unseen inputs. The benchmark isolates one narrow form of compositional generalisation in a finite symbolic domain."
     status="The benchmark and learner are implemented. The repository documentation requires reproducible CI execution before results are treated as tested. This publication reports the design and its limits; it does not claim a measured performance advantage.">
@@ -47,7 +46,7 @@ function Comp001() {
     <Section n="02" title="Task definition" id="task">
       <p>The benchmark defines a finite language of eight byte-to-byte transformations. Each run randomly permutes the correspondence between the transformations and opaque symbols. The learner receives labelled input/output demonstrations and must identify which hidden transformation each symbol denotes.</p>
       <p>After identification, the learner applies sequences of two to five symbols to held-out inputs. The held-out input values and program compositions are generated independently of the demonstrations.</p>
-      <div className="rp-equation">Observed demonstrations → primitive identification → composition → held-out execution → exact comparison</div>
+      <div className="rp-equation">Observed demonstrations; primitive identification; composition; held-out execution; exact comparison</div>
       <p>The experiment therefore tests whether a recovered primitive mapping can be reused compositionally. It does not test whether the system can invent a useful language, choose its own ontology or discover arbitrary abstractions.</p>
     </Section>
     <Section n="03" title="Method and implementation" id="method">
@@ -97,8 +96,6 @@ function Comp001() {
 
 function R001() {
   return <ArticleFrame title="Temporal outcome verification under incomplete evidence"
-    image="/artwork/editorial-evidence.svg" imageAlt="Layered archival sheets with ink marks and a copper seal."
-    figureCaption="SYNTHETIC SCENARIO STRUCTURE · NOT MEASURED DATA"
     date="30 DECEMBER 2026"
     abstract="A synthetic benchmark compares five policies for deciding when an operation has enough evidence to be marked complete. It separates incorrect closure, false non-closure, verification latency and computational cost, then independently recomputes the reported aggregate metrics."
     status="The benchmark and an independently implemented evaluator are present in the repository. The default configuration describes 2,500 generated scenarios across five seeds. No policy winner or confirmatory performance result is claimed on this page because a versioned run artifact is not included in this publication.">
@@ -153,8 +150,6 @@ function R001() {
 
 function EvidenceGatedEvolution() {
   return <ArticleFrame title="Evidence-gated evolution of operational decision policies"
-    image="/artwork/editorial-decision.svg" imageAlt="A stone architectural threshold with bronze arches and a botanical branch."
-    figureCaption="PROPOSED CONTROL FLOW · NOT AN AUTONOMOUS DEPLOYMENT"
     date="30 DECEMBER 2026"
     abstract="This engineering research note describes a bounded prototype for proposing policy-threshold changes from verified operational outcomes. It separates candidate search from live-policy promotion and identifies the evaluation needed before any improvement claim is justified."
     status="Prototype implementation. The documented system can search a bounded threshold neighbourhood and archive candidates, but it has not established a validated improvement on a preregistered operational dataset. It does not rewrite its own source code, train a new model or autonomously promote a candidate.">

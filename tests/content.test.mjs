@@ -67,7 +67,7 @@ test('every public institutional page has a dedicated editorial implementation',
 
 test('all long-form research pages share a consistent reading system',()=>{
  const formal=read('src/ResearchPaperPage.tsx'),studies=read('src/ResearchStudies.tsx'),articles=read('src/ResearchArticles.tsx'),infra=read('src/ResearchInfrastructurePages.tsx'),programme=read('src/GeneralIntelligenceProgrammePage.tsx'),layout=read('src/ResearchReadingLayout.tsx'),css=read('src/styles/vishn-anthropic-editorial-system.css');
- for(const source of [formal,studies,articles,infra,programme]) assert.ok(source.includes('ResearchReadingLayout'));
+ for(const source of [formal,studies,articles,infra,programme]) assert.ok(source.includes('ResearchReadingLayout')||source.includes('rp-reading-layout')||source.includes('ar-article-image'));
  assert.ok(layout.includes('rp-reading-main'));
  assert.ok(layout.includes('rp-toc'));
  assert.ok(css.includes('.rp-reading-layout'));

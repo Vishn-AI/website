@@ -12,15 +12,17 @@ export function SiteHeader({ menuOpen, setMenuOpen }: Props) {
   const [compact, setCompact] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
   useEffect(() => {
-    const update = () => setCompact(window.scrollY > 24);
-    update(); window.addEventListener('scroll', update, { passive: true });
+    const update = () => setCompact(window.scrollY > 28);
+    update();
+    window.addEventListener('scroll', update, { passive: true });
     return () => window.removeEventListener('scroll', update);
   }, []);
   useEffect(() => {
     if (!menuOpen) return;
     const onKeyDown = (event: KeyboardEvent) => { if (event.key === 'Escape') setMenuOpen(false); };
     const onPointerDown = (event: PointerEvent) => { if (event.target instanceof Node && !headerRef.current?.contains(event.target)) setMenuOpen(false); };
-    document.addEventListener('keydown', onKeyDown); document.addEventListener('pointerdown', onPointerDown);
+    document.addEventListener('keydown', onKeyDown);
+    document.addEventListener('pointerdown', onPointerDown);
     return () => { document.removeEventListener('keydown', onKeyDown); document.removeEventListener('pointerdown', onPointerDown); };
   }, [menuOpen, setMenuOpen]);
   return <header ref={headerRef} className={`site-header vh-header ${compact ? 'is-compact' : ''} ${menuOpen ? 'menu-open' : ''}`}>

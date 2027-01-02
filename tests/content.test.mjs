@@ -12,6 +12,10 @@ test('official identity and original research artwork exist',()=>{
  for(const p of [
   'public/vishn-mark.svg',
   'public/artwork/vishn-research-plate.svg',
+  'public/artwork/intelligence-field-plate.svg',
+  'public/artwork/decision-boundary.svg',
+  'public/artwork/evidence-history.svg',
+  'public/artwork/source-dependence.svg',
   'public/artwork/intelligence-emergence.svg',
   'public/artwork/intelligence-atlas.svg',
   'public/artwork/decision-validity-plate.svg',
@@ -40,20 +44,23 @@ test('public research catalogue contains exactly three selected papers',()=>{
  assert.ok(pages.includes('id="publications"'));
 });
 
-test('homepage leads with its research thesis and uses original model-formation artwork',()=>{
- const home=read('src/VishnHome.tsx'),css=read('src/styles/editorial-system-2027.css'),art=read('public/artwork/vishn-research-field.svg');
- assert.ok(home.includes('Research for intelligence that can reason, learn and act reliably.'));
- assert.ok(home.includes('represent the world'));
- assert.ok(home.includes('FORMAL QUESTIONS'));
- assert.ok(home.includes('CONCEPTUAL ARTWORK · NOT DATA') || home.includes('CONCEPTUAL RESEARCH PLATE'));
- assert.ok(home.includes('/artwork/vishn-research-field.svg'));
- assert.ok(art.includes('A study in evidence, relation and state'));
- assert.ok(art.includes('OBSERVATION FIELD'));
+test('homepage leads with a clear research thesis and original editorial artwork',()=>{
+ const home=read('src/AnthropicStyleHome.tsx'),css=read('src/styles/vishn-editorial-master.css'),art=read('public/artwork/intelligence-field-plate.svg');
+ assert.ok(home.includes('To build intelligent systems, first understand what intelligence requires.'));
+ assert.ok(home.includes('form useful models, learn from evidence and act reliably'));
+ assert.ok(home.includes('PRECISE QUESTIONS'));
+ assert.ok(home.includes('/artwork/intelligence-field-plate.svg'));
+ assert.ok(art.includes('The structure of an intelligent system'));
+ assert.ok(art.includes('MODEL REVISION'));
  assert.ok(css.includes('prefers-reduced-motion:reduce'));
- assert.ok(css.includes('--vishn-paper:#f3f0e7'));
- assert.ok(css.includes('--vishn-copper:#c58a64'));
- assert.ok(!home.includes('frontier'));
+ assert.ok(css.includes('background:rgba(243,240,231,.28)'));
+ assert.ok(!home.includes('How can intelligent systems reason, learn and act reliably?'));
+ assert.ok(!home.includes('We study the foundations of intelligence—and what it takes to make intelligent systems reliable.'));
  assert.ok(!home.includes('groundbreaking'));
+ const app=read('src/App.tsx'),research=read('src/pages.tsx');
+ assert.ok(!app.includes('Skip to content'));
+ assert.ok(!app.includes('className="skip-link"'));
+ assert.ok(!research.includes('How can intelligent systems reason, learn and act reliably?'));
 });
 
 test('research pages preserve formal and synthetic evidence boundaries',()=>{

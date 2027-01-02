@@ -6,12 +6,13 @@ const root=new URL('..',import.meta.url).pathname;
 const read=p=>readFileSync(join(root,p),'utf8');
 
 test('Vishn wordmark resolves to the supplied mark and compacts on scroll',()=>{
- const header=read('src/components/SiteHeader.tsx'),css=read('src/styles/anthropic-finish.css');
+ const header=read('src/components/SiteHeader.tsx'),css=read('src/styles/vishn-editorial-master.css');
  assert.ok(header.includes('Vishn'));
  assert.ok(header.includes('/vishn-mark.svg'));
  assert.ok(header.includes('is-compact'));
  assert.ok(css.includes('.vh-header.site-header.is-compact'));
- assert.ok(css.includes('backdrop-filter:blur(24px)'));
+ assert.ok(css.includes('backdrop-filter:blur(28px)'));
+ assert.ok(css.includes('background:rgba(243,240,231,.28)'));
 });
 
 test('browser tab uses the supplied emblem image',()=>{
@@ -21,7 +22,7 @@ test('browser tab uses the supplied emblem image',()=>{
 });
 
 test('primary navigation contains four sections around a centered identity',()=>{
- const header=read('src/components/SiteHeader.tsx'),css=read('src/styles/anthropic-finish.css');
+ const header=read('src/components/SiteHeader.tsx'),css=read('src/styles/vishn-editorial-master.css');
  const nav=[...header.matchAll(/label: '([^']+)'/g)].map(x=>x[1]);
  assert.deepEqual(nav,['Research','Policy','Company','Systems']);
  assert.ok(header.includes('className="vh-brand"'));

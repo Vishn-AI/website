@@ -17,8 +17,8 @@ export function ResearchPage() {
       <div className="research-index-hero-grid">
         <div className="research-index-hero-copy">
           <Label>THE RESEARCH PROGRAMME</Label>
-          <h1>How can intelligent systems reason, learn and act reliably?</h1>
-          <p className="vh-reference-deck">We study how intelligent systems construct representations, preserve evidence, revise beliefs, transfer methods and act when the world changes.</p>
+          <h1>The mechanisms behind reliable intelligence.</h1>
+          <p className="vh-reference-deck">We investigate how intelligent systems construct representations, preserve and revise evidence, transfer methods and act when the world changes.</p>
           <p className="vh-reference-body">Our work moves between formal models, implemented mechanisms and controlled experiments. Each paper states its assumptions, protocol, baselines, results and limitations. A simulation is not a deployment study; a formal implication is not an empirical finding.</p>
           <div className="research-index-hero-links"><a href="#publications">Read the research <Arrow/></a><a href="/policy">How we evaluate <Arrow/></a></div>
         </div>

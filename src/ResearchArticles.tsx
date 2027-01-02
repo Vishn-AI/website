@@ -1,4 +1,5 @@
 import type React from 'react';
+import { ArrowMark } from './components/ArrowMark';
 
 type SectionProps = { n: string; title: string; id?: string; children: React.ReactNode };
 const Section = ({ n, title, id, children }: SectionProps) => (
@@ -7,7 +8,7 @@ const Section = ({ n, title, id, children }: SectionProps) => (
     <div><h2>{title}</h2>{children}</div>
   </section>
 );
-const Arrow = () => <span aria-hidden="true">↗</span>;
+const Arrow = () => <ArrowMark/>;
 const RepoLink = ({ path, children }: { path: string; children: React.ReactNode }) => (
   <a href={`https://github.com/Vishn-AI/research/blob/main/${path}`} target="_blank" rel="noreferrer">{children} <Arrow/></a>
 );
@@ -17,7 +18,7 @@ function ArticleFrame({ title, abstract, date, status, image, imageAlt, figureCa
 }) {
   return <article className="research-paper-page"><title>{title} / Vishn</title>
     <header className="rp-header">
-      <a className="rp-back" href="/research">← Research index</a>
+      <a className="rp-back" href="/research">Back to research</a>
       <p className="rp-kicker">VISHN RESEARCH / RESEARCH NOTE</p>
       <h1>{title}</h1>
       <p className="rp-abstract">{abstract}</p>
@@ -28,7 +29,7 @@ function ArticleFrame({ title, abstract, date, status, image, imageAlt, figureCa
     <div className="rp-body">{children}</div>
     <footer className="rp-footer">
       <span>VISHN RESEARCH / RESEARCH NOTE / VERSION 0.1</span>
-      <a href="/research">Return to research index →</a>
+      <a href="/research">Return to research index</a>
       <a href="https://github.com/Vishn-AI/research" target="_blank" rel="noreferrer">Inspect source repository</a>
     </footer>
   </article>;
@@ -47,7 +48,7 @@ function Comp001() {
     <Section n="02" title="Task definition" id="task">
       <p>The benchmark defines a finite language of eight byte-to-byte transformations. Each run randomly permutes the correspondence between the transformations and opaque symbols. The learner receives labelled input/output demonstrations and must identify which hidden transformation each symbol denotes.</p>
       <p>After identification, the learner applies sequences of two to five symbols to held-out inputs. The held-out input values and program compositions are generated independently of the demonstrations.</p>
-      <div className="rp-equation">Observed demonstrations → primitive identification → composition → held-out execution → exact comparison</div>
+      <div className="rp-equation">Observed demonstrations; primitive identification; composition; held-out execution; exact comparison</div>
       <p>The experiment therefore tests whether a recovered primitive mapping can be reused compositionally. It does not test whether the system can invent a useful language, choose its own ontology or discover arbitrary abstractions.</p>
     </Section>
     <Section n="03" title="Method and implementation" id="method">

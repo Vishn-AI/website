@@ -106,7 +106,7 @@ export function CompanyPage2027(){
    <Eyebrow>VISHN / COMPANY</Eyebrow>
    <h1>Build toward more general intelligence by solving concrete problems.</h1>
    <p className="ar-lede">An independent research initiative developing the mathematical and computational foundations of intelligent systems.</p>
-   <p className="ar-intro">Our long-term objective is increasingly general machine intelligence, including the foundations needed for systems of far greater capability. We have not built superintelligence. Our current work is narrower: preserve the evidence behind a decision as the world changes, detect when its justification expires, and verify what happened after an action.</p>
+   <p className="ar-intro">Our long-term aim is to understand and build increasingly capable intelligent systems. Our current work is narrower: preserve the evidence behind a decision as the world changes, detect when its justification expires, and verify what happened after an action.</p>
   </header>
   <figure className="ar-company-visual ar-wrap"><img src="/editorial/research-program-induction.svg" alt="An editorial plate examining a mathematical structure and its relationships." /></figure>
   <section className="ar-company-purpose">

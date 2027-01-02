@@ -18,7 +18,7 @@ const publications: Publication[] = [
     abstract: 'A formal treatment of the interval between authorising an operation and its effect. It defines a decision-validity predicate, derives the guarantee available from target-side conditional commit, and establishes why observation followed by an unconditional write cannot provide the same guarantee in an asynchronous system.',
     status: 'Formal model · Confirmatory implementation and evaluation remain pending',
     href: '/research/decision-validity',
-    image: '/artwork/decision-validity-editorial.svg',
+    image: '/artwork/decision-boundary.svg',
     alt: 'A formal diagram of validation, a conditional effect boundary and independent verification.'
   },
   {
@@ -28,7 +28,7 @@ const publications: Publication[] = [
     abstract: 'A controlled simulation of evidence that arrives late, conflicts with earlier records or is later corrected. It compares decision policies across false authorisation, false blocking and execution cost, while making the simulator\'s authority assumptions explicit.',
     status: 'Synthetic evaluation · Results conditional on the declared generator',
     href: '/research/evidence-bound-decisions',
-    image: '/artwork/evidence-revision-editorial.svg',
+    image: '/artwork/evidence-history.svg',
     alt: 'Layered evidence records with provenance, revision and a decision boundary.'
   },
   {
@@ -38,7 +38,7 @@ const publications: Publication[] = [
     abstract: 'A synthetic study of dependence in reported evidence. It examines how copied observations inflate apparent agreement, and compares flat aggregation with provenance-aware grouping under controlled changes in shared-source dependence.',
     status: 'Synthetic study · 100 seeds · 300,000 generated cases',
     href: '/research/correlated-evidence',
-    image: '/artwork/correlated-evidence-editorial.svg',
+    image: '/artwork/source-dependence.svg',
     alt: 'Evidence reports grouped by their shared upstream origins.'
   }
 ];

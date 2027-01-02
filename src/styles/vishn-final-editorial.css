@@ -192,12 +192,12 @@ body{font-family:"Inter Variable",Inter,Arial,sans-serif!important}
   font:9px/1.5 "Inter Variable",Inter,sans-serif!important;text-decoration:none!important;
 }
 .rp-kicker{margin:0 0 9px!important}
-.rp-header h1{
+.research-paper-page .rp-header h1,.rp-header h1{
   max-width:900px!important;margin:0 0 10px!important;
   font:650 clamp(32px,3.8vw,45px)/1.1 "Inter Variable",Inter,sans-serif!important;
   letter-spacing:-.05em!important;
 }
-.rp-abstract{
+.research-paper-page .rp-abstract,.rp-abstract{
   max-width:790px!important;margin:0!important;color:#4d4943!important;
   font:400 16px/1.58 "Source Serif 4 Variable",Georgia,serif!important;
 }
@@ -248,7 +248,7 @@ body{font-family:"Inter Variable",Inter,Arial,sans-serif!important}
   padding:20px 0 22px!important;border-top:1px solid var(--vishn-rule)!important;scroll-margin-top:96px!important;
 }
 .rp-section-no{padding-top:4px!important;color:var(--vishn-copper)!important;font:8px/1.5 "DM Mono",monospace!important}
-.rp-section h2{margin:0 0 9px!important;font:450 24px/1.2 "Source Serif 4 Variable",Georgia,serif!important;letter-spacing:-.025em!important}
+.research-paper-page .rp-section h2,.rp-section h2{margin:0 0 9px!important;font:450 24px/1.2 "Source Serif 4 Variable",Georgia,serif!important;letter-spacing:-.025em!important}
 .rp-section h3{margin:14px 0 6px!important;font:550 13px/1.35 "Inter Variable",Inter,sans-serif!important;letter-spacing:-.015em!important}
 .rp-section p,.rp-section li{font:400 12px/1.75 "Inter Variable",Inter,sans-serif!important;color:#504c46!important}
 .rp-section p{margin:0 0 10px!important}

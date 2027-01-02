@@ -108,7 +108,6 @@ export function CompanyPage2027(){
    <p className="ar-lede">An independent research initiative developing the mathematical and computational foundations of intelligent systems.</p>
    <p className="ar-intro">Our current research asks how a system can preserve the basis of a decision while evidence, authority and operational state change. We formalise the conditions, implement bounded mechanisms and test them against counterexamples. The public record is early; each paper describes what its method can establish and where it stops.</p>
   </header>
-  <figure className="ar-company-visual ar-wrap"><img src="/editorial/research-program-induction.svg" alt="An editorial plate examining a mathematical structure and its relationships." /></figure>
   <section className="ar-company-purpose">
    <div className="ar-wrap">
     <Eyebrow>OUR PURPOSE</Eyebrow>

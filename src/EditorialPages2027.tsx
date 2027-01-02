@@ -7,9 +7,9 @@ const Action = ({href,children,primary=false}:LinkProps) => <a className={primar
 
 type Paper = {category:string; title:string; summary:string; date:string; href:string; image:string; alt:string};
 const papers:Paper[] = [
- {category:'FORMAL ANALYSIS',title:'The validation-to-effect gap in delegated action',summary:'A formal account of what must still be true when an operation takes effect—not merely when it was approved.',date:'30 DECEMBER 2026',href:'/research/decision-validity',image:'/editorial/research-decision-validity.svg',alt:'A formal structure connects a sequence of changing states.'},
- {category:'CONTROLLED SIMULATION',title:'Evidence-bound decisions under delayed correction',summary:'A controlled study of how delayed corrections alter the evidence behind an operational decision.',date:'24 DECEMBER 2026',href:'/research/evidence-bound-decisions',image:'/editorial/research-evidence-revision.svg',alt:'A sequence of evidence records changes as new information arrives.'},
- {category:'SYNTHETIC STUDY',title:'When many reports are only one source',summary:'An examination of how shared origins change the weight that can reasonably be given to multiple reports.',date:'23 DECEMBER 2026',href:'/research/correlated-evidence',image:'/editorial/research-source-dependence.svg',alt:'Several reports trace back to a shared underlying source.'}
+ {category:'FORMAL ANALYSIS',title:'The validation-to-effect gap in delegated action',summary:'A formal account of what must still be true when an operation takes effect—not merely when it was approved.',date:'30 DECEMBER 2026',href:'/research/decision-validity',image:'/artwork/study-boundary.svg',alt:'A formal structure connects a sequence of changing states.'},
+ {category:'CONTROLLED SIMULATION',title:'Evidence-bound decisions under delayed correction',summary:'A controlled study of how delayed corrections alter the evidence behind an operational decision.',date:'24 DECEMBER 2026',href:'/research/evidence-bound-decisions',image:'/artwork/study-evidence.svg',alt:'A sequence of evidence records changes as new information arrives.'},
+ {category:'SYNTHETIC STUDY',title:'When many reports are only one source',summary:'An examination of how shared origins change the weight that can reasonably be given to multiple reports.',date:'23 DECEMBER 2026',href:'/research/correlated-evidence',image:'/artwork/study-sources.svg',alt:'Several reports trace back to a shared underlying source.'}
 ];
 
 const areas = [
@@ -41,7 +41,7 @@ export function HomePage2027(){
    <p className="ar-lede">Vishn is an independent research initiative studying how intelligent systems represent the world, form and revise beliefs, learn reusable methods and act under changing conditions.</p>
    <div className="ar-actions"><Action href="/research" primary>Explore our research</Action><Action href="/systems">Explore our systems</Action></div>
   </header>
-  <figure className="ar-home-visual ar-wrap"><img src="/editorial/intelligence-field.svg" alt="A collage of classical sculpture, architectural forms, botanical structures and geometric study." /></figure>
+  <figure className="ar-home-visual ar-wrap"><img src="/artwork/vishn-editorial-still-life.svg" alt="A collage of classical sculpture, architectural forms, botanical structures and geometric study." /></figure>
 
   <section className="ar-home-purpose">
    <div className="ar-wrap ar-purpose-inner">

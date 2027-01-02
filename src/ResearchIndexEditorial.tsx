@@ -1,9 +1,9 @@
 const ArrowMark = () => <svg className="ve-arrow-mark" viewBox="0 0 18 14" aria-hidden="true"><path d="M1 7h14M10 2l5 5-5 5" fill="none" stroke="currentColor" strokeWidth="1.35" strokeLinecap="round" strokeLinejoin="round"/></svg>;
 
 const papers = [
- {kind:'FORMAL MODEL',date:'30 DECEMBER 2026',title:'The validation-to-effect gap in delegated action',summary:'A formal contract for preserving evidence, authority, policy and preconditions between validation and the instant an operation takes effect.',href:'/research/decision-validity',image:'/artwork/decision-validity-plate.svg',alt:'Vishn research figure: the validation-to-effect interval and the conditions checked at the target-side commit point.'},
- {kind:'SYNTHETIC STUDY',date:'24 DECEMBER 2026',title:'Evidence-bound decisions under delayed correction',summary:'A bounded synthetic comparison of decision policies when supporting records arrive late, are corrected or conflict.',href:'/research/evidence-bound-decisions',image:'/artwork/evidence-revision-plate.svg',alt:'Vishn research figure: a timeline of evidence arrival, correction and decision revalidation.'},
- {kind:'SYNTHETIC STUDY',date:'23 DECEMBER 2026',title:'When many reports are only one source',summary:'A controlled study of source dependence and the false confidence that can arise when reports share an origin.',href:'/research/correlated-evidence',image:'/artwork/correlated-evidence-plate.svg',alt:'Vishn research figure: several reports traced back to a shared source and their dependence.'}
+ {kind:'FORMAL MODEL',date:'30 DECEMBER 2026',title:'The validation-to-effect gap in delegated action',summary:'A formal contract for preserving evidence, authority, policy and preconditions between validation and the instant an operation takes effect.',href:'/research/decision-validity',image:'/artwork/study-boundary.svg',alt:'Vishn research figure: the validation-to-effect interval and the conditions checked at the target-side commit point.'},
+ {kind:'SYNTHETIC STUDY',date:'24 DECEMBER 2026',title:'Evidence-bound decisions under delayed correction',summary:'A bounded synthetic comparison of decision policies when supporting records arrive late, are corrected or conflict.',href:'/research/evidence-bound-decisions',image:'/artwork/study-evidence.svg',alt:'Vishn research figure: a timeline of evidence arrival, correction and decision revalidation.'},
+ {kind:'SYNTHETIC STUDY',date:'23 DECEMBER 2026',title:'When many reports are only one source',summary:'A controlled study of source dependence and the false confidence that can arise when reports share an origin.',href:'/research/correlated-evidence',image:'/artwork/study-sources.svg',alt:'Vishn research figure: several reports traced back to a shared source and their dependence.'}
 ];
 export function ResearchIndexEditorial() {
  return <div className="v-research-editorial">
@@ -22,7 +22,7 @@ export function ResearchIndexEditorial() {
    </div>
   </section>
   <section className="ve-publications" id="publications">
-   <div className="ve-publications-heading"><div><p className="ve-kicker">PUBLICATIONS / THREE PAPERS</p><h2>Evidence, decisions and change</h2></div><p>Each paper states its question, assumptions, method, result and limitations. Each figure explains the structure examined in its paper. The diagrams are conceptual aids; the reported results come from the methods and records described in the text.</p></div>
+   <div className="ve-publications-heading"><div><p className="ve-kicker">PUBLICATIONS / THREE PAPERS</p><h2>Evidence, decisions and change</h2></div><p>Each paper states its question, assumptions, method, result and limitations. The artwork sets the visual context for each paper. It is illustrative, not a data figure; all reported results come from the methods and records described in the text.</p></div>
    <div className="ve-publication-list">{papers.map(paper=><article className="ve-publication" key={paper.href}>
     <a className="ve-publication-art" href={paper.href}><img src={paper.image} alt={paper.alt} loading="lazy" decoding="async"/></a>
     <div className="ve-publication-copy"><div className="ve-publication-meta"><span>{paper.kind}</span><time>{paper.date}</time></div><h3><a href={paper.href}>{paper.title}</a></h3><p>{paper.summary}</p><a className="ve-card-link" href={paper.href}>Read the paper <ArrowMark/></a></div>

@@ -1,10 +1,10 @@
 import { useState } from 'react';
 type SceneVariant = 'validity' | 'evidence' | 'provenance' | 'composition';
 const figures: Record<SceneVariant,{src:string;alt:string;caption:string;note:string}> = {
- validity:{src:'/artwork/decision-validity-plate.svg',alt:'A technical figure showing the validation-to-effect interval, the evidence and authority checks bound to a decision, and the conditional commit point.',caption:'FIGURE 1 · VALIDATION AT THE POINT OF EFFECT',note:'This figure describes the formal contract in the paper. Its guarantee depends on an atomic target-side conditional commit. A separate read followed by an unconditional write does not provide that guarantee.'},
- evidence:{src:'/artwork/evidence-revision-plate.svg',alt:'A temporal evidence diagram showing original records, late-arriving corrections and a decision that must be revalidated.',caption:'FIGURE 1 · EVIDENCE HISTORY AND REVISION',note:'The study uses a synthetic generator. The figure explains the tested mechanism; it is not a trace from a production system.'},
- provenance:{src:'/artwork/correlated-evidence-plate.svg',alt:'A source-dependence diagram tracing multiple reports to a common underlying origin.',caption:'FIGURE 1 · DEPENDENT REPORTS AND SHARED ORIGIN',note:'The figure illustrates the source-dependence problem. The reported results are limited to the declared synthetic generator and its assumptions.'},
- composition:{src:'/artwork/comp-001-composition.svg',alt:'A compositional program induction diagram showing primitives combined into a held-out transformation.',caption:'FIGURE · COMPOSITIONAL STRUCTURE',note:'A research figure for a separate compositional-generalisation study.'}
+ validity:{src:'/artwork/study-boundary.svg',alt:'An editorial still life of an architectural stone arch and a brass instrument.',caption:'EDITORIAL IMAGE · STRUCTURE AND CONTROL',note:'Illustrative artwork only. The formal contract and its assumptions are defined in the paper text.'},
+ evidence:{src:'/artwork/study-evidence.svg',alt:'An editorial composition of translucent vellum sheets and quiet ceramic forms.',caption:'EDITORIAL IMAGE · EVIDENCE AND CHANGE',note:'Illustrative artwork only. The study uses a declared synthetic generator, not production traces.'},
+ provenance:{src:'/artwork/study-sources.svg',alt:'An editorial composition of branching brass lines and connected stone forms.',caption:'EDITORIAL IMAGE · RELATIONSHIPS AND ORIGIN',note:'Illustrative artwork only. The reported results are limited to the declared synthetic generator and its assumptions.'},
+ composition:{src:'/artwork/study-sources.svg',alt:'An abstract editorial composition of connected forms and branching lines.',caption:'EDITORIAL IMAGE · COMPOSITION',note:'Illustrative artwork only. See the paper for the benchmark and its limits.'}
 };
 export function ResearchFeatureScene({variant='validity'}:{variant?:SceneVariant}) {
  const [open,setOpen]=useState(false),figure=figures[variant];

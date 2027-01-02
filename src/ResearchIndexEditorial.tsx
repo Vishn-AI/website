@@ -1,5 +1,3 @@
-import React from 'react';
-
 const papers = [
   {kind:'FORMAL ANALYSIS',date:'30 DECEMBER 2026',title:'The validation-to-effect gap in delegated action',summary:'A formal model of the conditions that must still hold when an operation takes effect—not only when it is approved.',href:'/research/decision-validity',image:'/editorial/research-decision-validity.svg',alt:'An original visual study of decision validity and changing state.'},
   {kind:'CONTROLLED SIMULATION',date:'24 DECEMBER 2026',title:'Evidence-bound decisions under delayed correction',summary:'A controlled study of how late-arriving corrections change the evidence behind an operational decision.',href:'/research/evidence-bound-decisions',image:'/editorial/research-evidence-revision.svg',alt:'An original visual study of evidence records and revision.'},

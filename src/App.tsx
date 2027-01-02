@@ -2,7 +2,9 @@ import { useEffect, useLayoutEffect, useState } from 'react';
 import { SiteHeader } from './components/SiteHeader';
 import { SiteFooter } from './components/SiteFooter';
 import { NotFoundPage } from './pages';
-import { HomePage2027, ResearchPage2027, CompanyPage2027, PolicyPage2027, SystemsPage2027, ContactPage2027 } from './EditorialPages2027';
+import { HomePageEditorial } from './HomePageEditorial';
+import { ResearchIndexEditorial } from './ResearchIndexEditorial';
+import { CompanyPage2027, PolicyPage2027, SystemsPage2027, ContactPage2027 } from './EditorialPages2027';
 import { ResearchPaperPage } from './ResearchPaperPage';
 import { ResearchArticlePage } from './ResearchArticles';
 import { ResearchStudyPage } from './ResearchStudies';
@@ -12,9 +14,9 @@ import { ResearchInfrastructurePage } from './ResearchInfrastructurePages';
 
 function route(path: string) {
   const clean = path.replace(/\/$/, '') || '/';
-  if (clean === '/') return <HomePage2027 />;
+  if (clean === '/') return <HomePageEditorial />;
   if (clean === '/systems') return <SystemsPage2027 />;
-  if (clean === '/research') return <ResearchPage2027 />;
+  if (clean === '/research') return <ResearchIndexEditorial />;
   if (clean === '/research/general-intelligence') return <GeneralIntelligenceProgrammePage />;
   if (clean === '/research/exp-002') return <ResearchStudyPage slug="exp-002" />;
   if (clean === '/research/exp-003') return <ResearchStudyPage slug="exp-003" />;

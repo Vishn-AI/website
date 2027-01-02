@@ -17,16 +17,18 @@ test('the research index has no search interface and lists exactly three feature
  assert.equal((index.match(/kind:'(?:FORMAL MODEL|SYNTHETIC STUDY)'/g)||[]).length,3);
  for(const slug of ['/research/decision-validity','/research/evidence-bound-decisions','/research/correlated-evidence']) assert.ok(index.includes(slug),slug);
 });
-test('the homepage states the actual research aim and preserves the approved footer description',()=>{
+test('the homepage presents the current research, a working demonstration and the approved footer description',()=>{
  const home=read('src/HomePageEditorial.tsx'),footer=read('src/components/SiteFooter.tsx');
- assert.ok(home.includes('An intelligence must know when the grounds for its decisions have changed.'));
- assert.ok(home.includes("Vishn's long-term purpose is to develop the mathematical and computational foundations of increasingly general intelligence."));
- assert.ok(home.includes('We have not built superintelligence.'));assert.ok(home.includes('THE PROBLEM'));assert.ok(home.includes('THE CURRENT RESEARCH PROGRAMME'));
+ assert.ok(home.includes('A decision should not outlive the evidence that supports it.'));
+ assert.ok(home.includes('function DecisionCheck()'));
+ assert.ok(home.includes('Recheck decision'));
+ assert.ok(home.includes('Illustrative local model. No external operation is performed.'));
+ assert.ok(!home.toLowerCase().includes('superintelligence'));
  assert.ok(footer.includes('An independent research initiative developing the mathematical and computational foundations of intelligent systems.'));
 });
 test('home and research use paper-specific local figures, not unrelated archival photography',()=>{
  const home=read('src/HomePageEditorial.tsx'),index=read('src/ResearchIndexEditorial.tsx'),feature=read('src/components/ResearchFeatureScene.tsx'),css=read('src/styles/vishn-anthropic-editorial-system.css');
- assert.ok(home.includes('/artwork/decision-validity-plate.svg'));
+ assert.ok(home.includes('/artwork/home-evidence-still-life.svg'));
  for(const asset of ['decision-validity-plate.svg','evidence-revision-plate.svg','correlated-evidence-plate.svg']){assert.ok(index.includes(asset),asset+' index figure');assert.ok(feature.includes(asset),asset+' article figure');}
  assert.ok(css.includes('.ar-page.ar-company .ar-company-visual'));assert.ok(css.includes('.editorial-page .editorial-figure'));
 });

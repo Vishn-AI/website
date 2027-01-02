@@ -6,6 +6,7 @@ const papers = [
 export function ResearchIndexEditorial() {
  return <div className="v-research-editorial">
   <header className="ve-research-hero"><h1 className="ve-research-truth">We study the mechanisms behind intelligent behaviour.</h1><p className="ve-research-introduction">Our research examines how systems construct representations, reason from incomplete evidence and preserve the validity of decisions as conditions change. We combine formal analysis, computational models and controlled experiments. Each publication states what its method can—and cannot—establish.</p></header>
+  <figure className="ve-research-feature"><img src="/artwork/editorial-representation.svg" alt="An original study of nested representations and their relationships."/><figcaption><span>VISHN / RESEARCH</span><span>REPRESENTATION · INFERENCE · SYSTEMS</span></figcaption></figure>
   <section className="ve-research-areas"><p className="ve-kicker">RESEARCH AREAS</p><div className="ve-research-area-list">
    <a href="#publications"><span>01</span><strong>Representation and reasoning</strong><span>Models of state, inference and decision</span></a>
    <a href="#publications"><span>02</span><strong>Evidence and memory</strong><span>Provenance, revision and retained knowledge</span></a>

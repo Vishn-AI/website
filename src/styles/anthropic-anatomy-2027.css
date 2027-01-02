@@ -154,6 +154,7 @@ body{font-family:var(--an-sans)!important;font-size:15px;line-height:1.68;-webki
 .rp-status span{font:12px/1.75 var(--an-sans)!important;color:var(--an-muted)!important}
 .rp-reading-layout{width:min(1160px,calc(100% - 48px))!important;margin:42px auto 0!important;display:grid!important;grid-template-columns:205px minmax(0,760px)!important;gap:64px!important;align-items:start!important}
 .rp-reading-layout>.rp-body,.rp-reading-main{min-width:0!important}
+.research-paper-page>.rp-body{width:min(850px,calc(100% - 48px))!important;margin:34px auto 0!important}
 .rp-toc{position:sticky!important;top:104px!important;max-height:calc(100vh - 130px)!important;overflow:auto!important;padding:0 13px 15px 0!important;border-right:1px solid var(--an-line)!important}
 .rp-toc>p{font:9px var(--an-mono)!important;letter-spacing:.12em!important;color:var(--an-accent)!important;margin:0 0 13px!important}
 .rp-toc a{display:grid!important;grid-template-columns:20px 1fr!important;gap:8px!important;padding:7px 0!important;font:11px/1.45 var(--an-sans)!important;color:var(--an-muted)!important;text-decoration:none!important}

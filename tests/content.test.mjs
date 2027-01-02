@@ -49,6 +49,6 @@ test('the site does not use generic external stock-image URLs for page artwork',
 });
 test('the footer preserves its approved description and public contact routes',()=>{
  const footer=read('src/components/SiteFooter.tsx');
- for(const value of ['GitHub','Discord','Email','An independent research initiative developing the mathematical and computational foundations of intelligent systems.']) assert.ok(footer.includes(value),value);
+ for(const value of ['GitHub','Discord','Email','Independent research in mathematics, computation and intelligent systems.']) assert.ok(footer.includes(value),value);
  assert.ok(!footer.includes('THE WORK'));
 });

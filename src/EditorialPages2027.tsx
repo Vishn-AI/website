@@ -20,7 +20,7 @@ const areas = [
 ];
 
 function PublicationGrid({items= papers}:{items?:Paper[]}) {
- return <div className="ar-publication-grid">{items.map((paper,index)=><article className="ar-publication" key={paper.href}>
+ return <div className="ar-publication-grid">{items.map(paper=><article className="ar-publication" key={paper.href}>
   <a className="ar-publication-image" href={paper.href}><img src={paper.image} alt={paper.alt} loading="lazy"/></a>
   <div className="ar-publication-meta"><span>{paper.category}</span><time>{paper.date}</time></div>
   <h3><a href={paper.href}>{paper.title}</a></h3>

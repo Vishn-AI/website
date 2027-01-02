@@ -1,4 +1,4 @@
-import { useRef, useState, type PointerEvent } from 'react';
+import { useEffect, useRef, useState, type PointerEvent } from 'react';
 
 type SceneVariant = 'validity' | 'evidence' | 'provenance' | 'composition';
 const descriptions: Record<SceneVariant, string> = {

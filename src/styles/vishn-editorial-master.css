@@ -270,7 +270,6 @@ main:focus{outline:none}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
 
 /* 2027 editorial architecture: distinct page anatomies, restrained type and image-led research cards. */
-@import url('https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&display=swap');
 .a27-home,.a27-page{background:var(--v-paper);color:var(--v-ink);min-height:65vh}
 .a27-wrap{width:min(1160px,calc(100% - 2*clamp(24px,5.2vw,78px)));margin-inline:auto}
 .a27-wrap-wide{width:min(1320px,calc(100% - 2*clamp(16px,3vw,44px)));margin-inline:auto}

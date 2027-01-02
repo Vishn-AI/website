@@ -48,7 +48,8 @@ export function HomePageEditorial() {
     <header className="vh-home-opening">
       <div className="vh-home-opening-copy">
         <p className="vh-home-eyebrow">VISHN <span>—</span> RESEARCH & ENGINEERING</p>
-        <h1>An independent research and engineering company building intelligent systems.</h1>
+        <h1>Research and engineering for intelligent systems.</h1>
+        <p className="vh-home-opening-deck">Vishn is an independent company developing intelligent systems through foundational research, software and applied work.</p>
         <div className="vh-home-actions">
           <a className="vh-home-primary" href="/systems">Explore our systems <Arrow/></a>
           <a className="vh-home-secondary" href="/company">About Vishn <Arrow/></a>

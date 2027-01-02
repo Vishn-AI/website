@@ -24,7 +24,8 @@ function ArticleFrame({ title, abstract, date, status, children }: {
       <p className="rp-abstract">{abstract}</p>
       <div className="rp-meta"><span>VERSION 0.1</span><span>PUBLISHED {date}</span><span>RESEARCH NOTE</span><span>VISHN / RESEARCH</span></div>
     </header>
-    <div className="rp-status"><strong>Evidence status</strong><span>{status}</span></div>
+    <figure className="ar-article-image"><img src={title.toLowerCase().includes('temporal') ? '/editorial/evidence-revision.svg' : '/editorial/intelligence-field.svg'} alt="Original editorial illustration accompanying this research note." /></figure>
+    <div className="rp-status"><strong>Research status</strong><span>{status}</span></div>
     <div className="rp-body">{children}</div>
     <footer className="rp-footer">
       <span>VISHN RESEARCH / RESEARCH NOTE / VERSION 0.1</span>

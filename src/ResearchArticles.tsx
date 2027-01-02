@@ -36,7 +36,7 @@ function ArticleFrame({ title, abstract, date, status, image, imageAlt, figureCa
 
 function Comp001() {
   return <ArticleFrame title="Compositional program induction in a finite transformation language"
-    image="/artwork/editorial-representation.svg" imageAlt="An original editorial composition representing the movement from examples to reusable transformations." figureCaption="EDITORIAL ILLUSTRATION · NOT EXPERIMENTAL DATA"
+    image="/artwork/editorial-representation.svg" imageAlt="An antique brass astrolabe-inspired instrument with concentric rings and translucent glass." figureCaption="EDITORIAL ILLUSTRATION · NOT EXPERIMENTAL DATA"
     date="30 DECEMBER 2026"
     abstract="A bounded experiment asks whether a learner can identify hidden primitive transformations from labelled demonstrations and compose them into correct programs on unseen inputs. The benchmark isolates one narrow form of compositional generalisation in a finite symbolic domain."
     status="The benchmark and learner are implemented. The repository documentation requires reproducible CI execution before results are treated as tested. This publication reports the design and its limits; it does not claim a measured performance advantage.">
@@ -97,7 +97,7 @@ function Comp001() {
 
 function R001() {
   return <ArticleFrame title="Temporal outcome verification under incomplete evidence"
-    image="/artwork/editorial-evidence.svg" imageAlt="An original editorial composition of layered evidence records and a changing decision."
+    image="/artwork/editorial-evidence.svg" imageAlt="Layered archival sheets with ink marks and a copper seal."
     figureCaption="SYNTHETIC SCENARIO STRUCTURE · NOT MEASURED DATA"
     date="30 DECEMBER 2026"
     abstract="A synthetic benchmark compares five policies for deciding when an operation has enough evidence to be marked complete. It separates incorrect closure, false non-closure, verification latency and computational cost, then independently recomputes the reported aggregate metrics."
@@ -153,7 +153,7 @@ function R001() {
 
 function EvidenceGatedEvolution() {
   return <ArticleFrame title="Evidence-gated evolution of operational decision policies"
-    image="/artwork/editorial-decision.svg" imageAlt="Verified outcomes feed bounded candidate search, holdout evaluation and a separate authorised promotion decision."
+    image="/artwork/editorial-decision.svg" imageAlt="A stone architectural threshold with bronze arches and a botanical branch."
     figureCaption="PROPOSED CONTROL FLOW · NOT AN AUTONOMOUS DEPLOYMENT"
     date="30 DECEMBER 2026"
     abstract="This engineering research note describes a bounded prototype for proposing policy-threshold changes from verified operational outcomes. It separates candidate search from live-policy promotion and identifies the evaluation needed before any improvement claim is justified."

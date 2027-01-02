@@ -32,7 +32,7 @@ test('home and research use original local image-only artwork',()=>{
  for(const asset of ['home-gallery.svg','research-architecture.svg','research-landscape.svg','research-ocean.svg']) assert.ok(home.includes(asset)||index.includes(asset),asset);
  for(const asset of ['home-gallery.svg','research-architecture.svg','research-landscape.svg','research-ocean.svg']){
   const svg=read('public/editorial/'+asset);
-  assert.ok(!/<text[\\s>]/i.test(svg),asset+' must not bake typography into the image');
+  assert.ok(!/<text(?:\\s|>)/i.test(svg),asset+' must not bake typography into the image');
  }
  for(const asset of ['decision-validity-plate.svg','evidence-revision-plate.svg','correlated-evidence-plate.svg']) assert.ok(feature.includes(asset),asset+' article figure');
  assert.ok(css.includes('.ar-page.ar-company .ar-company-visual'));assert.ok(css.includes('.editorial-page .editorial-figure'));

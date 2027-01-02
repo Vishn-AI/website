@@ -7,6 +7,29 @@ const navigation = [
   { href: '/systems', label: 'Systems' },
 ];
 
+function ThemeSwitch() {
+  const [dark, setDark] = useState(() => {
+    try {
+      const saved = window.localStorage.getItem('vishn-theme');
+      if (saved === 'dark' || saved === 'light') return saved === 'dark';
+    } catch {}
+    return window.matchMedia?.('(prefers-color-scheme: dark)').matches ?? false;
+  });
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
+    try { window.localStorage.setItem('vishn-theme', dark ? 'dark' : 'light'); } catch {}
+  }, [dark]);
+
+  return <button className="vh-theme-switch" type="button" onClick={() => setDark(value => !value)} aria-label={dark ? 'Switch to light theme' : 'Switch to dark theme'} aria-pressed={dark} title={dark ? 'Switch to light theme' : 'Switch to dark theme'}>
+    <svg viewBox="0 0 24 24" aria-hidden="true">{dark
+      ? <><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" strokeWidth="1.6"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"/></>
+      : <path d="M20.2 15.2A8.4 8.4 0 0 1 8.8 3.8 8.5 8.5 0 1 0 20.2 15.2Z" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"/>}
+    </svg>
+  </button>;
+}
+
 export function SiteHeader() {
   const [compact, setCompact] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -39,13 +62,8 @@ export function SiteHeader() {
       <nav className="vh-nav vh-nav-right" aria-label="Primary navigation">
         {navigation.slice(2).map(link => <a key={link.href} href={link.href}>{link.label}</a>)}
       </nav>
-      <button
-        className="vh-menu-toggle"
-        type="button"
-        aria-controls="mobile-primary-navigation"
-        aria-expanded={menuOpen}
-        onClick={() => setMenuOpen(open => !open)}
-      >{menuOpen ? 'Close' : 'Menu'}</button>
+      <ThemeSwitch/>
+      <button className="vh-menu-toggle" type="button" aria-controls="mobile-primary-navigation" aria-expanded={menuOpen} onClick={() => setMenuOpen(open => !open)}>{menuOpen ? 'Close' : 'Menu'}</button>
       {menuOpen && <nav className="vh-mobile-nav" id="mobile-primary-navigation" aria-label="Mobile primary navigation">
         {navigation.map(link => <a key={link.href} href={link.href} onClick={() => setMenuOpen(false)}>
           <span>{link.label}</span>

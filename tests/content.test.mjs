@@ -19,16 +19,16 @@ test('the research index has no search interface and lists exactly three feature
 });
 test('the homepage presents the current research, a working demonstration and the approved footer description',()=>{
  const home=read('src/HomePageEditorial.tsx'),footer=read('src/components/SiteFooter.tsx');
- assert.ok(home.includes('A decision should not outlive the evidence that supports it.'));
+ assert.ok(home.includes('Intelligence must answer to the world it acts in.'));
  assert.ok(home.includes('function DecisionCheck()'));
  assert.ok(home.includes('Recheck decision'));
- assert.ok(home.includes('Illustrative local model. No external operation is performed.'));
+ assert.ok(home.includes('This is a local illustration of a decision rule. It does not connect to or change an external system.'));
  assert.ok(footer.includes('An independent research initiative developing the mathematical and computational foundations of intelligent systems.'));
 });
 test('home and research use paper-specific local figures, not unrelated archival photography',()=>{
  const home=read('src/HomePageEditorial.tsx'),index=read('src/ResearchIndexEditorial.tsx'),feature=read('src/components/ResearchFeatureScene.tsx'),css=read('src/styles/vishn-anthropic-editorial-system.css');
- assert.ok(home.includes('/artwork/home-evidence-still-life.svg'));
- for(const asset of ['decision-validity-plate.svg','evidence-revision-plate.svg','correlated-evidence-plate.svg']){assert.ok(index.includes(asset),asset+' index figure');assert.ok(feature.includes(asset),asset+' article figure');}
+ assert.ok(home.includes('/artwork/vishn-hero-field.svg'));
+ for(const asset of ['decision-boundary-study.svg','temporal-evidence-study.svg','source-dependence-study.svg']){assert.ok(index.includes(asset),asset+' index figure');assert.ok(feature.includes(asset),asset+' article figure');}
  assert.ok(css.includes('.ar-page.ar-company .ar-company-visual'));assert.ok(css.includes('.editorial-page .editorial-figure'));
 });
 test('every public institutional page has a dedicated editorial implementation',()=>{

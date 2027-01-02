@@ -1,12 +1,33 @@
 import { useMemo, useState } from 'react';
 
 const papers = [
-  { kind: 'FORMAL MODEL', title: 'The validation-to-effect gap in delegated action', href: '/research/decision-validity', description: 'What must still be true at the moment an operation takes effect?', image: '/artwork/home-evidence-still-life.svg', alt: 'Decision validity conditions converging at a guarded effect boundary.' },
-  { kind: 'SYNTHETIC STUDY', title: 'Evidence-bound decisions under delayed correction', href: '/research/evidence-bound-decisions', description: 'How should a decision change when its supporting record is corrected later?', image: '/artwork/evidence-revision-plate.svg', alt: 'A timeline showing an evidence record arriving, changing and being revalidated.' },
-  { kind: 'SYNTHETIC STUDY', title: 'When many reports are only one source', href: '/research/correlated-evidence', description: 'When does apparent agreement conceal a shared origin?', image: '/artwork/correlated-evidence-plate.svg', alt: 'Multiple reports connected to a single upstream source.' }
+  {
+    type: 'FORMAL MODEL',
+    title: 'The validation-to-effect gap',
+    summary: 'What must remain true between approving an operation and the moment it changes the world?',
+    href: '/research/decision-validity',
+    image: '/artwork/decision-boundary-study.svg',
+    alt: 'A brass ring suspended across translucent architectural planes.'
+  },
+  {
+    type: 'SYNTHETIC STUDY',
+    title: 'Decisions under delayed correction',
+    summary: 'How should a system respond when the record behind a decision changes?',
+    href: '/research/evidence-bound-decisions',
+    image: '/artwork/temporal-evidence-study.svg',
+    alt: 'Layers of translucent paper and glass arranged along a fine temporal arc.'
+  },
+  {
+    type: 'SYNTHETIC STUDY',
+    title: 'When many reports are one source',
+    summary: 'How can a system distinguish independent evidence from repeated information?',
+    href: '/research/correlated-evidence',
+    image: '/artwork/source-dependence-study.svg',
+    alt: 'Several fine paths converging into a single illuminated source.'
+  }
 ];
 
-function ArrowMark() {
+function Arrow() {
   return <svg className="vh-arrow-mark" viewBox="0 0 18 14" aria-hidden="true"><path d="M1 7h14M10 2l5 5-5 5" fill="none" stroke="currentColor" strokeWidth="1.35" strokeLinecap="round" strokeLinejoin="round"/></svg>;
 }
 
@@ -16,39 +37,37 @@ function DecisionCheck() {
   const [checked, setChecked] = useState(true);
   const canProceed = evidenceCurrent && authorityCurrent;
   const result = useMemo(() => {
-    if (!evidenceCurrent) return { title: 'Do not proceed', detail: 'The evidence changed after the decision. The original justification is no longer current.', code: 'EVIDENCE VERSION MISMATCH' };
-    if (!authorityCurrent) return { title: 'Do not proceed', detail: 'The authority has been revoked or changed. The operation must be reviewed again.', code: 'AUTHORITY NO LONGER VALID' };
-    return { title: 'Preconditions still hold', detail: 'The evidence version and authority match the decision record. A real target would still need to enforce the condition atomically at commit.', code: 'PRE-FLIGHT CHECK PASSED' };
+    if (!evidenceCurrent) return { title: 'Review required', detail: 'The evidence has changed. The decision must be evaluated against the revised record.', code: 'EVIDENCE VERSION CHANGED' };
+    if (!authorityCurrent) return { title: 'Approval is no longer valid', detail: 'The authority has been withdrawn. The operation must not rely on the earlier approval.', code: 'AUTHORITY WITHDRAWN' };
+    return { title: 'Recorded conditions still hold', detail: 'The evidence version and approval match the decision record. A real system must still enforce these conditions at the point of commit.', code: 'LOCAL CHECK PASSED' };
   }, [evidenceCurrent, authorityCurrent]);
-  const toggleEvidence = () => { setEvidenceCurrent(v => !v); setChecked(false); };
-  const toggleAuthority = () => { setAuthorityCurrent(v => !v); setChecked(false); };
   const reset = () => { setEvidenceCurrent(true); setAuthorityCurrent(true); setChecked(true); };
   return <section className="vh-decision-demo" aria-labelledby="vh-demo-title">
     <div className="vh-demo-heading">
-      <p className="vh-home-label">TRY THE MECHANISM</p>
-      <h2 id="vh-demo-title">A decision is not a permanent permission.</h2>
-      <p>Change the facts after a decision has been recorded. Then check whether its original basis still holds.</p>
+      <p className="vh-home-label">AN INTERACTIVE EXAMPLE</p>
+      <h2 id="vh-demo-title">Approval is a condition, not a blank cheque.</h2>
+      <p>Change the evidence or withdraw approval. Then recheck the decision against the state that exists now.</p>
     </div>
     <div className="vh-demo-console">
       <div className="vh-demo-record">
-        <div className="vh-demo-record-head"><span>DECISION RECORD · OP-014</span><span className="vh-demo-live"><i/> LOCAL MODEL</span></div>
+        <div className="vh-demo-record-head"><span>ILLUSTRATIVE DECISION · OP-014</span><span className="vh-demo-live"><i/> LOCAL CHECK</span></div>
         <div className="vh-demo-decision"><span>Requested operation</span><strong>Release an approved order</strong></div>
         <div className="vh-demo-condition">
-          <div><span>Evidence version</span><strong>{evidenceCurrent ? 'Revision 08 · current' : 'Revision 09 · changed'}</strong></div>
-          <button type="button" className={evidenceCurrent ? 'vh-demo-toggle is-current' : 'vh-demo-toggle is-changed'} onClick={toggleEvidence} aria-pressed={!evidenceCurrent}>{evidenceCurrent ? 'Simulate correction' : 'Restore evidence'}</button>
+          <div><span>Evidence record</span><strong>{evidenceCurrent ? 'Revision 08 · current' : 'Revision 09 · changed'}</strong></div>
+          <button type="button" className={evidenceCurrent ? 'vh-demo-toggle is-current' : 'vh-demo-toggle is-changed'} onClick={() => { setEvidenceCurrent(v => !v); setChecked(false); }} aria-pressed={!evidenceCurrent}>{evidenceCurrent ? 'Change evidence' : 'Restore evidence'}</button>
         </div>
         <div className="vh-demo-condition">
-          <div><span>Authority</span><strong>{authorityCurrent ? 'Approval active' : 'Approval revoked'}</strong></div>
-          <button type="button" className={authorityCurrent ? 'vh-demo-toggle is-current' : 'vh-demo-toggle is-changed'} onClick={toggleAuthority} aria-pressed={!authorityCurrent}>{authorityCurrent ? 'Revoke approval' : 'Restore approval'}</button>
+          <div><span>Approval</span><strong>{authorityCurrent ? 'Active' : 'Withdrawn'}</strong></div>
+          <button type="button" className={authorityCurrent ? 'vh-demo-toggle is-current' : 'vh-demo-toggle is-changed'} onClick={() => { setAuthorityCurrent(v => !v); setChecked(false); }} aria-pressed={!authorityCurrent}>{authorityCurrent ? 'Withdraw approval' : 'Restore approval'}</button>
         </div>
-        <div className="vh-demo-actions"><button type="button" className="vh-demo-run" onClick={() => setChecked(true)}>Recheck decision <ArrowMark/></button><button type="button" className="vh-demo-reset" onClick={reset}>Reset example</button></div>
+        <div className="vh-demo-actions"><button type="button" className="vh-demo-run" onClick={() => setChecked(true)}>Recheck decision <Arrow/></button><button type="button" className="vh-demo-reset" onClick={reset}>Reset example</button></div>
       </div>
       <div className={checked ? (canProceed ? 'vh-demo-result is-valid' : 'vh-demo-result is-blocked') : 'vh-demo-result is-pending'} aria-live="polite">
-        <span className="vh-demo-result-label">{checked ? result.code : 'STATE CHANGED · RECHECK REQUIRED'}</span>
+        <span className="vh-demo-result-label">{checked ? result.code : 'STATE CHANGED · CHECK REQUIRED'}</span>
         <div className="vh-demo-result-symbol" aria-hidden="true">{checked ? (canProceed ? '✓' : '×') : '…'}</div>
-        <h3>{checked ? result.title : 'Decision not yet revalidated'}</h3>
-        <p>{checked ? result.detail : 'A changed record is not silently accepted. Run the check again to evaluate the new state.'}</p>
-        <small>Illustrative local model. No external operation is performed.</small>
+        <h3>{checked ? result.title : 'The decision has not been rechecked'}</h3>
+        <p>{checked ? result.detail : 'The state changed after the original decision. Run the check again before relying on it.'}</p>
+        <small>This is a local illustration of a decision rule. It does not connect to or change an external system.</small>
       </div>
     </div>
   </section>;
@@ -57,48 +76,63 @@ function DecisionCheck() {
 export function HomePageEditorial() {
   return <div className="vh-home-rebuilt">
     <header className="vh-home-hero">
-      <p className="vh-home-eyebrow">VISHN / RESEARCH AND ENGINEERING</p>
-      <h1 className="vh-home-truth">A decision should not outlive the evidence that supports it.</h1>
-      <p className="vh-home-introduction">Vishn is an independent research and engineering initiative. We study how intelligent systems preserve the evidence behind a decision, detect when that basis changes, and verify what happened after an action.</p>
-      <div className="vh-home-actions"><a className="vh-home-primary" href="/research">Explore the research <ArrowMark/></a><a className="vh-home-secondary" href="https://github.com/Vishn-AI/VishnAI" target="_blank" rel="noreferrer">Inspect the core <ArrowMark/></a></div>
-      <div className="vh-home-proofline"><span>FORMAL MODELS</span><span>EXECUTABLE SYSTEMS</span><span>CONTROLLED EVALUATION</span></div>
+      <div className="vh-home-hero-copy">
+        <p className="vh-home-eyebrow">VISHN <span>—</span> INDEPENDENT RESEARCH AND ENGINEERING</p>
+        <h1 className="vh-home-truth">Intelligence must answer to the world it acts in.</h1>
+        <p className="vh-home-introduction">Vishn is an independent research and engineering initiative developing the foundations of reliable intelligent systems. We study how systems build a picture of the world, preserve the evidence behind a decision, revise what they believe and establish whether an action had the intended effect.</p>
+        <div className="vh-home-actions">
+          <a className="vh-home-primary" href="/research">Explore the research <Arrow/></a>
+          <a className="vh-home-secondary" href="/systems">See what exists today <Arrow/></a>
+        </div>
+        <div className="vh-home-proofline"><span>MATHEMATICAL MODELS</span><span>WORKING SYSTEMS</span><span>REPRODUCIBLE EVALUATION</span></div>
+      </div>
+      <figure className="vh-home-image">
+        <img src="/artwork/vishn-hero-field.svg" alt="An abstract still life of a translucent glass form, a brass arc and layered stone planes in warm natural light." fetchPriority="high" decoding="async"/>
+        <figcaption><span>VISHN / RESEARCH</span><span>Representation, evidence and state</span></figcaption>
+      </figure>
     </header>
 
-    <figure className="vh-home-image">
-      <img src="/artwork/decision-validity-plate.svg" alt="An editorial still life of layered research folios, translucent evidence panels and a brass instrument, set against fine contour lines." loading="eager" decoding="async" />
-      <figcaption><span>RESEARCH FIGURE 01</span><span>Conditions that must remain valid when an operation takes effect.</span></figcaption>
-    </figure>
+    <section className="vh-home-statement">
+      <div><p className="vh-home-label">THE QUESTION</p><span className="vh-home-index">01 / 03</span></div>
+      <div className="vh-home-statement-copy">
+        <h2>A system can give a convincing answer and still misunderstand the situation.</h2>
+        <p>It can rely on an outdated record, mistake repeated reports for independent evidence or carry an old approval into a changed situation. The problem is not only whether a system can reason. It is whether its reasoning remains connected to reality as information and circumstances change.</p>
+      </div>
+    </section>
 
     <DecisionCheck/>
 
     <section className="vh-home-research-engineering">
-      <div className="vh-home-section-head"><div><p className="vh-home-label">THE CURRENT RESEARCH</p><h2>Three questions. Three inspectable studies.</h2></div><p>The work is deliberately narrow. Each publication states what was tested, what the result supports and what remains unresolved.</p></div>
+      <div className="vh-home-section-head">
+        <div><p className="vh-home-label">SELECTED RESEARCH</p><h2>Specific questions. Public methods. Inspectable results.</h2></div>
+        <p>Our current work examines evidence, decision validity and the conditions under which an operation can be trusted. Each publication separates its method, findings and limitations.</p>
+      </div>
       <div className="vh-home-paper-grid">
-        {papers.map((paper,index)=><article className="vh-home-paper" key={paper.href}>
+        {papers.map((paper, index) => <article className="vh-home-paper" key={paper.href}>
           <a className="vh-home-paper-image" href={paper.href}><img src={paper.image} alt={paper.alt} loading="lazy" decoding="async"/></a>
-          <div className="vh-home-paper-meta"><span>0{index+1} / {paper.kind}</span><span>VISHN RESEARCH</span></div>
+          <div className="vh-home-paper-meta"><span>0{index + 1} / {paper.type}</span><span>RESEARCH NOTE</span></div>
           <h3><a href={paper.href}>{paper.title}</a></h3>
-          <p>{paper.description}</p>
-          <a className="vh-home-paper-link" href={paper.href}>Read the paper <ArrowMark/></a>
+          <p>{paper.summary}</p>
+          <a className="vh-home-paper-link" href={paper.href}>Read the research <Arrow/></a>
         </article>)}
       </div>
-      <a className="vh-home-all-research" href="/research">View the research archive <ArrowMark/></a>
+      <a className="vh-home-all-research" href="/research">Browse the research programme <Arrow/></a>
     </section>
 
     <section className="vh-home-method">
-      <div><p className="vh-home-label">HOW THE WORK PROCEEDS</p><h2>Make the claim precise. Build the mechanism. Try to break it.</h2></div>
+      <div><p className="vh-home-label">HOW WE WORK</p><h2>Build carefully. Test honestly. Publish the record.</h2></div>
       <div className="vh-home-method-grid">
-        <article><span>01</span><h3>Formalise</h3><p>Define the state, assumptions, decision rule and conditions that would make it fail.</p></article>
-        <article><span>02</span><h3>Implement</h3><p>Build a working mechanism with explicit inputs, bounded execution and inspectable outputs.</p></article>
-        <article><span>03</span><h3>Evaluate</h3><p>Compare against baselines, test changed conditions and report the limits alongside the result.</p></article>
+        <article><span>01</span><h3>Define</h3><p>State the question, assumptions and conditions that would count against the claim.</p></article>
+        <article><span>02</span><h3>Build</h3><p>Implement a bounded mechanism with explicit inputs, observable state and recoverable behaviour.</p></article>
+        <article><span>03</span><h3>Test</h3><p>Compare against relevant baselines, examine failure cases and preserve the evidence.</p></article>
       </div>
     </section>
 
     <section className="vh-home-closing">
       <p className="vh-home-label">THE STANDARD</p>
-      <h2>Show the work. Keep the limits visible.</h2>
-      <p>We publish what has been specified, implemented and evaluated. We do not treat a prototype as a proven capability, a synthetic result as customer evidence, or a running process as independent intelligence.</p>
-      <a href="/systems">See the systems and their current limits <ArrowMark/></a>
+      <h2>Show what works. Say what does not.</h2>
+      <p>A prototype is not a proven capability. A synthetic result is not evidence from a customer environment. A process that runs repeatedly is not, by itself, independent intelligence. We keep those distinctions visible because the work should be judged by what can be examined.</p>
+      <a href="/systems">Read the systems record <Arrow/></a>
     </section>
   </div>;
 }

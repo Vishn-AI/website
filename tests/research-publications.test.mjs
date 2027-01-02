@@ -19,7 +19,9 @@ test('reported results retain their synthetic scope and counterevidence',()=>{
 test('research discovery uses paper-specific local figures and contains no search or filter controls',()=>{
  const index=read('src/ResearchIndexEditorial.tsx'),css=read('src/styles/vishn-anthropic-editorial-system.css');
  assert.ok(index.includes('ve-publication-art'));assert.ok(index.includes('ve-publication-list'));
- assert.ok(index.includes('/artwork/decision-boundary-study.svg'));assert.ok(index.includes('/artwork/temporal-evidence-study.svg'));assert.ok(index.includes('/artwork/source-dependence-study.svg'));
+ assert.ok(index.includes('/artwork/classical-study.svg'));assert.ok(index.includes('/artwork/home-evidence-still-life.svg'));assert.ok(index.includes('/artwork/editorial-intelligence.svg'));
+ const feature=read('src/components/ResearchFeatureScene.tsx');
+ for(const figure of ['decision-boundary-study.svg','temporal-evidence-study.svg','source-dependence-study.svg']) assert.ok(feature.includes(figure),figure);
  assert.ok(!index.includes('<input'));assert.ok(!index.includes('type="search"'));assert.ok(!index.includes('setFilter'));
  assert.ok(css.includes('.ve-publication-art img'));assert.ok(css.includes('.rp-toc-links a.is-active'));
 });

@@ -38,8 +38,8 @@ test('primary navigation contains four sections around the centered identity',()
  assert.ok(css.includes('grid-template-columns:1fr 1fr!important'));
  assert.ok(css.includes('.vh-brand-word'));
  assert.ok(css.includes('.vh-brand-logo'));
- assert.ok(!header.includes('aria-controls='));
- assert.ok(!header.includes('aria-expanded='));
+ assert.ok(header.includes('aria-controls="mobile-primary-navigation"'));
+ assert.ok(header.includes('aria-expanded={menuOpen}'));
 });
 test('systems page explains the four engineering foundations',()=>{
  const systems=read('src/EditorialPages2027.tsx');

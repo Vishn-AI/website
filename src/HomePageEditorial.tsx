@@ -4,7 +4,7 @@ const Arrow = () => <ArrowMark/>;
 export function HomePageEditorial() {
   return <div className="vh-home-rebuilt">
     <header className="vh-home-hero">
-      <h1 className="vh-home-truth">Intelligence will shape how the world is understood and changed. Its foundations deserve rigorous study—and the systems built from them must be examined in practice.</h1>
+      <h1 className="vh-home-truth">Intelligence will shape how the world is understood and changed. We study its foundations and build systems whose behaviour can be examined.</h1>
       <p className="vh-home-introduction">Vishn is an independent research initiative studying the mathematical and computational foundations of intelligent systems. We investigate how systems represent the world, reason from evidence, acquire reusable methods and act. We build to test those ideas, and publish what the evidence supports.</p>
     </header>
     <figure className="vh-home-image">

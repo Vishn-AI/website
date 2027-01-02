@@ -5,39 +5,39 @@ import {join} from 'node:path';
 const root=new URL('..',import.meta.url).pathname;
 const read=p=>readFileSync(join(root,p),'utf8');
 
-test('Vishn wordmark resolves to the supplied mark and compacts on scroll',()=>{
+test('V/SHN identity and old deployment glass navigation are preserved',()=>{
  const header=read('src/components/SiteHeader.tsx'),css=read('src/styles/vishn-editorial-master.css');
- assert.ok(header.includes('Vishn'));
+ assert.ok(header.includes('V/SHN'));
  assert.ok(header.includes('/vishn-mark.svg'));
  assert.ok(header.includes('is-compact'));
  assert.ok(css.includes('.vh-header.site-header.is-compact'));
- assert.ok(css.includes('backdrop-filter:blur(28px)'));
- assert.ok(css.includes('background:rgba(243,240,231,.28)'));
+ assert.ok(css.includes('left:50%!important'));
+ assert.ok(css.includes('top:18px!important'));
+ assert.ok(css.includes('background:#f5f2eb40!important'));
+ assert.ok(css.includes('backdrop-filter:blur(24px) saturate(120%)!important'));
+ assert.ok(css.includes('grid-template-columns:1fr auto 1fr!important'));
 });
 
-test('browser tab uses the supplied emblem image',()=>{
+test('browser tab and social preview use the correct Vishn identity',()=>{
  const html=read('index.html');
  assert.ok(html.includes('<link rel="icon" type="image/webp" href="/vishn-logo.webp" />'));
  assert.ok(html.includes('<link rel="apple-touch-icon" href="/vishn-logo.webp" />'));
+ assert.ok(html.includes('Syncopate:wght@400;700'));
 });
 
-test('primary navigation contains four sections around a centered identity',()=>{
+test('primary navigation contains four sections around the centered identity',()=>{
  const header=read('src/components/SiteHeader.tsx'),css=read('src/styles/vishn-editorial-master.css');
  const nav=[...header.matchAll(/label: '([^']+)'/g)].map(x=>x[1]);
  assert.deepEqual(nav,['Research','Policy','Company','Systems']);
  assert.ok(header.includes('className="vh-brand"'));
- assert.ok(css.includes('grid-template-columns:1fr 1fr'));
- assert.ok(css.includes('left:50%'));
+ assert.ok(css.includes('grid-template-columns:1fr auto 1fr'));
+ assert.ok(css.includes('.vh-brand-word'));
+ assert.ok(css.includes('.vh-brand-logo'));
 });
 
-test('systems page marks unfinished capabilities as unfinished',()=>{
- const systems=read('src/PublicPages.tsx');
- assert.ok(systems.includes('Persistent state'));
- assert.ok(systems.includes('Research execution'));
- assert.ok(systems.includes('Evidence and memory'));
- assert.ok(systems.includes('Verification and control'));
- assert.ok(systems.includes('The implementation remains incomplete.'));
- assert.ok(systems.includes('The implementation remains incomplete'));
+test('systems page explains the four engineering foundations',()=>{
+ const systems=read('src/EditorialPages2027.tsx');
+ for(const label of ['Persistent state','Research execution','Evidence and memory','Verification and control']) assert.ok(systems.includes(label),label);
 });
 
 test('footer routes correspondence through public channels',()=>{

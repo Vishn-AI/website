@@ -15,7 +15,7 @@ export function SiteHeader() {
     window.addEventListener('scroll', update, { passive: true });
     return () => window.removeEventListener('scroll', update);
   }, []);
-  return <header className={'site-header vh-header ' + (compact ? 'is-compact' : '')}>
+  return <header className={compact ? 'site-header vh-header is-compact' : 'site-header vh-header'}>
     <div className="vh-header-inner">
       <nav className="vh-nav" aria-label="Primary navigation">
         {navigation.slice(0, 2).map(link => <a key={link.href} href={link.href}>{link.label}</a>)}

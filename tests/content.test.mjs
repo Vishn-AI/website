@@ -25,7 +25,7 @@ test('the homepage has a clear research thesis, selected work and a defined meth
  assert.ok(home.includes('Specific questions. Inspectable work.'));
  assert.ok(home.includes('Make the claim precise. Build the mechanism. Try to break it.'));
  assert.ok(home.includes('Examine the systems and their limits'));
- assert.ok(footer.includes('An independent research initiative developing the mathematical and computational foundations of intelligent systems.'));
+ assert.ok(footer.includes('Research into the mathematical and computational foundations of intelligent systems.'));
 });
 test('home and research use original local image-only artwork',()=>{
  const home=read('src/HomePageEditorial.tsx'),index=read('src/ResearchIndexEditorial.tsx'),feature=read('src/components/ResearchFeatureScene.tsx'),css=read('src/styles/vishn-anthropic-editorial-system.css');
@@ -53,6 +53,6 @@ test('page artwork uses local assets rather than third-party stock-image URLs',(
 });
 test('the footer preserves its approved description and public contact routes',()=>{
  const footer=read('src/components/SiteFooter.tsx');
- for(const value of ['GitHub','Discord','Email','An independent research initiative developing the mathematical and computational foundations of intelligent systems.']) assert.ok(footer.includes(value),value);
+ for(const value of ['GitHub','Discord','Email','Research into the mathematical and computational foundations of intelligent systems.']) assert.ok(footer.includes(value),value);
  assert.ok(!footer.includes('THE WORK'));
 });

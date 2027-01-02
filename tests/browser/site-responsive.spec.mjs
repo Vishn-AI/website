@@ -89,19 +89,21 @@ for(const route of routes) for(const width of viewports) test(route.name+' rende
  }
 
  if(route.path==='/'){
-  await expect(heading).toContainText('Beyond the answer: the foundations of intelligence that can reason, learn and act.');
-  await expect(page.locator('.ar-publication')).toHaveCount(3);
+  await expect(heading).toContainText('Building a deeper account of intelligence.');
+  await expect(page.locator('.ve-reference-directions .ve-re-card')).toHaveCount(2);
+  await expect(page.locator('.ve-publication')).toHaveCount(0);
  }
  if(route.path==='/research'){
-  await expect(heading).toContainText('How can an intelligent system know, learn and act reliably?');
-  await expect(page.locator('.ar-area-list article')).toHaveCount(4);
-  await expect(page.locator('.ar-publication')).toHaveCount(3);
+  await expect(heading).toContainText('Questions about intelligence, studied at the level of their mechanisms.');
+  await expect(page.locator('.ve-publication')).toHaveCount(4);
+  await expect(page.locator('.ve-publication-list .ve-publication')).toHaveCount(4);
   await expect(page.locator('main input, main [type="search"]')).toHaveCount(0);
   await expect(page.locator('main')).not.toContainText('Search the papers');
  }
  if(route.path.startsWith('/research/')&&route.path!=='/research'){
   await expect(page.locator('.rp-header h1')).toBeVisible();
-  await expect(page.locator('.ar-article-image img')).toBeVisible();
+  await expect(page.locator('.research-feature-scene, .ar-article-image').first()).toBeVisible();
+  await expect(page.locator('.research-feature-scene svg, .ar-article-image img').first()).toBeVisible();
   await expect(page.locator('.rp-reading-layout, .rp-body').first()).toBeVisible();
  }
  if(route.path==='/'||route.path==='/research'||route.path==='/company'||route.path==='/systems'){

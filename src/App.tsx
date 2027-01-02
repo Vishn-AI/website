@@ -7,14 +7,14 @@ import { ResearchPaperPage } from './ResearchPaperPage';
 import { ResearchArticlePage } from './ResearchArticles';
 import { ResearchStudyPage } from './ResearchStudies';
 import { GeneralIntelligenceProgrammePage } from './GeneralIntelligenceProgrammePage';
-import { VishnHome } from './VishnHome';
+import { AnthropicStyleHome } from './AnthropicStyleHome';
 import { PolicyPage } from './PolicyPage';
 import { ConjecturesPage } from './ConjecturesPage';
 import { ResearchInfrastructurePage } from './ResearchInfrastructurePages';
 
 function route(path: string) {
   const clean = path.replace(/\/$/, '') || '/';
-  if (clean === '/') return <VishnHome />;
+  if (clean === '/') return <AnthropicStyleHome />;
   if (clean === '/systems') return <IntelligencePage />;
   if (clean === '/research') return <ResearchPage />;
   if (clean === '/research/general-intelligence') return <GeneralIntelligenceProgrammePage />;

@@ -6,13 +6,14 @@ const root=new URL('..',import.meta.url).pathname;
 const read=p=>readFileSync(join(root,p),'utf8');
 
 test('the public research catalogue links exactly three primary papers to dedicated routes',()=>{
- const app=read('src/App.tsx'),pre=read('scripts/prerender-routes.mjs'),pages=read('src/EditorialPages2027.tsx');
+ const app=read('src/App.tsx'),pre=read('scripts/prerender-routes.mjs'),index=read('src/ResearchIndexEditorial.tsx');
  for(const slug of ['decision-validity','evidence-bound-decisions','correlated-evidence']){
   assert.ok(app.includes("'/research/"+slug+"'"),slug+' client route');
   assert.ok(pre.includes('/research/'+slug),slug+' prerender route');
-  assert.ok(pages.includes("'/research/"+slug+"'"),slug+' publication link');
+  assert.ok(index.includes("'/research/"+slug+"'"),slug+' publication link');
  }
- for(const category of ['FORMAL ANALYSIS','CONTROLLED SIMULATION','SYNTHETIC STUDY']) assert.ok(pages.includes("category:'"+category+"'"),category);
+ assert.ok(index.includes("kind:'FORMAL MODEL'"));
+ assert.equal((index.match(/kind:'SYNTHETIC STUDY'/g)||[]).length,2);
 });
 
 test('reported results retain their synthetic scope and counterevidence',()=>{
@@ -23,28 +24,30 @@ test('reported results retain their synthetic scope and counterevidence',()=>{
  assert.ok(formal.includes('Verification does not imply prevention'));
 });
 
-test('research discovery uses original editorial artwork and contains no search or filter controls',()=>{
- const pages=read('src/EditorialPages2027.tsx');
- assert.ok(pages.includes('ar-publication-image'));
- assert.ok(pages.includes('ar-publication-grid'));
- assert.ok(pages.includes('/editorial/research-decision-validity.svg'));
- assert.ok(!pages.includes('<input'));
- assert.ok(!pages.includes('type="search"'));
- assert.ok(!pages.includes('setFilter'));
- assert.ok(!pages.includes('/artwork/'));
+test('research discovery uses credited archival imagery and contains no search or filter controls',()=>{
+ const index=read('src/ResearchIndexEditorial.tsx'),css=read('src/styles/vishn-anthropic-editorial-system.css');
+ assert.ok(index.includes('ve-publication-art'));
+ assert.ok(index.includes('ve-publication-list'));
+ assert.ok(index.includes('commons.wikimedia.org'));
+ assert.ok(index.includes('iiif.qdl.qa'));
+ assert.ok(index.includes('old.maa.org'));
+ assert.ok(!index.includes('<input'));
+ assert.ok(!index.includes('type="search"'));
+ assert.ok(!index.includes('setFilter'));
+ assert.ok(css.includes('.ve-publication-art img'));
 });
 
-test('each publication exposes its category, date, summary and original image',()=>{
- const pages=read('src/EditorialPages2027.tsx');
- for(const key of ['category:','date:','summary:','href:','image:','alt:']) assert.ok(pages.includes(key),key);
- for(const value of ['FORMAL ANALYSIS','CONTROLLED SIMULATION','SYNTHETIC STUDY','30 DECEMBER 2026','24 DECEMBER 2026','23 DECEMBER 2026']) assert.ok(pages.includes(value),value);
+test('each publication exposes its kind, date, summary, route and image description',()=>{
+ const index=read('src/ResearchIndexEditorial.tsx');
+ for(const key of ['kind:','date:','summary:','href:','image:','alt:']) assert.ok(index.includes(key),key);
+ for(const value of ['FORMAL MODEL','SYNTHETIC STUDY','30 DECEMBER 2026','24 DECEMBER 2026','23 DECEMBER 2026']) assert.ok(index.includes(value),value);
 });
 
 test('article pages use a consistent long-form reading system and the custom link mark',()=>{
- const css=read('src/styles/vishn-editorial-master.css');
+ const css=read('src/styles/vishn-anthropic-editorial-system.css');
  const arrow=read('src/components/ArrowMark.tsx');
  for(const token of ['.rp-header','.rp-reading-layout','.rp-section','.rp-footer','.ar-article-image']) assert.ok(css.includes(token),token);
- assert.ok(css.includes('.rp-toc{position:sticky!important'));
+ assert.ok(css.includes('.rp-toc{position:sticky'));
  assert.ok(arrow.includes('an-link-mark'));
  assert.ok(!arrow.includes('<svg'));
  for(const path of ['src/ResearchStudies.tsx','src/ResearchArticles.tsx','src/GeneralIntelligenceProgrammePage.tsx','src/ConjecturesPage.tsx']) assert.ok(read(path).includes('ArrowMark'),path);

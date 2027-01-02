@@ -25,6 +25,7 @@ const routes=[
  {path:'/contact',name:'contact',title:'Contact / Vishn'}
 ];
 const primary=['Research','Policy','Company','Systems'];
+const imageHosts=['commons.wikimedia.org','iiif.qdl.qa','old.maa.org'];
 
 test('browser tab uses the official Vishn emblem',async({page,request})=>{
  const response=await request.get(new URL('/vishn-logo.webp',baseURL).toString());
@@ -46,15 +47,24 @@ for(const route of routes) for(const width of viewports) test(route.name+' rende
 
  const imageNodes=await page.locator('main img').evaluateAll(images=>images.map(img=>({alt:img.getAttribute('alt'),src:img.getAttribute('src')})));
  expect(imageNodes.every(img=>Boolean(img.alt?.trim()))).toBe(true);
- expect(imageNodes.every(img=>Boolean(img.src?.startsWith('/')))).toBe(true);
+ expect(imageNodes.every(img=>Boolean(img.src?.trim()))).toBe(true);
  for(const image of imageNodes){
-  const asset=await request.get(new URL(image.src,baseURL).toString());
-  expect(asset.status()).toBe(200);
-  expect(asset.headers()['content-type']).toMatch(/image\/(svg\+xml|webp|png)/);
+  const parsed=new URL(image.src,baseURL);
+  if(parsed.origin===new URL(baseURL).origin){
+   const asset=await request.get(parsed.toString());
+   expect(asset.status()).toBe(200);
+   expect(asset.headers()['content-type']).toMatch(/image\/(svg\+xml|webp|png)/);
+  }else{
+   expect(parsed.protocol).toBe('https:');
+   expect(imageHosts).toContain(parsed.hostname);
+  }
  }
  for(const image of await page.locator('main img').all()){
   await image.scrollIntoViewIfNeeded();
   await expect.poll(()=>image.evaluate(el=>el.complete&&el.naturalWidth>0)).toBe(true);
+ }
+ if(!route.path.startsWith('/research')&&route.path!=='/'){
+  expect(imageNodes).toHaveLength(0);
  }
  await page.evaluate(()=>scrollTo(0,0));
 
@@ -89,21 +99,21 @@ for(const route of routes) for(const width of viewports) test(route.name+' rende
  }
 
  if(route.path==='/'){
-  await expect(heading).toContainText('Research and engineering for the foundations of intelligence.');
+  await expect(heading).toContainText('Intelligent systems are built on ideas we can examine.');
   await expect(page.locator('.vh-re-grid article')).toHaveCount(2);
-  await expect(page.locator('.ve-publication')).toHaveCount(0);
+  await expect(page.locator('.vh-home-image-panel')).toHaveCount(3);
  }
  if(route.path==='/research'){
-  await expect(heading).toContainText('Questions about intelligence, studied at the level of their mechanisms.');
-  await expect(page.locator('.ve-publication')).toHaveCount(12);
-  await expect(page.locator('.ve-publication-list .ve-publication')).toHaveCount(12);
+  await expect(heading).toContainText('We study how intelligent systems represent, reason and act.');
+  await expect(page.locator('.ve-publication')).toHaveCount(3);
+  await expect(page.locator('.ve-publication-list .ve-publication')).toHaveCount(3);
   await expect(page.locator('main input, main [type="search"]')).toHaveCount(0);
   await expect(page.locator('main')).not.toContainText('Search the papers');
  }
  if(route.path.startsWith('/research/')&&route.path!=='/research'){
   await expect(page.locator('.rp-header h1')).toBeVisible();
   await expect(page.locator('.research-feature-scene, .ar-article-image').first()).toBeVisible();
-  await expect(page.locator('.research-feature-scene svg, .ar-article-image img').first()).toBeVisible();
+  await expect(page.locator('.research-feature-scene img, .ar-article-image img').first()).toBeVisible();
   await expect(page.locator('.rp-reading-layout, .rp-body').first()).toBeVisible();
  }
  if(route.path==='/'||route.path==='/research'||route.path==='/company'||route.path==='/systems'){

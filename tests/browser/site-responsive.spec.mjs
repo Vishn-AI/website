@@ -99,15 +99,15 @@ for(const route of routes) for(const width of viewports) test(route.name+' rende
  }
 
  if(route.path==='/'){
-  await expect(heading).toContainText('An intelligence must know when the grounds for its decisions have changed.');
-  await expect(page.locator('.vh-re-grid article')).toHaveCount(2);
-  await expect(page.locator('.vh-home-image img')).toHaveAttribute('src','/artwork/decision-validity-plate.svg');
+  await expect(heading).toContainText('Intelligence is built in the work between answers.');
+  await expect(page.locator('.vh-home-paper')).toHaveCount(3);
+  await expect(page.locator('.vh-home-hero-image img')).toHaveAttribute('src','/editorial/home-gallery.svg');
  }
  if(route.path==='/research'){
-  await expect(heading).toContainText('What would it take for an intelligence to know when it is wrong?');
+  await expect(heading).toContainText('How should an intelligent system respond when its understanding changes?');
   await expect(page.locator('.ve-publication')).toHaveCount(3);
   await expect(page.locator('.ve-publication-list .ve-publication')).toHaveCount(3);
-  await expect(page.locator('.ve-publication-art img').first()).toHaveAttribute('src','/artwork/decision-validity-plate.svg');
+  await expect(page.locator('.ve-publication-art img').first()).toHaveAttribute('src','/editorial/research-architecture.svg');
   await expect(page.locator('main input, main [type="search"]')).toHaveCount(0);
   await expect(page.locator('main')).not.toContainText('Search the papers');
  }
@@ -125,4 +125,20 @@ for(const route of routes) for(const width of viewports) test(route.name+' rende
  }
  if((route.path==='/'||route.path==='/research'||route.path==='/company'||route.path==='/systems')&&(width===1440||width===390))
   await page.screenshot({path:'artifacts/'+route.name+'-'+width+'.png',fullPage:false,animations:'disabled'});
+});
+
+test('theme switch changes the complete site palette and persists the selection',async({page})=>{
+ await page.goto(baseURL,{waitUntil:'domcontentloaded'});
+ const root=page.locator('html');
+ const switchToDark=page.getByRole('button',{name:'Switch to dark theme'});
+ await expect(switchToDark).toBeVisible();
+ await switchToDark.click();
+ await expect(root).toHaveAttribute('data-theme','dark');
+ await expect.poll(()=>page.evaluate(()=>getComputedStyle(document.body).backgroundColor)).toBe('rgb(23, 23, 20)');
+ expect(await page.evaluate(()=>localStorage.getItem('vishn-theme'))).toBe('dark');
+ await page.reload({waitUntil:'domcontentloaded'});
+ await expect(root).toHaveAttribute('data-theme','dark');
+ await page.getByRole('button',{name:'Switch to light theme'}).click();
+ await expect(root).toHaveAttribute('data-theme','light');
+ expect(await page.evaluate(()=>localStorage.getItem('vishn-theme'))).toBe('light');
 });

@@ -16,10 +16,10 @@ test('reported results retain their synthetic scope and counterevidence',()=>{
  for(const phrase of ['54.462%','22.740%','31.588%','97.168%','87.602%','77.912%','300,000 generated cases','Group labels are supplied perfectly']) assert.ok(studies.includes(phrase),phrase);
  assert.ok(formal.includes('Conditional-commit validity'));assert.ok(formal.includes('Observation-only revalidation is insufficient'));assert.ok(formal.includes('Verification does not imply prevention'));
 });
-test('research discovery uses paper-specific local figures and contains no search or filter controls',()=>{
+test('research discovery uses original image-only local artwork and contains no search controls',()=>{
  const index=read('src/ResearchIndexEditorial.tsx'),css=read('src/styles/vishn-anthropic-editorial-system.css');
  assert.ok(index.includes('ve-publication-art'));assert.ok(index.includes('ve-publication-list'));
- assert.ok(index.includes('/artwork/decision-validity-plate.svg'));assert.ok(index.includes('/artwork/evidence-revision-plate.svg'));assert.ok(index.includes('/artwork/correlated-evidence-plate.svg'));
+ for(const asset of ['research-architecture.svg','research-landscape.svg','research-ocean.svg']) assert.ok(index.includes(asset),asset);
  assert.ok(!index.includes('<input'));assert.ok(!index.includes('type="search"'));assert.ok(!index.includes('setFilter'));
  assert.ok(css.includes('.ve-publication-art img'));assert.ok(css.includes('.rp-toc-links a.is-active'));
 });

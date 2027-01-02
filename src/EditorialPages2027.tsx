@@ -7,9 +7,9 @@ const Action = ({href,children,primary=false}:LinkProps) => <a className={primar
 
 type Paper = {category:string; title:string; summary:string; date:string; href:string; image:string; alt:string};
 const papers:Paper[] = [
- {category:'FORMAL ANALYSIS',title:'The validation-to-effect gap in delegated action',summary:'A formal account of what must still be true when an operation takes effect—not merely when it was approved.',date:'30 DECEMBER 2026',href:'/research/decision-validity',image:'/editorial/research-decision-validity.svg',alt:'A formal structure connects a sequence of changing states.'},
- {category:'CONTROLLED SIMULATION',title:'Evidence-bound decisions under delayed correction',summary:'A controlled study of how delayed corrections alter the evidence behind an operational decision.',date:'24 DECEMBER 2026',href:'/research/evidence-bound-decisions',image:'/editorial/research-evidence-revision.svg',alt:'A sequence of evidence records changes as new information arrives.'},
- {category:'SYNTHETIC STUDY',title:'When many reports are only one source',summary:'An examination of how shared origins change the weight that can reasonably be given to multiple reports.',date:'23 DECEMBER 2026',href:'/research/correlated-evidence',image:'/editorial/research-source-dependence.svg',alt:'Several reports trace back to a shared underlying source.'}
+ {category:'FORMAL ANALYSIS',title:'The validation-to-effect gap in delegated action',summary:'A formal account of what must still be true when an operation takes effect—not merely when it was approved.',date:'30 DECEMBER 2026',href:'/research/decision-validity',image:'/editorial/research-architecture.svg',alt:'Sculptural architecture viewed from below.'},
+ {category:'CONTROLLED SIMULATION',title:'Evidence-bound decisions under delayed correction',summary:'A controlled study of how delayed corrections alter the evidence behind an operational decision.',date:'24 DECEMBER 2026',href:'/research/evidence-bound-decisions',image:'/editorial/research-landscape.svg',alt:'A wide landscape beneath a changing sky.'},
+ {category:'SYNTHETIC STUDY',title:'When many reports are only one source',summary:'An examination of how shared origins change the weight that can reasonably be given to multiple reports.',date:'23 DECEMBER 2026',href:'/research/correlated-evidence',image:'/editorial/research-ocean.svg',alt:'Ocean waves seen from the shore.'}
 ];
 
 const areas = [
@@ -104,16 +104,16 @@ export function CompanyPage2027(){
  return <div className="ar-page ar-company">
   <header className="ar-page-hero ar-wrap">
    <Eyebrow>VISHN / COMPANY</Eyebrow>
-   <h1>Build dependable systems by solving concrete problems.</h1>
-   <p className="ar-lede">An independent research initiative developing the mathematical and computational foundations of intelligent systems.</p>
-   <p className="ar-intro">Our current research asks how a system can preserve the basis of a decision while evidence, authority and operational state change. We formalise the conditions, implement bounded mechanisms and test them against counterexamples. The public record is early; each paper describes what its method can establish and where it stops.</p>
+   <h1>Study intelligence. Build what can be tested.</h1>
+   <p className="ar-lede">Vishn is an independent research and engineering initiative working across mathematics, computation and experimental systems.</p>
+   <p className="ar-intro">We investigate how intelligent systems represent the world, revise what they know, learn reusable methods and act under changing conditions. Our work moves between formal models, executable mechanisms and controlled evaluation. The public record is early, and each publication states what its evidence can support.</p>
   </header>
   <section className="ar-company-purpose">
    <div className="ar-wrap">
     <Eyebrow>OUR PURPOSE</Eyebrow>
-    <h2>Turn difficult questions into mechanisms that can be tested.</h2>
-    <p>A system should be able to show what it relied on, what it was permitted to do, and whether the world matched the expected result. Our first work examines evidence identity, changing authority, source dependence and verification at the point an operation takes effect. These are bounded questions with clear failure conditions.</p>
-    <p>A research direction is not a product claim. We will describe a capability as established only when an implementation and an independent evaluation support that description.</p>
+    <h2>Turn difficult questions into testable work.</h2>
+    <p>A useful system should make its reasoning inspectable, preserve the origin of its information and recognise when its assumptions have changed. Our current work examines evidence identity, authority, source dependence and verification at the point an operation takes effect.</p>
+    <p>A research direction is not a demonstrated capability. We describe results only as broadly as the implementation and evaluation allow.</p>
    </div>
   </section>
   <section className="ar-company-method">

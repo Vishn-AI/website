@@ -1,16 +1,16 @@
 const ArrowMark = () => <svg className="ve-arrow-mark" viewBox="0 0 18 14" aria-hidden="true"><path d="M1 7h14M10 2l5 5-5 5" fill="none" stroke="currentColor" strokeWidth="1.35" strokeLinecap="round" strokeLinejoin="round"/></svg>;
 
 const papers = [
- {kind:'FORMAL MODEL',date:'30 DECEMBER 2026',title:'The validation-to-effect gap in delegated action',summary:'A formal contract for preserving evidence, authority, policy and preconditions between validation and the instant an operation takes effect.',href:'/research/decision-validity',image:'/artwork/decision-validity-plate.svg',alt:'Vishn research figure: the validation-to-effect interval and the conditions checked at the target-side commit point.'},
- {kind:'SYNTHETIC STUDY',date:'24 DECEMBER 2026',title:'Evidence-bound decisions under delayed correction',summary:'A bounded synthetic comparison of decision policies when supporting records arrive late, are corrected or conflict.',href:'/research/evidence-bound-decisions',image:'/artwork/evidence-revision-plate.svg',alt:'Vishn research figure: a timeline of evidence arrival, correction and decision revalidation.'},
- {kind:'SYNTHETIC STUDY',date:'23 DECEMBER 2026',title:'When many reports are only one source',summary:'A controlled study of source dependence and the false confidence that can arise when reports share an origin.',href:'/research/correlated-evidence',image:'/artwork/correlated-evidence-plate.svg',alt:'Vishn research figure: several reports traced back to a shared source and their dependence.'}
+ {kind:'FORMAL MODEL',date:'30 DECEMBER 2026',title:'The validation-to-effect gap in delegated action',summary:'A formal contract for preserving evidence, authority, policy and preconditions between validation and the instant an operation takes effect.',href:'/research/decision-validity',image:'/editorial/research-architecture.svg',alt:'Sculptural architecture viewed against the sky.'},
+ {kind:'SYNTHETIC STUDY',date:'24 DECEMBER 2026',title:'Evidence-bound decisions under delayed correction',summary:'A bounded synthetic comparison of decision policies when supporting records arrive late, are corrected or conflict.',href:'/research/evidence-bound-decisions',image:'/editorial/research-landscape.svg',alt:'A broad mountain landscape beneath a changing sky.'},
+ {kind:'SYNTHETIC STUDY',date:'23 DECEMBER 2026',title:'When many reports are only one source',summary:'A controlled study of source dependence and the false confidence that can arise when reports share an origin.',href:'/research/correlated-evidence',image:'/editorial/research-ocean.svg',alt:'Ocean water moving in layered waves.'}
 ];
 export function ResearchIndexEditorial() {
  return <div className="v-research-editorial">
   <header className="ve-research-hero">
    <p className="ve-research-eyebrow">VISHN / RESEARCH</p>
-   <h1 className="ve-research-truth">What would it take for an intelligence to know when it is wrong?</h1>
-   <p className="ve-research-introduction">The public programme begins with a practical question: what must a system remember and recheck before it acts? We examine how evidence is represented, how its history changes, whether apparently separate reports are truly independent, and whether a decision remains justified when an operation is carried out. Each paper isolates one mechanism and states the conditions it does not address.</p>
+   <h1 className="ve-research-truth">How should an intelligent system respond when its understanding changes?</h1>
+   <p className="ve-research-introduction">Our research examines the structures that make decisions dependable: evidence with a traceable history, records that can be revised, sources that may not be independent, and conditions that must still hold when an action takes effect. Each study isolates a mechanism, documents its method and makes its limits explicit.</p>
   </header>
   <section className="ve-research-areas">
    <p className="ve-kicker">A CONNECTED RESEARCH QUESTION</p>
@@ -30,7 +30,7 @@ export function ResearchIndexEditorial() {
   </section>
   <section className="ve-research-method" id="programme">
    <p className="ve-kicker">THE LONG-TERM PROGRAMME</p>
-   <div><h2>Reliability is a foundation, not the destination.</h2><p>More capable systems will require much more than reliable record handling: abstraction, compositional reasoning, continual learning, scientific discovery, planning and the ability to revise internal models. This public programme begins with one testable part of that work. We will expand the claims only when the evidence warrants it.</p><a href="/systems">See the implemented systems <ArrowMark/></a></div>
+   <div><h2>Reliability makes more ambitious work possible.</h2><p>Representation, compositional reasoning, learning, planning and scientific discovery remain open research problems. The current publications address a narrower set of foundations. The programme will broaden as methods and evidence justify doing so.</p><a href="/systems">See the implemented systems <ArrowMark/></a></div>
   </section>
  </div>;
 }

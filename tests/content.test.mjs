@@ -11,7 +11,11 @@ test('official identity and original research artwork exist',()=>{
  assert.equal(logo.subarray(8,12).toString('ascii'),'WEBP');
  for(const p of [
   'public/vishn-mark.svg',
-  'public/artwork/vishn-research-plate.svg',\n  'public/artwork/intelligence-field-plate.svg',\n  'public/artwork/decision-boundary.svg',\n  'public/artwork/evidence-history.svg',\n  'public/artwork/source-dependence.svg',
+  'public/artwork/vishn-research-plate.svg',
+  'public/artwork/intelligence-field-plate.svg',
+  'public/artwork/decision-boundary.svg',
+  'public/artwork/evidence-history.svg',
+  'public/artwork/source-dependence.svg',
   'public/artwork/intelligence-emergence.svg',
   'public/artwork/intelligence-atlas.svg',
   'public/artwork/decision-validity-plate.svg',

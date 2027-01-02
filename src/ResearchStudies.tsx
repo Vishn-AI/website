@@ -7,7 +7,8 @@ const Section = ({ n, title, children }: SectionProps) => <section className="rp
 const Repo = ({ path, children }: { path: string; children: React.ReactNode }) => <a href={`https://github.com/Vishn-AI/research/blob/main/${path}`} target="_blank" rel="noreferrer">{children} <ArrowMark/></a>;
 const Frame = ({ title, date, status, abstract, documentTitle, children }: { title: string; date: string; status: string; abstract: string; documentTitle?: string; children: React.ReactNode }) => <article className="research-paper-page"><title>{documentTitle ?? `${title} / Vishn`}</title>
   <header className="rp-header"><a className="rp-back" href="/research">Back to research</a><p className="rp-kicker">VISHN RESEARCH / SYNTHETIC EVALUATION</p><h1>{title}</h1><p className="rp-abstract">{abstract}</p><div className="rp-meta"><span>RESEARCH REPORT</span><span>{date}</span><span>SYNTHETIC EVALUATION</span><span>VERSION 0.1</span></div></header>
-  <div className="rp-status"><strong>Evidence status</strong><span>{status}</span></div>
+  <figure className="ar-article-image"><img src={title.toLowerCase().includes('correlated') ? '/editorial/source-dependence.svg' : title.toLowerCase().includes('evidence') ? '/editorial/evidence-revision.svg' : '/editorial/intelligence-field.svg'} alt="Original editorial illustration accompanying this research report." /></figure>
+  <div className="rp-status"><strong>Research status</strong><span>{status}</span></div>
   <ResearchReadingLayout>{children}</ResearchReadingLayout>
   <footer className="rp-footer"><span>VISHN RESEARCH / RESEARCH REPORT</span><a href="/research">Return to research index</a><a href="https://github.com/Vishn-AI/research" target="_blank" rel="noreferrer">Inspect research repository</a></footer>
 </article>;

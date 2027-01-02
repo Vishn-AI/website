@@ -16,8 +16,7 @@ const papers = [
 export function ResearchIndexEditorial() {
   return <div className="v-research-editorial">
     <header className="ve-research-hero">
-      <p className="ve-kicker">VISHN / RESEARCH</p>
-      <p className="ve-research-truth">We study the foundations of intelligent systems: how they represent the world, reason from evidence, learn reusable methods and act under changing conditions.</p>
+      <p className="ve-research-truth"><strong>Questions about intelligence, studied at the level of their mechanisms.</strong> Our research examines representation, reasoning, memory, learning and agency through mathematical analysis, executable models and controlled experiments.</p>
     </header>
     <section className="ve-research-areas">
       <p className="ve-kicker">RESEARCH AREAS</p>

@@ -41,6 +41,7 @@ export function HomePage2027(){
    <p className="ar-lede">Vishn studies the mathematical and computational foundations of intelligent systems: how they represent a changing world, reason from evidence, acquire reusable methods and act with verifiable results.</p>
    <div className="ar-actions"><Action href="/research" primary>Explore our research</Action><Action href="/systems">Explore our systems</Action></div>
   </header>
+  <figure className="ar-home-visual ar-wrap"><img src="/editorial/intelligence-field.svg" alt="A collage of classical sculpture, architectural forms, botanical structures and geometric study." /></figure>
 
   <section className="ar-home-purpose">
    <div className="ar-wrap ar-purpose-inner">
@@ -107,6 +108,7 @@ export function CompanyPage2027(){
    <p className="ar-lede">Developing the mathematical and computational foundations of intelligent systems.</p>
    <p className="ar-intro">Vishn brings together questions from mathematics, computer science and experimental engineering to study how intelligent systems work—and how their capabilities can be examined.</p>
   </header>
+  <figure className="ar-company-visual ar-wrap"><img src="/editorial/clouds.svg" alt="A quiet study of cloud forms in a warm, muted sky." /></figure>
   <section className="ar-company-purpose">
    <div className="ar-wrap">
     <Eyebrow>OUR PURPOSE</Eyebrow>

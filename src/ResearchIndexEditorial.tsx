@@ -1,8 +1,8 @@
 const papers = [
   {kind:'FORMAL ANALYSIS',date:'30 DECEMBER 2026',title:'The validation-to-effect gap in delegated action',summary:'A formal model of the conditions that must remain true when an operation takes effect, not only when it is approved.',href:'/research/decision-validity',image:'/artwork/editorial-decision.svg',alt:'An architectural study of decision and effect.'},
-  {kind:'CONTROLLED SIMULATION',date:'24 DECEMBER 2026',title:'Evidence-bound decisions under delayed correction',summary:'A controlled study of how late-arriving corrections change the evidence supporting an operational decision.',href:'/research/evidence-bound-decisions',image:'/artwork/editorial-evidence.svg',alt:'An editorial still life of research records.'},
+  {kind:'CONTROLLED SIMULATION',date:'24 DECEMBER 2026',title:'Evidence-bound decisions under delayed correction',summary:'A controlled study of how late-arriving corrections change the evidence supporting an operational decision.',href:'/research/evidence-bound-decisions',image:'/artwork/editorial-evidence.svg',alt:'An editorial study of changing research records.'},
   {kind:'SEMANTIC STUDY',date:'21 DECEMBER 2026',title:'Bitemporal authority selection',summary:'Six constructed histories test how valid time and transaction time affect the selection of authoritative records.',href:'/research/exp-003',image:'/artwork/editorial-sources.svg',alt:'An archival study of provenance.'},
-  {kind:'SYNTHETIC STUDY',date:'23 DECEMBER 2026',title:'When many reports are only one source',summary:'An investigation of how shared origins change the evidential weight of apparently separate reports.',href:'/research/correlated-evidence',image:'/artwork/editorial-representation.svg',alt:'An abstract study of source relationships.'},
+  {kind:'SYNTHETIC STUDY',date:'23 DECEMBER 2026',title:'When many reports are only one source',summary:'An investigation of how shared origins change the evidential weight of apparently separate reports.',href:'/research/correlated-evidence',image:'/artwork/editorial-representation.svg',alt:'A study of source relationships.'},
   {kind:'BOUNDED EVALUATION',date:'26 DECEMBER 2026',title:'Temporal outcome verification under incomplete evidence',summary:'A finite control-environment evaluation of intervention learning when observations are incomplete.',href:'/research/vishn-r001',image:'/artwork/plate-verification.svg',alt:'A formal construction representing verification.'},
   {kind:'COMPOSITIONAL INDUCTION',date:'30 DECEMBER 2026',title:'Compositional program induction',summary:'A bounded experiment on identifying primitive transformations and composing them on held-out programs.',href:'/research/comp-001',image:'/artwork/plate-geometry.svg',alt:'A geometric study of composition.'},
   {kind:'RESEARCH INFRASTRUCTURE',date:'24 DECEMBER 2026',title:'An evidence-gated runtime for controlled research',summary:'A technical record of an experiment runtime, its evidence ledger and the limits of what it can establish.',href:'/research/genesis-001',image:'/artwork/plate-memory.svg',alt:'A study of persistent research records.'},
@@ -16,7 +16,8 @@ const papers = [
 export function ResearchIndexEditorial() {
   return <div className="v-research-editorial">
     <header className="ve-research-hero">
-      <h1 className="ve-research-truth"><strong>Questions about intelligence, studied at the level of their mechanisms.</strong> Our research examines representation, reasoning, memory, learning and agency through mathematical analysis, executable models and controlled experiments.</h1>
+      <h1 className="ve-research-truth">Understanding intelligence requires more than a convincing answer.</h1>
+      <p className="ve-research-introduction">We study how intelligent systems represent the world, reason from evidence, learn reusable methods and act under changing conditions. Our work moves between mathematical analysis, executable models and controlled experiments.</p>
     </header>
     <section className="ve-research-areas">
       <p className="ve-kicker">RESEARCH AREAS</p>

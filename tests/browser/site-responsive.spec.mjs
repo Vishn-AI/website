@@ -78,8 +78,14 @@ for(const route of routes) for(const width of viewports) test(route.name+' rende
  }else{
   await expect(page.locator('.vh-nav').first()).toBeHidden();
   await expect(page.locator('.vh-nav-right')).toBeHidden();
-  await expect(page.locator('.vh-menu-toggle')).toHaveCount(0);
-  await expect(page.locator('#mobile-primary-navigation')).toHaveCount(0);
+  const menu=page.getByRole('button',{name:'Menu'});
+  await expect(menu).toBeVisible();
+  await menu.click();
+  const mobileNav=page.locator('#mobile-primary-navigation');
+  await expect(mobileNav).toBeVisible();
+  for(const label of primary) await expect(mobileNav.getByRole('link',{name:new RegExp(label)})).toBeVisible();
+  await page.getByRole('button',{name:'Close'}).click();
+  await expect(mobileNav).toHaveCount(0);
  }
 
  if(route.path==='/'){

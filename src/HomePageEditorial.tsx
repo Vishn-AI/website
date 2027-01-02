@@ -2,52 +2,47 @@ import { ArrowMark } from './components/ArrowMark';
 const Arrow = () => <ArrowMark/>;
 
 export function HomePageEditorial() {
-  return <div className="v-editorial-page v-home-editorial">
-    <header className="ve-home-hero">
-      <div className="ve-home-copy">
-        <p className="ve-kicker">VISHN / INTELLIGENCE</p>
-        <h1>Understanding intelligence. Building what follows.</h1>
-        <p className="ve-deck">We investigate the principles that let intelligent systems form models, learn from evidence and act reliably in a changing world.</p>
-        <p className="ve-body">Vishn is an independent research and engineering initiative. Our work moves from mathematical questions to implemented systems, with experiments that make each claim open to scrutiny.</p>
-        <div className="ve-actions"><a className="ve-link ve-link-solid" href="/research">Explore our research <Arrow/></a><a className="ve-link" href="/company">About Vishn <Arrow/></a></div>
+  return <div className="v-editorial-page vh-home-rebuilt">
+    <header className="vh-home-hero">
+      <div className="vh-home-hero-inner">
+        <p className="vh-home-kicker">VISHN / INDEPENDENT RESEARCH AND ENGINEERING</p>
+        <h1>Understanding intelligence. Building the systems that follow.</h1>
+        <p className="vh-home-deck">We study the principles that let intelligent systems form useful models, reason from evidence, learn beyond experience and act reliably in a changing world.</p>
+        <div className="vh-home-actions">
+          <a className="vh-home-primary" href="/research">Explore research <Arrow/></a>
+          <a className="vh-home-secondary" href="/systems">Explore systems <Arrow/></a>
+        </div>
       </div>
-      <figure className="ve-hero-figure">
-        <img src="/editorial/intelligence-field.svg" alt="An original study of connected structures and relationships."/>
-        <figcaption><span>VISHN / INTELLIGENCE</span><span>FIELD STUDY 01</span></figcaption>
-      </figure>
     </header>
 
-    <section className="ve-introduction">
-      <div className="ve-section-label"><p className="ve-kicker">THE WORK</p><span>01 — 02</span></div>
-      <div className="ve-introduction-copy">
-        <h2>Progress requires more than a convincing answer.</h2>
-        <p>A capable system must represent the problem, distinguish observation from assumption, revise its conclusions when evidence changes and establish whether its actions achieved the intended result.</p>
-        <p>We study these capabilities as connected technical problems. The research programme records the questions and evidence; the systems programme turns selected mechanisms into working software.</p>
+    <section className="vh-home-statement">
+      <p className="vh-home-label">THE PURPOSE</p>
+      <div>
+        <h2>Progress is measured in what a system can establish, not what it can say.</h2>
+        <p>Intelligence is a problem of representation, reasoning, memory, learning and action. Vishn approaches it as an engineering and scientific discipline: define the problem, build the mechanism, test the result and preserve the evidence.</p>
       </div>
     </section>
 
-    <section className="ar-home-directions">
-      <div className="ar-wrap">
-        <p className="ar-eyebrow">RESEARCH AND ENGINEERING</p>
-        <div className="ar-direction-list">
-          <article>
-            <span>01</span>
-            <div>
-              <h2>Research the foundations.</h2>
-              <p>We define questions, formalise assumptions and test hypotheses. Each publication distinguishes established results from experiments, limitations and open work.</p>
-              <a className="ar-action" href="/research">Explore research <Arrow/></a>
-            </div>
-          </article>
-          <article>
-            <span>02</span>
-            <div>
-              <h2>Engineer the mechanisms.</h2>
-              <p>We implement selected ideas as inspectable systems, with explicit state, bounded execution and independent checks on consequential results.</p>
-              <a className="ar-action" href="/systems">Explore systems <Arrow/></a>
-            </div>
-          </article>
-        </div>
+    <section className="vh-home-research-engineering">
+      <div className="vh-re-heading">
+        <p className="vh-home-label">RESEARCH AND ENGINEERING</p>
+        <h2>Two disciplines. One continuous effort.</h2>
       </div>
+      <div className="vh-re-grid">
+        <article>
+          <span className="vh-re-number">01</span>
+          <h3>Research the foundations.</h3>
+          <p>We investigate the mathematical and computational questions beneath intelligent behaviour. We formalise assumptions, construct experiments and publish results with their limitations.</p>
+          <a href="/research">Explore research <Arrow/></a>
+        </article>
+        <article>
+          <span className="vh-re-number">02</span>
+          <h3>Engineer the mechanisms.</h3>
+          <p>We turn selected ideas into working systems. Each implementation is built to be inspected, tested and improved against explicit requirements and observable outcomes.</p>
+          <a href="/systems">Explore systems <Arrow/></a>
+        </article>
+      </div>
+      <p className="vh-re-footnote">FROM FIRST PRINCIPLES TO TESTABLE SYSTEMS</p>
     </section>
   </div>;
 }

@@ -90,7 +90,7 @@ for(const route of routes) for(const width of viewports) test(route.name+' rende
 
  if(route.path==='/'){
   await expect(heading).toContainText('Building a deeper account of intelligence.');
-  await expect(page.locator('.ve-reference-directions .ve-re-card')).toHaveCount(2);
+  await expect(page.locator('.ar-home-directions .ar-direction-list article')).toHaveCount(2);
   await expect(page.locator('.ve-publication')).toHaveCount(0);
  }
  if(route.path==='/research'){

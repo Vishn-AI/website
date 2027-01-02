@@ -13,7 +13,7 @@ const RepoLink = ({ path, children }: { path: string; children: React.ReactNode 
   <a href={`https://github.com/Vishn-AI/research/blob/main/${path}`} target="_blank" rel="noreferrer">{children} <Arrow/></a>
 );
 
-function ArticleFrame({ title, abstract, date, status, image, imageAlt, figureCaption, children }: {
+function ArticleFrame({ title, abstract, date, status, children }: {
   title: string; abstract: string; date: string; status: string; image: string; imageAlt: string; figureCaption: string; children: React.ReactNode
 }) {
   return <article className="research-paper-page"><title>{title} / Vishn</title>
@@ -24,7 +24,6 @@ function ArticleFrame({ title, abstract, date, status, image, imageAlt, figureCa
       <p className="rp-abstract">{abstract}</p>
       <div className="rp-meta"><span>VERSION 0.1</span><span>PUBLISHED {date}</span><span>RESEARCH NOTE</span><span>VISHN / RESEARCH</span></div>
     </header>
-    <figure className="rp-hero-figure"><img src={image} alt={imageAlt}/><figcaption><span>FIGURE 01</span><span>{figureCaption}</span></figcaption></figure>
     <div className="rp-status"><strong>Evidence status</strong><span>{status}</span></div>
     <div className="rp-body">{children}</div>
     <footer className="rp-footer">

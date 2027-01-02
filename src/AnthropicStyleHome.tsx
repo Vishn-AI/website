@@ -1,61 +1,49 @@
 const Arrow = () => <span aria-hidden="true">↗</span>;
-const Label = ({ children }: { children: string }) => <p className="v2-eyebrow">{children}</p>;
-
-const features = [
-  { code:'EXP-005', category:'FORMAL WORKING PAPER', title:'Decision validity at the boundary of action', text:'A formal model of the gap between validating an operation and the moment it takes effect. It defines conditional guarantees and the limits of observation-only checks.', status:'Formal model · Confirmatory experiment pending', href:'/research/exp-005', image:'/artwork/exp-005-validity-boundary.svg', alt:'A formal illustration of a decision passing through validation and an effect boundary.' },
-  { code:'EXP-004', category:'SYNTHETIC EXPERIMENT', title:'When several sources are not several witnesses', text:'A controlled simulation of correlated reports, shared origins and the conditions under which majority agreement becomes misleading.', status:'300,000 generated cases · Synthetic evaluation', href:'/research/exp-004', image:'/artwork/exp-004-correlated-evidence.svg', alt:'A diagram of evidence sources connected by shared origins.' },
-  { code:'COMP-001', category:'BOUNDED EXPERIMENT', title:'Learning a procedure from its examples', text:'A finite symbolic benchmark for inferring hidden transformations and composing them on programs not seen during training.', status:'Benchmark implemented · Reproducible CI run required', href:'/research/comp-001', image:'/artwork/comp-001-composition.svg', alt:'A diagram of symbolic operations composed into a new procedure.' }
+const investigations = [
+  { area: 'AGENCY & CONTROL', title: 'The validation-to-effect gap in delegated action', summary: 'A formal model of the interval between authorising an operation and its effect. It identifies the conditions required for a target to reject stale decisions, and separates prevention from postcondition verification.', status: 'Formal working paper · Confirmatory implementation pending', href: '/research/decision-validity', image: '/artwork/decision-boundary.svg', alt: 'A three-stage diagram of decision validation, target-side conditional commit and independent verification.' },
+  { area: 'EVIDENCE & MEMORY', title: 'Evidence-bound decisions under delayed correction', summary: 'A controlled simulation of records that arrive late, conflict with earlier assertions or are later corrected. It measures false authorisation alongside the cost of conservative blocking.', status: 'Synthetic evaluation · Generator-dependent results', href: '/research/evidence-bound-decisions', image: '/artwork/evidence-history.svg', alt: 'A layered timeline of evidence records, corrections and a decision snapshot.' },
+  { area: 'SOURCE DEPENDENCE', title: 'When many reports are only one source', summary: 'A synthetic study of correlated reports and false corroboration. It examines how shared origins change the information carried by repeated observations.', status: 'Synthetic study · 100 seeds · 300,000 generated cases', href: '/research/correlated-evidence', image: '/artwork/source-dependence.svg', alt: 'A branching diagram showing many reports derived from a smaller number of common sources.' }
 ];
 const areas = [
-  { title:'Representation and reasoning', text:'How a system builds useful models of its environment, draws conclusions and recognises when its assumptions no longer fit.', href:'/research/general-intelligence' },
-  { title:'Evidence and memory', text:'How information retains its source, context and history—and how conclusions change when the record changes.', href:'/research/exp-003' },
-  { title:'Learning and generalisation', text:'When experience becomes a reusable capability, and whether it survives unfamiliar tasks and conditions.', href:'/research/comp-001' },
-  { title:'Agency and verification', text:'What must remain true when a decision becomes an external action, and how the resulting state can be checked.', href:'/research/exp-005' }
+  ['Representation', 'How should a system encode the structure of a problem, preserve relevant relationships and recognise when its model no longer applies?'],
+  ['Evidence and memory', 'How should information retain its origin, authority, time and uncertainty as the underlying record changes?'],
+  ['Learning and transfer', 'When does experience become a reusable method, and how can transfer be tested beyond familiar examples?'],
+  ['Agency and control', 'What must remain true when reasoning becomes action, and how can the resulting state be independently established?']
 ];
-
 export function AnthropicStyleHome() {
-  return <main className="anth-home">
-    <section className="anth-hero">
-      <div className="anth-hero-kicker"><span>VISHN</span><span>INDEPENDENT RESEARCH IN INTELLIGENCE</span></div>
-      <div className="anth-hero-content">
-        <div className="anth-hero-copy">
-          <Label>MATHEMATICS · COMPUTATION · INTELLIGENCE</Label>
-          <h1>Understanding intelligence, from its underlying mechanisms to its real-world consequences.</h1>
-          <p>Vishn is an independent research and engineering effort studying how intelligent systems represent information, learn from experience, reason across problems and act in changing environments.</p>
-          <div className="anth-hero-actions"><a className="anth-button-primary" href="/research">Explore our research <Arrow/></a><a className="anth-text-link" href="/company">About Vishn <Arrow/></a></div>
-        </div>
-        <figure className="anth-hero-visual">
-          <img src="/artwork/research-hero-collage.svg" alt="An original visual study of connected mathematical structures, evidence and changing states."/>
-          <figcaption><span>VISHN / RESEARCH</span><span>REPRESENTATION · EVIDENCE · STATE</span></figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <section className="anth-feature-band">
-      <div className="anth-feature-copy"><Label>THE RESEARCH PROGRAMME</Label><h2>Intelligence is not a single capability.</h2><p>Reasoning depends on representation. Learning depends on memory and feedback. Planning depends on a model of the world. Reliable action depends on authority and verification. We study these mechanisms separately, then examine how they work together.</p><a href="/research">Discover the research programme <Arrow/></a></div>
-      <div className="anth-feature-art"><img src="/artwork/research-capability-map.svg" alt="A visual map of interdependent capabilities in an intelligent system."/></div>
-    </section>
-
-    <section className="anth-announcements">
-      <div className="anth-section-heading"><div><Label>SELECTED RESEARCH</Label><h2>Questions, methods and evidence.</h2></div><a href="/research">View all research <Arrow/></a></div>
-      <div className="anth-announcement-list">{features.map(item=><article className="anth-announcement" key={item.code}>
-        <div className="anth-announcement-main"><div className="anth-announcement-meta"><span>{item.code}</span><span>{item.category}</span></div><h3><a href={item.href}>{item.title}</a></h3><p>{item.text}</p><div className="anth-announcement-status">{item.status}</div><a className="anth-text-link" href={item.href}>Read the research <Arrow/></a></div>
-        <a className="anth-announcement-image" href={item.href} aria-label={item.title}><img src={item.image} alt={item.alt}/></a>
-      </article>)}</div>
-    </section>
-
-    <section className="anth-areas">
-      <div className="anth-section-heading"><div><Label>AREAS OF INVESTIGATION</Label><h2>Explore the questions behind the work.</h2></div><p>Each area has its own questions, methods and standards of evidence. The research catalogue records how far each investigation has progressed.</p></div>
-      <div className="anth-area-grid">{areas.map((area,i)=><a className="anth-area" href={area.href} key={area.title}><span className="anth-area-number">0{i+1}</span><h3>{area.title}</h3><p>{area.text}</p><span className="anth-area-link">Explore area <Arrow/></span></a>)}</div>
-    </section>
-
-    <section className="anth-learn-more">
-      <div className="anth-section-heading"><div><Label>LEARN MORE</Label><h2>How the work is organised.</h2></div></div>
-      <div className="anth-learn-grid">
-        <a href="/policy"><span>01 / STANDARD</span><h3>Research integrity and evaluation</h3><p>How we distinguish proposals, implementations, experiments and results.</p><b>Read the standard <Arrow/></b></a>
-        <a href="/systems"><span>02 / ENGINEERING</span><h3>Systems for persistent intelligence</h3><p>The engineering foundations, current implementation and open limitations.</p><b>Explore systems <Arrow/></b></a>
-        <a href="/company"><span>03 / COMPANY</span><h3>An independent research effort</h3><p>The questions that guide Vishn and the way the work proceeds.</p><b>About Vishn <Arrow/></b></a>
-      </div>
-    </section>
-  </main>;
+ return <main className="vishn-site vishn-home">
+  <section className="v-home-hero v-container">
+   <div className="v-kicker"><span>VISHN</span><span>INDEPENDENT RESEARCH IN INTELLIGENCE</span></div>
+   <div className="v-hero-grid">
+    <div className="v-hero-copy">
+     <p className="v-eyebrow">MATHEMATICS · COMPUTATION · INTELLIGENCE</p>
+     <h1>We study the foundations of intelligence—and what it takes to make intelligent systems reliable.</h1>
+     <p className="v-hero-deck">Vishn is an independent research and engineering initiative investigating how intelligent systems represent the world, form and revise knowledge, learn reusable methods, and act under changing conditions.</p>
+     <p className="v-hero-body">We develop formal accounts, build working mechanisms and test them against explicit alternatives. We publish the evidence, the assumptions and the limits of each result.</p>
+     <div className="v-actions"><a className="v-button" href="/research">Explore the research <Arrow/></a><a className="v-underlink" href="/company">About Vishn <Arrow/></a></div>
+    </div>
+    <figure className="v-hero-art"><img src="/artwork/intelligence-field-plate.svg" alt="An original mathematical illustration of a changing system, its observations and a model of its state."/><figcaption><span>VISHN / RESEARCH</span><span>MODELS · EVIDENCE · ACTION</span></figcaption></figure>
+   </div>
+   <div className="v-proof-strip"><span>FORMAL QUESTIONS</span><span>CONTROLLED EVIDENCE</span><span>REPRODUCIBLE METHODS</span></div>
+  </section>
+  <section className="v-thesis">
+   <div className="v-container v-two-col"><div><p className="v-eyebrow">THE CENTRAL QUESTION</p><h2>How can a system know what is true, what has changed, and what it is justified in doing?</h2></div><div className="v-prose"><p>Intelligent behaviour depends on more than producing a plausible answer. A system needs representations that preserve relevant structure, evidence that can be traced and revised, learning that survives unfamiliar conditions, and mechanisms that keep action within the limits of current authority.</p><p>These are connected problems. We study their foundations and the interfaces between them.</p></div></div>
+  </section>
+  <section className="v-container v-selected">
+   <div className="v-section-head"><div><p className="v-eyebrow">SELECTED RESEARCH</p><h2>Three investigations. Explicit claims.</h2></div><p>Our current public record focuses on evidence and reliable action. Each paper distinguishes formal implications from synthetic findings and identifies the work still required.</p></div>
+   <div className="v-paper-list">{investigations.map((item,i)=><article className="v-paper-row" key={item.href}>
+    <a className="v-paper-image" href={item.href}><img src={item.image} alt={item.alt}/></a>
+    <div className="v-paper-copy"><p className="v-paper-meta"><span>0{i+1}</span><span>{item.area}</span></p><h3><a href={item.href}>{item.title}</a></h3><p>{item.summary}</p><div className="v-paper-status">{item.status}</div><a className="v-underlink" href={item.href}>Read the paper <Arrow/></a></div>
+   </article>)}</div>
+   <a className="v-section-link" href="/research">View the research programme <Arrow/></a>
+  </section>
+  <section className="v-areas-band"><div className="v-container">
+   <div className="v-section-head"><div><p className="v-eyebrow">AREAS OF INVESTIGATION</p><h2>Four foundations. One connected problem.</h2></div><p>Representation shapes reasoning. Evidence shapes learning. Learning shapes what can transfer. Control determines whether a decision remains valid in the world.</p></div>
+   <div className="v-area-grid">{areas.map(([name,copy],i)=><article key={name}><span>0{i+1}</span><h3>{name}</h3><p>{copy}</p></article>)}</div>
+  </div></section>
+  <section className="v-container v-method">
+   <div><p className="v-eyebrow">HOW WE WORK</p><h2>Make the question precise. Make the result inspectable.</h2></div>
+   <div className="v-prose"><p>We state the claim before the test. We define assumptions, compare against credible baselines, preserve the protocol and report negative results. A proof, a synthetic experiment and a deployed system answer different questions; we do not present one as another.</p><a className="v-underlink" href="/policy">Read our research standard <Arrow/></a></div>
+  </section>
+ </main>;
 }

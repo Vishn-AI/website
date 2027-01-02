@@ -21,13 +21,12 @@ function collectSections(nodes: ReactNode): SectionInfo[] {
 
 export function ResearchReadingLayout({ children }: { children: ReactNode }) {
   const sections = collectSections(children);
-
   return <div className="rp-reading-layout">
     {sections.length > 2 && <aside className="rp-toc" aria-label="On this page">
       <p>IN THIS ARTICLE</p>
-      {sections.map(section => <a key={section.id} href={`#${section.id}`}>
+      <div className="rp-toc-links">{sections.map(section => <a key={section.id} href={`#${section.id}`}>
         <span>{section.number}</span><span>{section.title}</span>
-      </a>)}
+      </a>)}</div>
     </aside>}
     <div className="rp-reading-main">{children}</div>
   </div>;

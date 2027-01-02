@@ -33,7 +33,7 @@ export function SiteHeader() {
         {navigation.slice(0, 2).map(link => <a key={link.href} href={link.href}>{link.label}</a>)}
       </nav>
       <a className="vh-brand" href="/" aria-label="Vishn home">
-        <span className="vh-brand-word">V<span className="vh-brand-bend">/</span>SHN</span>
+        <span className="vh-brand-word" aria-label="V/SHN">V<span className="vh-brand-bend">/</span>SHN</span>
         <img className="vh-brand-logo" src="/vishn-mark.svg" alt="" width="28" height="28" />
       </a>
       <nav className="vh-nav vh-nav-right" aria-label="Primary navigation">

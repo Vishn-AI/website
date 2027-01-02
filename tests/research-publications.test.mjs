@@ -41,10 +41,11 @@ test('each publication exposes its category, date, summary and original image',(
 });
 
 test('article pages use a consistent long-form reading system and the custom link mark',()=>{
- const css=read('src/styles/anthropic-anatomy-2027.css');
+ const css=read('src/styles/vishn-editorial-master.css');
  const arrow=read('src/components/ArrowMark.tsx');
  for(const token of ['.rp-header','.rp-reading-layout','.rp-section','.rp-footer','.ar-article-image']) assert.ok(css.includes(token),token);
- assert.ok(css.includes('.rp-toc{display:none!important}'));
- assert.ok(arrow.includes('<svg'));
+ assert.ok(css.includes('.rp-toc{position:sticky!important'));
+ assert.ok(arrow.includes('an-link-mark'));
+ assert.ok(!arrow.includes('<svg'));
  for(const path of ['src/ResearchStudies.tsx','src/ResearchArticles.tsx','src/GeneralIntelligenceProgrammePage.tsx','src/ConjecturesPage.tsx']) assert.ok(read(path).includes('ArrowMark'),path);
 });

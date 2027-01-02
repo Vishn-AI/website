@@ -46,7 +46,7 @@ test('the homepage opens with the approved thesis and retains the institutional 
 
 test('original research artwork contains no embedded text and is used at editorial card proportions',()=>{
  const pages=read('src/EditorialPages2027.tsx'),css=read('src/styles/vishn-editorial-master.css');
- for(const path of ['public/editorial/intelligence-field.svg','public/editorial/decision-boundary.svg','public/editorial/evidence-revision.svg','public/editorial/source-dependence.svg','public/editorial/clouds.svg','public/editorial/spiral.svg']){
+ for(const path of ['public/editorial/intelligence-field.svg','public/editorial/decision-boundary.svg','public/editorial/evidence-revision.svg','public/editorial/source-dependence.svg','public/editorial/clouds.svg','public/editorial/research-program-induction.svg']){
   const svg=read(path);
   assert.ok(svg.startsWith('<svg'),path);
   assert.ok(!/<text[\s>]/i.test(svg),path+' contains embedded text');
@@ -55,7 +55,7 @@ test('original research artwork contains no embedded text and is used at editori
  for(const image of ['/editorial/research-decision-validity.svg','/editorial/research-evidence-revision.svg','/editorial/research-source-dependence.svg']) assert.ok(pages.includes(image),image);
  assert.ok(pages.includes('ar-home-visual'));
  assert.ok(pages.includes('ar-company-visual'));
- assert.ok(read('src/GeneralIntelligenceProgrammePage.tsx').includes('/editorial/spiral.svg'));
+ assert.ok(read('src/GeneralIntelligenceProgrammePage.tsx').includes('/editorial/research-program-induction.svg'));
  assert.ok(css.includes('.ar-home-visual'));
  assert.ok(css.includes('.ar-publication-image'));
  assert.ok(css.includes('aspect-ratio:1.62/1') || css.includes('aspect-ratio:1.62 / 1'));

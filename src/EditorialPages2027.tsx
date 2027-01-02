@@ -114,7 +114,7 @@ export function CompanyPage2027(){
     <Eyebrow>OUR PURPOSE</Eyebrow>
     <h2>Make progress by turning difficult questions into testable capabilities.</h2>
     <p>We study how an intelligent system represents changing state, preserves provenance, distinguishes independent evidence from repeated reports, and checks that the grounds for an action still hold when it takes effect. These are small problems compared with general intelligence. They are concrete enough to formalise, implement and test.</p>
-    <p>Superintelligence is a research direction, not a product claim. We will describe a capability as established only when an implementation and an independent evaluation support that description.</p>
+    <p>A research direction is not a product claim. We will describe a capability as established only when an implementation and an independent evaluation support that description.</p>
    </div>
   </section>
   <section className="ar-company-method">

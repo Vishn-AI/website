@@ -9,102 +9,102 @@ const routes = {
   systems: {
     file: "systems.html", path: "/systems", title: "Systems / Vishn",
     description: "The current engineering foundation and its documented capability boundaries.",
-    image: "/artwork/intelligence-field-plate.svg"
+    image: "/artwork/editorial-intelligence.svg"
   },
   research: {
     file: "research.html", path: "/research", title: "Research / Vishn",
     description: "A research programme examining representation, evidence, learning and reliable action through formal models, controlled experiments and technical work.",
-    image: "/artwork/intelligence-field-plate.svg"
+    image: "/artwork/editorial-intelligence.svg"
   },
   "research/general-intelligence": {
     file: "research/general-intelligence/index.html", path: "/research/general-intelligence",
     title: "General intelligence / Vishn",
     description: "A research agenda for representation, reasoning, memory, learning, planning, scientific discovery and broad capability evaluation.",
-    image: "/artwork/intelligence-field-plate.svg"
+    image: "/artwork/editorial-intelligence.svg"
   },
   "research/exp-002": {
     file: "research/exp-002/index.html", path: "/research/exp-002",
     title: "Evidence-bound decisions / Vishn",
     description: "A 50,000-case synthetic study of evidence-bound decisions under delayed corrections, reporting false authorisation and blocking costs separately.",
-    image: "/artwork/evidence-revision-editorial.svg", type: "article"
+    image: "/artwork/editorial-evidence.svg", type: "article"
   },
   "research/exp-003": {
     file: "research/exp-003/index.html", path: "/research/exp-003",
     title: "Bitemporal authority selection / Vishn",
     description: "A six-history semantic counterexample study of valid time, transaction time and authority-ranked evidence.",
-    image: "/artwork/evidence-revision-editorial.svg", type: "article", publishedTime: "2026-12-21"
+    image: "/artwork/editorial-evidence.svg", type: "article", publishedTime: "2026-12-21"
   },
   "research/exp-004": {
     file: "research/exp-004/index.html", path: "/research/exp-004",
     title: "Correlated evidence / Vishn",
     description: "A 300,000-case synthetic study of source dependence and evidence aggregation under known copying conditions.",
-    image: "/artwork/correlated-evidence-editorial.svg", type: "article", publishedTime: "2026-12-23"
+    image: "/artwork/editorial-sources.svg", type: "article", publishedTime: "2026-12-23"
   },
   "research/exp-006": {
     file: "research/exp-006/index.html", path: "/research/exp-006",
     title: "Provenance-aware operational state / Vishn",
     description: "A synthetic pilot and negative result for provenance-aware temporal state under operational faults.",
-    image: "/artwork/correlated-evidence-editorial.svg", type: "article", publishedTime: "2026-12-24"
+    image: "/artwork/editorial-sources.svg", type: "article", publishedTime: "2026-12-24"
   },
   "research/vishn-r001": {
     file: "research/vishn-r001/index.html", path: "/research/vishn-r001",
     title: "Verified intervention learning / Vishn",
     description: "A bounded synthetic evaluation of postcondition-verified intervention learning in a finite control environment.",
-    image: "/artwork/intelligence-field-plate.svg", type: "article", publishedTime: "2026-12-26"
+    image: "/artwork/editorial-intelligence.svg", type: "article", publishedTime: "2026-12-26"
   },
   policy: {
     file: "policy.html", path: "/policy", title: "Policy / Vishn",
     description: "The standards Vishn intends its research, engineering, public claims, data practices and controlled execution to meet.",
-    image: "/artwork/correlated-evidence-editorial.svg"
+    image: "/artwork/editorial-sources.svg"
   },
   conjectures: {
     file: "conjectures.html", path: "/conjectures", title: "Conjectures / Vishn",
     description: "Open research propositions from Vishn, each stated with a test that could revise or reject it.",
-    image: "/artwork/evidence-revision-editorial.svg"
+    image: "/artwork/editorial-evidence.svg"
   },
   company: {
     file: "company.html", path: "/company", title: "Company / Vishn",
     description: "Vishn investigates the principles that let intelligent systems form useful models, learn from evidence and act reliably.",
-    image: "/artwork/intelligence-field-plate.svg"
+    image: "/artwork/editorial-intelligence.svg"
   },
   "research/decision-validity": {
     file: "research/decision-validity/index.html", path: "/research/decision-validity",
     title: "The validation-to-effect gap / Vishn",
     description: "A formal model of decision validity when delegated actions cross a changing state boundary.",
-    image: "/artwork/decision-validity-editorial.svg", type: "article", publishedTime: "2026-12-30"
+    image: "/artwork/editorial-decision.svg", type: "article", publishedTime: "2026-12-30"
   },
   "research/evidence-bound-decisions": {
     file: "research/evidence-bound-decisions/index.html", path: "/research/evidence-bound-decisions",
     title: "Evidence-bound decisions / Vishn",
     description: "A controlled simulation of decisions under delayed evidence correction, including the cost of conservative blocking.",
-    image: "/artwork/evidence-revision-editorial.svg", type: "article", publishedTime: "2026-12-24"
+    image: "/artwork/editorial-evidence.svg", type: "article", publishedTime: "2026-12-24"
   },
   "research/correlated-evidence": {
     file: "research/correlated-evidence/index.html", path: "/research/correlated-evidence",
     title: "When many reports are only one source / Vishn",
     description: "A synthetic study of source dependence and false corroboration in aggregated reports.",
-    image: "/artwork/correlated-evidence-editorial.svg", type: "article", publishedTime: "2026-12-23"
+    image: "/artwork/editorial-sources.svg", type: "article", publishedTime: "2026-12-23"
   },
   "research/exp-005": {
     file: "research/exp-005/index.html", path: "/research/exp-005",
     title: "Decision validity / Vishn",
     description: "A formal working paper on the validation-to-effect gap in delegated software agents.",
-    image: "/artwork/intelligence-field-plate.svg", type: "article", publishedTime: "2026-12-30"
+    image: "/artwork/editorial-intelligence.svg", type: "article", publishedTime: "2026-12-30"
   },
-  "research/genesis-001": { file: "research/genesis-001/index.html", path: "/research/genesis-001", title: "Research execution runtime / Vishn", description: "A technical record of the evidence-gated experiment runtime and its current limits.", image: "/artwork/intelligence-field-plate.svg", type: "article", publishedTime: "2026-12-24" },
-  "research/vsk-001": { file: "research/vsk-001/index.html", path: "/research/vsk-001", title: "Bounded task execution kernel / Vishn", description: "A technical record of the bounded task-execution kernel and its current limits.", image: "/artwork/intelligence-field-plate.svg", type: "article", publishedTime: "2026-12-24" },
-  "research/ced-001": { file: "research/ced-001/index.html", path: "/research/ced-001", title: "Declarative state model / Vishn", description: "A technical record of a finite declarative formalism for typed entities, state, guarded transitions and invariants.", image: "/artwork/evidence-revision-editorial.svg", type: "article", publishedTime: "2026-12-24" },
+  "research/genesis-001": { file: "research/genesis-001/index.html", path: "/research/genesis-001", title: "Research execution runtime / Vishn", description: "A technical record of the evidence-gated experiment runtime and its current limits.", image: "/artwork/editorial-intelligence.svg", type: "article", publishedTime: "2026-12-24" },
+  "research/vsk-001": { file: "research/vsk-001/index.html", path: "/research/vsk-001", title: "Bounded task execution kernel / Vishn", description: "A technical record of the bounded task-execution kernel and its current limits.", image: "/artwork/editorial-intelligence.svg", type: "article", publishedTime: "2026-12-24" },
+  "research/ced-001": { file: "research/ced-001/index.html", path: "/research/ced-001", title: "Declarative state model / Vishn", description: "A technical record of a finite declarative formalism for typed entities, state, guarded transitions and invariants.", image: "/artwork/editorial-evidence.svg", type: "article", publishedTime: "2026-12-24" },
   "research/comp-001": {
     file: "research/comp-001/index.html", path: "/research/comp-001",
     title: "Compositional program induction / Vishn",
     description: "A bounded experiment on identifying hidden primitive transformations and composing them on held-out programs.",
-    image: "/artwork/correlated-evidence-editorial.svg", type: "article", publishedTime: "2026-12-30"
+    image: "/artwork/editorial-sources.svg", type: "article", publishedTime: "2026-12-30"
   },
   "research/evidence-gated-evolution": {
     file: "research/evidence-gated-evolution/index.html", path: "/research/evidence-gated-evolution",
     title: "Evidence-gated evolution / Vishn",
     description: "An engineering research note on bounded candidate search, holdout evaluation and authorised policy promotion.",
-    image: "/artwork/intelligence-field-plate.svg", type: "article", publishedTime: "2026-12-30"
+    image: "/artwork/editorial-intelligence.svg", type: "article", publishedTime: "2026-12-30"
   }
 };
 

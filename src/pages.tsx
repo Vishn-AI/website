@@ -22,7 +22,7 @@ export function ResearchPage() {
           <p className="vh-reference-body">Our work moves between formal models, implemented mechanisms and controlled experiments. Each paper states its assumptions, protocol, baselines, results and limitations. A simulation is not a deployment study; a formal implication is not an empirical finding.</p>
           <div className="research-index-hero-links"><a href="#publications">Read the research <Arrow/></a><a href="/policy">How we evaluate <Arrow/></a></div>
         </div>
-        <figure className="research-index-hero-art editorial-image-plate"><img src="/artwork/vishn-research-field.svg" alt="An original geometric research plate showing interacting systems, measured relations and state transitions."/><figcaption><span>FIG. 02</span><span>GEOMETRY OF INTERDEPENDENT SYSTEMS</span></figcaption></figure>
+        <figure className="research-index-hero-art editorial-image-plate"><img src="/artwork/intelligence-field-plate.svg" alt="An original geometric research plate showing interacting systems, measured relations and state transitions."/><figcaption><span>FIG. 02</span><span>GEOMETRY OF INTERDEPENDENT SYSTEMS</span></figcaption></figure>
       </div>
     </header>
 

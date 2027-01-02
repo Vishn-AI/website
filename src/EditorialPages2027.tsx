@@ -37,8 +37,8 @@ export function HomePage2027(){
  return <div className="ar-page ar-home">
   <header className="ar-home-hero ar-wrap">
    <Eyebrow>VISHN / RESEARCH AND ENGINEERING</Eyebrow>
-   <h1>Beyond the answer: the foundations of intelligence that can reason, learn and act.</h1>
-   <p className="ar-lede">Vishn is an independent research initiative studying how intelligent systems represent the world, form and revise beliefs, learn reusable methods and act under changing conditions.</p>
+   <h1>Research and engineering for intelligent systems.</h1>
+   <p className="ar-lede">Vishn is an independent research initiative working across mathematics, computation and the design of intelligent systems.</p>
    <div className="ar-actions"><Action href="/research" primary>Explore our research</Action><Action href="/systems">Explore our systems</Action></div>
   </header>
   <figure className="ar-home-visual ar-wrap"><img src="/editorial/intelligence-field.svg" alt="A collage of classical sculpture, architectural forms, botanical structures and geometric study." /></figure>
@@ -46,12 +46,12 @@ export function HomePage2027(){
   <section className="ar-home-purpose">
    <div className="ar-wrap ar-purpose-inner">
     <Eyebrow>THE QUESTION</Eyebrow>
-    <div><h2>Intelligence is more than producing a plausible answer.</h2><p>It must maintain a useful account of the world, distinguish observation from inference, revise conclusions when the evidence changes, and establish whether an action had the intended effect. These are connected problems. We study the mechanisms that make them tractable.</p></div>
+    <div><h2>The research connects several disciplines.</h2><p>The programme brings together questions from mathematics, computer science and the study of complex systems. Its central concerns are representation, reasoning, memory, learning and the relation between a decision and the action that follows.</p></div>
    </div>
   </section>
 
   <section className="ar-wrap ar-home-research">
-   <div className="ar-section-heading"><div><Eyebrow>SELECTED RESEARCH</Eyebrow><h2>The questions are specific. The evidence is available to inspect.</h2></div><p>Our current publications examine decision validity, evidence revision and the dependence between apparently separate sources.</p></div>
+   <div className="ar-section-heading"><div><Eyebrow>SELECTED RESEARCH</Eyebrow><h2>Current publications and technical studies.</h2></div><p>Our current publications examine decision validity, evidence revision and the dependence between apparently separate sources.</p></div>
    <PublicationGrid/>
    <div className="ar-section-end"><Action href="/research">View all research</Action></div>
   </section>
@@ -60,8 +60,8 @@ export function HomePage2027(){
    <div className="ar-wrap">
     <Eyebrow>RESEARCH AND ENGINEERING</Eyebrow>
     <div className="ar-direction-list">
-     <article><span>01</span><div><h2>Understand the mechanisms.</h2><p>We formulate research questions, develop mathematical models and test specific claims through controlled experiments.</p><Action href="/research">Research at Vishn</Action></div></article>
-     <article><span>02</span><div><h2>Build systems that can be examined.</h2><p>We develop computational systems around explicit state, bounded execution, evidence records and independent verification.</p><Action href="/systems">Systems at Vishn</Action></div></article>
+     <article><span>01</span><div><h2>Mathematical research.</h2><p>We formulate precise questions, state assumptions and use formal analysis or controlled experiments to examine them.</p><Action href="/research">Research at Vishn</Action></div></article>
+     <article><span>02</span><div><h2>Computational engineering.</h2><p>We implement selected ideas in software, with explicit state, defined interfaces and testable behaviour.</p><Action href="/systems">Systems at Vishn</Action></div></article>
     </div>
    </div>
   </section>
@@ -72,28 +72,28 @@ export function ResearchPage2027(){
  return <div className="ar-page ar-research">
   <header className="ar-page-hero ar-wrap">
    <Eyebrow>VISHN / RESEARCH</Eyebrow>
-   <h1>How can an intelligent system know, learn and act reliably?</h1>
-   <p className="ar-lede">We study the mechanisms behind representation, reasoning, memory, learning and action—and the conditions under which each can be trusted.</p>
-   <p className="ar-intro">Our work moves between mathematical analysis, executable models and controlled experiments. Each paper sets out its assumptions, methods, results and unresolved questions.</p>
+   <h1>Research in representation, evidence, learning and action.</h1>
+   <p className="ar-lede">The programme examines how intelligent systems form internal models, reason from information, acquire reusable methods and act under changing conditions.</p>
+   <p className="ar-intro">We use mathematical analysis, executable models and controlled experiments. Each publication describes its assumptions, method, findings and open questions.</p>
   </header>
 
   <section className="ar-research-areas">
    <div className="ar-wrap">
-    <div className="ar-section-heading"><div><Eyebrow>AREAS OF RESEARCH</Eyebrow><h2>Four connected problems.</h2></div><p>These areas organise the programme. They are not independent: reasoning depends on representation, learning depends on evidence, and action depends on a valid account of the world.</p></div>
+    <div className="ar-section-heading"><div><Eyebrow>AREAS OF RESEARCH</Eyebrow><h2>Four lines of inquiry.</h2></div><p>The areas overlap. A system's reasoning depends on its representations; learning depends on what it remembers; action depends on the quality of the model behind a decision.</p></div>
     <AreaList/>
    </div>
   </section>
 
   <section className="ar-wrap ar-publications">
-   <div className="ar-section-heading"><div><Eyebrow>PUBLICATIONS</Eyebrow><h2>Current research.</h2></div><p>These studies examine evidence, decision-making and the conditions that make an action valid. Each addresses a distinct mechanism; none is presented as a general solution.</p></div>
+   <div className="ar-section-heading"><div><Eyebrow>PUBLICATIONS</Eyebrow><h2>Research papers and technical studies.</h2></div><p>The current publications examine decision validity, delayed evidence correction and source dependence. Each study addresses a defined mechanism.</p></div>
    <PublicationGrid/>
   </section>
 
   <section className="ar-research-method">
    <div className="ar-wrap">
     <Eyebrow>METHOD</Eyebrow>
-    <h2>Different methods establish different things.</h2>
-    <p>A formal argument establishes what follows from stated assumptions. A simulation describes behaviour within a specified generator. An implementation record documents what has been built. We keep those forms of evidence distinct and publish the limits alongside the result.</p>
+    <h2>Methods and evidence.</h2>
+    <p>A proof establishes a result within its assumptions. A simulation reports behaviour under its model and inputs. An implementation record describes the software that exists. These forms of evidence answer different questions and are reported separately.</p>
     <Action href="/policy">Read our research principles</Action>
    </div>
   </section>
@@ -104,33 +104,33 @@ export function CompanyPage2027(){
  return <div className="ar-page ar-company">
   <header className="ar-page-hero ar-wrap">
    <Eyebrow>VISHN / COMPANY</Eyebrow>
-   <h1>Build dependable systems by solving concrete problems.</h1>
-   <p className="ar-lede">An independent research initiative developing the mathematical and computational foundations of intelligent systems.</p>
-   <p className="ar-intro">Our current research asks how a system can preserve the basis of a decision while evidence, authority and operational state change. We formalise the conditions, implement bounded mechanisms and test them against counterexamples. The public record is early; each paper describes what its method can establish and where it stops.</p>
+   <h1>An independent research and engineering initiative.</h1>
+   <p className="ar-lede">Research across mathematics, computation and intelligent systems.</p>
+   <p className="ar-intro">Our current work examines how evidence, authority and operational state affect a decision. We formalise specific conditions, implement bounded mechanisms and test them against counterexamples. The publications describe the scope of each result.</p>
   </header>
   <section className="ar-company-purpose">
    <div className="ar-wrap">
     <Eyebrow>OUR PURPOSE</Eyebrow>
-    <h2>Turn difficult questions into mechanisms that can be tested.</h2>
-    <p>A system should be able to show what it relied on, what it was permitted to do, and whether the world matched the expected result. Our first work examines evidence identity, changing authority, source dependence and verification at the point an operation takes effect. These are bounded questions with clear failure conditions.</p>
-    <p>A research direction is not a product claim. We will describe a capability as established only when an implementation and an independent evaluation support that description.</p>
+    <h2>Develop ideas into mechanisms that can be evaluated.</h2>
+    <p>A decision depends on information, permissions and the state of the environment. Our current engineering work examines how these elements can be represented and checked, particularly when information changes or several reports share the same origin.</p>
+    <p>Research proposals, implementations and evaluated capabilities are identified separately in our public records.</p>
    </div>
   </section>
   <section className="ar-company-method">
    <div className="ar-wrap">
     <Eyebrow>HOW WE WORK</Eyebrow>
-    <h2>Ask a precise question. Build the mechanism. Try to break it.</h2>
+    <h2>Research, implementation and evaluation.</h2>
     <div className="ar-three-columns">
-     <article><span>01</span><h3>Research</h3><p>Start with prior work. Define assumptions, competing explanations and the observation that would disprove the claim.</p></article>
-     <article><span>02</span><h3>Engineering</h3><p>Implement the mechanism with explicit state, narrow interfaces and records that can be inspected.</p></article>
-     <article><span>03</span><h3>Evaluation</h3><p>Compare against credible baselines, test unseen conditions and publish negative results as carefully as positive ones.</p></article>
+     <article><span>01</span><h3>Research</h3><p>Review the relevant literature, state assumptions and identify competing explanations.</p></article>
+     <article><span>02</span><h3>Engineering</h3><p>Build a bounded implementation with explicit state, defined interfaces and inspectable records.</p></article>
+     <article><span>03</span><h3>Evaluation</h3><p>Compare with relevant baselines, test held-out conditions and report positive, negative and inconclusive results.</p></article>
     </div>
    </div>
   </section>
   <section className="ar-company-record ar-wrap">
    <Eyebrow>PUBLIC RECORD</Eyebrow>
-   <h2>The work should be open to examination.</h2>
-   <p>Research papers, technical records and source repositories provide the material needed to inspect what has been proposed, implemented and evaluated.</p>
+   <h2>Research and engineering records.</h2>
+   <p>The publications, technical records and source repositories document the questions, implementations and evaluations produced by the programme.</p>
    <div className="ar-actions"><Action href="/research" primary>Explore the research</Action><Action href="https://github.com/Vishn-AI/VishnAI">Engineering repository</Action></div>
   </section>
  </div>;
@@ -151,12 +151,12 @@ export function PolicyPage2027(){
  return <div className="ar-page ar-policy">
   <header className="ar-page-hero ar-wrap">
    <Eyebrow>VISHN / PRINCIPLES</Eyebrow>
-   <h1>Research must withstand examination.</h1>
-   <p className="ar-lede">The standards that govern the questions we ask, the systems we build and the conclusions we publish.</p>
+   <h1>Principles for research and engineering.</h1>
+   <p className="ar-lede">The standards used in research design, software development, evaluation and public communication.</p>
    <p className="ar-intro">These principles apply to research design, implementation, evaluation, publication and correction.</p>
   </header>
   <section className="ar-policy-intro">
-   <div className="ar-wrap"><h2>Evidence governs the claim. Authority governs the action.</h2><p>A result should be no broader than the method that supports it. An action should be no broader than the authority that permits it. Both requirements apply throughout the work.</p></div>
+   <div className="ar-wrap"><h2>Claims follow the evidence. Actions follow explicit permission.</h2><p>A published result must follow from its method. An external action must remain within the permission granted for it.</p></div>
   </section>
   <section className="ar-wrap ar-policy-list">
    <Eyebrow>THE PRINCIPLES</Eyebrow>
@@ -177,12 +177,12 @@ export function SystemsPage2027(){
  return <div className="ar-page ar-systems">
   <header className="ar-page-hero ar-wrap">
    <Eyebrow>VISHN / SYSTEMS</Eyebrow>
-   <h1>A working foundation, with its boundaries in view.</h1>
-   <p className="ar-lede">VishnAI develops the independent core. VishnOps applies it to bounded business operations.</p>
-   <p className="ar-intro">The present system is not a general-purpose autonomous agent. It combines structured decision logic, registered specialist workflows, persistent operational state and evidence checks. The public product currently supports read-only investigations and review-ready outputs; live integrations and unattended external actions are not established.</p>
+   <h1>The current engineering programme.</h1>
+   <p className="ar-lede">VishnAI develops the independent core. VishnOps applies selected capabilities to bounded business investigations.</p>
+   <p className="ar-intro">The current implementation combines structured decision logic, registered specialist workflows, persistent operational state and evidence checks. The public product supports read-only investigations and review-ready outputs. Live business-system integrations and unattended external actions remain outside the present release.</p>
   </header>
   <section className="ar-system-foundations">
-   <div className="ar-wrap"><Eyebrow>ENGINEERING FOUNDATIONS</Eyebrow><h2>What exists today—and what it does not establish.</h2>
+   <div className="ar-wrap"><Eyebrow>ENGINEERING FOUNDATIONS</Eyebrow><h2>The current implementation.</h2>
     <div className="ar-system-list">{systemParts.map(([number,title,copy])=><article key={number}><span>{number}</span><div><h3>{title}</h3><p>{copy}</p></div></article>)}</div>
    </div>
   </section>
@@ -190,7 +190,7 @@ export function SystemsPage2027(){
    <Eyebrow>OPERATING MODEL</Eyebrow><h2>From observation to a checked result.</h2>
    <ol>{[['Observe','Collect relevant state and preserve its source.'],['Interpret','Resolve context and compare explanations.'],['Plan','Choose bounded work with explicit preconditions.'],['Execute','Act only within granted authority.'],['Verify','Check the resulting state independently.'],['Evaluate','Compare the outcome with the stated objective.']].map(([title,copy],index)=><li key={title}><span>0{index+1}</span><div><h3>{title}</h3><p>{copy}</p></div></li>)}</ol>
   </section>
-  <section className="ar-system-end"><div className="ar-wrap"><h2>Continuous operation is useful only when the work is bounded, recoverable and checked.</h2><p>The next milestone is one real operational workflow that can be repeated, survive interruption, preserve its evidence and pass independent checks. The current foundation does not independently run a company, acquire customers, deploy its own releases or rewrite its own safeguards.</p><Action href="https://github.com/Vishn-AI/VishnAI" primary>Inspect the engineering repository</Action></div></section>
+  <section className="ar-system-end"><div className="ar-wrap"><h2>Current operating limits.</h2><p>The present runtime can resume bounded work while its host or scheduled runner is active. It does not independently operate a company, acquire customers, deploy its own releases or modify its safeguards.</p><Action href="https://github.com/Vishn-AI/VishnAI" primary>Inspect the engineering repository</Action></div></section>
  </div>;
 }
 

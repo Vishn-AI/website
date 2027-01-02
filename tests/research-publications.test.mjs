@@ -27,7 +27,7 @@ test('research discovery uses original editorial artwork and contains no search 
  const pages=read('src/EditorialPages2027.tsx');
  assert.ok(pages.includes('ar-publication-image'));
  assert.ok(pages.includes('ar-publication-grid'));
- assert.ok(pages.includes('/editorial/decision-boundary.svg'));
+ assert.ok(pages.includes('/editorial/research-decision-validity.svg'));
  assert.ok(!pages.includes('<input'));
  assert.ok(!pages.includes('type="search"'));
  assert.ok(!pages.includes('setFilter'));

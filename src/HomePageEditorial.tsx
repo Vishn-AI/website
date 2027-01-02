@@ -4,12 +4,12 @@ const Arrow = () => <ArrowMark/>;
 export function HomePageEditorial() {
   return <div className="vh-home-rebuilt">
     <header className="vh-home-hero">
-      <h1 className="vh-home-truth">Intelligence will shape how the world is understood and changed. We study its foundations and build systems whose behaviour can be examined.</h1>
+      <h1 className="vh-home-truth">Intelligence will reshape how the world is understood and changed.</h1>
       <p className="vh-home-introduction">Vishn is an independent research initiative studying the mathematical and computational foundations of intelligent systems. We investigate how systems represent the world, reason from evidence, acquire reusable methods and act. We build to test those ideas, and publish what the evidence supports.</p>
     </header>
     <figure className="vh-home-image">
-      <img src="https://images.unsplash.com/photo-1767862703840-dacbb657ac5c?auto=format&fit=crop&w=1800&q=80" alt="A circular library reading room, with concentric balconies of bookshelves and natural light." loading="eager" decoding="async"/>
-      <figcaption><span>VISHN / RESEARCH</span><span>STOCKHOLM PUBLIC LIBRARY · PHOTOGRAPH BY DANIEL FORSMAN</span></figcaption>
+      <img src="https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&fit=crop&w=1800&q=85" alt="A considered study of architectural structure, light and space." loading="eager" decoding="async"/>
+      <figcaption><span>VISHN / RESEARCH</span><span>STRUCTURE · FORM · SPACE</span></figcaption>
     </figure>
     <section className="vh-home-statement"><div className="vh-home-statement-label">OUR APPROACH</div><div className="vh-home-statement-copy"><h2>Understand the mechanism. Build the system. Test what it can do.</h2><p>We move between mathematical analysis, computational models and controlled experiments. Ideas become working systems; systems are tested against explicit evidence, meaningful baselines and stated limitations.</p></div></section>
     <section className="vh-home-research-engineering"><p className="vh-home-label">RESEARCH AND ENGINEERING</p><div className="vh-re-grid">

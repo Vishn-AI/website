@@ -14,6 +14,7 @@ export function ResearchPaperPage(){
    <h1>The validation-to-effect gap in delegated action</h1>
    <p className="rp-abstract">A decision is not secured merely because its supporting checks once passed. Between validation and the effect itself, evidence can change, authority can be withdrawn and the target state can move. This paper defines the conditions under which an operation remains justified at the instant it takes effect, and distinguishes that guarantee from duplicate suppression and outcome verification.</p>
   </header>
+  <p className="rp-programme"><strong>Place in the programme.</strong> Reliable action is one prerequisite for more general intelligence. This paper isolates a formal condition for preserving a decision’s justification at the point of effect; it does not demonstrate a complete agent or a general intelligence capability.</p>
   <ResearchReadingLayout>
    <ResearchFeatureScene variant={"validity"}/><ResearchPageDynamics/>
    <div className="rp-meta"><span>VISHN RESEARCH</span><span>30 DECEMBER 2026</span><span>FORMAL WORKING PAPER · VERSION 0.2</span><span>FORMAL MODEL</span></div>

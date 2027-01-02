@@ -1,5 +1,3 @@
-import React from 'react';
-
 const Arrow = () => <span aria-hidden="true" className="v-arrow">↗</span>;
 
 export function HomePageEditorial() {

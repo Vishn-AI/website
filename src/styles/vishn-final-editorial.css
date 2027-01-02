@@ -25,13 +25,13 @@ body{font-family:"Inter Variable",Inter,Arial,sans-serif!important}
   padding:30px 0 18px!important;display:block!important;
 }
 .site-shell>main :is(.vh-home-truth,.ve-research-truth){
-  max-width:1010px!important;margin:0!important;
-  font:650 clamp(34px,4vw,49px)/1.12 "Inter Variable",Inter,Arial,sans-serif!important;
+  max-width:1080px!important;margin:0!important;
+  font:650 clamp(32px,3.5vw,43px)/1.13 "Inter Variable",Inter,Arial,sans-serif!important;
   letter-spacing:-.052em!important;
 }
 .site-shell>main :is(.vh-home-introduction,.ve-research-introduction,.ar-lede,.ic-deck){
   max-width:780px!important;margin:14px 0 0!important;
-  color:#4d4943!important;font:400 clamp(16px,1.55vw,19px)/1.58 "Source Serif 4 Variable",Georgia,serif!important;
+  color:#4d4943!important;font:400 clamp(16px,1.4vw,18px)/1.58 "Source Serif 4 Variable",Georgia,serif!important;
 }
 .site-shell>main :is(.ve-kicker,.vh-home-label,.ar-eyebrow,.rp-kicker,.ic-overline,.ih-label,.editorial-eyebrow){
   margin:0 0 10px!important;color:var(--vishn-copper)!important;
@@ -325,7 +325,7 @@ body{font-family:"Inter Variable",Inter,Arial,sans-serif!important}
 @media(max-width:760px){
   .site-shell>main{padding-top:82px!important}
   .site-shell>main :is(.vh-home-hero,.ve-research-hero,.ar-home-hero,.ar-page-hero,.ic-hero){padding-top:23px!important}
-  .site-shell>main :is(.vh-home-truth,.ve-research-truth,.ar-home-hero h1,.ar-page-hero h1,.ic-hero h1){font-size:clamp(29px,7.2vw,38px)!important;line-height:1.14!important}
+  .site-shell>main :is(.vh-home-truth,.ve-research-truth,.ar-home-hero h1,.ar-page-hero h1,.ic-hero h1){font-size:clamp(29px,7.2vw,36px)!important;line-height:1.14!important}
   .site-shell>main :is(.vh-home-introduction,.ve-research-introduction,.ar-lede,.ic-deck){font-size:15px!important}
   .vh-home-image img,.ve-research-feature img,.ar-home-visual img,.ar-company-visual img{height:100px!important;max-height:100px!important;aspect-ratio:3.5/1!important}
   .vh-home-statement,.ve-research-method,.ar-home-purpose .ar-purpose-inner{grid-template-columns:1fr!important;gap:12px!important}
